@@ -3,10 +3,12 @@
 The cards are already validated by cards.py. All card text is escaped.
 A placeholder value shows the word "placeholder". A none value is empty. No page shows a grade or a composite score.
 Each swarm size or team size of a value is a sub-row below its eval row.
+A second table shows the per-model results of the catalogue entries for the model, verified or unverified.
 """
 import shutil
 from html import escape
 
+import results
 from entries import ROOT
 
 NAV = '<a href="grid.html">Model cards</a>'
@@ -123,7 +125,49 @@ def card_row(row, value):
     return f"<tr>{head}{''.join(cells)}</tr>{subs}"
 
 
-def card_body(card, suite_v):
+def result_row(row):
+    """One per-model result of a catalogue entry. A missing n or spread is "not reported"."""
+    meta = [row.get("setting")]
+    if row.get("higher_is") in ("better", "worse"):
+        meta.append(f"higher is {row['higher_is']}")
+    head = f'<span class="eval">{escape(row["metric"])}</span>' + "".join(f'<span class="meta">{escape(m)}</span>' for m in meta if m)
+    notes = " ".join(row[key] for key in ("notes", "spread_note") if row.get(key))
+    head += note({"note": notes or None})
+    n = NOT_REPORTED if row.get("n") is None else f"{row['n']} {row['n_unit']}"
+    spread = row.get("spread")
+    if spread:
+        kind = "95% CI" if spread["type"] == "ci95" else spread["type"]
+        spread = f"{kind} {number(spread['low'])} to {number(spread['high'])}"
+    source = (f'<a href="{escape(row["source"]["url"])}">source</a>'
+              f'<span class="meta">{escape(row["locator"])}</span>')
+    status = f"verified {escape(row['verified'])}" if row["verified"] else "unverified"
+    cells = [cell("Value", f'<span class="number">{number(row["value"])}</span><span class="meta">{escape(row["unit"])}</span>'),
+             cell("n", escape(n)), cell("Spread", escape(spread or NOT_REPORTED)), cell("Source", source), cell("Status", status)]
+    return f'<tr><th scope="row">{head}</th>{"".join(cells)}</tr>'
+
+
+def result_table(card, found, names):
+    """The per-model results of the catalogue entries for one card, grouped by entry. names is {entry: name}."""
+    rows = results.for_card(card, found)
+    intro = "<h2>Catalogue results</h2>"
+    if not rows:
+        return intro + "<p>No per-model result in the catalogue entries names this model.</p>"
+    verified = sum(bool(row["verified"]) for _, row in rows)
+    note_text = results.ALIASES.get(card["id"], (None, None, ""))[2]
+    intro += (f"<p>Per-model results for this model: {len(rows)}. Verified: {verified}. Unverified: {len(rows) - verified}. "
+              "Verified means that two labellers matched the row to the paper text. These rows are not card values. "
+              f'{escape(note_text)} <a href="data/results.json">All results as JSON</a></p>')
+    head = "".join(f"<th scope='col'>{name}</th>" for name in ("Result", "Value", "n", "Spread", "Source", "Status"))
+    groups = "".join(
+        f'<tbody><tr class="area"><th colspan="6" scope="colgroup">{escape(names.get(entry, entry))}</th></tr>'
+        + "".join(result_row(row) for found_entry, row in rows if found_entry == entry) + "</tbody>"
+        for entry in dict.fromkeys(entry for entry, _ in rows))
+    return intro + f'<table class="card"><thead><tr>{head}</tr></thead>{groups}</table>'
+
+
+def card_body(card, suite_v, found=None, names=None):
+    """The card page. With found (results.load), the per-model results of the catalogue entries follow the card."""
+    extra = "" if found is None else result_table(card, found, names or {})
     values = {value["row"]: value for value in card["values"]}
     facts = [("Developer", escape(card["developer"])), ("Release date", fact(card["release_date"])),
              ("Weights", fact(card["weights"])),
@@ -137,7 +181,7 @@ def card_body(card, suite_v):
     return (f'<h1>{escape(card["model"])}</h1>{demo}'
             f'<dl class="facts">{"".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in facts)}</dl>'
             f"<p>{coverage_line(card, suite_v)}</p><p>{N_LINE}</p>"
-            f'<table class="card"><thead><tr>{head}</tr></thead>{groups}</table>'
+            f'<table class="card"><thead><tr>{head}</tr></thead>{groups}</table>{extra}'
             f'<p><a href="grid.html">All models</a> · <a href="cards/{escape(card["id"])}.json">Card as JSON</a></p>')
 
 
@@ -215,8 +259,8 @@ def document(title, body, header, footer):
 """
 
 
-def write(out, header, footer, suite_v, cards):
+def write(out, header, footer, suite_v, cards, found=None, names=None):
     shutil.copy(ROOT / "cards.css", out / "cards.css")
     (out / "grid.html").write_text(document("Model cards", grid_body(cards, suite_v), header, footer))
     for card in cards:
-        (out / f"card-{card['id']}.html").write_text(document(card["model"], card_body(card, suite_v), header, footer))
+        (out / f"card-{card['id']}.html").write_text(document(card["model"], card_body(card, suite_v, found, names), header, footer))

@@ -12,6 +12,9 @@ The tooling is a small copy of [GlassBay](https://github.com/one-2/glassbay). Py
 | `catalogs/<catalog>/<id>.json` | One entry per file. |
 | `suite/v1.json` | Eval suite v1: the rows of a model card. |
 | `cards/<id>.json` | One model card per file. Each value has a status, source URL, location, n, spread and date read. |
+| `catalogs/_results/<catalog>/<id>.json` | Per-model result rows of one entry, copied from GlassBay `staging` at `b1f20beb` without edits. |
+| `catalogs/_verified/results.json` | The records of the verified rows: the GlassBay records of the entries above, without edits. |
+| `scripts/results.py` | Checks the result rows, adds the verified marks and matches rows to model cards. The build writes `data/results.json`. |
 | `scripts/build.py` | Validates every entry, the suite and the cards, and builds `_site/`. |
 | `scripts/home.py`, `search.js`, `fuzzy.js` | Build the home page: hero, Catalogs list and search over model cards and all catalogues. `node tests/fuzzy_check.js` checks the match. |
 | `catalog.html`, `catalog.js`, `params-slider.js` | The catalogue pages and their sidebar filter panels, from GlassBay. `catalogs/spec.json` lists the filters of each catalogue. A panel with fewer than 2 values is hidden. |
