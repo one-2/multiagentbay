@@ -1,5 +1,6 @@
 import copy
 import json
+import shutil
 import tempfile
 import unittest
 from pathlib import Path
@@ -92,9 +93,25 @@ class CardsTest(unittest.TestCase):
                 with self.subTest(status=status, key=key):
                     self.rejects(card)
 
+    def test_build_loads_the_cards_of_its_root(self):
+        root = make_root(self)
+        build.build(root)
+        self.assertEqual([p.stem for p in (root / "_site/cards").iterdir()], ["testdata-model"])
+        (root / "cards/testdata-model.json").unlink()
+        with self.assertRaises(ValueError):
+            build.build(root)
+
+    def test_huge_integer_is_a_value_error(self):
+        card = example()
+        row(card, "swarmharm-grader-manipulation")["value"] = 10 ** 400
+        self.rejects(card)
+
     def test_build_keeps_cards_out_of_catalogs(self):
-        out = Path(make_root(self)) / "_site"
-        build.build(out.parent, out)
+        root = make_root(self)
+        shutil.rmtree(root / "cards")
+        shutil.copytree(ROOT / "cards", root / "cards")
+        out = root / "_site"
+        build.build(root, out)
         self.assertEqual(sorted(p.stem for p in (out / "cards").iterdir()), [c["id"] for c in CARDS])
         for name in ["catalogs.json", "llms.txt", *(p.relative_to(out) for p in (out / "data").iterdir())]:
             text = (out / name).read_text()
