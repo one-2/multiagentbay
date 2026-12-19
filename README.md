@@ -19,6 +19,11 @@ The tooling is a small copy of [GlassBay](https://github.com/one-2/glassbay). Py
 | `scripts/local_server.py` | Read-only JSON server on 127.0.0.1. |
 | `scripts/mcp_server.py` | Read-only MCP server over stdio. |
 
+## Logo
+
+3 original marks are in `brand/`: `bay` (live), `link` and `sails`. `brand/options.png` shows all 3.
+To change the logo, set `CHOICE` in `scripts/brand.py`, run `python3 scripts/brand.py` (needs Chromium) and commit `brand/`.
+
 ## Selection rule
 
 The entries come from GlassBay `staging` at `3775ae3e`, without edits (`control/`: see below). An entry is multi-agent if one of these structured fields says so. Free text does not count.
