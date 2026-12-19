@@ -54,7 +54,8 @@ def _host(host):
 
 
 def _url(value):
-    if not _text(value) or any(c.isspace() for c in value):
+    # Reject whitespace and raw ASCII control characters (0x00 to 0x1F, 0x7F) before parsing.
+    if not _text(value) or any(c.isspace() or ord(c) < 0x20 or ord(c) == 0x7F for c in value):
         return False
     try:
         url = urlsplit(value)

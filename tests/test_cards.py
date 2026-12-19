@@ -125,6 +125,14 @@ class CardsTest(unittest.TestCase):
         card["weights"]["source"] = "https://example.org:443/table?row=1#t"
         cards.validate(card, SUITE)
 
+    def test_control_characters(self):
+        for c in ("\x00", "\x01", "\x08", "\x1b", "\x1f", "\x7f"):
+            for bad in (f"https://example.org/a{c}b", f"https://exa{c}mple.org/", f"https://example.org/?q={c}", f"https://example.org/#{c}"):
+                card = example()
+                card["weights"]["source"] = bad
+                with self.subTest(bad=repr(bad)):
+                    self.rejects(card)
+
     def test_hostname(self):
         long_label = "a" * 63
         longest = ".".join([long_label] * 3 + ["b" * 61])  # 253 characters

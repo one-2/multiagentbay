@@ -76,6 +76,9 @@ Order of preference:
 
 Each value keeps: source URL, table or sentence location, n, spread, date read.
 
+Rules:
+- SwarmHarm values come from the newer public page (https://swarmharm.com/), not from the report-card dataset. This rule overrides item 1 for SwarmHarm (owner decision 2026-12-19). The page has 13 models and 1,248 swarm runs. The dataset has 11 models and 48 runs per model.
+
 ## 6. Repo and tooling
 
 - New repo: `one-2/multiagentbay`. Owner creates it.
@@ -100,7 +103,7 @@ Freeze. Leave live as is. Add one link to MultiAgentBay.
 
 1. Create repo from the glassbay tooling; strip single-agent catalogues; CI green.
 2. Suite spec as data: `suite/v1.json` (area, eval, metric, direction, source).
-3. Card data: one file per model with status per value; import from the report-card datasets.
+3. Card data: one file per model with status per value; import from the report-card datasets, except SwarmHarm (section 5).
 4. Card page and grid page, with the placeholder rules in section 4.
 5. Migrate multi-agent entries from GlassBay; add the GlassBay cross-link.
 
