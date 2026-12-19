@@ -1,0 +1,28 @@
+/* Colour tokens from GlassBay style.css (GitHub Primer, MIT). */
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#ffffff, #0d1117);
+  --ink: light-dark(#1f2328, #e6edf3);
+  --muted: light-dark(#59636e, #9198a1);
+  --line: light-dark(#d1d9e0, #3d444d);
+  --accent: light-dark(#0969da, #4493f8);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); overflow-wrap: anywhere;
+  font: 1rem/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; }
+.wrap { max-width: 60rem; margin-inline: auto; padding: 1rem clamp(1rem, 5vw, 3rem); }
+a { color: var(--accent); }
+h1 { font-weight: 400; margin: 0; }
+h2 { font-size: 1.1rem; margin: 0; }
+h3 { font-size: .8rem; text-transform: uppercase; color: var(--muted); margin: .75rem 0 0; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; border-bottom: 1px solid var(--line); }
+header nav { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
+.brand { color: var(--ink); font-weight: 600; text-decoration: none; }
+.skip-link { position: absolute; left: -999px; }
+.skip-link:focus { left: 1rem; background: var(--paper); }
+form { display: flex; flex-wrap: wrap; gap: 1rem; }
+input, select { font: inherit; color: inherit; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: .3rem .5rem; max-width: 100%; }
+.entries { list-style: none; padding: 0; }
+.entries li { border-top: 1px solid var(--line); padding: .75rem 0; }
+.entries p { margin: .25rem 0; }
+.meta, .count, footer { color: var(--muted); font-size: .85rem; }

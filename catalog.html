@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>{{TITLE}} · MultiAgentBay</title>
+  <meta name="description" content="{{DESCRIPTION}}">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="catalog.js"></script>
+</head>
+<body data-catalog="{{CATALOG}}">
+<!--HEADER-->
+  <main id="main" class="wrap">
+    <h1>{{TITLE}}</h1>
+    <p>{{DESCRIPTION}}</p>
+    <form id="filters" role="search">
+      <label>Search <input type="search" id="q" placeholder="Name, tag or description"></label>
+      <label>Kind <select id="kind"><option value="">All</option></select></label>
+    </form>
+    <p id="count" role="status" aria-live="polite">Loading</p>
+    <ul id="results" class="entries"></ul>
+    <noscript><p>This page needs JavaScript. Read <a href="catalogs.json">catalogs.json</a>.</p></noscript>
+  </main>
+<!--FOOTER-->
+</body>
+</html>
