@@ -20,11 +20,10 @@ ASSETS = ("style.css", "catalog.js", "fuzzy.js", "search.js", "llms.txt")
 
 
 def page(template, **values):
-    """Fill {{NAME}} marks. HEADER, FOOTER, SEARCH, LIST and GRID are markup that is safe already. Every other value is escaped.
-    GRID comes last, so card text is never read as a mark."""
+    """Fill {{NAME}} marks. HEADER, FOOTER, SEARCH and LIST are markup that is safe already. Every other value is escaped."""
     text = (ROOT / template).read_text()
     for name, value in values.items():
-        raw = name in ("HEADER", "FOOTER", "SEARCH", "LIST", "GRID")
+        raw = name in ("HEADER", "FOOTER", "SEARCH", "LIST")
         mark = f"<!--{name}-->" if raw else "{{" + name + "}}"
         text = text.replace(mark, value if raw else escape(value))
     return text
@@ -82,11 +81,9 @@ def build(root=ROOT, out=None):
     (out / "catalogs.html").write_text(page("catalogs.html", HEADER=current(header, "catalogs.html"), FOOTER=footer, LIST=items))
     news.write(out, current(header, "news.html"), footer)
     card_pages.write(out, current(header, "grid.html", "true"), footer, suite_v, model_cards)
-    # The home page: hero, search, the model card grid (also grid.html, which the card pages link to), then Catalogs.
-    # The hero holds the h1, so the grid heading is an h2 here.
-    grid = card_pages.grid_body(model_cards, suite_v).replace("<h1>Model cards</h1>", "<h2>Model cards</h2>", 1)
+    # The home page: hero, search, the model cards text with a link to grid.html, then Catalogs.
     (out / "index.html").write_text(page("index.html", HEADER=top.replace("<!--HERO-->", home.hero(spec, groups, model_cards)),
-                                         FOOTER=footer, SEARCH=home.SEARCH, LIST=home.catalog_list(spec, groups), GRID=grid))
+                                         FOOTER=footer, SEARCH=home.SEARCH, LIST=home.catalog_list(spec, groups)))
     return {name: len(group) for name, group in groups.items()}
 
 
