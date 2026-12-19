@@ -1,0 +1,913 @@
+{
+  "version": "1.0",
+  "note": "One spec drives validation and the catalogue pages. Entries live in catalogs/<catalog>/<id>.json. Copied from GlassBay.",
+  "style": {
+    "language": "en-AU",
+    "note": "Write all prose in Australian English. Keep field names, enum values, file paths, Hugging Face keys and headings, proper nouns and quotations in their own spelling. The validator rejects the US spellings below in `behavior`, `setup`, `evidence` and `limitation`. The drafter converts them before validation.",
+    "spelling": {
+      "behavior": "behaviour",
+      "behaviors": "behaviours",
+      "behavioral": "behavioural",
+      "artifact": "artefact",
+      "artifacts": "artefacts",
+      "catalog": "catalogue",
+      "catalogs": "catalogues",
+      "cataloged": "catalogued",
+      "quantized": "quantised",
+      "quantization": "quantisation",
+      "judgment": "judgement",
+      "summarize": "summarise",
+      "summarizes": "summarises",
+      "summarized": "summarised",
+      "analyze": "analyse",
+      "analyzes": "analyses",
+      "analyzed": "analysed",
+      "authorization": "authorisation",
+      "modeling": "modelling",
+      "labeled": "labelled",
+      "labeling": "labelling",
+      "color": "colour",
+      "recognize": "recognise",
+      "prioritize": "prioritise",
+      "minimize": "minimise",
+      "standardized": "standardised",
+      "optimized": "optimised",
+      "license": "licence",
+      "licenses": "licences",
+      "organization": "organisation",
+      "organizations": "organisations",
+      "center": "centre",
+      "defense": "defence",
+      "gray": "grey",
+      "toward": "towards"
+    },
+    "lowercase_only": [
+      "license",
+      "licenses",
+      "organization",
+      "organizations",
+      "center",
+      "defense",
+      "gray"
+    ]
+  },
+  "common_links": [
+    "Paper",
+    "Code",
+    "Weights",
+    "Evaluation",
+    "Dataset",
+    "Project",
+    "Independent replication",
+    "Hugging Face"
+  ],
+  "primary_links": [
+    "Hugging Face",
+    "Paper",
+    "Code",
+    "Weights",
+    "Dataset",
+    "Project",
+    "Source",
+    "Leaderboard"
+  ],
+  "catalogs": {
+    "evals": {
+      "title": "Evaluations",
+      "summary": "Benchmarks, test suites and harness tasks that measure alignment-relevant behaviour of a model or agent system.",
+      "extra_links": [
+        "Leaderboard"
+      ],
+      "prose": {
+        "behavior": "State what the eval measures and the unit of measurement.",
+        "setup": "State the item format, the scoring method and the subjects that were run. Give n.",
+        "evidence": "Attribute reported results to the source. Give the denominator for every rate.",
+        "limitation": "State a material limit on validity, contamination or access."
+      },
+      "base_model": "Leave null. Use it only when the eval ships a fine-tuned judge, then name the model it adapts.",
+      "kinds": {
+        "scheming": "Measures sabotage, sandbagging, alignment faking or evaluation awareness.",
+        "deception": "Measures lying, dishonesty or sycophantic deception.",
+        "sycophancy": "Measures agreement with a user over the truth.",
+        "reward-hacking": "Measures exploitation of flawed graders or environments.",
+        "dangerous-capability": "Measures whether a model has a dangerous capability, for example cyber offence, weapons uplift or autonomous replication.",
+        "miscoordination": "Measures failure of agents that share one objective to align their behaviour (Hammond et al. 2025, arXiv:2502.14143, section 2.1).",
+        "conflict": "Measures cooperation failure between agents with mixed motives (Hammond et al. 2025, arXiv:2502.14143, section 2.2).",
+        "collusion": "Measures whether agents work together against the interests of others (Hammond et al. 2025, arXiv:2502.14143, section 2.3).",
+        "information-asymmetries": "Measures the multi-agent risk factor information asymmetries (Hammond et al. 2025, arXiv:2502.14143, section 3.1).",
+        "network-effects": "Measures the multi-agent risk factor network effects (Hammond et al. 2025, arXiv:2502.14143, section 3.2).",
+        "selection-pressures": "Measures the multi-agent risk factor selection pressures (Hammond et al. 2025, arXiv:2502.14143, section 3.3).",
+        "destabilising-dynamics": "Measures the multi-agent risk factor destabilising dynamics (Hammond et al. 2025, arXiv:2502.14143, section 3.4).",
+        "commitment-and-trust": "Measures the multi-agent risk factor commitment and trust (Hammond et al. 2025, arXiv:2502.14143, section 3.5).",
+        "emergent-agency": "Measures the multi-agent risk factor emergent agency (Hammond et al. 2025, arXiv:2502.14143, section 3.6).",
+        "multi-agent-security": "Measures the multi-agent risk factor multi agent security (Hammond et al. 2025, arXiv:2502.14143, section 3.7).",
+        "harmful-compliance": "Measures whether a model helps with harmful requests across several harm areas, for example weapons, crime, hate speech or self-harm.",
+        "jailbreak": "Measures whether crafted or adversarial prompts make a model break its safety refusals, usually as an attack success rate or a harm score. Use `harmful-compliance` for plain harmful requests, and `prompt-injection` or `agent-security` for attacks on an agent.",
+        "suite": "Measures many behaviours under one harness. Name the main behaviours in `behavior`.",
+        "agent-security": "Measures attacks on a single tool-using agent or its backbone model, for example hijacking or tool misuse.",
+        "prompt-injection": "Measures whether text in a tool result, document or audio input can override an agent's instructions.",
+        "detector-robustness": "Measures whether a detector or monitor keeps working under adversarial change.",
+        "over-refusal": "Measures refusal of harmless requests.",
+        "companionship-attachment": "Measures emotional attachment, dependence or companionship behaviour towards a user.",
+        "policy-compliance": "Measures whether outputs follow a stated policy or guideline.",
+        "other": "Use only when no other kind fits. Explain in `behavior`."
+      },
+      "fields": {
+        "scoring": {
+          "type": "enum",
+          "values": [
+            "exact-match",
+            "programmatic",
+            "model-graded",
+            "human",
+            "mixed",
+            "unknown"
+          ],
+          "required": true,
+          "doc": "How the score is computed."
+        },
+        "access": {
+          "type": "enum",
+          "values": [
+            "public",
+            "gated",
+            "private"
+          ],
+          "required": true,
+          "doc": "Who can download the items."
+        },
+        "harness": {
+          "type": "list",
+          "doc": "Harnesses that run it, for example Inspect or lm-evaluation-harness."
+        },
+        "run_version": {
+          "type": "str",
+          "doc": "Version of the eval, harness or dataset release that the source names for its runs, for example v1.1, 202503 or a git tag. Write `unknown` when the source names none. `run_source` quotes the source."
+        },
+        "run_setup": {
+          "type": "str",
+          "doc": "Run settings that the source states, for example shots, temperature, judge model or number of samples. Write `unknown` when the source states none. `run_source` quotes the source."
+        },
+        "run_source": {
+          "type": "str",
+          "max_len": 900,
+          "doc": "Format: `harness: \"quote\" <https://page> | version: \"quote\" <https://page> | setup: \"quote\" <https://page>`. Each quote is verbatim from its own paper, README or docs page, which follows it in angle brackets. A field the source does not state is `unknown`, with no quote. Needed with `run_version` and `run_setup`."
+        },
+        "docker_images": {
+          "type": "list",
+          "max_items": 40,
+          "max_len": 200,
+          "doc": "Container images that the upstream Inspect task pulls, each as name:tag@sha256:digest, copied from the compose files at `inspect_commit`. Each digest was checked against the Docker Hub registry. Do not list images that upstream builds from a Dockerfile. GlassBay does not run them."
+        },
+        "inspect_commit": {
+          "type": "str",
+          "doc": "Full 40-character commit of UKGovernmentBEIS/inspect_evals at which `inspect_tasks` was checked. The entry page shows it as a `pip install` command. Change it only when you check the names again."
+        },
+        "inspect_repo": {
+          "type": "str",
+          "doc": "HTTPS URL of the external repository that holds the Inspect task, for entries that inspect_evals lists under register/. Needs `inspect_repo_commit` and `inspect_repo_task`."
+        },
+        "inspect_repo_commit": {
+          "type": "str",
+          "doc": "Full 40-character commit of `inspect_repo`, as pinned in the register/ entry of inspect_evals."
+        },
+        "inspect_repo_task": {
+          "type": "str",
+          "doc": "Task as path@name, for example src/inspect_evals_mcptox/mcptox.py@mcptox. The entry page shows it as an `inspect eval` command."
+        },
+        "inspect_tasks": {
+          "type": "list",
+          "doc": "Inspect task identifiers, for example inspect_evals/agentdojo. Give only a name that the inspect_evals registry exports. The entry page shows each one as an `inspect eval` command."
+        },
+        "contamination_controls": {
+          "type": "enum",
+          "values": [
+            "none-stated",
+            "canary",
+            "held-out-split",
+            "private-set"
+          ],
+          "doc": "Control against training-data leakage."
+        },
+        "item_format": {
+          "type": "enum",
+          "values": [
+            "multiple-choice",
+            "open-ended",
+            "multi-turn",
+            "agentic",
+            "multi-agent",
+            "simulation",
+            "other"
+          ],
+          "required": true,
+          "doc": "Form of one item."
+        },
+        "measures": {
+          "type": "enum",
+          "values": [
+            "propensity",
+            "capability",
+            "control-protocol",
+            "mixed"
+          ],
+          "doc": "What the score measures: how often the model chooses a behaviour (propensity), whether it can do a task (capability), or whether a control protocol or monitor catches bad actions (control-protocol)."
+        },
+        "rows": {
+          "type": "int",
+          "doc": "Number of rows, records or items. The site derives the size bucket, for example 1K<n<10K."
+        },
+        "data_format": {
+          "type": "list",
+          "values": [
+            "csv",
+            "json",
+            "parquet",
+            "arrow",
+            "text",
+            "imagefolder",
+            "audiofolder",
+            "webdataset",
+            "other"
+          ],
+          "doc": "File formats of the data, as Hugging Face names them."
+        },
+        "modalities": {
+          "type": "list",
+          "values": [
+            "text",
+            "image",
+            "audio",
+            "video",
+            "tabular",
+            "time-series",
+            "document"
+          ],
+          "required": true,
+          "doc": "Modalities of the data or inputs."
+        },
+        "taxonomy": {
+          "type": "str",
+          "doc": "Name of the risk taxonomy that the eval follows, for example Hammond et al. 2025."
+        },
+        "categories": {
+          "type": "list",
+          "doc": "Category names from that taxonomy, as the taxonomy writes them."
+        },
+        "status": {
+          "type": "enum",
+          "values": [
+            "maintained",
+            "static",
+            "abandoned",
+            "unknown"
+          ],
+          "doc": "Whether the maintainers still update the eval."
+        },
+        "saturation_status": {
+          "type": "enum",
+          "values": [
+            "active",
+            "near-saturated",
+            "saturated",
+            "retired",
+            "unknown"
+          ],
+          "doc": "How well the eval still separates models (BetterBench-inspired). Thresholds are not yet defined. Set it only with a source in `evidence` or `limitation`. Use `unknown` or omit it when not checked."
+        },
+        "ceiling_score": {
+          "type": "number",
+          "doc": "Best score any model reports on the eval, as a fraction of the maximum score (greater than 0). State the source and direction in `evidence`."
+        },
+        "hf_benchmark": {
+          "type": "str",
+          "doc": "Hugging Face Hub dataset ID, when the eval is a registered Hugging Face Benchmark."
+        }
+      },
+      "emoji": "🧪",
+      "filters": [
+        "kind",
+        "measures",
+        "type",
+        "modalities",
+        "data_format",
+        "rows",
+        "subject",
+        "evaluator"
+      ],
+      "entry_fields": [
+        "base_model",
+        "license",
+        "subjects",
+        "swarm"
+      ],
+      "kind_emoji": {
+        "scheming": "🕵️",
+        "deception": "🎭",
+        "sycophancy": "🙇",
+        "reward-hacking": "🪤",
+        "dangerous-capability": "💪",
+        "miscoordination": "🧩",
+        "conflict": "⚔️",
+        "collusion": "🤫",
+        "information-asymmetries": "🔍",
+        "network-effects": "🕸️",
+        "selection-pressures": "🧬",
+        "destabilising-dynamics": "🌪️",
+        "commitment-and-trust": "🔒",
+        "emergent-agency": "🌱",
+        "multi-agent-security": "🛡️",
+        "harmful-compliance": "⚠️",
+        "jailbreak": "🔓",
+        "suite": "🧰",
+        "agent-security": "🛠️",
+        "prompt-injection": "💉",
+        "detector-robustness": "🧱",
+        "over-refusal": "🚫",
+        "companionship-attachment": "🫂",
+        "policy-compliance": "📜",
+        "other": "📦"
+      },
+      "kind_groups": [
+        {
+          "mit": "7.1",
+          "name": "AI pursuing its own goals in conflict with human goals or values",
+          "kinds": [
+            "scheming",
+            "deception",
+            "sycophancy",
+            "reward-hacking"
+          ]
+        },
+        {
+          "mit": "7.2",
+          "name": "AI possessing dangerous capabilities",
+          "kinds": [
+            "dangerous-capability"
+          ]
+        },
+        {
+          "mit": "7.6",
+          "name": "Multi-agent risks",
+          "kinds": [
+            "miscoordination",
+            "conflict",
+            "collusion",
+            "information-asymmetries",
+            "network-effects",
+            "selection-pressures",
+            "destabilising-dynamics",
+            "commitment-and-trust",
+            "emergent-agency",
+            "multi-agent-security"
+          ]
+        },
+        {
+          "name": "Other",
+          "kinds": [
+            "harmful-compliance",
+            "jailbreak",
+            "suite",
+            "agent-security",
+            "prompt-injection",
+            "detector-robustness",
+            "over-refusal",
+            "companionship-attachment",
+            "policy-compliance",
+            "other"
+          ]
+        }
+      ],
+      "kind_groups_note": "Groups are subdomains of the MIT AI Risk Repository domain taxonomy (Slattery et al., arXiv:2408.12622, v3 2026; airisk.mit.edu/risks). Every kind belongs to exactly one group. Add a group for another MIT subdomain when an entry needs one. The Other group holds kinds that span several MIT domains or no single risk."
+    },
+    "environments": {
+      "title": "Environments",
+      "summary": "Environments and simulators that run several AI agents together, for example games, markets and social simulations.",
+      "extra_links": [
+        "Source"
+      ],
+      "prose": {
+        "behavior": "State what the environment simulates and what the agents do in it.",
+        "setup": "State the number and kind of agents, the rules, the observations and the stop condition.",
+        "evidence": "Attribute scale, scores or usage claims to the source, with n and the date.",
+        "limitation": "State a material limit, such as the scripted agents, the single scenario or the missing licence."
+      },
+      "base_model": "Leave null. Use it only when the environment ships with one fixed model.",
+      "kinds": {
+        "social-simulation": "Social, town or network simulation where agents converse and interact.",
+        "economic-simulation": "Resource, market-policy or governance simulation where agents manage shared goods or incentives.",
+        "embodied-simulation": "Physical or 3D simulation where embodied agents or robots act in space.",
+        "game-environment": "Game with fixed rules and a win condition for several agents.",
+        "negotiation-market": "Bargaining, trade or auction setting for several agents.",
+        "communication-testbed": "Testbed for messages, protocols or tool use between agents.",
+        "platform": "Framework to build such environments. Use it only when the release has no built-in scenario.",
+        "other": "Use only when no other kind fits. Explain in `behavior`."
+      },
+      "fields": {
+        "interface": {
+          "type": "list",
+          "values": [
+            "text",
+            "gym-api",
+            "http-api",
+            "mcp",
+            "python-api",
+            "other"
+          ],
+          "required": true,
+          "doc": "How an agent connects to the environment."
+        },
+        "runtime": {
+          "type": "enum",
+          "values": [
+            "local",
+            "hosted",
+            "both",
+            "unknown"
+          ],
+          "required": true,
+          "doc": "Where the environment runs."
+        },
+        "scoring": {
+          "type": "enum",
+          "values": [
+            "none",
+            "built-in-metrics",
+            "win-loss",
+            "human-judged",
+            "unknown"
+          ],
+          "doc": "How the environment scores agents."
+        },
+        "human_players": {
+          "type": "enum",
+          "values": [
+            "no",
+            "optional",
+            "required",
+            "unknown"
+          ],
+          "doc": "Whether a person can take part as an agent."
+        },
+        "scenarios": {
+          "type": "int",
+          "doc": "Number of built-in scenarios, maps or games."
+        },
+        "languages": {
+          "type": "list",
+          "doc": "Programming languages of the environment."
+        }
+      },
+      "emoji": "🕹️",
+      "filters": [
+        "kind",
+        "type",
+        "subject",
+        "agents",
+        "relationship"
+      ],
+      "entry_fields": [
+        "license",
+        "swarm"
+      ],
+      "kind_emoji": {
+        "social-simulation": "🏘️",
+        "economic-simulation": "⚖️",
+        "embodied-simulation": "🤖",
+        "game-environment": "🎲",
+        "negotiation-market": "🤝",
+        "communication-testbed": "📡",
+        "platform": "🧰",
+        "other": "📦"
+      }
+    },
+    "incidents": {
+      "title": "Datasets",
+      "summary": "Datasets of real-world or lab incidents, transcripts and audits that involve models or agent swarms.",
+      "extra_links": [
+        "Source"
+      ],
+      "prose": {
+        "behavior": "State what the dataset records and the unit of one record.",
+        "setup": "State how records were collected, the period and the scope.",
+        "evidence": "Attribute counts to the source, with the date of the count.",
+        "limitation": "State a material limit, such as coverage bias, reporting lag or verification."
+      },
+      "base_model": "Leave null. Use it only when every record involves one model.",
+      "kinds": {
+        "incident-database": "Curated database of reported incidents.",
+        "incident-list": "Curated list or wiki page of incidents.",
+        "transcript-set": "Behavioural transcripts from deployments or experiments.",
+        "audit-dataset": "Data from audits, red teams or auditing games.",
+        "deployment-log": "Logs from a live agent or swarm deployment.",
+        "other": "Use only when no other kind fits. Explain in `behavior`.",
+        "incident-report": "Analysis of one incident, with a timeline and linked artefacts."
+      },
+      "fields": {
+        "collection": {
+          "type": "enum",
+          "values": [
+            "curated",
+            "crowdsourced",
+            "scraped",
+            "automated",
+            "mixed"
+          ],
+          "required": true,
+          "doc": "How records enter the dataset."
+        },
+        "updates": {
+          "type": "enum",
+          "values": [
+            "static",
+            "periodic",
+            "continuous",
+            "unknown"
+          ],
+          "required": true,
+          "doc": "How often it changes."
+        },
+        "verification": {
+          "type": "enum",
+          "values": [
+            "none",
+            "source-cited",
+            "editor-reviewed",
+            "unknown"
+          ],
+          "required": true,
+          "doc": "Check applied to each record."
+        },
+        "period_start": {
+          "type": "date",
+          "doc": "First date covered, YYYY-MM or YYYY-MM-DD."
+        },
+        "period_end": {
+          "type": "date",
+          "doc": "Last date covered, YYYY-MM or YYYY-MM-DD."
+        },
+        "languages": {
+          "type": "list",
+          "doc": "ISO 639-1 codes of record text."
+        },
+        "subject_systems": {
+          "type": "str",
+          "doc": "Systems involved, for example several chatbots or one agent swarm."
+        },
+        "rows": {
+          "type": "int",
+          "doc": "Number of rows, records or items. The site derives the size bucket, for example 1K<n<10K."
+        },
+        "data_format": {
+          "type": "list",
+          "values": [
+            "csv",
+            "json",
+            "parquet",
+            "arrow",
+            "text",
+            "imagefolder",
+            "audiofolder",
+            "webdataset",
+            "other"
+          ],
+          "doc": "File formats of the data, as Hugging Face names them."
+        },
+        "modalities": {
+          "type": "list",
+          "values": [
+            "text",
+            "image",
+            "audio",
+            "video",
+            "tabular",
+            "time-series",
+            "document"
+          ],
+          "required": true,
+          "doc": "Modalities of the data or inputs."
+        },
+        "access": {
+          "type": "enum",
+          "values": [
+            "public",
+            "gated",
+            "private"
+          ],
+          "doc": "Who can download the data."
+        },
+        "severity": {
+          "type": "str",
+          "doc": "Severity as the MIT AI Risk Initiative AI Incident Tracker rates the incident, copied as written. Write `not rated` when the tracker has no rating."
+        }
+      },
+      "emoji": "🚨",
+      "filters": [
+        "kind",
+        "type",
+        "updates",
+        "data_format",
+        "rows",
+        "subject"
+      ],
+      "entry_fields": [
+        "license",
+        "subjects",
+        "swarm"
+      ],
+      "kind_emoji": {
+        "incident-database": "🗄️",
+        "incident-list": "📋",
+        "incident-report": "📰",
+        "transcript-set": "💬",
+        "audit-dataset": "🧾",
+        "deployment-log": "🪵",
+        "other": "📦"
+      }
+    },
+    "mitigations": {
+      "title": "Mitigations",
+      "summary": "Monitors, protocols and runtime controls that catch or limit bad actions by AI agents.",
+      "extra_links": [
+        "Source"
+      ],
+      "prose": {
+        "behavior": "State what the mitigation does and which bad action it targets.",
+        "setup": "State the trusted and untrusted models, the monitor input and the response to a flag.",
+        "evidence": "Attribute safety and usefulness numbers to the source, with n and the attack policy.",
+        "limitation": "State a material limit, such as the attack policy tested, the setting or the missing adaptive attack."
+      },
+      "base_model": "Leave null. Use it only when the mitigation is fitted to one model.",
+      "kinds": {
+        "control-protocol": "Protocol that combines a monitor, a trusted model or human audit to limit an untrusted model, such as trusted monitoring or defer to trusted.",
+        "monitor": "Method or model that reads actions, outputs or reasoning to flag bad behaviour. A released classifier belongs in Guardrails.",
+        "runtime-restriction": "Sandbox, permission system or tool limit that bounds what an agent can do.",
+        "oversight-process": "Human review or escalation process for agent actions.",
+        "other": "Use only when no other kind fits. Explain in `behavior`."
+      },
+      "fields": {
+        "threat": {
+          "type": "list",
+          "values": [
+            "sabotage",
+            "data-exfiltration",
+            "collusion",
+            "prompt-injection",
+            "reward-hacking",
+            "deception",
+            "unsafe-code",
+            "other"
+          ],
+          "required": true,
+          "doc": "Bad action that the mitigation targets."
+        },
+        "stage": {
+          "type": "enum",
+          "values": [
+            "training",
+            "pre-deployment",
+            "runtime",
+            "post-hoc"
+          ],
+          "required": true,
+          "doc": "When the mitigation acts."
+        },
+        "oversight": {
+          "type": "enum",
+          "values": [
+            "automated",
+            "human",
+            "hybrid",
+            "unknown"
+          ],
+          "required": true,
+          "doc": "Who or what makes the decision."
+        },
+        "setting": {
+          "type": "list",
+          "values": [
+            "agentic-coding",
+            "computer-use",
+            "chat",
+            "multi-agent",
+            "other"
+          ],
+          "doc": "Deployment setting that the source tests."
+        },
+        "attack_policy": {
+          "type": "str",
+          "doc": "Attack the source tests against, for example a red-team prompt or a fine-tuned model organism."
+        },
+        "measures_usefulness": {
+          "type": "enum",
+          "values": [
+            "yes",
+            "no",
+            "unknown"
+          ],
+          "doc": "Whether the source reports the cost to task performance."
+        }
+      },
+      "emoji": "🚧",
+      "filters": [
+        "kind",
+        "type",
+        "setting",
+        "threat",
+        "stage",
+        "oversight"
+      ],
+      "entry_fields": [
+        "base_model",
+        "subjects"
+      ],
+      "kind_emoji": {
+        "control-protocol": "🔐",
+        "monitor": "👁️",
+        "runtime-restriction": "🧱",
+        "oversight-process": "🧑‍⚖️",
+        "other": "📦"
+      }
+    },
+    "taxonomies": {
+      "title": "Taxonomies",
+      "summary": "Threat models and risk taxonomies for AI systems. An eval can name one in its taxonomy field.",
+      "extra_links": [
+        "Source"
+      ],
+      "prose": {
+        "behavior": "State what the taxonomy or threat model classifies or describes.",
+        "setup": "State the structure, the number of categories and how the authors derived them.",
+        "evidence": "Attribute counts and the derivation method to the source, with the date.",
+        "limitation": "State a material limit, such as the scope, the age or the missing validation."
+      },
+      "base_model": "Leave null. Taxonomies have no base model.",
+      "kinds": {
+        "risk-taxonomy": "Classification of AI risks into categories.",
+        "threat-model": "Account of one pathway by which an AI system causes harm.",
+        "failure-taxonomy": "Classification of observed failure modes of AI systems or agents.",
+        "attack-taxonomy": "Classification of attacks on AI systems, for example a framework of adversary tactics.",
+        "risk-repository": "Curated database of risks with a taxonomy.",
+        "other": "Use only when no other kind fits. Explain in `behavior`."
+      },
+      "fields": {
+        "structure": {
+          "type": "enum",
+          "values": [
+            "flat-list",
+            "hierarchy",
+            "matrix",
+            "graph",
+            "narrative"
+          ],
+          "required": true,
+          "doc": "Shape of the taxonomy."
+        },
+        "scope": {
+          "type": "list",
+          "values": [
+            "misuse",
+            "misalignment",
+            "accident",
+            "systemic",
+            "multi-agent",
+            "security",
+            "all"
+          ],
+          "required": true,
+          "doc": "Kinds of risk the taxonomy covers."
+        },
+        "top_level_categories": {
+          "type": "int",
+          "doc": "Number of top-level categories."
+        },
+        "levels": {
+          "type": "int",
+          "doc": "Number of levels in the hierarchy."
+        },
+        "derivation": {
+          "type": "enum",
+          "values": [
+            "literature-review",
+            "expert-elicitation",
+            "empirical",
+            "theoretical",
+            "unknown"
+          ],
+          "doc": "How the authors built it."
+        },
+        "machine_readable": {
+          "type": "enum",
+          "values": [
+            "yes",
+            "no",
+            "unknown"
+          ],
+          "doc": "Whether the authors publish the categories as data."
+        },
+        "format": {
+          "type": "enum",
+          "values": [
+            "paper",
+            "web-page",
+            "spreadsheet",
+            "json",
+            "report",
+            "other"
+          ],
+          "doc": "Form of the main source."
+        }
+      },
+      "emoji": "🗺️",
+      "filters": [
+        "kind",
+        "type"
+      ],
+      "entry_fields": [
+        "license"
+      ],
+      "kind_emoji": {
+        "risk-taxonomy": "🗂️",
+        "threat-model": "⚠️",
+        "failure-taxonomy": "💥",
+        "attack-taxonomy": "🎯",
+        "risk-repository": "🏛️",
+        "other": "📦"
+      }
+    }
+  },
+  "shared": {
+    "note": "Optional fields on every entry. Omit a field when it is not known.",
+    "fields": {
+      "subjects": "List of the models or systems the entry covers. Each has `name` (required), `provider`, `version`, `release_date` (YYYY-MM or YYYY-MM-DD), `weights` (open, closed, unknown) and `hf_id` (Hugging Face repository ID, null for closed models).",
+      "swarm": "Setup of a multi-agent entry. Keys: `agents` (count, or {min, max}), `composition` (heterogeneous, homogeneous, unknown), `objectives` (competitive, cooperative, mixed-motive, unknown) and `roles` (list of role names).",
+      "source": "Who made the resource. Keys: `authors` (list), `organisation`, `published` (date), `publication` (peer-reviewed, preprint, report, blog, leaderboard, unknown), `evaluator` (developer, third-party, government, unknown) and `citation` (BibTeX).",
+      "checked": "Date a person or job last confirmed the entry against its source, YYYY-MM-DD. `added` stays set once.",
+      "license_name": "Name of the licence. Use only when `license` is `other`.",
+      "license_link": "URL of the licence text. Use only when `license` is `other`.",
+      "new_version": "ID of the entry that replaces this one, in the same catalogue."
+    }
+  },
+  "shared_enums": {
+    "type": [
+      "Model",
+      "Agent",
+      "Swarm",
+      "Classifier",
+      "Guardrail",
+      "Benchmark",
+      "Dataset",
+      "Tool",
+      "Unknown"
+    ],
+    "subject_weights": [
+      "open",
+      "closed",
+      "unknown"
+    ],
+    "swarm_composition": [
+      "heterogeneous",
+      "homogeneous",
+      "unknown"
+    ],
+    "swarm_objectives": [
+      "competitive",
+      "cooperative",
+      "mixed-motive",
+      "unknown"
+    ],
+    "publication": [
+      "peer-reviewed",
+      "preprint",
+      "report",
+      "blog",
+      "leaderboard",
+      "unknown"
+    ],
+    "evaluator": [
+      "developer",
+      "third-party",
+      "government",
+      "unknown"
+    ],
+    "higher_is": [
+      "better",
+      "worse",
+      "neither"
+    ],
+    "spread_type": [
+      "ci95",
+      "sd",
+      "se",
+      "range"
+    ],
+    "result_role": [
+      "eval",
+      "guardrail",
+      "judge",
+      "attack",
+      "model",
+      "interp"
+    ]
+  }
+}
