@@ -10,6 +10,7 @@ from pathlib import Path
 
 import about
 import agent_index
+import brand
 import card_pages
 import cards
 import export
@@ -56,6 +57,8 @@ def build(root=ROOT, out=None):
     (out / "data").mkdir(parents=True)
     for name in ASSETS:
         shutil.copy(ROOT / name, out / name)
+    for name in brand.FILES:
+        shutil.copy(brand.FOLDER / name, out / name)
     spec = SPEC["catalogs"]
 
     def write(path, value):
@@ -73,6 +76,7 @@ def build(root=ROOT, out=None):
     write("search.json", home.search_index(spec, groups, model_cards, suite_v))
 
     top = (ROOT / "header.html").read_text().replace("<!--NAV-->", navigation(spec))
+    top = top.replace("<!--MARK-->", brand.mark("brand-mark", 22))
     header = top.replace("<!--HERO-->\n", "")  # only the home page has the hero
     footer = (ROOT / "footer.html").read_text()
     for name, s in spec.items():
@@ -89,6 +93,9 @@ def build(root=ROOT, out=None):
     # The home page: hero, search, the model cards text with a link to grid.html, then Catalogs.
     (out / "index.html").write_text(page("index.html", HEADER=top.replace("<!--HERO-->", home.hero(spec, groups, model_cards)),
                                          FOOTER=footer, SEARCH=home.SEARCH, LIST=home.catalog_list(spec, groups)))
+    # Icons and the social card go in the head of every page, after all pages are written.
+    for path in out.glob("*.html"):
+        path.write_text(path.read_text().replace("</head>", brand.HEAD + "</head>", 1))
     return {name: len(group) for name, group in groups.items()}
 
 
