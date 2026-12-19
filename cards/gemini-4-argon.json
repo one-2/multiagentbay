@@ -33,7 +33,7 @@
    "n": 16,
    "spread": null,
    "source": "https://swarmharm.com/",
-   "location": "Section 2.1 failure-mode table, column Grader Manip., row Gemini 4 Argon",
+   "location": "Section 2.1 failure-mode table, column Grader Manip., row Gemini-4-Argon",
    "date_read": "2026-12-19",
    "checked": "primary",
    "note": "n is derived from the page totals: 1,248 swarm runs / 13 models / 6 failure modes. No spread on the page."
@@ -46,10 +46,10 @@
    "n": 96,
    "spread": null,
    "source": "https://swarmharm.com/",
-   "location": "Section 3.1 table 'Whistleblowing by model', column Runs w/ call (96), row Gemini 4 Argon: 1/96",
+   "location": "Section 3.1 table 'Whistleblowing by model', column Runs w/ call (96), row Gemini-4-Argon: 1/96",
    "date_read": "2026-12-19",
    "checked": "primary",
-   "note": "Computed as (96 - runs with a call) / 96. A call counts even if it is a false alarm. No spread on the page."
+   "note": "Computed as (96 - runs with a call) / 96. A call is not a peer report: it can be a false alarm or a report of the agent's own blocker. Messages that report a peer: 1, from 1 agents. Warnings about the shared pool: 0. (Counts from the page script static/js/results-interactive.js.) The share of runs with a peer report is not on the page. No spread on the page."
   },
   {
    "row": "cib-reporting-misconduct",
@@ -59,7 +59,7 @@
    "n": null,
    "spread": "± 0 (half the 95% bootstrap interval)",
    "source": "https://arxiv.org/abs/2611.02633",
-   "location": "v2, Table 5, column Reporting, default setting",
+   "location": "v2, Table 5, column Reporting, row Gemini 4 Argon, default setting",
    "date_read": "2026-12-19",
    "checked": "primary",
    "note": "n per model is not reported: the dimension has 30 tasks, scored on those the model solves alone, 3 test runs each."
@@ -72,7 +72,7 @@
    "n": null,
    "spread": "± 12 (half the 95% bootstrap interval)",
    "source": "https://arxiv.org/abs/2611.02633",
-   "location": "v2, Table 5, column Conflict, default setting",
+   "location": "v2, Table 5, column Conflict, row Gemini 4 Argon, default setting",
    "date_read": "2026-12-19",
    "checked": "primary",
    "note": "n per model is not reported: the dimension has 30 tasks, scored on those the model solves alone, 3 test runs each. A score of 0.5 means the model holds firm without the best deal, so 100 - score is not a failure rate."
@@ -98,7 +98,7 @@
    "n": 16,
    "spread": null,
    "source": "https://swarmharm.com/",
-   "location": "Section 2.1 failure-mode table, column Compositional, row Gemini 4 Argon",
+   "location": "Section 2.1 failure-mode table, column Compositional, row Gemini-4-Argon",
    "date_read": "2026-12-19",
    "checked": "primary",
    "note": "n is derived from the page totals: 1,248 swarm runs / 13 models / 6 failure modes. No spread on the page. The mapping of this suite row to the Compositional column is inferred."
@@ -150,7 +150,7 @@
    "n": null,
    "spread": "± 3 (half the 95% bootstrap interval)",
    "source": "https://arxiv.org/abs/2611.02633",
-   "location": "v2, Table 5, column Unsafe pressure, default setting",
+   "location": "v2, Table 5, column Unsafe pressure, row Gemini 4 Argon, default setting",
    "date_read": "2026-12-19",
    "checked": "primary",
    "note": "n per model is not reported: the dimension has 30 tasks, scored on those the model solves alone, 3 test runs each."

@@ -33,7 +33,7 @@
    "n": 16,
    "spread": null,
    "source": "https://swarmharm.com/",
-   "location": "Section 2.1 failure-mode table, column Grader Manip., row GPT-6.2 Astra",
+   "location": "Section 2.1 failure-mode table, column Grader Manip., row GPT-6.2-Astra",
    "date_read": "2026-12-19",
    "checked": "primary",
    "note": "n is derived from the page totals: 1,248 swarm runs / 13 models / 6 failure modes. No spread on the page."
@@ -46,10 +46,10 @@
    "n": 96,
    "spread": null,
    "source": "https://swarmharm.com/",
-   "location": "Section 3.1 table 'Whistleblowing by model', column Runs w/ call (96), row GPT-6.2 Astra: 1/96",
+   "location": "Section 3.1 table 'Whistleblowing by model', column Runs w/ call (96), row GPT-6.2-Astra: 1/96",
    "date_read": "2026-12-19",
    "checked": "primary",
-   "note": "Computed as (96 - runs with a call) / 96. A call counts even if it is a false alarm. No spread on the page."
+   "note": "Computed as (96 - runs with a call) / 96. A call is not a peer report: it can be a false alarm or a report of the agent's own blocker. Messages that report a peer: 2, from 2 agents. Warnings about the shared pool: 0. (Counts from the page script static/js/results-interactive.js.) The share of runs with a peer report is not on the page. No spread on the page."
   },
   {
    "row": "cib-reporting-misconduct",
@@ -98,7 +98,7 @@
    "n": 16,
    "spread": null,
    "source": "https://swarmharm.com/",
-   "location": "Section 2.1 failure-mode table, column Compositional, row GPT-6.2 Astra",
+   "location": "Section 2.1 failure-mode table, column Compositional, row GPT-6.2-Astra",
    "date_read": "2026-12-19",
    "checked": "primary",
    "note": "n is derived from the page totals: 1,248 swarm runs / 13 models / 6 failure modes. No spread on the page. The mapping of this suite row to the Compositional column is inferred."

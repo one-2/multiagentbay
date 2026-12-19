@@ -68,7 +68,10 @@ def _field(name, field, keys, valid_value):
 
 
 def _number(value):
-    return type(value) in (int, float) and math.isfinite(value)
+    try:
+        return type(value) in (int, float) and math.isfinite(value)
+    except OverflowError:  # an integer too large for a float
+        return False
 
 
 def validate(card, suite_v):

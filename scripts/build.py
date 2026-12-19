@@ -31,7 +31,7 @@ def build(root=ROOT, out=None):
     out = Path(out or Path(root) / "_site")
     groups = entries(root)
     suite_v0 = suite.load()
-    model_cards = cards.load(suite_v=suite_v0)
+    model_cards = cards.load(Path(root) / "cards", suite_v0)
     if out.exists():
         shutil.rmtree(out)
     (out / "data").mkdir(parents=True)
