@@ -36,4 +36,5 @@ td.placeholder { background: repeating-linear-gradient(45deg, transparent 0 6px,
   .card td:empty { display: none; }
   .card td > * { grid-column: 2; }
   .card td.placeholder { padding-left: .25rem; }
+  .card td.placeholder::before { font-style: normal; }
 }
