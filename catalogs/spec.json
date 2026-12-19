@@ -775,7 +775,10 @@
         "inference",
         "subject",
         "output",
-        "evaluator"
+        "evaluator",
+        "setting",
+        "stage",
+        "oversight"
       ],
       "entry_fields": [
         "params",
@@ -883,7 +886,8 @@
         "type",
         "setting",
         "threat",
-        "oversight"
+        "oversight",
+        "stage"
       ],
       "entry_fields": [
         "base_model",

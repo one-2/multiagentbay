@@ -7,20 +7,29 @@
   <title>{{TITLE}} · MultiAgentBay</title>
   <meta name="description" content="{{DESCRIPTION}}">
   <link rel="stylesheet" href="style.css">
+  <script defer src="params-slider.js"></script>
   <script defer src="catalog.js"></script>
 </head>
 <body data-catalog="{{CATALOG}}">
 <!--HEADER-->
-  <main id="main" class="wrap">
-    <h1>{{TITLE}}</h1>
-    <p>{{DESCRIPTION}}</p>
-    <form id="filters" role="search">
-      <label>Search <input type="search" id="q" placeholder="Name, tag or description"></label>
-      <label>Kind <select id="kind"><option value="">All</option></select></label>
-    </form>
-    <p id="count" role="status" aria-live="polite">Loading</p>
-    <ul id="results" class="entries"></ul>
-    <noscript><p>This page needs JavaScript. Read <a href="catalogs.json">catalogs.json</a>.</p></noscript>
+  <main id="main" class="layout catalogs">
+    <aside class="sidebar" aria-label="Filters">
+      <button type="button" id="filters-toggle" class="filters-toggle" aria-expanded="false" aria-controls="catalog-filters">Filters</button>
+      <form id="catalog-filters" role="search">
+        <div id="dynamic-filters"></div>
+        <section class="facet" id="catalog-params" hidden aria-labelledby="catalog-params-title"><div class="facet-title" id="catalog-params-title">Parameters</div><div id="params-slider"></div></section>
+        <section class="facet" id="catalog-rows" hidden aria-labelledby="catalog-rows-title"><div class="facet-title" id="catalog-rows-title">Rows</div><div id="rows-slider"></div></section>
+        <button type="button" class="linkish" data-reset>Clear all filters</button>
+      </form>
+    </aside>
+    <div class="results-col">
+      <h1>{{TITLE}}</h1>
+      <p>{{DESCRIPTION}}</p>
+      <label class="namefilter"><span class="sr">Search by name, tag or description</span><input type="search" id="q" form="catalog-filters" placeholder="Search by name, tag or description"></label>
+      <p id="count" role="status" aria-live="polite">Loading</p>
+      <ul id="results" class="entries"></ul>
+      <noscript><p>This page needs JavaScript. Read <a href="catalogs.json">catalogs.json</a>.</p></noscript>
+    </div>
   </main>
 <!--FOOTER-->
 </body>

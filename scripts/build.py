@@ -16,7 +16,7 @@ import suite
 import news
 from entries import ROOT, SPEC, entries
 
-ASSETS = ("style.css", "catalog.js", "fuzzy.js", "search.js", "llms.txt")
+ASSETS = ("style.css", "catalog.js", "params-slider.js", "fuzzy.js", "search.js", "llms.txt")
 
 
 def page(template, **values):
@@ -66,7 +66,7 @@ def build(root=ROOT, out=None):
         write(f"cards/{card['id']}.json", card)
     write("catalogs.json", {"version": SPEC["version"], "spec": spec, "entries": groups})
     for name, group in groups.items():
-        write(f"data/{name}.json", {"spec": spec[name], "entries": group})
+        write(f"data/{name}.json", {"spec": spec[name], "enums": SPEC["shared_enums"], "entries": group})
     agent_index.write(groups, out)
     write("search.json", home.search_index(spec, groups, model_cards, suite_v))
 
