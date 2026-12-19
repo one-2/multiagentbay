@@ -89,7 +89,7 @@ def check(digest):
             raise ValueError(f"digest: {field} is missing")
     meta, stories = digest.get("meta"), digest.get("stories")
     if not isinstance(meta, list) or not meta or not all(isinstance(m, str) and m for m in meta):
-        raise ValueError("digest: meta (story count and draft label) is missing")
+        raise ValueError("digest: meta (story count and source label) is missing")
     if not isinstance(stories, list):
         raise ValueError("digest: stories must be a list")
     for story in stories:
