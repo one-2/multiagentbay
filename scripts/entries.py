@@ -270,6 +270,11 @@ def validate_entry(entry, catalog):
         raise ValueError("period_start is after period_end")
 
 
+def entry_href(catalog, entry_id):
+    """The page of one entry (entry_pages.py)."""
+    return f"entry-{catalog}-{entry_id}.html"
+
+
 def entries(root=ROOT):
     """Return {catalog: [entry, ...]} after validation. Entry files live in catalogs/<catalog>/<id>.json."""
     out = {}

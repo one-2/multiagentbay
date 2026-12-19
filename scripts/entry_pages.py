@@ -1,0 +1,144 @@
+"""Build one page for each catalogue entry: entry-<catalog>-<id>.html. See docs/SPEC.md section 4a.
+
+The content follows the full view of GlassBay entry.html (catalogs.js). The build writes static HTML, as for the card pages.
+The entries are already validated by entries.py. All entry text is escaped. A field with no value is not shown,
+except licence and check date. The results table holds every per-model result row of the entry.
+"""
+from html import escape
+
+import card_pages
+import results
+from entries import SPEC, entry_href
+
+# The rows of an entry are named after what one row is, as in GlassBay.
+ROWS_NAME = {"evals": "Prompts", "incidents": "Records"}
+CHECK_LINE = "The check date is the date a person or an automated job last compared the entry with its source."
+LABELS = {"hf_id": "Hugging Face ID", "hf_benchmark": "Hugging Face benchmark", "run_source": "Run details source"}
+
+
+def label(key):
+    return LABELS.get(key) or key.replace("_", " ").capitalize()
+
+
+def shown(value):
+    """A field value as escaped text. A list is joined, an object gives "key: value" parts."""
+    if isinstance(value, bool):
+        return "yes" if value else "no"
+    if isinstance(value, int):
+        return f"{value:,}"
+    if isinstance(value, list):
+        return ("; " if any(isinstance(v, dict) for v in value) else ", ").join(map(shown, value))
+    if isinstance(value, dict):
+        return ", ".join(f"{escape(label(k).lower())}: {shown(v)}" for k, v in value.items() if v is not None)
+    return escape(str(value))
+
+
+def anchor(url, text):
+    return f'<a href="{escape(url)}">{escape(text)}</a>'
+
+
+def facts(entry):
+    """[(name, HTML)] for every field of the entry that the page does not show elsewhere."""
+    catalog, details = entry["catalog"], entry["details"]
+    spec = SPEC["catalogs"][catalog]
+    out = [("System type", shown(entry["type"])), ("Type", escape(f'{entry["kind"]}: {spec["kinds"][entry["kind"]]}'))]
+    group = next((g for g in spec.get("kind_groups") or [] if entry["kind"] in g["kinds"]), None)
+    if group:
+        mit = f"MIT AI Risk Repository {group['mit']}, " if group.get("mit") else ""
+        out.append(("Risk group", escape(mit + group["name"])))
+    if entry["params"]:
+        out.append(("Parameters", shown(entry["params"])))
+    if entry["base_model"]:
+        out.append(("Base model", anchor(entry["base_model_url"], entry["base_model"])))
+    licence = entry.get("license_name") or entry["license"] or "Unknown"
+    link = entry.get("license_link")
+    out.append(("Licence", anchor(link, licence) if link and link.startswith("https://") else escape(licence)))
+    if link and not link.startswith("https://"):
+        out.append(("Licence link", escape(link)))
+    for key in [*spec["fields"], *(k for k in details if k not in spec["fields"])]:
+        value = details.get(key)
+        if value is None:
+            continue
+        name = ROWS_NAME.get(catalog, "Rows") if key == "rows" else label(key)
+        if key == "run_source":  # the quotes and their pages, as the entry has them
+            out.append((name, f"<details><summary>Source and quotes</summary><p>{shown(value)}</p></details>"))
+        else:
+            out.append((name, shown(value)))
+    for key in ("subjects", "swarm"):
+        if entry.get(key):
+            out.append((label(key), shown(entry[key])))
+    for key, value in (entry.get("source") or {}).items():
+        if value is not None:
+            out.append((label(key), shown(value)))
+    if entry.get("new_version"):
+        out.append(("New version", anchor(entry_href(catalog, entry["new_version"]), entry["new_version"])))
+    out += [("Checked", shown(entry.get("checked") or "no check date")), ("Added", shown(entry["added"])),
+            ("Entry ID", shown(entry["id"]))]
+    return out
+
+
+def commands(details):
+    """The Inspect commands of an entry, or nothing."""
+    lines = []
+    if details.get("inspect_commit"):
+        lines.append("pip install git+https://github.com/UKGovernmentBEIS/inspect_evals@" + details["inspect_commit"])
+    lines += [f"inspect eval {task}" for task in details.get("inspect_tasks", [])]
+    if details.get("inspect_repo"):
+        lines += [f"git clone {details['inspect_repo']}", f"git checkout {details['inspect_repo_commit']}",
+                  f"inspect eval {details['inspect_repo_task']}"]
+    if not lines:
+        return ""
+    return (f'<h2>Inspect commands</h2><pre><code>{escape(chr(10).join(lines))}</code></pre>'
+            "<p>Not executed by MultiAgentBay. Read the setup steps of the code first.</p>")
+
+
+def result_section(rows, cards):
+    """The result rows of one entry, grouped by metric. A model that has a card links to it."""
+    intro = "<h2>Per-model results</h2>"
+    if not rows:
+        return intro + "<p>No per-model result for this entry.</p>"
+    verified = sum(bool(row["verified"]) for row in rows)
+    intro += (f"<p>Per-model results: {len(rows)}. Verified: {verified}. Unverified: {len(rows) - verified}. "
+              f'{card_pages.VERIFIED_LINE} <a href="data/results.json">All results as JSON</a></p>')
+    links = {}
+    for card in cards:
+        for _, row in results.for_card(card, {"": rows}):
+            links[row["model"]["name"], row["source"]["url"]] = (card["id"], results.ALIASES.get(card["id"], (None, None, ""))[2])
+
+    def model(row):
+        name = row["model"]["name"]
+        card, note_text = links.get((name, row["source"]["url"]), (None, ""))
+        linked = f'<a href="card-{escape(card)}.html">{escape(name)}</a>' if card else escape(name)
+        return f'<span class="eval">{linked}</span>' + (f'<span class="meta">{escape(note_text)}</span>' if note_text else "")
+
+    head = "".join(f"<th scope='col'>{name}</th>" for name in ("Model", "Value", "n", "Spread", "Source", "Status"))
+    groups = "".join(
+        f'<tbody><tr class="area"><th colspan="6" scope="colgroup">{escape(metric)}</th></tr>'
+        + "".join(card_pages.result_row(row, model(row)) for row in rows if row["metric"] == metric) + "</tbody>"
+        for metric in dict.fromkeys(row["metric"] for row in rows))
+    return intro + f'<table class="card"><thead><tr>{head}</tr></thead>{groups}</table>'
+
+
+def entry_body(entry, title, rows, cards):
+    catalog = entry["catalog"]
+    tags = " · ".join(escape(t) for t in [entry["kind"], *entry["tags"]])
+    links = " ".join(anchor(url, name) for name, url in entry["links"].items())
+    text = "".join(f"<h2>{name}</h2><p>{escape(entry[key])}</p>"
+                   for key, name in (("setup", "Setup"), ("evidence", "Evidence"), ("limitation", "Limitation")))
+    fields = "".join(f"<div><dt>{escape(name)}</dt><dd>{value}</dd></div>" for name, value in facts(entry))
+    return (f'<article class="entry-page"><p><a href="{catalog}.html#{entry["id"]}">{escape(title)}</a></p>'
+            f'<h1>{escape(entry["name"])}</h1><p class="meta">{tags}</p><p>{escape(entry["behavior"])}</p>'
+            f'<p class="links">{links}</p>{text}{commands(entry["details"])}'
+            f'<h2>Fields</h2><dl class="fields">{fields}</dl><p class="meta">{CHECK_LINE}</p>'
+            f'{result_section(rows, cards)}'
+            f'<p><a href="data/{catalog}.json">Catalogue as JSON</a></p></article>')
+
+
+def write(out, header, footer, groups, found, cards):
+    """header is a function of the catalogue name, so that the navigation marks the catalogue."""
+    for catalog, group in groups.items():
+        title = SPEC["catalogs"][catalog]["title"]
+        for entry in group:
+            body = entry_body(entry, title, found.get(f"{catalog}/{entry['id']}", []), cards)
+            (out / entry_href(catalog, entry["id"])).write_text(
+                card_pages.document(entry["name"], body, header(catalog), footer))

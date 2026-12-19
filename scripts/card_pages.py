@@ -9,7 +9,7 @@ import shutil
 from html import escape
 
 import results
-from entries import ROOT
+from entries import ROOT, entry_href
 
 NAV = '<a href="grid.html">Model cards</a>'
 DEMO_LINE = "Demo: placeholder values are not results."
@@ -125,12 +125,17 @@ def card_row(row, value):
     return f"<tr>{head}{''.join(cells)}</tr>{subs}"
 
 
-def result_row(row):
-    """One per-model result of a catalogue entry. A missing n or spread is "not reported"."""
+VERIFIED_LINE = ("Verified means that two labellers matched the row to the paper text. Both labellers were AI agents. "
+                 "No person checked the rows.")
+
+
+def result_row(row, lead=None):
+    """One per-model result of a catalogue entry. A missing n or spread is "not reported".
+    lead is the HTML that names the row. The default is the metric."""
     meta = [row.get("setting")]
     if row.get("higher_is") in ("better", "worse"):
         meta.append(f"higher is {row['higher_is']}")
-    head = f'<span class="eval">{escape(row["metric"])}</span>' + "".join(f'<span class="meta">{escape(m)}</span>' for m in meta if m)
+    head = (lead or f'<span class="eval">{escape(row["metric"])}</span>') + "".join(f'<span class="meta">{escape(m)}</span>' for m in meta if m)
     half_only = row.get("spread_note") == results.HALF_NOTE  # the spread cell says what this note says
     notes = " ".join(row[key] for key in ("notes", "spread_note") if row.get(key) and row[key] != results.HALF_NOTE)
     head += note({"note": notes or None})
@@ -158,12 +163,12 @@ def result_table(card, found, names):
     verified = sum(bool(row["verified"]) for _, row in rows)
     note_text = results.ALIASES.get(card["id"], (None, None, ""))[2]
     intro += (f"<p>Per-model results for this model: {len(rows)}. Verified: {verified}. Unverified: {len(rows) - verified}. "
-              "Verified means that two labellers matched the row to the paper text. Both labellers were AI agents. "
-              "No person checked the rows. These rows are not card values. "
+              f"{VERIFIED_LINE} These rows are not card values. "
               f'{escape(note_text)} <a href="data/results.json">All results as JSON</a></p>')
     head = "".join(f"<th scope='col'>{name}</th>" for name in ("Result", "Value", "n", "Spread", "Source", "Status"))
     groups = "".join(
-        f'<tbody><tr class="area"><th colspan="6" scope="colgroup">{escape(names.get(entry, entry))}</th></tr>'
+        f'<tbody><tr class="area"><th colspan="6" scope="colgroup">'
+        f'<a href="{escape(entry_href(*entry.split("/")))}">{escape(names.get(entry, entry))}</a></th></tr>'
         + "".join(result_row(row) for found_entry, row in rows if found_entry == entry) + "</tbody>"
         for entry in dict.fromkeys(entry for entry, _ in rows))
     return intro + f'<table class="card"><thead><tr>{head}</tr></thead>{groups}</table>'
