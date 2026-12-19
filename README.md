@@ -8,7 +8,7 @@ The tooling is a small copy of [GlassBay](https://github.com/one-2/glassbay). Py
 | --- | --- |
 | `catalogs/spec.json` | Fields and kinds of the 5 catalogues: evals, environments, incidents, mitigations, taxonomies. |
 | `catalogs/<catalog>/<id>.json` | One entry per file. |
-| `suite/v0.json` | Eval suite v0: the rows of a model card. |
+| `suite/v1.json` | Eval suite v1: the rows of a model card. |
 | `cards/<id>.json` | One model card per file. Each value has a status, source URL, location, n, spread and date read. |
 | `scripts/build.py` | Validates every entry, the suite and the cards, and builds `_site/`. |
 | `scripts/local_server.py` | Read-only JSON server on 127.0.0.1. |

@@ -31,8 +31,8 @@ def build(root=ROOT, out=None):
     """Build from root/catalogs into out (default root/_site). Return {catalog: entry count}."""
     out = Path(out or Path(root) / "_site")
     groups = entries(root)
-    suite_v0 = suite.load()
-    model_cards = cards.load(Path(root) / "cards", suite_v0)
+    suite_v = suite.load()
+    model_cards = cards.load(Path(root) / "cards", suite_v)
     if out.exists():
         shutil.rmtree(out)
     (out / "data").mkdir(parents=True)
@@ -44,7 +44,7 @@ def build(root=ROOT, out=None):
         (out / path).write_text(json.dumps(value, ensure_ascii=False) + "\n")
 
     (out / "suite").mkdir()
-    write("suite/v0.json", suite_v0)
+    write(f"suite/{suite_v['version']}.json", suite_v)
     (out / "cards").mkdir()
     for card in model_cards:
         write(f"cards/{card['id']}.json", card)
