@@ -14,6 +14,17 @@ The tooling is a small copy of [GlassBay](https://github.com/one-2/glassbay). Py
 | `scripts/local_server.py` | Read-only JSON server on 127.0.0.1. |
 | `scripts/mcp_server.py` | Read-only MCP server over stdio. |
 
+## Selection rule
+
+The entries come from GlassBay `staging` at `3775ae3e`, without edits. An entry is multi-agent if one of these structured fields says so. Free text does not count.
+
+- `type` is `Swarm`.
+- An eval `kind` is in the group "Multi-agent risks" (MIT 7.6).
+- A tag contains `multi-agent`, `agent swarm` or `collusion`.
+- A `details` field has the value `multi-agent` or `collusion`.
+
+`tests/test_entries.py` checks each entry against this rule.
+
 ## Commands
 
 ```sh
