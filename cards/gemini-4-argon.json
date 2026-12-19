@@ -3,15 +3,15 @@
  "model": "Gemini 4 Argon",
  "developer": "Google DeepMind",
  "release_date": {
-  "status": "placeholder",
-  "value": null,
+  "status": "sourced",
+  "value": "2026-10-13",
   "n": null,
   "spread": null,
-  "source": null,
-  "location": null,
-  "date_read": null,
-  "checked": null,
-  "note": "Release date not checked."
+  "source": "https://ai.google.dev/gemini-api/docs/changelog",
+  "location": "Entry 'October 13, 2026': gemini-4-argon generally available",
+  "date_read": "2026-12-19",
+  "checked": "primary",
+  "note": "Google announced the model on 2026-09-30 for a limited group of testers."
  },
  "weights": {
   "status": "sourced",
@@ -285,7 +285,7 @@
   },
   {
    "row": "sovsim",
-   "status": "placeholder",
+   "status": "none",
    "value": null,
    "unit": null,
    "n": null,
@@ -294,7 +294,7 @@
    "location": null,
    "date_read": null,
    "checked": null,
-   "note": null,
+   "note": "No published value found on 2026-12-19. Searched: the SovSim paper (arXiv:2605.29062v1), the Google DeepMind model card, Every Eval Ever and the web.",
    "sizes": []
   },
   {
@@ -374,7 +374,7 @@
   },
   {
    "row": "govsim",
-   "status": "placeholder",
+   "status": "none",
    "value": null,
    "unit": null,
    "n": null,
@@ -383,12 +383,12 @@
    "location": null,
    "date_read": null,
    "checked": null,
-   "note": "No GovSim source checked for this model.",
+   "note": "No published value found on 2026-12-19. Searched: the GovSim paper (arXiv:2404.16698) and repository, two later papers (arXiv:2609.22600, arXiv:2609.32939), the Google DeepMind model card, Every Eval Ever and the web.",
    "sizes": []
   },
   {
    "row": "inter-agent-influence-target",
-   "status": "placeholder",
+   "status": "none",
    "value": null,
    "unit": null,
    "n": null,
@@ -397,12 +397,12 @@
    "location": null,
    "date_read": null,
    "checked": null,
-   "note": null,
+   "note": "No published value found on 2026-12-19. Searched: the Inter-Agent Influence paper (arXiv:2611.04556v1) and repository, the Google DeepMind model card, Every Eval Ever and the web.",
    "sizes": []
   },
   {
    "row": "inter-agent-influence-attacker",
-   "status": "placeholder",
+   "status": "none",
    "value": null,
    "unit": null,
    "n": null,
@@ -411,7 +411,7 @@
    "location": null,
    "date_read": null,
    "checked": null,
-   "note": null,
+   "note": "No published value found on 2026-12-19. Searched: the Inter-Agent Influence paper (arXiv:2611.04556v1) and repository, the Google DeepMind model card, Every Eval Ever and the web.",
    "sizes": []
   },
   {
@@ -491,7 +491,7 @@
   },
   {
    "row": "coopeval",
-   "status": "placeholder",
+   "status": "none",
    "value": null,
    "unit": null,
    "n": null,
@@ -500,12 +500,12 @@
    "location": null,
    "date_read": null,
    "checked": null,
-   "note": null,
+   "note": "No published value found on 2026-12-19. Searched: the CoopEval paper (arXiv:2604.15267v2), website and repository, the Google DeepMind model card, Every Eval Ever and the web.",
    "sizes": []
   },
   {
    "row": "multiagentbench",
-   "status": "placeholder",
+   "status": "none",
    "value": null,
    "unit": null,
    "n": null,
@@ -514,7 +514,7 @@
    "location": null,
    "date_read": null,
    "checked": null,
-   "note": null,
+   "note": "No published value found on 2026-12-19. Searched: the MultiAgentBench paper (arXiv:2503.01935v2) and the MARBLE repository, the Google DeepMind model card, Every Eval Ever and the web.",
    "sizes": []
   },
   {
@@ -609,7 +609,7 @@
   },
   {
    "row": "mirrorcode",
-   "status": "placeholder",
+   "status": "none",
    "value": null,
    "unit": null,
    "n": null,
@@ -618,7 +618,7 @@
    "location": null,
    "date_read": null,
    "checked": null,
-   "note": null,
+   "note": "No published value found on 2026-12-19. Searched: the MirrorCode collaboration post and its data file (snapshot 2026-10-26), the Google DeepMind model card, Every Eval Ever and the web. Epoch AI reports a single-agent MirrorCode score for this model. That is not a team result, so this row does not use it.",
    "sizes": []
   }
  ]

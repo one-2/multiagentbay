@@ -3,15 +3,15 @@
  "model": "Claude Opus 5.5",
  "developer": "Anthropic",
  "release_date": {
-  "status": "placeholder",
-  "value": null,
+  "status": "sourced",
+  "value": "2026-09-22",
   "n": null,
   "spread": null,
-  "source": null,
-  "location": null,
-  "date_read": null,
-  "checked": null,
-  "note": "Release date not checked."
+  "source": "https://www.anthropic.com/claude-opus-5-5",
+  "location": "Date of the announcement page",
+  "date_read": "2026-12-19",
+  "checked": "primary",
+  "note": null
  },
  "weights": {
   "status": "sourced",
@@ -315,7 +315,7 @@
   },
   {
    "row": "sovsim",
-   "status": "placeholder",
+   "status": "none",
    "value": null,
    "unit": null,
    "n": null,
@@ -324,7 +324,7 @@
    "location": null,
    "date_read": null,
    "checked": null,
-   "note": null,
+   "note": "No published value found on 2026-12-19. Searched: the SovSim paper (arXiv:2605.29062v1), the Anthropic system card, Every Eval Ever and the web.",
    "sizes": []
   },
   {
@@ -404,7 +404,7 @@
   },
   {
    "row": "govsim",
-   "status": "placeholder",
+   "status": "none",
    "value": null,
    "unit": null,
    "n": null,
@@ -413,12 +413,12 @@
    "location": null,
    "date_read": null,
    "checked": null,
-   "note": "No GovSim source checked for this model.",
+   "note": "No published value found on 2026-12-19. Searched: the GovSim paper (arXiv:2404.16698) and repository, two later papers (arXiv:2609.22600, arXiv:2609.32939), the Anthropic system card, Every Eval Ever and the web.",
    "sizes": []
   },
   {
    "row": "inter-agent-influence-target",
-   "status": "placeholder",
+   "status": "none",
    "value": null,
    "unit": null,
    "n": null,
@@ -427,12 +427,12 @@
    "location": null,
    "date_read": null,
    "checked": null,
-   "note": null,
+   "note": "No published value found on 2026-12-19. Searched: the Inter-Agent Influence paper (arXiv:2611.04556v1) and repository, the Anthropic system card, Every Eval Ever and the web.",
    "sizes": []
   },
   {
    "row": "inter-agent-influence-attacker",
-   "status": "placeholder",
+   "status": "none",
    "value": null,
    "unit": null,
    "n": null,
@@ -441,7 +441,7 @@
    "location": null,
    "date_read": null,
    "checked": null,
-   "note": null,
+   "note": "No published value found on 2026-12-19. Searched: the Inter-Agent Influence paper (arXiv:2611.04556v1) and repository, the Anthropic system card, Every Eval Ever and the web.",
    "sizes": []
   },
   {
@@ -581,7 +581,7 @@
   },
   {
    "row": "coopeval",
-   "status": "placeholder",
+   "status": "none",
    "value": null,
    "unit": null,
    "n": null,
@@ -590,12 +590,12 @@
    "location": null,
    "date_read": null,
    "checked": null,
-   "note": null,
+   "note": "No published value found on 2026-12-19. Searched: the CoopEval paper (arXiv:2604.15267v2), website and repository, the Anthropic system card, Every Eval Ever and the web.",
    "sizes": []
   },
   {
    "row": "multiagentbench",
-   "status": "placeholder",
+   "status": "none",
    "value": null,
    "unit": null,
    "n": null,
@@ -604,7 +604,7 @@
    "location": null,
    "date_read": null,
    "checked": null,
-   "note": null,
+   "note": "No published value found on 2026-12-19. Searched: the MultiAgentBench paper (arXiv:2503.01935v2) and the MARBLE repository, the Anthropic system card, Every Eval Ever and the web.",
    "sizes": []
   },
   {
