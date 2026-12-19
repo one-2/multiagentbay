@@ -15,8 +15,8 @@ from entries import ROOT
 
 PATH = ROOT / "cards"
 TOP = {"id", "model", "developer", "release_date", "weights", "suite", "values"}
-FIELD = {"status", "value", "source", "location", "date_read", "checked", "note"}
-VALUE = FIELD | {"row", "unit", "n", "spread"}
+FIELD = {"status", "value", "n", "spread", "source", "location", "date_read", "checked", "note"}
+VALUE = FIELD | {"row", "unit"}
 STATUSES = ("sourced", "run", "placeholder", "none")
 # "primary": read at the source URL. "dataset": copied from the report card, not read at the source.
 CHECKED = ("primary", "dataset")
@@ -39,8 +39,13 @@ def _date(value):
 def _url(value):
     if not _text(value) or any(c.isspace() for c in value):
         return False
-    url = urlsplit(value)
-    return url.scheme == "https" and bool(url.hostname)
+    try:
+        url = urlsplit(value)
+        url.port  # raises ValueError for a port that is not a number from 0 to 65535
+    except ValueError:
+        return False
+    # A host name or IPv4 address with an optional port: no user name, no empty port.
+    return url.scheme == "https" and re.fullmatch(r"[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*(:[0-9]+)?", url.netloc) is not None
 
 
 def _field(name, field, keys, valid_value):
@@ -65,6 +70,10 @@ def _field(name, field, keys, valid_value):
         raise ValueError(f"{name}: date_read must be YYYY-MM-DD")
     if field["checked"] not in CHECKED:
         raise ValueError(f"{name}: checked must be one of {CHECKED}")
+    if not (field["n"] is None or (type(field["n"]) is int and field["n"] > 0)):
+        raise ValueError(f"{name}: n must be a positive integer or null")
+    if not (field["spread"] is None or _text(field["spread"])):
+        raise ValueError(f"{name}: spread must be text or null")
 
 
 def _number(value):
@@ -97,10 +106,6 @@ def validate(card, suite_v):
             continue
         if not _text(value["unit"]):
             raise ValueError(f"{name}: unit must be text")
-        if not (value["n"] is None or (type(value["n"]) is int and value["n"] > 0)):
-            raise ValueError(f"{name}: n must be a positive integer or null")
-        if not (value["spread"] is None or _text(value["spread"])):
-            raise ValueError(f"{name}: spread must be text or null")
 
 
 def load(path=PATH, suite_v=None):

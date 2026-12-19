@@ -5,6 +5,8 @@
  "release_date": {
   "status": "placeholder",
   "value": null,
+  "n": null,
+  "spread": null,
   "source": null,
   "location": null,
   "date_read": null,
@@ -14,6 +16,8 @@
  "weights": {
   "status": "placeholder",
   "value": null,
+  "n": null,
+  "spread": null,
   "source": null,
   "location": null,
   "date_read": null,

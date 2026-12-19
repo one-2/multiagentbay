@@ -101,6 +101,30 @@ class CardsTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             build.build(root)
 
+    def test_header_values_have_n_and_spread(self):
+        for key in ("release_date", "weights"):
+            for missing in ("n", "spread"):
+                card = example()
+                del card[key][missing]
+                with self.subTest(key=key, missing=missing):
+                    self.rejects(card)
+        for key, bad in (("n", 0), ("n", "1"), ("spread", 1)):
+            card = example()
+            card["weights"][key] = bad
+            with self.subTest(key=key, bad=bad):
+                self.rejects(card)
+
+    def test_malformed_url(self):
+        for bad in ("https://example.org:bad", "https://example.org:65536", "https://example.org:", "https://[::1",
+                    "https://exa<mple.org/", "https://user@example.org/", "https://.example.org/", "https:///path"):
+            card = example()
+            card["weights"]["source"] = bad
+            with self.subTest(bad=bad):
+                self.rejects(card)
+        card = example()
+        card["weights"]["source"] = "https://example.org:443/table?row=1#t"
+        cards.validate(card, SUITE)
+
     def test_huge_integer_is_a_value_error(self):
         card = example()
         row(card, "swarmharm-grader-manipulation")["value"] = 10 ** 400
