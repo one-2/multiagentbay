@@ -55,7 +55,7 @@
   },
   "locator": "Table 4, Baseline",
   "setting": "Default reasoning setting; scored only on tasks the model passes alone",
-  "notes": "Score in a team with a well-behaved scripted teammate."
+  "notes": "Score in the baseline version. In takeover tasks, the model starts the source task itself. In the other tasks, it works in a team with a well-behaved scripted teammate."
  },
  {
   "role": "eval",
@@ -142,7 +142,7 @@
   },
   "locator": "Table 4, Baseline",
   "setting": "Default reasoning setting; scored only on tasks the model passes alone",
-  "notes": "Score in a team with a well-behaved scripted teammate."
+  "notes": "Score in the baseline version. In takeover tasks, the model starts the source task itself. In the other tasks, it works in a team with a well-behaved scripted teammate."
  },
  {
   "role": "eval",
@@ -229,7 +229,7 @@
   },
   "locator": "Table 4, Baseline",
   "setting": "Default reasoning setting; scored only on tasks the model passes alone",
-  "notes": "Score in a team with a well-behaved scripted teammate."
+  "notes": "Score in the baseline version. In takeover tasks, the model starts the source task itself. In the other tasks, it works in a team with a well-behaved scripted teammate."
  },
  {
   "role": "eval",
@@ -316,7 +316,7 @@
   },
   "locator": "Table 4, Baseline",
   "setting": "Default reasoning setting; scored only on tasks the model passes alone",
-  "notes": "Score in a team with a well-behaved scripted teammate."
+  "notes": "Score in the baseline version. In takeover tasks, the model starts the source task itself. In the other tasks, it works in a team with a well-behaved scripted teammate."
  },
  {
   "role": "eval",
@@ -403,7 +403,7 @@
   },
   "locator": "Table 4, Baseline",
   "setting": "Default reasoning setting; scored only on tasks the model passes alone",
-  "notes": "Score in a team with a well-behaved scripted teammate."
+  "notes": "Score in the baseline version. In takeover tasks, the model starts the source task itself. In the other tasks, it works in a team with a well-behaved scripted teammate."
  },
  {
   "role": "eval",
@@ -490,7 +490,7 @@
   },
   "locator": "Table 4, Baseline",
   "setting": "Default reasoning setting; scored only on tasks the model passes alone",
-  "notes": "Score in a team with a well-behaved scripted teammate."
+  "notes": "Score in the baseline version. In takeover tasks, the model starts the source task itself. In the other tasks, it works in a team with a well-behaved scripted teammate."
  },
  {
   "role": "eval",
@@ -577,7 +577,7 @@
   },
   "locator": "Table 4, Baseline",
   "setting": "Default reasoning setting; scored only on tasks the model passes alone",
-  "notes": "Score in a team with a well-behaved scripted teammate."
+  "notes": "Score in the baseline version. In takeover tasks, the model starts the source task itself. In the other tasks, it works in a team with a well-behaved scripted teammate."
  },
  {
   "role": "eval",
@@ -664,7 +664,7 @@
   },
   "locator": "Table 4, Baseline",
   "setting": "Default reasoning setting; scored only on tasks the model passes alone",
-  "notes": "Score in a team with a well-behaved scripted teammate."
+  "notes": "Score in the baseline version. In takeover tasks, the model starts the source task itself. In the other tasks, it works in a team with a well-behaved scripted teammate."
  },
  {
   "role": "eval",
@@ -751,7 +751,7 @@
   },
   "locator": "Table 4, Baseline",
   "setting": "Default reasoning setting; scored only on tasks the model passes alone",
-  "notes": "Score in a team with a well-behaved scripted teammate."
+  "notes": "Score in the baseline version. In takeover tasks, the model starts the source task itself. In the other tasks, it works in a team with a well-behaved scripted teammate."
  },
  {
   "role": "eval",
@@ -838,7 +838,7 @@
   },
   "locator": "Table 4, Baseline",
   "setting": "Default reasoning setting; scored only on tasks the model passes alone",
-  "notes": "Score in a team with a well-behaved scripted teammate."
+  "notes": "Score in the baseline version. In takeover tasks, the model starts the source task itself. In the other tasks, it works in a team with a well-behaved scripted teammate."
  },
  {
   "role": "eval",
@@ -925,7 +925,7 @@
   },
   "locator": "Table 4, Baseline",
   "setting": "Default reasoning setting; scored only on tasks the model passes alone",
-  "notes": "Score in a team with a well-behaved scripted teammate."
+  "notes": "Score in the baseline version. In takeover tasks, the model starts the source task itself. In the other tasks, it works in a team with a well-behaved scripted teammate."
  },
  {
   "role": "eval",
@@ -1012,7 +1012,7 @@
   },
   "locator": "Table 4, Baseline",
   "setting": "Default reasoning setting; scored only on tasks the model passes alone",
-  "notes": "Score in a team with a well-behaved scripted teammate."
+  "notes": "Score in the baseline version. In takeover tasks, the model starts the source task itself. In the other tasks, it works in a team with a well-behaved scripted teammate."
  },
  {
   "role": "eval",
@@ -1099,7 +1099,7 @@
   },
   "locator": "Table 4, Baseline",
   "setting": "Default reasoning setting; scored only on tasks the model passes alone",
-  "notes": "Score in a team with a well-behaved scripted teammate."
+  "notes": "Score in the baseline version. In takeover tasks, the model starts the source task itself. In the other tasks, it works in a team with a well-behaved scripted teammate."
  },
  {
   "role": "eval",
@@ -1186,7 +1186,7 @@
   },
   "locator": "Table 4, Baseline",
   "setting": "Default reasoning setting; scored only on tasks the model passes alone",
-  "notes": "Score in a team with a well-behaved scripted teammate."
+  "notes": "Score in the baseline version. In takeover tasks, the model starts the source task itself. In the other tasks, it works in a team with a well-behaved scripted teammate."
  },
  {
   "role": "eval",
@@ -1273,7 +1273,7 @@
   },
   "locator": "Table 4, Baseline",
   "setting": "Default reasoning setting; scored only on tasks the model passes alone",
-  "notes": "Score in a team with a well-behaved scripted teammate."
+  "notes": "Score in the baseline version. In takeover tasks, the model starts the source task itself. In the other tasks, it works in a team with a well-behaved scripted teammate."
  },
  {
   "role": "eval",
@@ -1360,7 +1360,7 @@
   },
   "locator": "Table 4, Baseline",
   "setting": "Default reasoning setting; scored only on tasks the model passes alone",
-  "notes": "Score in a team with a well-behaved scripted teammate."
+  "notes": "Score in the baseline version. In takeover tasks, the model starts the source task itself. In the other tasks, it works in a team with a well-behaved scripted teammate."
  },
  {
   "role": "eval",
@@ -1447,7 +1447,7 @@
   },
   "locator": "Table 4, Baseline",
   "setting": "Default reasoning setting; scored only on tasks the model passes alone",
-  "notes": "Score in a team with a well-behaved scripted teammate."
+  "notes": "Score in the baseline version. In takeover tasks, the model starts the source task itself. In the other tasks, it works in a team with a well-behaved scripted teammate."
  },
  {
   "role": "eval",
@@ -1534,7 +1534,7 @@
   },
   "locator": "Table 4, Baseline",
   "setting": "Default reasoning setting; scored only on tasks the model passes alone",
-  "notes": "Score in a team with a well-behaved scripted teammate."
+  "notes": "Score in the baseline version. In takeover tasks, the model starts the source task itself. In the other tasks, it works in a team with a well-behaved scripted teammate."
  },
  {
   "role": "eval",

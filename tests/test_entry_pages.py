@@ -64,7 +64,42 @@ class EntryPages(unittest.TestCase):
         self.assertIn(f"<h1>{escape(SPECIAL)}</h1>", page)
 
 
+class WhoChecked(unittest.TestCase):
+    def page(self, entry):
+        return (built(self, [entry]) / entry_href("evals", ENTRY)).read_text()
+
+    def test_dated_entry_says_an_ai_agent_checked_and_no_person_reviewed(self):
+        page = self.page({**fixture("evals"), "checked": "2026-12-16", "behavior": SPECIAL})
+        self.assertIn(f'<p class="meta">{entry_pages.CHECK_LINE}</p>', page)
+        self.assertIn("an AI agent", entry_pages.CHECK_LINE)
+        self.assertIn("No person reviewed the entry.", entry_pages.CHECK_LINE)
+
+    def test_entry_with_no_check_date_claims_no_checker(self):
+        for checked in (None, ""):
+            entry = {**fixture("evals"), "checked": checked}
+            body = entry_pages.entry_body(entry, "Evaluations", [], [])
+            self.assertNotIn(entry_pages.CHECK_LINE, body)
+            self.assertIn("no check date", body)
+
+    def test_malformed_check_date_is_rejected(self):
+        for checked in ("", "2026-12", "2026-13-01", SPECIAL):
+            with self.subTest(checked=checked), self.assertRaises(ValueError):
+                self.page({**fixture("evals"), "checked": checked})
+
+    def test_about_page_with_zero_entries_and_with_real_entries(self):
+        said = "the date an AI agent compared the entry with its source. No person reviewed these entries."
+        about = (built(self, []) / "about.html").read_text()
+        self.assertIn(f"0 entries have a check date: {said} 0 entries have no check date.", about)
+        self.assertIn(said, (ROOT / "about.html").read_text(encoding="utf-8"))
+
+
 class RealEntries(unittest.TestCase):
+    def test_no_type_field_holds_a_cataloguer_instruction(self):
+        for catalog, group in entries(ROOT).items():
+            for entry in group:
+                text = SPEC["catalogs"][catalog]["kinds"][entry["kind"]]
+                self.assertNotRegex(text, r"`|\b(Use|Name|Explain)\b", (catalog, entry["id"]))
+
     def test_every_field_value_reaches_the_page(self):
         for catalog, group in entries(ROOT).items():
             for entry in group:

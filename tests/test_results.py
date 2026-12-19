@@ -105,8 +105,13 @@ class ResultsTest(unittest.TestCase):
         self.assertEqual(json.loads((root / "_site/data/results.json").read_text())[ENTRY][0]["metric"], SPECIAL)
 
 
+# The third correction: arXiv 2611.02633v2, Section 2.3, gives takeover tasks another baseline.
+TAKEOVER_NOTE = ("Score in the baseline version. In takeover tasks, the model starts the source task itself. "
+                 "In the other tasks, it works in a team with a well-behaved scripted teammate.")
+
+
 class CopiedResultsTest(unittest.TestCase):
-    def test_only_the_two_corrections_differ_from_glassbay(self):
+    def test_only_the_three_corrections_differ_from_glassbay(self):
         # The expected values are the git blob IDs of the files on GlassBay staging (b1f20beb).
         blobs = {"collaborative-intelligence": "9ce09ead74b085f6db3b4a85c91433f881fab145",
                  "inter-agent-influence": "ece25997de949615c0a8b03319373267665f76fa"}
@@ -115,7 +120,8 @@ class CopiedResultsTest(unittest.TestCase):
             if name == "collaborative-intelligence":
                 data, locators = re.subn(rb'"locator": "Table 4, ', b'"locator": "Table 2, ', data)
                 data, notes = re.subn(rb' +"spread_note": "' + re.escape(results.HALF_NOTE.encode()) + rb'",\n', b"", data)
-                self.assertEqual((locators, notes), (54, 252))
+                data, baselines = re.subn(re.escape(TAKEOVER_NOTE.encode()), b"Score in a team with a well-behaved scripted teammate.", data)
+                self.assertEqual((locators, notes, baselines), (54, 252, 18))
             self.assertEqual(hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest(), blob, name)
 
     def test_cib_rows_name_table_4_and_show_half_of_the_interval(self):
@@ -133,6 +139,11 @@ class CopiedResultsTest(unittest.TestCase):
         # Table 29 of the other paper reports the ends of its intervals, so those rows keep them.
         other = next(r for r in FOUND["evals/inter-agent-influence"] if r["spread"])
         self.assertIn("95% CI ", card_pages.result_row(other))
+
+    def test_every_cib_baseline_note_gives_the_takeover_baseline(self):
+        rows = [r for r in FOUND["evals/collaborative-intelligence"] if r["metric"] == "baseline score"]
+        self.assertEqual([r["notes"] for r in rows], [TAKEOVER_NOTE] * 18)
+        self.assertIn(TAKEOVER_NOTE, card_pages.result_row(rows[0]))
 
     def test_pages_say_that_ai_agents_verified_and_no_person_checked(self):
         said = "Both labellers were AI agents. No person checked the rows."

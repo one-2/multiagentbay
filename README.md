@@ -12,7 +12,7 @@ The tooling is a small copy of [GlassBay](https://github.com/one-2/glassbay). Py
 | `catalogs/<catalog>/<id>.json` | One entry per file. |
 | `suite/v1.json` | Eval suite v1: the rows of a model card. |
 | `cards/<id>.json` | One model card per file. Each value has a status, source URL, location, n, spread and date read. |
-| `catalogs/_results/<catalog>/<id>.json` | Per-model result rows of one entry, copied from GlassBay `staging` at `b1f20beb`. Two corrections in Collaborative Intelligence: 54 locators name Table 4 of arXiv 2611.02633v2, not Table 2 (the v1 number); 252 rows have a `spread_note`, because the paper prints half of each 95% interval and not its ends. |
+| `catalogs/_results/<catalog>/<id>.json` | Per-model result rows of one entry, copied from GlassBay `staging` at `b1f20beb`. Three corrections in Collaborative Intelligence: 54 locators name Table 4 of arXiv 2611.02633v2, not Table 2 (the v1 number); 252 rows have a `spread_note`, because the paper prints half of each 95% interval and not its ends; 18 baseline rows have a new note, because takeover tasks have another baseline (Section 2.3). |
 | `catalogs/_verified/results.json` | The records of the verified rows: the GlassBay records of the entries above, without edits. The two labellers were AI agents. No person checked the rows. |
 | `scripts/results.py` | Checks the result rows, adds the verified marks and matches rows to model cards. The build writes `data/results.json`. |
 | `scripts/build.py` | Validates every entry, the suite and the cards, and builds `_site/`. |
