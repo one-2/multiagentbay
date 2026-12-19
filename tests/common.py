@@ -25,7 +25,7 @@ def card_fixture():
     empty = dict(status="placeholder", value=None, n=None, spread=None, source=None, location=None, date_read=None, checked=None, note=None)
     return {"id": "testdata-model", "model": "Testdata model", "developer": "Testdata", "release_date": empty, "weights": empty,
             "suite": {"version": suite_v["version"], "date": suite_v["date"]},
-            "values": [dict(empty, row=row["id"], unit=None) for row in suite_v["rows"]]}
+            "values": [dict(empty, row=row["id"], unit=None, sizes=[]) for row in suite_v["rows"]]}
 
 
 def make_root(case, entries=()):

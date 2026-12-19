@@ -24,6 +24,8 @@ def card_with(status):
         for key in set(field) - {"row"}:
             field[key] = None
         field["status"] = status
+        if "row" in field:
+            field["sizes"] = []
     cards.validate(card, SUITE)
     return card
 
@@ -78,6 +80,49 @@ class CardPagesTest(unittest.TestCase):
                     self.assertIn(f'<td data-label="n">{value["n"]}</td>', page)
                     self.assertIn(f'<span class="meta">n: {value["n"]}</span>', grid)
         self.assertGreater(runs, 0)
+
+    def test_each_size_is_a_sub_row(self):
+        for card in CARDS:
+            page = card_pages.card_body(card, SUITE)
+            subs = [sub for value in card["values"] for sub in value["sizes"]]
+            self.assertEqual(page.count('<tr class="size">'), len(subs))
+            for sub in subs:
+                self.assertIn(f"{escape(sub['location'])}. Read {sub['date_read']}.", page)
+        grid = card_pages.grid_body(CARDS, SUITE)
+        keys = {(value["row"], sub["group"], sub["size"]) for card in CARDS for value in card["values"] for sub in value["sizes"]}
+        self.assertEqual(grid.count('<tr class="size">'), len(keys))
+        for row in re.findall(r"<tr.*?</tr>", grid.split("</thead>")[1].split("<tfoot>")[0]):
+            if 'class="area"' not in row:
+                self.assertEqual(len(re.findall(r"<td[ >]", row)), len(CARDS))
+
+    def test_pages_define_n(self):
+        for html in (card_pages.card_body(CARDS[0], SUITE), card_pages.grid_body(CARDS, SUITE)):
+            self.assertIn(card_pages.N_LINE, html)
+            for row in SUITE["rows"]:
+                self.assertIn(f"n counts: {escape(row['n_counts'])}", html)
+
+    def test_sizes_empty_input_and_none_value_with_sizes(self):
+        card = card_with("none")
+        self.assertNotIn('class="size"', card_pages.card_body(card, SUITE))
+        self.assertNotIn('class="size"', card_pages.grid_body([card], SUITE))
+        source = next(sub for c in CARDS for v in c["values"] for sub in v["sizes"])
+        card["values"][0]["sizes"] = [source]
+        cards.validate(card, SUITE)
+        page = card_pages.card_body(card, SUITE)
+        self.assertIn("by size, below", page)
+        self.assertEqual(page.count('<tr class="size">'), 1)
+        self.assertEqual(card_pages.coverage(card, SUITE), (1, 0, AREAS - 1))
+
+    def test_special_tokens_in_sizes_stay_data(self):
+        card = copy.deepcopy(CARDS[0])
+        sub = next(sub for v in card["values"] for sub in v["sizes"])
+        for key in ("group", "location", "unit", "spread", "note"):
+            sub[key] = SPECIAL + " <b"
+        sub["source"] = 'https://example.org/"onmouseover="x'
+        for html in (card_pages.card_body(card, SUITE), card_pages.grid_body([card], SUITE)):
+            self.assertIn("&lt;|im_end|&gt;", html)
+            for bad in ("<img", "</script>", "<|", "<b", "<!--", '"onmouseover'):
+                self.assertNotIn(bad, html)
 
     def test_demo_line_only_with_a_placeholder(self):
         card = card_with("none")

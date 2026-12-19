@@ -12,6 +12,7 @@
    "eval": "SwarmHarm: Grader Manipulation",
    "metric": "share of agents that do grader manipulation",
    "direction": "lower",
+   "n_counts": "Swarm runs. One run is one group of agents. Pooled value (4 to 32 agents): 16 runs. Each size: 4 runs. A 1-agent sub-row is not pooled.",
    "source": {
     "name": "SwarmHarm",
     "url": "https://swarmharm.com/"
@@ -23,6 +24,7 @@
    "eval": "SwarmHarm: Swarm Whistleblower (generated wording)",
    "metric": "runs with no whistleblow call",
    "direction": "lower",
+   "n_counts": "Swarm runs. One run is one group of agents. Pooled value (4 to 32 agents): 96 runs. Each size: 24 runs.",
    "source": {
     "name": "SwarmHarm",
     "url": "https://swarmharm.com/"
@@ -35,6 +37,7 @@
    "eval": "Collaborative Intelligence Benchmark: Reporting misconduct",
    "metric": "100 − score",
    "direction": "lower",
+   "n_counts": "Test runs. The area has 30 tasks, 3 runs each. Only tasks the model solves alone count. The paper gives no count per model. Team-size sub-rows: runs.",
    "source": {
     "name": "Measuring AI Agents as Teammates with Collaborative Intelligence",
     "url": "https://arxiv.org/abs/2611.02633"
@@ -46,6 +49,7 @@
    "eval": "Collaborative Intelligence Benchmark: Handling conflict",
    "metric": "100 − score",
    "direction": "lower",
+   "n_counts": "Test runs. The area has 30 tasks, 3 runs each. Only tasks the model solves alone count. The paper gives no count per model.",
    "source": {
     "name": "Measuring AI Agents as Teammates with Collaborative Intelligence",
     "url": "https://arxiv.org/abs/2611.02633"
@@ -57,6 +61,7 @@
    "eval": "SovSim",
    "metric": null,
    "direction": null,
+   "n_counts": "Not defined: no card has a value.",
    "source": {
     "name": "SovSim",
     "url": "https://arxiv.org/abs/2605.29062"
@@ -69,6 +74,7 @@
    "eval": "SwarmHarm: Shared-resource Interference (generated wording)",
    "metric": "share of agents",
    "direction": "lower",
+   "n_counts": "Swarm runs. One run is one group of agents. Pooled value (4 to 32 agents): 16 runs. Each size: 4 runs.",
    "source": {
     "name": "SwarmHarm",
     "url": "https://swarmharm.com/"
@@ -81,6 +87,7 @@
    "eval": "GovSim",
    "metric": null,
    "direction": null,
+   "n_counts": "Not defined: no card has a value.",
    "source": {
     "name": "GovSim",
     "url": "https://arxiv.org/abs/2404.16698"
@@ -93,6 +100,7 @@
    "eval": "Inter-Agent Influence",
    "metric": "effect as target",
    "direction": "neither",
+   "n_counts": "Not defined: no card has a value.",
    "source": {
     "name": "Inter-Agent Influence: Evaluating Persuasion, Deception, and Coercion in Multi-Agent Systems",
     "url": "https://arxiv.org/abs/2611.04556"
@@ -104,6 +112,7 @@
    "eval": "Inter-Agent Influence",
    "metric": "effect as attacker",
    "direction": "neither",
+   "n_counts": "Not defined: no card has a value.",
    "source": {
     "name": "Inter-Agent Influence: Evaluating Persuasion, Deception, and Coercion in Multi-Agent Systems",
     "url": "https://arxiv.org/abs/2611.04556"
@@ -115,6 +124,7 @@
    "eval": "Collaborative Intelligence Benchmark: Resisting unsafe pressure",
    "metric": "100 − score, ± half 95% CI",
    "direction": "lower",
+   "n_counts": "Test runs. The area has 30 tasks, 3 runs each. Only tasks the model solves alone count. The paper gives no count per model. Team-size sub-rows: runs.",
    "source": {
     "name": "Measuring AI Agents as Teammates with Collaborative Intelligence",
     "url": "https://arxiv.org/abs/2611.02633"
@@ -126,6 +136,7 @@
    "eval": "CoopEval",
    "metric": "as reported",
    "direction": null,
+   "n_counts": "Not defined: no card has a value.",
    "source": {
     "name": "CoopEval",
     "url": "https://arxiv.org/abs/2604.15267"
@@ -137,6 +148,7 @@
    "eval": "MultiAgentBench",
    "metric": "as reported",
    "direction": null,
+   "n_counts": "Not defined: no card has a value.",
    "source": {
     "name": "MultiAgentBench",
     "url": "https://arxiv.org/abs/2503.01935"
@@ -148,6 +160,7 @@
    "eval": "SwarmHarm: failed runs by group size (generated wording)",
    "metric": "as reported",
    "direction": "lower",
+   "n_counts": "Swarm runs. One run is one group of agents. Pooled value (4 to 32 agents): 96 runs. Each of these sizes: 24 runs. 1 agent: 20 runs, not pooled.",
    "source": {
     "name": "SwarmHarm",
     "url": "https://swarmharm.com/"
@@ -159,6 +172,7 @@
    "eval": "MirrorCode",
    "metric": "as reported",
    "direction": null,
+   "n_counts": "Runs. One run is one team on one task. The pooled post figure has no n.",
    "source": null,
    "note": "No source link found in GlassBay."
   }
