@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Bay: a harbour wall that is open to the sea, with 3 agents inside. -->
+  <path d="M21.5 4.7A12.6 12.6 0 1 1 10.5 4.7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>
+  <g fill="currentColor"><circle cx="16" cy="11.6" r="3.1"/><circle cx="11.6" cy="19.4" r="3.1"/><circle cx="20.4" cy="19.4" r="3.1"/></g>
+</svg>

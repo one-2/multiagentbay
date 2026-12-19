@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Sails: 3 boats of one fleet on the water of the bay. -->
+  <g fill="currentColor"><path d="M2.5 22 9.5 10v12Z"/><path d="M11.5 22 21 3v19Z"/><path d="M23 22V12l6.5 10Z"/></g>
+  <path d="M3 27.5c2.2-2 4.3-2 6.5 0s4.3 2 6.5 0 4.3-2 6.5 0 4.3 2 6.5 0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+</svg>

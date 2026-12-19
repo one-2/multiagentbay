@@ -5,6 +5,7 @@ The search index holds no placeholder value (docs/SPEC.md section 4). All text i
 from html import escape
 
 import agent_index
+import brand
 import card_pages
 
 SEARCH = '''    <section id="search" class="wrap">
@@ -15,12 +16,6 @@ SEARCH = '''    <section id="search" class="wrap">
       <noscript><p>Search needs JavaScript. Read <a href="catalogs.json">catalogs.json</a>.</p></noscript>
       <div id="search-results"></div>
     </section>'''
-
-MARK = ('<svg class="hero-mark" viewBox="0 0 32 32" width="420" height="420" aria-hidden="true"><mask id="hero-mark">'
-        '<rect width="32" height="32" fill="#fff"/><g fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round">'
-        '<path d="M8 12c2-1.8 4-1.8 6 0s4 1.8 6 0 3-1.4 4-1"/><path d="M8 17c2-1.8 4-1.8 6 0s4 1.8 6 0 3-1.4 4-1"/>'
-        '<path d="M8 22c2-1.8 4-1.8 6 0s4 1.8 6 0 3-1.4 4-1"/></g></mask>'
-        '<rect x="3" y="3" width="26" height="26" rx="7" fill="currentColor" mask="url(#hero-mark)"/></svg>')
 
 
 def hero(spec, groups, cards):
@@ -35,7 +30,7 @@ def hero(spec, groups, cards):
         <p class="note">Work in progress. Labels can be wrong. Check the source before you rely on an entry.</p>
         <p class="actions"><a class="button" href="grid.html">Browse the model cards</a> <a class="quiet" href="#catalogs">Catalogs</a></p>
       </div>
-      <div class="mascot">{MARK}</div>
+      <div class="mascot">{brand.mark("hero-mark", 420)}</div>
       <dl class="stats" aria-label="Summary">{stats}</dl>
     </section>'''
 
