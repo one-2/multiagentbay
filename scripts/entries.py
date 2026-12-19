@@ -242,7 +242,7 @@ def validate_entry(entry, catalog):
     for name, rule in rules.items():
         if name in details:
             check_detail(name, rule, details[name])
-        elif rule.get("required"):
+        elif rule.get("required") or entry["kind"] in rule.get("required_for", ()):
             raise ValueError(f"details.{name} is required")
     if not all(INSPECT_TASK.fullmatch(t) for t in details.get("inspect_tasks", [])):
         raise ValueError("details.inspect_tasks must be package/task names, for example inspect_evals/agentdojo")

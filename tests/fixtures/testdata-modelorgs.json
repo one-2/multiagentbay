@@ -1,0 +1,30 @@
+{
+  "version": "1.0",
+  "catalog": "modelorgs",
+  "id": "testdata-modelorgs",
+  "name": "Test data modelorgs entry",
+  "kind": "multi-agent-collusion",
+  "type": "Swarm",
+  "added": "2026-12-14",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "test data",
+    "schema"
+  ],
+  "behavior": "Test data entry for the model organisms catalogue. It checks the schema and has no real source.",
+  "setup": "Test data setup. No real resource exists.",
+  "evidence": "Test data evidence. No count was observed.",
+  "limitation": "Test data. Do not read it as a real entry.",
+  "links": {
+    "Paper": "https://example.com/paper",
+    "Source": "https://example.com/src"
+  },
+  "details": {
+    "topics": [
+      "multi-agent-collusion"
+    ]
+  }
+}

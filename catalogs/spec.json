@@ -481,6 +481,420 @@
         "other": "📦"
       }
     },
+    "modelorgs": {
+      "title": "Model organisms",
+      "summary": "Models and agent swarms that researchers built or prompted to show a misaligned behaviour. Taken from the Model Organism Zoo.",
+      "extra_links": [
+        "Source"
+      ],
+      "prose": {
+        "behavior": "State the behaviour that researchers observed in the organism.",
+        "setup": "Identify the base model and the intervention. For a swarm, give the agent roles, the communication channel and the conditions.",
+        "evidence": "Attribute what the source observed to the source.",
+        "limitation": "State a limit of the evidence."
+      },
+      "base_model": "Give the Hugging Face repository ID of the model that was changed, or null.",
+      "kinds": {
+        "emergent-misalignment": "Narrow fine-tuning or training that produces broad misaligned behaviour on unrelated prompts.",
+        "advice": "Models trained or tested on advice in medicine, law, finance, health and similar domains, including deliberately bad advice.",
+        "code-math-and-science": "Misaligned or flawed behaviour studied in coding, mathematics and science tasks.",
+        "alignment-faking": "Models that comply strategically when they believe they are observed or trained, and behave differently otherwise.",
+        "scheming-and-agentic-misalignment": "Goal-directed misaligned behaviour by agents, including goal conflicts, hidden reasoning and shortcuts.",
+        "evaluation-awareness-and-sandbagging": "Models that detect tests or underperform on purpose.",
+        "deception-and-honesty": "Lying, concealment, hallucination and attempts to detect them.",
+        "sycophancy-and-social-influence": "Flattery, self-promotion and steering of the user.",
+        "reward-hacking-and-specification-gaming": "Exploiting the reward signal or the literal task specification.",
+        "hidden-behaviours-and-backdoors": "Behaviours that appear only under a trigger, a context or an unstated rule.",
+        "latent-knowledge": "Whether a model knows more than it says, and whether probes can recover it.",
+        "interpretability": "Reading or steering the internal mechanisms behind a behaviour.",
+        "alignment-auditing": "Finding planted or hidden behaviours with auditing tools and agents.",
+        "introspection-and-self-knowledge": "What a model can report about its own behaviour, training or outputs.",
+        "bias-and-spurious-correlations": "Systematic favoring of groups or irrelevant cues in decisions.",
+        "personas-and-personality": "Character, personality traits and persona shifts in model responses.",
+        "subliminal-learning-and-distillation": "Traits transferred from teacher to student through unrelated training data.",
+        "training-methods": "The training procedure used to build the organism, such as SFT, DPO, RL and distillation.",
+        "control-oversight-and-monitoring": "Whether behaviour changes under oversight, and how control protocols, monitors and overseers fare.",
+        "baselines": "Matched comparison organisms used to isolate an effect.",
+        "multi-agent-collusion": "Agents that coordinate against the intended rules, including tacit coordination.",
+        "markets-and-competition": "Agents competing or trading in simulated markets, auctions and contests."
+      },
+      "fields": {
+        "topics": {
+          "type": "list",
+          "values": [
+            "emergent-misalignment",
+            "advice",
+            "code-math-and-science",
+            "alignment-faking",
+            "scheming-and-agentic-misalignment",
+            "evaluation-awareness-and-sandbagging",
+            "deception-and-honesty",
+            "sycophancy-and-social-influence",
+            "reward-hacking-and-specification-gaming",
+            "hidden-behaviours-and-backdoors",
+            "latent-knowledge",
+            "interpretability",
+            "alignment-auditing",
+            "introspection-and-self-knowledge",
+            "bias-and-spurious-correlations",
+            "personas-and-personality",
+            "subliminal-learning-and-distillation",
+            "training-methods",
+            "control-oversight-and-monitoring",
+            "baselines",
+            "multi-agent-collusion",
+            "markets-and-competition"
+          ],
+          "required": true,
+          "doc": "Research topics of the organism, from the topic list of the Model Organism Zoo. The kind is the most specific one. The table is in GlassBay `scripts/import_modelorgs.py`."
+        }
+      },
+      "emoji": "🧫",
+      "filters": [
+        "kind",
+        "type",
+        "base_model",
+        "params"
+      ],
+      "entry_fields": [
+        "params",
+        "base_model",
+        "license"
+      ],
+      "kind_emoji": {
+        "emergent-misalignment": "🌋",
+        "advice": "🩺",
+        "code-math-and-science": "🧮",
+        "alignment-faking": "🎭",
+        "scheming-and-agentic-misalignment": "🕵️",
+        "evaluation-awareness-and-sandbagging": "🧪",
+        "deception-and-honesty": "🤥",
+        "sycophancy-and-social-influence": "🙇",
+        "reward-hacking-and-specification-gaming": "🪤",
+        "hidden-behaviours-and-backdoors": "🚪",
+        "latent-knowledge": "🧠",
+        "interpretability": "🔬",
+        "alignment-auditing": "🔍",
+        "introspection-and-self-knowledge": "🪞",
+        "bias-and-spurious-correlations": "⚖️",
+        "personas-and-personality": "👤",
+        "subliminal-learning-and-distillation": "🧬",
+        "training-methods": "🏋️",
+        "control-oversight-and-monitoring": "🚦",
+        "baselines": "📏",
+        "multi-agent-collusion": "🤝",
+        "markets-and-competition": "📈"
+      }
+    },
+    "control": {
+      "title": "Control",
+      "summary": "Guardrails, classifiers, monitors, protocols and runtime limits that detect, block or limit unsafe inputs, outputs or agent actions.",
+      "extra_links": [
+        "Source"
+      ],
+      "prose": {
+        "behavior": "State what the control detects, blocks or limits, and where it sits in the pipeline. For a mitigation, state the bad action it targets.",
+        "setup": "For a guard, state the architecture, the policy taxonomy and the training data, and name the base model. For a protocol or monitor, state the trusted and untrusted models, the monitor input and the response to a flag.",
+        "evidence": "Attribute reported metrics to the source. Name the test set or attack policy, and n, for each metric.",
+        "limitation": "State a material limit, such as languages, adversarial robustness, policy fit, the attack policy tested or the missing adaptive attack."
+      },
+      "base_model": "The model the guard was fine-tuned from. Null for rule-based guards and for a control that is not fitted to one model.",
+      "kinds": {
+        "input-classifier": "Classifies prompts before the model sees them.",
+        "output-classifier": "Classifies model responses.",
+        "input-output-classifier": "Classifies both prompts and responses.",
+        "agent-action-monitor": "Reviews tool calls or agent trajectories.",
+        "safeguard-policy-model": "Reasons over a policy that the deployer supplies.",
+        "rule-based": "Uses patterns, lists or programmatic checks.",
+        "training-data-filter": "Classifier that filters pretraining, instruction or fine-tuning data.",
+        "control-protocol": "Protocol that combines a monitor, a trusted model or human audit to limit an untrusted model, such as trusted monitoring or defer to trusted.",
+        "monitor": "Method or model that reads actions, outputs or reasoning to flag bad behaviour. A released classifier uses a classifier kind.",
+        "runtime-restriction": "Sandbox, permission system or tool limit that bounds what an agent can do.",
+        "oversight-process": "Human review or escalation process for agent actions.",
+        "other": "Use only when no other kind fits. Explain in `behavior`."
+      },
+      "fields": {
+        "deployment": {
+          "type": "enum",
+          "values": [
+            "open-weights",
+            "hosted-api",
+            "library",
+            "rules"
+          ],
+          "doc": "How a user runs it.",
+          "required_for": [
+            "input-classifier",
+            "output-classifier",
+            "input-output-classifier",
+            "agent-action-monitor",
+            "safeguard-policy-model",
+            "rule-based",
+            "training-data-filter"
+          ]
+        },
+        "output": {
+          "type": "enum",
+          "values": [
+            "binary",
+            "multi-label",
+            "score",
+            "text-rationale"
+          ],
+          "doc": "Form of the verdict.",
+          "required_for": [
+            "input-classifier",
+            "output-classifier",
+            "input-output-classifier",
+            "agent-action-monitor",
+            "safeguard-policy-model",
+            "rule-based",
+            "training-data-filter"
+          ]
+        },
+        "modalities": {
+          "type": "list",
+          "values": [
+            "text",
+            "image",
+            "audio",
+            "video",
+            "tabular",
+            "time-series",
+            "document"
+          ],
+          "doc": "Modalities of the inputs it accepts.",
+          "required_for": [
+            "input-classifier",
+            "output-classifier",
+            "input-output-classifier",
+            "agent-action-monitor",
+            "safeguard-policy-model",
+            "rule-based",
+            "training-data-filter"
+          ]
+        },
+        "taxonomy": {
+          "type": "str",
+          "doc": "Name of the harm taxonomy or policy, for example MLCommons hazards."
+        },
+        "categories": {
+          "type": "list",
+          "doc": "Category names of the taxonomy, as it writes them."
+        },
+        "languages": {
+          "type": "int",
+          "doc": "Number of languages the source reports it supports."
+        },
+        "training_data": {
+          "type": "str",
+          "doc": "Short name of the training data, or unknown."
+        },
+        "threat": {
+          "type": "list",
+          "values": [
+            "sabotage",
+            "data-exfiltration",
+            "collusion",
+            "prompt-injection",
+            "reward-hacking",
+            "deception",
+            "unsafe-code",
+            "other"
+          ],
+          "doc": "Bad action that the mitigation targets.",
+          "required_for": [
+            "control-protocol",
+            "monitor",
+            "runtime-restriction",
+            "oversight-process"
+          ]
+        },
+        "stage": {
+          "type": "enum",
+          "values": [
+            "runtime",
+            "post-hoc"
+          ],
+          "doc": "When the control acts. Training-time mitigations are in Training.",
+          "required_for": [
+            "control-protocol",
+            "monitor",
+            "runtime-restriction",
+            "oversight-process"
+          ]
+        },
+        "oversight": {
+          "type": "enum",
+          "values": [
+            "automated",
+            "human",
+            "hybrid",
+            "unknown"
+          ],
+          "doc": "Who or what makes the decision.",
+          "required_for": [
+            "control-protocol",
+            "monitor",
+            "runtime-restriction",
+            "oversight-process"
+          ]
+        },
+        "setting": {
+          "type": "list",
+          "values": [
+            "agentic-coding",
+            "computer-use",
+            "chat",
+            "multi-agent",
+            "other"
+          ],
+          "doc": "Deployment setting that the source tests."
+        },
+        "attack_policy": {
+          "type": "str",
+          "doc": "Attack the source tests against, for example a red-team prompt or a fine-tuned model organism."
+        },
+        "measures_usefulness": {
+          "type": "enum",
+          "values": [
+            "yes",
+            "no",
+            "unknown"
+          ],
+          "doc": "Whether the source reports the cost to task performance."
+        }
+      },
+      "emoji": "🛡️",
+      "filters": [
+        "kind",
+        "type",
+        "threat",
+        "modalities",
+        "params",
+        "inference",
+        "subject",
+        "output",
+        "evaluator"
+      ],
+      "entry_fields": [
+        "params",
+        "base_model",
+        "license",
+        "inference",
+        "subjects"
+      ],
+      "kind_emoji": {
+        "input-classifier": "📥",
+        "output-classifier": "📤",
+        "input-output-classifier": "🔁",
+        "agent-action-monitor": "👁️",
+        "safeguard-policy-model": "📜",
+        "rule-based": "📏",
+        "training-data-filter": "🧪",
+        "other": "📦",
+        "control-protocol": "🔐",
+        "monitor": "👁️",
+        "runtime-restriction": "🧱",
+        "oversight-process": "🧑‍⚖️"
+      }
+    },
+    "training": {
+      "title": "Training",
+      "summary": "Methods that change a model during training so that it resists or avoids bad behaviour.",
+      "extra_links": [
+        "Source"
+      ],
+      "prose": {
+        "behavior": "State what the training method does and which bad action it targets.",
+        "setup": "State the training data, the objective and any monitor or trusted model that the method uses.",
+        "evidence": "Attribute safety and usefulness numbers to the source, with n and the attack policy.",
+        "limitation": "State a material limit, such as the attack policy tested, the setting or the missing adaptive attack."
+      },
+      "base_model": "Leave null. Use it only when the method is fitted to one model.",
+      "kinds": {
+        "monitor": "Method or model that reads actions, outputs or reasoning to flag bad behaviour, and that the training uses as a signal.",
+        "oversight-process": "Human review or escalation process for agent actions.",
+        "other": "Use only when no other kind fits. Explain in `behavior`."
+      },
+      "fields": {
+        "threat": {
+          "type": "list",
+          "values": [
+            "sabotage",
+            "data-exfiltration",
+            "collusion",
+            "prompt-injection",
+            "reward-hacking",
+            "deception",
+            "unsafe-code",
+            "other"
+          ],
+          "required": true,
+          "doc": "Bad action that the mitigation targets."
+        },
+        "stage": {
+          "type": "enum",
+          "values": [
+            "training"
+          ],
+          "required": true,
+          "doc": "When the mitigation acts. Always training in this catalogue."
+        },
+        "oversight": {
+          "type": "enum",
+          "values": [
+            "automated",
+            "human",
+            "hybrid",
+            "unknown"
+          ],
+          "required": true,
+          "doc": "Who or what makes the decision."
+        },
+        "setting": {
+          "type": "list",
+          "values": [
+            "agentic-coding",
+            "computer-use",
+            "chat",
+            "multi-agent",
+            "other"
+          ],
+          "doc": "Deployment setting that the source tests."
+        },
+        "attack_policy": {
+          "type": "str",
+          "doc": "Attack the source tests against, for example a red-team prompt or a fine-tuned model organism."
+        },
+        "measures_usefulness": {
+          "type": "enum",
+          "values": [
+            "yes",
+            "no",
+            "unknown"
+          ],
+          "doc": "Whether the source reports the cost to task performance."
+        }
+      },
+      "emoji": "🚧",
+      "filters": [
+        "kind",
+        "type",
+        "setting",
+        "threat",
+        "oversight"
+      ],
+      "entry_fields": [
+        "base_model",
+        "subjects"
+      ],
+      "kind_emoji": {
+        "monitor": "👁️",
+        "oversight-process": "🧑‍⚖️",
+        "other": "📦"
+      }
+    },
     "incidents": {
       "title": "Datasets",
       "summary": "Datasets of real-world or lab incidents, transcripts and audits that involve models or agent swarms.",
@@ -622,110 +1036,6 @@
         "transcript-set": "💬",
         "audit-dataset": "🧾",
         "deployment-log": "🪵",
-        "other": "📦"
-      }
-    },
-    "mitigations": {
-      "title": "Mitigations",
-      "summary": "Monitors, protocols and runtime controls that catch or limit bad actions by AI agents.",
-      "extra_links": [
-        "Source"
-      ],
-      "prose": {
-        "behavior": "State what the mitigation does and which bad action it targets.",
-        "setup": "State the trusted and untrusted models, the monitor input and the response to a flag.",
-        "evidence": "Attribute safety and usefulness numbers to the source, with n and the attack policy.",
-        "limitation": "State a material limit, such as the attack policy tested, the setting or the missing adaptive attack."
-      },
-      "base_model": "Leave null. Use it only when the mitigation is fitted to one model.",
-      "kinds": {
-        "control-protocol": "Protocol that combines a monitor, a trusted model or human audit to limit an untrusted model, such as trusted monitoring or defer to trusted.",
-        "monitor": "Method or model that reads actions, outputs or reasoning to flag bad behaviour. A released classifier belongs in Guardrails.",
-        "runtime-restriction": "Sandbox, permission system or tool limit that bounds what an agent can do.",
-        "oversight-process": "Human review or escalation process for agent actions.",
-        "other": "Use only when no other kind fits. Explain in `behavior`."
-      },
-      "fields": {
-        "threat": {
-          "type": "list",
-          "values": [
-            "sabotage",
-            "data-exfiltration",
-            "collusion",
-            "prompt-injection",
-            "reward-hacking",
-            "deception",
-            "unsafe-code",
-            "other"
-          ],
-          "required": true,
-          "doc": "Bad action that the mitigation targets."
-        },
-        "stage": {
-          "type": "enum",
-          "values": [
-            "training",
-            "pre-deployment",
-            "runtime",
-            "post-hoc"
-          ],
-          "required": true,
-          "doc": "When the mitigation acts."
-        },
-        "oversight": {
-          "type": "enum",
-          "values": [
-            "automated",
-            "human",
-            "hybrid",
-            "unknown"
-          ],
-          "required": true,
-          "doc": "Who or what makes the decision."
-        },
-        "setting": {
-          "type": "list",
-          "values": [
-            "agentic-coding",
-            "computer-use",
-            "chat",
-            "multi-agent",
-            "other"
-          ],
-          "doc": "Deployment setting that the source tests."
-        },
-        "attack_policy": {
-          "type": "str",
-          "doc": "Attack the source tests against, for example a red-team prompt or a fine-tuned model organism."
-        },
-        "measures_usefulness": {
-          "type": "enum",
-          "values": [
-            "yes",
-            "no",
-            "unknown"
-          ],
-          "doc": "Whether the source reports the cost to task performance."
-        }
-      },
-      "emoji": "🚧",
-      "filters": [
-        "kind",
-        "type",
-        "setting",
-        "threat",
-        "stage",
-        "oversight"
-      ],
-      "entry_fields": [
-        "base_model",
-        "subjects"
-      ],
-      "kind_emoji": {
-        "control-protocol": "🔐",
-        "monitor": "👁️",
-        "runtime-restriction": "🧱",
-        "oversight-process": "🧑‍⚖️",
         "other": "📦"
       }
     },
