@@ -72,7 +72,7 @@ class Home(unittest.TestCase):
         rows = suite.load()["rows"]
         card = card_fixture()
         card["weights"] = sourced("closed")
-        card["values"][0] = dict(sourced(73), row=rows[0]["id"], unit="percent")
+        card["values"][0] = {**card["values"][0], **sourced(73), "unit": "percent"}  # keeps fields a later card format adds
         item = self.items(self.built(card=card))[0]
         self.assertIn(rows[0]["eval"].lower(), item["words"])
         self.assertIn("closed", item["words"])
