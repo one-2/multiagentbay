@@ -11,19 +11,20 @@ from pathlib import Path
 import agent_index
 import card_pages
 import cards
+import home
 import suite
 import news
 from entries import ROOT, SPEC, entries
 
-ASSETS = ("style.css", "catalog.js", "llms.txt")
+ASSETS = ("style.css", "catalog.js", "fuzzy.js", "search.js", "llms.txt")
 
 
 def page(template, **values):
-    """Fill {{NAME}} marks. HEADER, FOOTER, LIST and GRID are markup that is safe already. Every other value is escaped.
+    """Fill {{NAME}} marks. HEADER, FOOTER, SEARCH, LIST and GRID are markup that is safe already. Every other value is escaped.
     GRID comes last, so card text is never read as a mark."""
     text = (ROOT / template).read_text()
     for name, value in values.items():
-        raw = name in ("HEADER", "FOOTER", "LIST", "GRID")
+        raw = name in ("HEADER", "FOOTER", "SEARCH", "LIST", "GRID")
         mark = f"<!--{name}-->" if raw else "{{" + name + "}}"
         text = text.replace(mark, value if raw else escape(value))
     return text
@@ -68,8 +69,10 @@ def build(root=ROOT, out=None):
     for name, group in groups.items():
         write(f"data/{name}.json", {"spec": spec[name], "entries": group})
     agent_index.write(groups, out)
+    write("search.json", home.search_index(spec, groups, model_cards, suite_v))
 
-    header = (ROOT / "header.html").read_text().replace("<!--NAV-->", navigation(spec))
+    top = (ROOT / "header.html").read_text().replace("<!--NAV-->", navigation(spec))
+    header = top.replace("<!--HERO-->\n", "")  # only the home page has the hero
     footer = (ROOT / "footer.html").read_text()
     for name, s in spec.items():
         (out / f"{name}.html").write_text(page("catalog.html", HEADER=current(header, f"{name}.html"), FOOTER=footer,
@@ -78,10 +81,12 @@ def build(root=ROOT, out=None):
                     for name, s in spec.items())
     (out / "catalogs.html").write_text(page("catalogs.html", HEADER=current(header, "catalogs.html"), FOOTER=footer, LIST=items))
     news.write(out, current(header, "news.html"), footer)
-    # The home page is the model card grid. grid.html is the same grid: the card pages link to it.
     card_pages.write(out, current(header, "grid.html", "true"), footer, suite_v, model_cards)
-    (out / "index.html").write_text(page("index.html", HEADER=header, FOOTER=footer,
-                                         GRID=card_pages.grid_body(model_cards, suite_v)))
+    # The home page: hero, search, the model card grid (also grid.html, which the card pages link to), then Catalogs.
+    # The hero holds the h1, so the grid heading is an h2 here.
+    grid = card_pages.grid_body(model_cards, suite_v).replace("<h1>Model cards</h1>", "<h2>Model cards</h2>", 1)
+    (out / "index.html").write_text(page("index.html", HEADER=top.replace("<!--HERO-->", home.hero(spec, groups, model_cards)),
+                                         FOOTER=footer, SEARCH=home.SEARCH, LIST=home.catalog_list(spec, groups), GRID=grid))
     return {name: len(group) for name, group in groups.items()}
 
 
