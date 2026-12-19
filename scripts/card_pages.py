@@ -58,13 +58,20 @@ def link(field):
     return f'<a href="{escape(field["source"])}" title="{escape(field["location"])}">{label}</a>'
 
 
+def note(field):
+    """The note of a field, closed until selected."""
+    if not field["note"]:
+        return ""
+    return f'<details><summary>Note</summary><p>{escape(field["note"])}</p></details>'
+
+
 def fact(field):
     """Release date or weights in the card header."""
     if field["status"] == "placeholder":
-        return '<span class="placeholder">placeholder</span>'
+        return '<span class="placeholder">placeholder</span>' + note(field)
     if field["status"] == "none":
-        return ""
-    return f"{escape(field['value'])} ({link(field)})"
+        return note(field)
+    return f"{escape(field['value'])} ({link(field)})" + note(field)
 
 
 def row_label(row):
@@ -82,10 +89,7 @@ def cell(label, content, kind=""):
 
 def card_row(row, value):
     status = value["status"]
-    detail = ""
-    if value["note"]:
-        detail = f'<details><summary>Note</summary><p>{escape(value["note"])}</p></details>'
-    head = f'<th scope="row">{row_label(row)}{detail}</th>'
+    head = f'<th scope="row">{row_label(row)}{note(value)}</th>'
     if status in RESULTS:
         shown = f'<span class="number">{number(value["value"])}</span><span class="meta">{escape(value["unit"])}</span>'
         n = NOT_REPORTED if value["n"] is None else str(value["n"])
@@ -132,6 +136,7 @@ def grid_cell(value):
     if value["checked"] == "dataset":
         extra += '<span class="meta">not checked at the source</span>'
     return (f'<td><span class="number">{number(value["value"])}</span>'
+            f'<span class="meta">{escape(value["unit"])}</span>'
             f'<span class="meta">n: {n}</span><span class="meta">spread: {escape(str(spread))}</span>{extra}</td>')
 
 

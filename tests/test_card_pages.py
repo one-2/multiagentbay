@@ -2,6 +2,7 @@ import copy
 import re
 import shutil
 import unittest
+from html import escape
 
 from common import ROOT, make_root
 
@@ -58,6 +59,26 @@ class CardPagesTest(unittest.TestCase):
             self.assertNotIn('class="number"', html)
         self.assertEqual(len(placeholder_cells(card_pages.grid_body([card], SUITE))), rows)
 
+    def test_pages_show_unit_note_and_swarmharm_run_count(self):
+        runs = 0
+        for card in CARDS:
+            page = card_pages.card_body(card, SUITE)
+            grid = card_pages.grid_body([card], SUITE)
+            for field in [card["release_date"], card["weights"], *card["values"]]:
+                if field["note"]:
+                    self.assertIn(f"<p>{escape(field['note'])}</p>", page)
+            for value in card["values"]:
+                if value["status"] not in card_pages.RESULTS:
+                    continue
+                unit = f'<span class="meta">{escape(value["unit"])}</span>'
+                self.assertIn(unit, page)
+                self.assertIn(unit, grid)
+                if value["row"].startswith("swarmharm-"):
+                    runs += 1
+                    self.assertIn(f'<td data-label="n">{value["n"]}</td>', page)
+                    self.assertIn(f'<span class="meta">n: {value["n"]}</span>', grid)
+        self.assertGreater(runs, 0)
+
     def test_demo_line_only_with_a_placeholder(self):
         card = card_with("none")
         self.assertNotIn(card_pages.DEMO_LINE, card_pages.card_body(card, SUITE))
@@ -69,6 +90,7 @@ class CardPagesTest(unittest.TestCase):
         card["model"] = card["developer"] = SPECIAL + " <b"
         value = next(v for v in card["values"] if v["status"] == "sourced")
         value["note"] = value["location"] = value["unit"] = value["spread"] = SPECIAL
+        card["release_date"]["note"] = card["weights"]["note"] = SPECIAL
         value["source"] = 'https://example.org/"onmouseover="x'
         for html in (card_pages.card_body(card, SUITE), card_pages.grid_body([card], SUITE)):
             for bad in ("<img", "</script>", "<|", "<b", "<!--", '"onmouseover'):
