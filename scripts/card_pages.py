@@ -131,11 +131,14 @@ def result_row(row):
     if row.get("higher_is") in ("better", "worse"):
         meta.append(f"higher is {row['higher_is']}")
     head = f'<span class="eval">{escape(row["metric"])}</span>' + "".join(f'<span class="meta">{escape(m)}</span>' for m in meta if m)
-    notes = " ".join(row[key] for key in ("notes", "spread_note") if row.get(key))
+    half_only = row.get("spread_note") == results.HALF_NOTE  # the spread cell says what this note says
+    notes = " ".join(row[key] for key in ("notes", "spread_note") if row.get(key) and row[key] != results.HALF_NOTE)
     head += note({"note": notes or None})
     n = NOT_REPORTED if row.get("n") is None else f"{row['n']} {row['n_unit']}"
     spread = row.get("spread")
-    if spread:
+    if spread and half_only:
+        spread = f"± {number(round((spread['high'] - spread['low']) / 2, 6))} (half the 95% bootstrap interval)"
+    elif spread:
         kind = "95% CI" if spread["type"] == "ci95" else spread["type"]
         spread = f"{kind} {number(spread['low'])} to {number(spread['high'])}"
     source = (f'<a href="{escape(row["source"]["url"])}">source</a>'
@@ -155,7 +158,8 @@ def result_table(card, found, names):
     verified = sum(bool(row["verified"]) for _, row in rows)
     note_text = results.ALIASES.get(card["id"], (None, None, ""))[2]
     intro += (f"<p>Per-model results for this model: {len(rows)}. Verified: {verified}. Unverified: {len(rows) - verified}. "
-              "Verified means that two labellers matched the row to the paper text. These rows are not card values. "
+              "Verified means that two labellers matched the row to the paper text. Both labellers were AI agents. "
+              "No person checked the rows. These rows are not card values. "
               f'{escape(note_text)} <a href="data/results.json">All results as JSON</a></p>')
     head = "".join(f"<th scope='col'>{name}</th>" for name in ("Result", "Value", "n", "Spread", "Source", "Status"))
     groups = "".join(

@@ -1,8 +1,17 @@
 """Per-model results of the catalogue entries, with their verified marks. Copied from GlassBay `staging` (b1f20beb).
 
-catalogs/_results/<catalog>/<id>.json holds the result rows of one entry, without edits. The row format and the checks
-come from GlassBay scripts/entries.py. catalogs/_verified/results.json holds the records of the rows that two labellers
-matched to the paper text (GlassBay scripts/verified.py). A record names a row by entry, source URL, locator, model,
+catalogs/_results/<catalog>/<id>.json holds the result rows of one entry. The row format and the checks come from
+GlassBay scripts/entries.py. catalogs/_verified/results.json holds the records of the rows that two labellers matched to
+the paper text (GlassBay scripts/verified.py). Both labellers were AI agents (Claude Opus, low effort) and no person
+checked the rows (GlassBay PR 299).
+
+The files are GlassBay files without edits, except two corrections in evals/collaborative-intelligence.json (source
+arXiv 2611.02633v2; GlassBay file blob 9ce09ead):
+- 54 locators "Table 2, ..." are now "Table 4, ...". Table 2 was the main results table in v1. In v2 it is Table 4.
+- 252 rows have the spread_note HALF_NOTE, because the paper prints half of each interval and not its ends.
+tests/test_results.py removes the two corrections and compares the result with the GlassBay file.
+
+A record names a row by entry, source URL, locator, model,
 metric, setting, value, unit and role. A row whose value changes loses the mark: its record then names no row, and load
 fails. A row with no record is unverified. A result row is not a card value: a card value changes only with a source check.
 """
@@ -16,6 +25,8 @@ KEYS = {"model", "dataset", "metric", "value", "unit", "higher_is", "role", "n",
         "setting", "date", "source", "locator", "notes"}
 # A record names one row by these fields.
 RECORD = ("entry", "source_url", "locator", "model", "metric", "setting", "value", "unit", "role")
+# The spread_note of a row whose source prints "value ± half". The card page then shows the half, not low and high.
+HALF_NOTE = "The source prints the value and half of the 95% bootstrap interval. low and high are the value minus and plus that half."
 # A source that names a card model differently: {card id: (source URL, name in the source, note on the card page)}.
 ALIASES = {"deepseek-v4-1-flash-1017": ("https://arxiv.org/abs/2611.02633", "DeepSeek V4.1 Flash",
                                         "The paper gives no 1017 snapshot; that it is the same model is inferred.")}

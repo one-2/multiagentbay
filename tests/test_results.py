@@ -1,4 +1,6 @@
+import hashlib
 import json
+import re
 import unittest
 from html import escape
 
@@ -66,6 +68,10 @@ class ResultsTest(unittest.TestCase):
         self.assertIn("results for this model: 1. Verified: 0. Unverified: 1.", html)
         self.assertIn('<span class="number">0</span>', html)
         self.assertEqual(html.count("not reported"), 2)  # n and spread
+        # An interval of width 0 is a half of 0, and it is reported.
+        flat = card_pages.result_row({**row(spread={"type": "ci95", "low": 0, "high": 0}, spread_note=results.HALF_NOTE),
+                                      "verified": None})
+        self.assertIn("± 0 (half the 95% bootstrap interval)", flat)
         self.assertEqual(results.for_card({"id": "x", "model": "Other"}, found), [])
 
     def test_verified_mark(self):
@@ -100,6 +106,39 @@ class ResultsTest(unittest.TestCase):
 
 
 class CopiedResultsTest(unittest.TestCase):
+    def test_only_the_two_corrections_differ_from_glassbay(self):
+        # The expected values are the git blob IDs of the files on GlassBay staging (b1f20beb).
+        blobs = {"collaborative-intelligence": "9ce09ead74b085f6db3b4a85c91433f881fab145",
+                 "inter-agent-influence": "ece25997de949615c0a8b03319373267665f76fa"}
+        for name, blob in blobs.items():
+            data = (ROOT / f"catalogs/_results/evals/{name}.json").read_bytes()
+            if name == "collaborative-intelligence":
+                data, locators = re.subn(rb'"locator": "Table 4, ', b'"locator": "Table 2, ', data)
+                data, notes = re.subn(rb' +"spread_note": "' + re.escape(results.HALF_NOTE.encode()) + rb'",\n', b"", data)
+                self.assertEqual((locators, notes), (54, 252))
+            self.assertEqual(hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest(), blob, name)
+
+    def test_cib_rows_name_table_4_and_show_half_of_the_interval(self):
+        rows = FOUND["evals/collaborative-intelligence"]
+        tables = [r["locator"].split(",")[0] for r in rows]
+        self.assertEqual((tables.count("Table 4"), tables.count("Table 5"), len(rows)), (54, 198, 252))
+        for made in rows:
+            self.assertAlmostEqual((made["spread"]["low"] + made["spread"]["high"]) / 2, made["value"])
+            html = card_pages.result_row(made)
+            self.assertIn("(half the 95% bootstrap interval)", html)
+            self.assertNotIn("95% CI", html)
+        first = card_pages.result_row(rows[0])  # Table 4 prints 76.6 ±3.5
+        self.assertIn("± 3.5 (half the 95% bootstrap interval)", first)
+        self.assertNotIn("73.1", first)
+        # Table 29 of the other paper reports the ends of its intervals, so those rows keep them.
+        other = next(r for r in FOUND["evals/inter-agent-influence"] if r["spread"])
+        self.assertIn("95% CI ", card_pages.result_row(other))
+
+    def test_pages_say_that_ai_agents_verified_and_no_person_checked(self):
+        said = "Both labellers were AI agents. No person checked the rows."
+        self.assertIn(said, card_pages.result_table(CARDS["claude-opus-5-5"], FOUND, {}))
+        self.assertIn(said, (ROOT / "about.html").read_text(encoding="utf-8"))
+
     def test_counts(self):
         counts = {entry: (len(rows), sum(bool(r["verified"]) for r in rows)) for entry, rows in FOUND.items()}
         self.assertEqual(counts, {"evals/collaborative-intelligence": (252, 0), "evals/inter-agent-influence": (240, 15)})

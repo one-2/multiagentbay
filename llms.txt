@@ -19,7 +19,7 @@
 
 - [Bulk JSON](catalogs.json): `entries.<catalog>`, with the spec of each catalogue under `spec`.
 - [Model card values, JSON](card-values.json) and [CSV](card-values.csv): one row for each sourced or run value, with `n`, `spread`, `source` and `status`. Results only.
-- [Per-model results](data/results.json): result rows of the catalogue entries, keyed by `<catalog>/<id>`, with `n`, `spread`, `source` and `locator`. `verified` is a date, or null for an unverified row.
+- [Per-model results](data/results.json): result rows of the catalogue entries, keyed by `<catalog>/<id>`, with `n`, `spread`, `source` and `locator`. `verified` is a date, or null for an unverified row. The verification was done by two AI agents; no person checked the rows. `spread_note` says when `low` and `high` are the value minus and plus half an interval.
 - [About](about.html): which data is sourced, verified or unchecked.
 
 ## MCP

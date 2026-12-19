@@ -89,7 +89,9 @@ No letter grades. No composite score.
 
 Per-model results of the catalogue entries:
 - The rows and the verified records come from GlassBay (issue 19). 2 of the 16 eval entries have rows: Collaborative Intelligence (252) and Inter-Agent Influence (240).
-- A row is verified when a record names it: two labellers matched it to the paper text. Every other row shows "unverified".
+- A row is verified when a record names it: two labellers matched it to the paper text. Both labellers were AI agents and no person checked the rows. The card pages and `about.html` say this. Every other row shows "unverified".
+- Correction: 54 Collaborative Intelligence rows name Table 4 of arXiv 2611.02633v2. GlassBay names Table 2, which was the v1 number.
+- The same paper prints a value and half of its 95% bootstrap interval. The card pages show "± h (half the 95% bootstrap interval)" for these 252 rows. `low` and `high` in the data are the value minus and plus h, and `spread_note` says so.
 - A row whose value changes loses the mark. The build then fails until the record is removed or checked again.
 - A result row is not a card value. It adds no card value and it does not count in the coverage line. A card value changes only with a source check.
 - A row belongs to a card when its model name equals the card name. One alias: the DeepSeek V4.1 Flash 1017 card takes the rows of "DeepSeek V4.1 Flash" in arXiv:2611.02633 (same model: inferred).
