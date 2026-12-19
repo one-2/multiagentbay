@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>About · MultiAgentBay</title>
+  <meta name="description" content="What on MultiAgentBay is sourced, placeholder, verified or unchecked.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="cards.css">
+</head>
+<body>
+<!--HEADER-->
+  <main id="main" class="wrap">
+    <h1>About</h1>
+    <p>MultiAgentBay is a demo. It collects results that others measured on how models behave in multi-agent settings. It hosts no models and no runs.</p>
+
+    <h2>Model card values</h2>
+    <p>{{MODELS}} model cards, {{ROWS}} eval rows on each, {{VALUES}} values.</p>
+    <table>
+      <thead><tr><th scope="col">Status</th><th scope="col">Meaning</th><th scope="col">Values</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Sourced</th><td>Taken from a paper, model card, leaderboard or dataset, with a link.</td><td>{{SOURCED}}</td></tr>
+        <tr><th scope="row">Run</th><td>MultiAgentBay ran the eval.</td><td>{{RUN}}</td></tr>
+        <tr><th scope="row">Placeholder</th><td>No source found. The cell says "placeholder". It is not a result.</td><td>{{PLACEHOLDER}}</td></tr>
+        <tr><th scope="row">By size only</th><td>No single value. The source reports values for each swarm size or team size, in sub-rows.</td><td>{{SIZE_ONLY}}</td></tr>
+        <tr><th scope="row">No data</th><td>Not tested and no placeholder. The cell is empty.</td><td>{{NONE}}</td></tr>
+      </tbody>
+    </table>
+    <p>The cards also hold {{SIZES}} sub-rows, one for each reported swarm size or team size.</p>
+    <p>Each card also gives a release date and the weights (open or closed). Of these {{FACTS}} facts, {{FACTS_SOURCED}} are sourced and {{FACTS_PLACEHOLDER}} are placeholders.</p>
+
+    <h2>Verified and unchecked</h2>
+    <p>The export holds {{RESULTS}} results: the sourced and run values and the sub-rows.</p>
+    <ul>
+      <li>{{PRIMARY}} results were read at the source URL.</li>
+      <li>{{DATASET}} results are copied from a report card and were not checked at the source.</li>
+      <li>{{NO_N}} results have no reported n. {{NO_SPREAD}} results have no reported spread.</li>
+      <li>"Read at the source" means that the card records a reading of the source URL on the date it gives. It does not mean that anyone repeated the measurement.</li>
+      <li>The cards record no independent review by a second reader.</li>
+    </ul>
+
+    <h2>Catalogues</h2>
+    <p>The <a href="catalogs.html">catalogues</a> hold {{ENTRIES}} entries, copied from GlassBay. {{ENTRIES_CHECKED}} entries have a check date: the date a person or an automated job last compared the entry with its source. {{ENTRIES_UNCHECKED}} entries have no check date.</p>
+    <p>Labels can be wrong. A label is not a review, an endorsement or a replication. Check the source before you rely on an entry.</p>
+
+    <h2>News</h2>
+    <p>The <a href="news.html">News</a> page is a copy of the Multi-Agent News digest. MultiAgentBay does not check its stories.</p>
+
+    <h2>Export</h2>
+    <p>Card values with n, spread, source and status: <a href="card-values.csv" download>CSV</a> · <a href="card-values.json" download>JSON</a>.</p>
+    <p>The export has no placeholders. An empty CSV cell or a JSON null in the n or spread column means that the source does not report it.</p>
+  </main>
+<!--FOOTER-->
+</body>
+</html>

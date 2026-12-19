@@ -69,7 +69,7 @@ Status per value:
 | `sourced` | Taken from a paper, model card, leaderboard or dataset, with a link to the table or sentence | Normal |
 | `run` | We ran it (later phase) | Normal, with run log link |
 | `placeholder` | No source found; demo value | The word "placeholder" in the cell, distinct style, no number styling |
-| `none` | Not tested and no placeholder | Empty |
+| `none` | No single value and no placeholder. Without size sub-rows: no data | Empty; with sub-rows, "by size, below" on the card page |
 
 Placeholder rules:
 - The cell itself says "placeholder". A footnote alone is not enough.
@@ -77,6 +77,12 @@ Placeholder rules:
 - Every page with a placeholder shows one line: "Demo: placeholder values are not results."
 
 No letter grades. No composite score.
+
+Export and About page:
+- `card-values.csv` and `card-values.json` hold one row for each `sourced` or `run` value and size sub-row, with n, spread, source and status. They hold no placeholder.
+- A CSV text cell that starts like a spreadsheet formula has a leading apostrophe.
+- `about.html` states what is sourced, placeholder, verified or unchecked. The build counts its numbers.
+- A feedback link is not in v1 (issue 22): the one public form available is titled for another site.
 
 ## 5. Data sources
 

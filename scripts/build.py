@@ -8,10 +8,12 @@ import shutil
 from html import escape
 from pathlib import Path
 
+import about
 import agent_index
 import brand
 import card_pages
 import cards
+import export
 import home
 import suite
 import news
@@ -31,12 +33,12 @@ def page(template, **values):
 
 
 def navigation(spec):
-    """Header navigation: Model cards, the Catalogs menu (one link per catalogue, in spec order), News."""
+    """Header navigation: Model cards, the Catalogs menu (one link per catalogue, in spec order), News, About."""
     lists = "".join(f'<a href="{name}.html">{escape(s["title"])}</a>' for name, s in spec.items())
     menu = ('<div class="menu"><a href="catalogs.html">Catalogs</a>'
             '<button type="button" class="menu-btn" aria-expanded="false" aria-label="Catalogs pages"></button>'
             f'<div class="menu-list" hidden>{lists}</div></div>')
-    return card_pages.NAV + menu + '<a href="news.html">News</a>'
+    return card_pages.NAV + menu + '<a href="news.html">News</a><a href="about.html">About</a>'
 
 
 def current(header, href, value="page"):
@@ -85,6 +87,9 @@ def build(root=ROOT, out=None):
     (out / "catalogs.html").write_text(page("catalogs.html", HEADER=current(header, "catalogs.html"), FOOTER=footer, LIST=items))
     news.write(out, current(header, "news.html"), footer)
     card_pages.write(out, current(header, "grid.html", "true"), footer, suite_v, model_cards)
+    export.write(out, suite_v, model_cards)
+    (out / "about.html").write_text(page("about.html", HEADER=current(header, "about.html"), FOOTER=footer,
+                                         **about.counts(groups, model_cards, suite_v)))
     # The home page: hero, search, the model cards text with a link to grid.html, then Catalogs.
     (out / "index.html").write_text(page("index.html", HEADER=top.replace("<!--HERO-->", home.hero(spec, groups, model_cards)),
                                          FOOTER=footer, SEARCH=home.SEARCH, LIST=home.catalog_list(spec, groups)))

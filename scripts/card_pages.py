@@ -188,6 +188,8 @@ def grid_body(cards, suite_v):
             f'<p>Suite {escape(suite_v["version"])}, {escape(suite_v["date"])}. {len(cards)} models. '
             f"Select a model name for its sources and notes. Spread is as reported by the source; the card page says what it is. "
             f"{N_LINE}</p>"
+            f'<p>Export without placeholders: <a href="card-values.csv" download>CSV</a> · '
+            f'<a href="card-values.json" download>JSON</a></p>'
             f'<div class="scroll" tabindex="0" role="region" aria-label="Model grid"><table class="grid">'
             f'<thead><tr><th scope="col">Eval</th>{head}</tr></thead>{groups}'
             f'<tfoot><tr><th scope="row">Areas: sourced / placeholder / no data</th>{cover}</tr></tfoot></table></div>')

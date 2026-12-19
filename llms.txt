@@ -18,6 +18,8 @@
 ## Data
 
 - [Bulk JSON](catalogs.json): `entries.<catalog>`, with the spec of each catalogue under `spec`.
+- [Model card values, JSON](card-values.json) and [CSV](card-values.csv): one row for each sourced or run value, with `n`, `spread`, `source` and `status`. Results only.
+- [About](about.html): which data is sourced, verified or unchecked.
 
 ## MCP
 
