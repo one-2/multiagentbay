@@ -66,6 +66,18 @@ class ExportTest(unittest.TestCase):
         cards.validate(card, SUITE)
         self.assertEqual([(r["size"], r["experiment"]) for r in export.rows([card], SUITE)], [(4, "Testdata")])
 
+    def test_about_counts_a_none_value_with_sizes_as_by_size_only(self):
+        card = card_fixture()
+        sub = dict(FIELD, group="Testdata", size=4, size_unit="agents", unit="percent")
+        card["values"][0].update(status="none", sizes=[sub])
+        card["values"][1].update(status="none")
+        card["values"][1].update({key: None for key in FIELD if key != "status"})
+        cards.validate(card, SUITE)
+        found = about.counts({}, [card], SUITE)
+        self.assertEqual((found["SIZE_ONLY"], found["NONE"]), ("1", "1"))
+        statuses = ("SOURCED", "RUN", "PLACEHOLDER", "SIZE_ONLY", "NONE")
+        self.assertEqual(sum(int(found[s]) for s in statuses), len(SUITE["rows"]))
+
     def test_real_cards_match_the_export(self):
         found = export.rows(CARDS, SUITE)
         expected = sum((v["status"] in ("sourced", "run")) + len(v["sizes"]) for c in CARDS for v in c["values"])

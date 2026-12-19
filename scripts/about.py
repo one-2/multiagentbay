@@ -13,7 +13,10 @@ def counts(groups, cards, suite_v):
         "MODELS": len(cards),
         "ROWS": len(suite_v["rows"]),
         "VALUES": len(values),
-        **{status.upper(): sum(v["status"] == status for v in values) for status in ("sourced", "run", "placeholder", "none")},
+        **{status.upper(): sum(v["status"] == status for v in values) for status in ("sourced", "run", "placeholder")},
+        # A none value with sub-rows has sourced results by size, so it is not "no data".
+        "NONE": sum(v["status"] == "none" and not v["sizes"] for v in values),
+        "SIZE_ONLY": sum(v["status"] == "none" and bool(v["sizes"]) for v in values),
         "SIZES": sum(len(v["sizes"]) for v in values),
         "FACTS": len(facts),
         "FACTS_SOURCED": sum(f["status"] in RESULTS for f in facts),

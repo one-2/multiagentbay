@@ -69,7 +69,7 @@ Status per value:
 | `sourced` | Taken from a paper, model card, leaderboard or dataset, with a link to the table or sentence | Normal |
 | `run` | We ran it (later phase) | Normal, with run log link |
 | `placeholder` | No source found; demo value | The word "placeholder" in the cell, distinct style, no number styling |
-| `none` | Not tested and no placeholder | Empty |
+| `none` | No single value and no placeholder. Without size sub-rows: no data | Empty; with sub-rows, "by size, below" on the card page |
 
 Placeholder rules:
 - The cell itself says "placeholder". A footnote alone is not enough.
