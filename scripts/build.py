@@ -1,4 +1,4 @@
-"""Validate every entry and build the static site into _site/. Adapted from GlassBay scripts/build.py.
+"""Validate every entry and the eval suite, and build the static site into _site/. Adapted from GlassBay scripts/build.py.
 
 The build makes no network calls. It reads catalogs/ and publishes nothing.
 Usage: python3 scripts/build.py, then python3 -m http.server --directory _site 8000
@@ -9,6 +9,7 @@ from html import escape
 from pathlib import Path
 
 import agent_index
+import suite
 from entries import ROOT, SPEC, entries
 
 ASSETS = ("style.css", "catalog.js", "llms.txt")
@@ -28,6 +29,7 @@ def build(root=ROOT, out=None):
     """Build from root/catalogs into out (default root/_site). Return {catalog: entry count}."""
     out = Path(out or Path(root) / "_site")
     groups = entries(root)
+    suite_v0 = suite.load()
     if out.exists():
         shutil.rmtree(out)
     (out / "data").mkdir(parents=True)
@@ -38,6 +40,8 @@ def build(root=ROOT, out=None):
     def write(path, value):
         (out / path).write_text(json.dumps(value, ensure_ascii=False) + "\n")
 
+    (out / "suite").mkdir()
+    write("suite/v0.json", suite_v0)
     write("catalogs.json", {"version": SPEC["version"], "spec": spec, "entries": groups})
     for name, group in groups.items():
         write(f"data/{name}.json", {"spec": spec[name], "entries": group})
