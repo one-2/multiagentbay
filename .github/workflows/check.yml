@@ -1,6 +1,6 @@
 name: Check and deploy
 # Pull requests: build and test only.
-# Push to main: build and test, then deploy _site/ to GitHub Pages at www.stelliott.online/multiagentbay/.
+# Push to main: build and test, then deploy _site/ to GitHub Pages at https://multiagentbay.org/.
 on:
   pull_request:
   push:

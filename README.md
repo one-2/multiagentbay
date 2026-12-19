@@ -1,6 +1,6 @@
 # MultiAgentBay
 
-Multi-agent model cards for frontier models. Demo at [www.stelliott.online/multiagentbay](https://www.stelliott.online/multiagentbay/). The repository is private. Spec: [docs/SPEC.md](docs/SPEC.md).
+Multi-agent model cards for frontier models. Demo at [multiagentbay.org](https://multiagentbay.org/). The repository is private. Spec: [docs/SPEC.md](docs/SPEC.md).
 
 A push to `main` builds, tests and deploys the site to GitHub Pages. A pull request builds and tests only.
 
