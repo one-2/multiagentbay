@@ -125,6 +125,24 @@ class CardsTest(unittest.TestCase):
         card["weights"]["source"] = "https://example.org:443/table?row=1#t"
         cards.validate(card, SUITE)
 
+    def test_hostname(self):
+        long_label = "a" * 63
+        longest = ".".join([long_label] * 3 + ["b" * 61])  # 253 characters
+        card = example()
+        for host in ("-example.org", "example-.org", "example.-org", "example.org-", "-", "a.-.org",
+                     "", ".example.org", "example..org", "example.org.",
+                     "exa_mple.org", "exa%20mple.org", "ex\u00e4mple.org", "[::1]",
+                     "a" + long_label + ".org", longest + "b",
+                     "256.0.0.1", "1.2.3", "1.2.3.4.5", "01.2.3.4", "example.123"):
+            card["weights"]["source"] = f"https://{host}/"
+            with self.subTest(host=host):
+                self.rejects(card)
+        for host in ("example.org", "a-b.example.org", "xn--bcher-kva.example", "localhost", "3.example.org",
+                     long_label + ".org", longest, "192.0.2.1", "192.0.2.1:8443"):
+            card["weights"]["source"] = f"https://{host}/"
+            with self.subTest(host=host):
+                cards.validate(card, SUITE)
+
     def test_huge_integer_is_a_value_error(self):
         card = example()
         row(card, "swarmharm-grader-manipulation")["value"] = 10 ** 400

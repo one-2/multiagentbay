@@ -4,6 +4,7 @@ A card has one value for each row of the eval suite. A missing n or spread is nu
 A placeholder or none value holds no number and no source. A card holds no grade and no score.
 """
 import datetime
+import ipaddress
 import json
 import math
 import re
@@ -20,6 +21,8 @@ VALUE = FIELD | {"row", "unit"}
 STATUSES = ("sourced", "run", "placeholder", "none")
 # "primary": read at the source URL. "dataset": copied from the report card, not read at the source.
 CHECKED = ("primary", "dataset")
+# A host name label: 1 to 63 letters, digits or hyphens, with no hyphen at either end.
+LABEL = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?")
 
 
 def _text(value):
@@ -36,6 +39,20 @@ def _date(value):
     return True
 
 
+def _host(host):
+    """Return True for a host name of at most 253 characters or a dotted IPv4 address."""
+    labels = host.split(".")
+    if len(host) > 253 or not all(LABEL.fullmatch(label) for label in labels):
+        return False
+    if not labels[-1].isdigit():
+        return True
+    try:  # A numeric last label means an IPv4 address.
+        ipaddress.IPv4Address(host)
+    except ValueError:
+        return False
+    return True
+
+
 def _url(value):
     if not _text(value) or any(c.isspace() for c in value):
         return False
@@ -44,8 +61,9 @@ def _url(value):
         url.port  # raises ValueError for a port that is not a number from 0 to 65535
     except ValueError:
         return False
-    # A host name or IPv4 address with an optional port: no user name, no empty port.
-    return url.scheme == "https" and re.fullmatch(r"[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*(:[0-9]+)?", url.netloc) is not None
+    # A host with an optional port: no user name, no empty port.
+    netloc = re.fullmatch(r"([^:]*)(:[0-9]+)?", url.netloc)
+    return url.scheme == "https" and netloc is not None and _host(netloc[1])
 
 
 def _field(name, field, keys, valid_value):
