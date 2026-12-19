@@ -1,4 +1,4 @@
-"""The home page parts that are not the card grid: hero, Catalogs list and search index. Layout follows GlassBay index.html.
+"""The built parts of the home page: hero, Catalogs list and search index. Layout follows GlassBay index.html.
 
 The search index holds no placeholder value (docs/SPEC.md section 4). All text in the HTML is escaped here.
 """
@@ -33,7 +33,7 @@ def hero(spec, groups, cards):
         <h1>Multi<em>Agent</em>Bay</h1>
         <p class="statement">Model cards on the multi-agent behaviour of frontier models.</p>
         <p class="note">Work in progress. Labels can be wrong. Check the source before you rely on an entry.</p>
-        <p class="actions"><a class="button" href="#model-cards">Browse the model cards</a> <a class="quiet" href="#catalogs">Catalogs</a></p>
+        <p class="actions"><a class="button" href="grid.html">Browse the model cards</a> <a class="quiet" href="#catalogs">Catalogs</a></p>
       </div>
       <div class="mascot">{MARK}</div>
       <dl class="stats" aria-label="Summary">{stats}</dl>

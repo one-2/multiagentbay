@@ -68,11 +68,18 @@ class Navigation(unittest.TestCase):
             self.assertIn(f"<h1>{title}</h1>", (out / f"{name}.html").read_text())
             self.assertIn(f'<a href="{name}.html" aria-current="page">{title}</a>', (out / f"{name}.html").read_text())
 
-    def test_home_page_holds_the_model_card_grid(self):
-        home = (self.built(make_root(self)) / "index.html").read_text()
-        self.assertIn("<h2>Model cards</h2>", home)
-        self.assertIn('href="card-testdata-model.html"', home)
-        self.assertIn('href="cards.css"', home)
+    def test_home_page_links_to_the_model_cards_without_the_grid(self):
+        out = self.built(make_root(self))
+        home = (out / "index.html").read_text()
+        section = home.split('<section id="model-cards" class="wrap">')[1].split("</section>")[0]
+        self.assertIn("<h2>Model cards</h2>", section)
+        self.assertIn("Each model card shows how one frontier model behaves in multi-agent settings, on a fixed set of evals.", section)
+        self.assertIn("Agents increasingly work in groups, yet frontier model cards lack systematic evaluations of multi-agent risk.", section)
+        self.assertIn('<a href="grid.html">', section)
+        self.assertNotIn("<table", home)
+        self.assertNotIn('href="card-', home)
+        for name in ("grid.html", "card-testdata-model.html"):
+            self.assertIn('<a href="grid.html" aria-current="true">Model cards</a>', (out / name).read_text(), name)
 
     def test_empty_input(self):
         nav = navigation({})
@@ -93,8 +100,11 @@ class Navigation(unittest.TestCase):
         home = (out / "index.html").read_text()
         self.assertNotIn("<img", home)
         self.assertEqual(home.count('<footer class="wrap">'), 1)
-        self.assertIn("{{TITLE}}", home)
         parse(out / "index.html")
+        grid = (out / "grid.html").read_text()
+        self.assertNotIn("<img", grid)
+        self.assertIn("{{TITLE}}", grid)
+        parse(out / "grid.html")
 
     def test_current_marks_only_the_exact_link(self):
         header = '<a href="grid.html">A</a><a href="news.html">B</a>'
