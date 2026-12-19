@@ -15,6 +15,8 @@ The tooling is a small copy of [GlassBay](https://github.com/one-2/glassbay). Py
 | `scripts/build.py` | Validates every entry, the suite and the cards, and builds `_site/`. |
 | `scripts/home.py`, `search.js`, `fuzzy.js` | Build the home page: hero, Catalogs list and search over model cards and all catalogues. `node tests/fuzzy_check.js` checks the match. |
 | `catalog.html`, `catalog.js`, `params-slider.js` | The catalogue pages and their sidebar filter panels, from GlassBay. `catalogs/spec.json` lists the filters of each catalogue. A panel with fewer than 2 values is hidden. |
+| `scripts/export.py` | Writes `card-values.csv` and `card-values.json`: the sourced and run values, without placeholders. |
+| `about.html`, `scripts/about.py` | The About page. The build counts its numbers from the data. |
 | `scripts/card_pages.py`, `cards.css` | Build the grid page `grid.html` and one card page `card-<id>.html` per model. |
 | `scripts/local_server.py` | Read-only JSON server on 127.0.0.1. |
 | `scripts/mcp_server.py` | Read-only MCP server over stdio. |

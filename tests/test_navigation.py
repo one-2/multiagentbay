@@ -53,7 +53,7 @@ class Navigation(unittest.TestCase):
     def test_model_cards_first_and_lists_under_catalogs(self):
         out = self.built(make_root(self))
         expected = ([("grid.html", False), ("catalogs.html", False)]
-                    + [(f"{name}.html", True) for name in SPEC["catalogs"]] + [("news.html", False)])
+                    + [(f"{name}.html", True) for name in SPEC["catalogs"]] + [("news.html", False), ("about.html", False)])
         pages = list(out.glob("*.html"))
         self.assertIn(out / "catalogs.html", pages)
         for path in pages:
