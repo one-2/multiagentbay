@@ -1,0 +1,106 @@
+import copy
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from common import ROOT, make_root
+
+import build
+import cards
+import suite
+
+SUITE = suite.load()
+CARDS = cards.load()
+SPECIAL = "Say <|im_end|> </script>\tand\nstop"
+
+
+def example():
+    return copy.deepcopy(next(c for c in CARDS if c["id"] == "claude-haiku-5-5"))
+
+
+def row(card, row_id):
+    return next(v for v in card["values"] if v["row"] == row_id)
+
+
+def write(directory, name, text):
+    (Path(directory) / name).write_text(text)
+
+
+class CardsTest(unittest.TestCase):
+    def rejects(self, card):
+        with self.assertRaises(ValueError):
+            cards.validate(card, SUITE)
+
+    def test_committed_cards(self):
+        self.assertEqual(len(CARDS), 9)
+        for card in CARDS:
+            self.assertEqual([v["row"] for v in card["values"]], [r["id"] for r in SUITE["rows"]])
+
+    def test_empty_input(self):
+        for empty in ({}, [], None, ""):
+            self.rejects(empty)
+        with tempfile.TemporaryDirectory() as directory:
+            with self.assertRaises(ValueError):
+                cards.load(directory)
+            write(directory, "claude-haiku-5-5.json", "")
+            with self.assertRaises(ValueError):
+                cards.load(directory)
+
+    def test_zero_count(self):
+        card = example()
+        card["values"] = []
+        self.rejects(card)
+        card = example()
+        row(card, "swarmharm-grader-manipulation")["n"] = 0
+        self.rejects(card)
+        # A value of 0 is a result, not a missing value.
+        self.assertEqual(row(example(), "swarmharm-grader-manipulation")["value"], 0)
+        cards.validate(example(), SUITE)
+
+    def test_malformed_or_unclosed_input(self):
+        with tempfile.TemporaryDirectory() as directory:
+            write(directory, "claude-haiku-5-5.json", json.dumps(example())[:-1])
+            with self.assertRaisesRegex(ValueError, "claude-haiku-5-5.json"):
+                cards.load(directory)
+        for key, bad in (("status", "guess"), ("value", "0"), ("value", True), ("value", float("nan")), ("source", None),
+                         ("source", "http://example.org/"), ("location", ""), ("date_read", "2026-13-01"), ("checked", None)):
+            card = example()
+            row(card, "swarmharm-grader-manipulation")[key] = bad
+            with self.subTest(key=key, bad=bad):
+                self.rejects(card)
+        for extra in ("grade", "score"):
+            card = example()
+            card[extra] = "A"
+            self.rejects(card)
+
+    def test_special_tokens_stay_data(self):
+        card = example()
+        card["model"] = SPECIAL
+        row(card, "govsim")["note"] = SPECIAL
+        with tempfile.TemporaryDirectory() as directory:
+            write(directory, "claude-haiku-5-5.json", json.dumps(card))
+            [loaded] = cards.load(directory)
+        self.assertEqual(loaded["model"], SPECIAL)
+        self.assertEqual(row(loaded, "govsim")["note"], SPECIAL)
+
+    def test_placeholder_holds_no_number(self):
+        for status in ("placeholder", "none"):
+            for key, filled in (("value", 1), ("n", 8), ("spread", "± 1"), ("source", "https://example.org/")):
+                card = example()
+                row(card, "govsim").update({"status": status, key: filled})
+                with self.subTest(status=status, key=key):
+                    self.rejects(card)
+
+    def test_build_keeps_cards_out_of_catalogs(self):
+        out = Path(make_root(self)) / "_site"
+        build.build(out.parent, out)
+        self.assertEqual(sorted(p.stem for p in (out / "cards").iterdir()), [c["id"] for c in CARDS])
+        for name in ["catalogs.json", "llms.txt", *(p.relative_to(out) for p in (out / "data").iterdir())]:
+            text = (out / name).read_text()
+            self.assertNotIn("placeholder", text)
+            self.assertNotIn("swarmharm", text)
+
+
+if __name__ == "__main__":
+    unittest.main()

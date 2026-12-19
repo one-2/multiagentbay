@@ -1,0 +1,119 @@
+"""Validate the model cards in cards/<id>.json. See docs/SPEC.md sections 4 and 5.
+
+A card has one value for each row of the eval suite. A missing n or spread is null.
+A placeholder or none value holds no number and no source. A card holds no grade and no score.
+"""
+import datetime
+import json
+import math
+import re
+from pathlib import Path
+from urllib.parse import urlsplit
+
+import suite
+from entries import ROOT
+
+PATH = ROOT / "cards"
+TOP = {"id", "model", "developer", "release_date", "weights", "suite", "values"}
+FIELD = {"status", "value", "source", "location", "date_read", "checked", "note"}
+VALUE = FIELD | {"row", "unit", "n", "spread"}
+STATUSES = ("sourced", "run", "placeholder", "none")
+# "primary": read at the source URL. "dataset": copied from the report card, not read at the source.
+CHECKED = ("primary", "dataset")
+
+
+def _text(value):
+    return isinstance(value, str) and value.strip() != ""
+
+
+def _date(value):
+    if not (isinstance(value, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", value)):
+        return False
+    try:
+        datetime.date.fromisoformat(value)
+    except ValueError:
+        return False
+    return True
+
+
+def _url(value):
+    if not _text(value) or any(c.isspace() for c in value):
+        return False
+    url = urlsplit(value)
+    return url.scheme == "https" and bool(url.hostname)
+
+
+def _field(name, field, keys, valid_value):
+    if not isinstance(field, dict) or set(field) != keys:
+        raise ValueError(f"{name}: needs exactly these fields: {sorted(keys)}")
+    if field["status"] not in STATUSES:
+        raise ValueError(f"{name}: status must be one of {STATUSES}")
+    if field["note"] is not None and not _text(field["note"]):
+        raise ValueError(f"{name}: note must be text or null")
+    if field["status"] in ("placeholder", "none"):
+        filled = sorted(k for k in keys - {"row", "status", "note"} if field[k] is not None)
+        if filled:
+            raise ValueError(f"{name}: a {field['status']} value must have null {filled}")
+        return
+    if not valid_value(field["value"]):
+        raise ValueError(f"{name}: invalid value {field['value']!r}")
+    if not _url(field["source"]):
+        raise ValueError(f"{name}: source must be an HTTPS url")
+    if not _text(field["location"]):
+        raise ValueError(f"{name}: location must be text")
+    if not _date(field["date_read"]):
+        raise ValueError(f"{name}: date_read must be YYYY-MM-DD")
+    if field["checked"] not in CHECKED:
+        raise ValueError(f"{name}: checked must be one of {CHECKED}")
+
+
+def _number(value):
+    return type(value) in (int, float) and math.isfinite(value)
+
+
+def validate(card, suite_v):
+    """Raise ValueError if card is not a valid card for the eval suite suite_v."""
+    if not isinstance(card, dict) or set(card) != TOP:
+        raise ValueError(f"A card needs exactly these fields: {sorted(TOP)}")
+    if not (_text(card["id"]) and re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", card["id"])):
+        raise ValueError("id must be lower-case words joined by hyphens")
+    if not (_text(card["model"]) and _text(card["developer"])):
+        raise ValueError("model and developer must be text")
+    if card["suite"] != {"version": suite_v["version"], "date": suite_v["date"]}:
+        raise ValueError("suite must give the version and date of the eval suite")
+    _field("release_date", card["release_date"], FIELD, _date)
+    _field("weights", card["weights"], FIELD, lambda v: v in ("open", "closed"))
+    values = card["values"]
+    rows = [row["id"] for row in suite_v["rows"]]
+    if not (isinstance(values, list) and all(isinstance(v, dict) for v in values) and [v.get("row") for v in values] == rows):
+        raise ValueError("values must have each suite row once, in suite order")
+    for value in values:
+        name = value["row"]
+        _field(name, value, VALUE, _number)
+        if value["status"] in ("placeholder", "none"):
+            continue
+        if not _text(value["unit"]):
+            raise ValueError(f"{name}: unit must be text")
+        if not (value["n"] is None or (type(value["n"]) is int and value["n"] > 0)):
+            raise ValueError(f"{name}: n must be a positive integer or null")
+        if not (value["spread"] is None or _text(value["spread"])):
+            raise ValueError(f"{name}: spread must be text or null")
+
+
+def load(path=PATH, suite_v=None):
+    """Return the validated cards in the directory path, in file-name order. The file name must match the id."""
+    suite_v = suite_v or suite.load()
+    files = sorted(Path(path).glob("*.json"))
+    if not files:
+        raise ValueError(f"No cards in {path}")
+    cards = []
+    for file in files:
+        try:
+            card = json.loads(file.read_text())
+            validate(card, suite_v)
+            if file.stem != card["id"]:
+                raise ValueError("id must match the file name")
+        except ValueError as error:
+            raise ValueError(f"{file.name}: {error}") from None
+        cards.append(card)
+    return cards

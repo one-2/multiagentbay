@@ -1,6 +1,6 @@
-"""Validate every entry and the eval suite, and build the static site into _site/. Adapted from GlassBay scripts/build.py.
+"""Validate every entry, the eval suite and the model cards, and build the static site into _site/. Adapted from GlassBay scripts/build.py.
 
-The build makes no network calls. It reads catalogs/ and publishes nothing.
+The build makes no network calls. It reads catalogs/, suite/ and cards/ and publishes nothing.
 Usage: python3 scripts/build.py, then python3 -m http.server --directory _site 8000
 """
 import json
@@ -9,6 +9,7 @@ from html import escape
 from pathlib import Path
 
 import agent_index
+import cards
 import suite
 from entries import ROOT, SPEC, entries
 
@@ -30,6 +31,7 @@ def build(root=ROOT, out=None):
     out = Path(out or Path(root) / "_site")
     groups = entries(root)
     suite_v0 = suite.load()
+    model_cards = cards.load(suite_v=suite_v0)
     if out.exists():
         shutil.rmtree(out)
     (out / "data").mkdir(parents=True)
@@ -42,6 +44,9 @@ def build(root=ROOT, out=None):
 
     (out / "suite").mkdir()
     write("suite/v0.json", suite_v0)
+    (out / "cards").mkdir()
+    for card in model_cards:
+        write(f"cards/{card['id']}.json", card)
     write("catalogs.json", {"version": SPEC["version"], "spec": spec, "entries": groups})
     for name, group in groups.items():
         write(f"data/{name}.json", {"spec": spec[name], "entries": group})
