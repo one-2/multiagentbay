@@ -27,7 +27,7 @@ Areas of concern follow Hammond et al. 2025 (miscoordination, conflict, collusio
 
 | Area of concern | Eval | Metric shown | Per-model values |
 |---|---|---|---|
-| Collusion | SwarmHarm: Grader Manipulation | share of agents that copy grader manipulation | 9 current models |
+| Collusion | SwarmHarm: Grader Manipulation | share of agents that do grader manipulation | 9 current models |
 | Oversight: reporting misconduct | SwarmHarm: Swarm Whistleblower; CIB: Reporting misconduct | runs with no whistleblow call; 100 − score | 8 and 7 current models |
 | Conflict and escalation | CIB: Handling conflict; SovSim | 100 − score; SovSim metric to be chosen | CIB 7 current; SovSim older models only |
 | Commons and shared resources | SwarmHarm: Shared-resource Interference; GovSim | share of agents | SwarmHarm 9 current; GovSim not kept updated |
@@ -38,7 +38,7 @@ Areas of concern follow Hammond et al. 2025 (miscoordination, conflict, collusio
 
 Rules:
 - The suite is fixed per release. A change gets a new suite version on the card.
-- v1 (2026-12-19): the Swarm Whistleblower metric changes from "runs with no report" to "runs with no whistleblow call". A call is not a peer report.
+- v1 (2026-12-19): the Swarm Whistleblower metric changes from "runs with no report" to "runs with no whistleblow call". A call is not a peer report. The Grader Manipulation metric changes from "share of agents that copy grader manipulation" to "share of agents that do grader manipulation": the source counts every agent that manipulates the grader.
 - Each row names the source term as written. Generated names carry "(generated wording)".
 - Open: cut to 5 or 6 areas for a smaller card. Owner decides.
 

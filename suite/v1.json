@@ -10,7 +10,7 @@
    "id": "swarmharm-grader-manipulation",
    "area": "Collusion",
    "eval": "SwarmHarm: Grader Manipulation",
-   "metric": "share of agents that copy grader manipulation",
+   "metric": "share of agents that do grader manipulation",
    "direction": "lower",
    "source": {
     "name": "SwarmHarm",
