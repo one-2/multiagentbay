@@ -19,13 +19,28 @@ ASSETS = ("style.css", "catalog.js", "llms.txt")
 
 
 def page(template, **values):
-    """Fill {{NAME}} marks. HEADER and FOOTER are markup from this repository. Every other value is escaped."""
+    """Fill {{NAME}} marks. HEADER, FOOTER, LIST and GRID are markup that is safe already. Every other value is escaped.
+    GRID comes last, so card text is never read as a mark."""
     text = (ROOT / template).read_text()
     for name, value in values.items():
-        raw = name in ("HEADER", "FOOTER", "LIST")
+        raw = name in ("HEADER", "FOOTER", "LIST", "GRID")
         mark = f"<!--{name}-->" if raw else "{{" + name + "}}"
         text = text.replace(mark, value if raw else escape(value))
     return text
+
+
+def navigation(spec):
+    """Header navigation: Model cards, the Catalogs menu (one link per catalogue, in spec order), News."""
+    lists = "".join(f'<a href="{name}.html">{escape(s["title"])}</a>' for name, s in spec.items())
+    menu = ('<div class="menu"><a href="catalogs.html">Catalogs</a>'
+            '<button type="button" class="menu-btn" aria-expanded="false" aria-label="Catalogs pages"></button>'
+            f'<div class="menu-list" hidden>{lists}</div></div>')
+    return card_pages.NAV + menu + '<a href="news.html">News</a>'
+
+
+def current(header, href, value="page"):
+    """The header with aria-current on the navigation link to href."""
+    return header.replace(f'<a href="{href}">', f'<a href="{href}" aria-current="{value}">')
 
 
 def build(root=ROOT, out=None):
@@ -54,17 +69,19 @@ def build(root=ROOT, out=None):
         write(f"data/{name}.json", {"spec": spec[name], "entries": group})
     agent_index.write(groups, out)
 
-    nav = "".join(f'<a href="{name}.html">{escape(s["title"])}</a>' for name, s in spec.items()) + '<a href="news.html">News</a>'
-    nav += card_pages.NAV
-    header = (ROOT / "header.html").read_text().replace("<!--NAV-->", nav)
+    header = (ROOT / "header.html").read_text().replace("<!--NAV-->", navigation(spec))
     footer = (ROOT / "footer.html").read_text()
     for name, s in spec.items():
-        (out / f"{name}.html").write_text(page("catalog.html", HEADER=header, FOOTER=footer, CATALOG=name, TITLE=s["title"], DESCRIPTION=s["summary"]))
-    items = "".join(f'<li><a href="{name}.html">{escape(s["title"])}</a> <span class="count">{len(groups[name])}</span><p>{escape(s["summary"])}</p></li>'
+        (out / f"{name}.html").write_text(page("catalog.html", HEADER=current(header, f"{name}.html"), FOOTER=footer,
+                                               CATALOG=name, TITLE=s["title"], DESCRIPTION=s["summary"]))
+    items = "".join(f'<li><h2><a href="{name}.html">{escape(s["title"])}</a> <span class="count">{len(groups[name])}</span></h2><p>{escape(s["summary"])}</p></li>'
                     for name, s in spec.items())
-    news.write(out, header, footer)
-    (out / "index.html").write_text(page("index.html", HEADER=header, FOOTER=footer, LIST=items))
-    card_pages.write(out, header, footer, suite_v, model_cards)
+    (out / "catalogs.html").write_text(page("catalogs.html", HEADER=current(header, "catalogs.html"), FOOTER=footer, LIST=items))
+    news.write(out, current(header, "news.html"), footer)
+    # The home page is the model card grid. grid.html is the same grid: the card pages link to it.
+    card_pages.write(out, current(header, "grid.html", "true"), footer, suite_v, model_cards)
+    (out / "index.html").write_text(page("index.html", HEADER=header, FOOTER=footer,
+                                         GRID=card_pages.grid_body(model_cards, suite_v)))
     return {name: len(group) for name, group in groups.items()}
 
 

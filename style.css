@@ -1,28 +1,156 @@
-/* Colour tokens from GlassBay style.css (GitHub Primer, MIT). */
+/* The parts of GlassBay style.css (staging 3775ae3) that these pages use. Tokens follow GitHub Primer (MIT).
+   Edit the tokens and components here, not with new raw colours. See GlassBay STYLE.md. */
 :root {
   color-scheme: light dark;
+  /* Primer-style neutral theme (GA 41). Tokens follow GitHub Primer (MIT): canvas, subtle, border, fg, muted, accent. */
   --paper: light-dark(#ffffff, #0d1117);
+  --surface: light-dark(#ffffff, #0d1117);
+  --subtle: light-dark(#f6f8fa, #151b23);
   --ink: light-dark(#1f2328, #e6edf3);
   --muted: light-dark(#59636e, #9198a1);
   --line: light-dark(#d1d9e0, #3d444d);
   --accent: light-dark(#0969da, #4493f8);
+  --mark: light-dark(#ddf4ff, #14233b);
+  --sel: light-dark(#0969da, #1f6feb);
+  --sel-ink: #ffffff;
+  --go: light-dark(#1a7f37, #238636);
+  --warn-bg: light-dark(#fbf3d5, #2d2400);
+  --warn-line: light-dark(#c9a227, #9e6a03);
+  --warn-ink: light-dark(#4a3b00, #f2e6b0);
+  --forest: light-dark(#1f2328, #010409);
+  --forest-ink: light-dark(#ffffff, #f0f6fc);
+  --forest-muted: light-dark(#d1d9e0, #9198a1);
+  --forest-line: #3d444d;
+  --disc: #4493f8;
+  --serif: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--paper); color: var(--ink); overflow-wrap: anywhere;
-  font: 1rem/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; }
-.wrap { max-width: 60rem; margin-inline: auto; padding: 1rem clamp(1rem, 5vw, 3rem); }
-a { color: var(--accent); }
-h1 { font-weight: 400; margin: 0; }
-h2 { font-size: 1.1rem; margin: 0; }
-h3 { font-size: .8rem; text-transform: uppercase; color: var(--muted); margin: .75rem 0 0; }
-header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; border-bottom: 1px solid var(--line); }
-header nav { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
-.brand { color: var(--ink); font-weight: 600; text-decoration: none; }
-.skip-link { position: absolute; left: -999px; }
-.skip-link:focus { left: 1rem; background: var(--paper); }
-form { display: flex; flex-wrap: wrap; gap: 1rem; }
-input, select { font: inherit; color: inherit; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: .3rem .5rem; max-width: 100%; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+.wrap {
+  --pad: clamp(1.25rem, 5vw, 3rem);
+  max-width: 1180px; margin-inline: auto;
+  padding-left: max(var(--pad), env(safe-area-inset-left));
+  padding-right: max(var(--pad), env(safe-area-inset-right));
+}
+body { -webkit-tap-highlight-color: transparent; }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; margin: 0; }
+.top { background: var(--forest); color: var(--forest-ink); overflow: hidden; }
+.top > header {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  min-height: 68px;
+}
+.brand { font: 500 1.1rem var(--serif); text-decoration: none; letter-spacing: -.01em; }
+.top header nav { display: flex; flex-wrap: wrap; justify-content: flex-end; column-gap: clamp(.8rem, 2vw, 1.6rem); white-space: nowrap; margin-left: auto; }
+.brand { white-space: nowrap; min-height: 24px; display: inline-flex; align-items: center; gap: .45rem; }
+.brand-mark { flex: none; }
+.top header nav a { font-size: .9rem; text-decoration: none; color: var(--forest-muted); padding-block: .75rem; }
+.top header nav a:hover, .top header nav [aria-current] { color: var(--forest-ink); }
+body:not(.home) > .top { position: sticky; top: 0; z-index: 20; overflow: visible; }
+.theme-btn { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; padding: 0; background: none; border: 1px solid var(--forest-line); border-radius: 6px; color: var(--forest-muted); cursor: pointer; }
+.theme-btn:hover { color: var(--forest-ink); border-color: var(--forest-ink); }
+.theme-btn[aria-pressed=false] .sun, .theme-btn[aria-pressed=true] .moon { display: none; }
+
+/* GB 243: category menus in the topbar. The heading links to the category page; the button toggles its subpages. */
+.top header .menu { position: relative; display: inline-flex; align-items: center; }
+.top header .menu-btn { font: inherit; font-size: .85rem; background: none; border: 0; color: var(--forest-muted); cursor: pointer; padding: .75rem .3rem .75rem .35rem; line-height: 1; }
+.top header .menu-btn::after { content: ""; display: inline-block; width: .4em; height: .4em; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-.15em) rotate(45deg); }
+.top header .menu:has([aria-expanded=true]) .menu-btn::after { transform: translateY(.05em) rotate(-135deg); }
+.top header .menu:hover > a, .top header .menu-btn:hover, .top header .menu:has([aria-expanded=true]) > :is(a, .menu-btn), .top header .menu:has([aria-current]) > a { color: var(--forest-ink); }
+.top header .menu-btn:focus-visible, .top header .menu-list a:focus-visible { outline: 2px solid var(--forest-ink); outline-offset: 2px; }
+.top header .menu-list[hidden] { display: none; }
+@media (hover: hover) { .top header .menu:hover > .menu-list[hidden] { display: flex; } } /* GB 339: pointer devices open a menu on hover */
+.top header .menu-list { position: absolute; z-index: 30; top: 100%; left: -.75rem; min-width: 13rem; padding: .4rem; display: flex; flex-direction: column; background: var(--forest); border: 1px solid var(--forest-line); border-radius: 8px; box-shadow: 0 8px 24px rgb(0 0 0 / .35); }
+.top header .menu-list a { padding: .5rem .75rem; border-radius: 5px; }
+.top header .menu-list a:hover { background: rgb(255 255 255 / .08); }
+@media (max-width: 1279px) { .top header .menu-btn { padding-block: .25rem; } }
+@media (max-width: 768px) {
+  .top header nav { column-gap: 1rem; }
+  .top header .menu { flex-wrap: wrap; }
+  .top header .menu-list { flex-basis: 100%; position: static; box-shadow: none; border: 0; padding: .25rem 0 .25rem .5rem; flex-direction: row; flex-wrap: wrap; min-width: 0; column-gap: 1rem; background: none; }
+  .top header .menu:has([aria-expanded=true]) { flex-basis: 100%; }
+  .top header .menu-list a { padding: .45rem 0; }
+}
+
+
+.brand { font-weight: 600; letter-spacing: 0; }
+.top header nav a { font-weight: 600; font-size: .85rem; }
+input, select, button { border-radius: 6px; }
+select, input { background: var(--surface); color: var(--ink); }
+
+/* Page content */
+main.wrap { padding-block: 1.5rem 2rem; overflow-wrap: anywhere; }
+h1 { font: 600 1.25rem/1.2 var(--sans); letter-spacing: -.01em; }
+h2 { font: 600 .95rem/1.3 var(--sans); }
+h3 { font: 500 .65rem/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-top: .75rem; }
+h2 a { color: var(--accent); text-decoration: none; }
+h2 a:hover { text-decoration: underline; }
+form { display: flex; flex-wrap: wrap; gap: 1rem; font-size: .86rem; color: var(--muted); }
+input, select { font: inherit; border: 1px solid var(--line); padding: .3rem .6rem; max-width: 100%; }
+input::placeholder { color: var(--muted); opacity: .8; }
+summary { cursor: pointer; }
+summary:hover { color: var(--ink); }
+.meta, .count { color: var(--muted); font-size: .8rem; }
+.count { font-family: var(--mono); font-weight: 400; margin-left: .4rem; }
+
+/* Entries: GlassBay compact cards */
 .entries { list-style: none; padding: 0; }
-.entries li { border-top: 1px solid var(--line); padding: .75rem 0; }
-.entries p { margin: .25rem 0; }
-.meta, .count, footer { color: var(--muted); font-size: .85rem; }
+.entries li { margin-bottom: 1.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; scroll-margin-top: 66px; }
+.entries li:hover { border-color: var(--muted); }
+.entries li:target { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.entries li > * { margin: .4rem .9rem; font-size: .85rem; }
+.entries li > h2 { font-size: .95rem; }
+.entries li > h2:first-child { margin: 0; padding: .55rem .9rem; background: var(--subtle); border-bottom: 1px solid var(--line); border-radius: 6px 6px 0 0; }
+.entries li > :last-child { margin-bottom: .8rem; }
+.entries details { color: var(--muted); }
+.entries details p { color: var(--ink); margin: .25rem 0; }
+.links a { display: inline-block; margin: .25rem .25rem 0 0; padding: .1rem .45rem; border: 1px solid var(--line); border-radius: 6px; text-decoration: none; font-weight: 600; font-size: .78rem; }
+.links a:hover { border-color: var(--ink); }
+a[href^="http"]::after { content: "\2197" / ""; margin-left: .2em; font-size: .85em; text-decoration: none; display: inline-block; }
+
+footer {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem 2rem;
+  padding-block: 1.5rem max(2rem, env(safe-area-inset-bottom)); font-size: .85rem; color: var(--muted); border-top: 1px solid var(--line);
+}
+footer p { margin: 0; }
+footer nav { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+
+.skip-link { position: absolute; left: .5rem; top: -4rem; z-index: 100; padding: .5rem .8rem; background: var(--forest); color: var(--forest-ink); border-radius: 4px; }
+.skip-link:focus { top: .5rem; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.top :focus-visible { outline-color: var(--disc); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* The nav wraps. Below 768px it sits under the brand, and the taller header does not stick. */
+@media (max-width: 1279px) {
+  .top header nav a { padding-block: .25rem; }
+}
+@media (max-width: 768px) {
+  .top > header { flex-wrap: wrap; row-gap: 0; padding-block: .75rem .5rem; }
+  .top header nav { flex-basis: 100%; justify-content: flex-start; order: 3; margin-left: 0; }
+  body:not(.home) > .top { position: static; }
+}
+@media (max-width: 560px) {
+  footer { flex-direction: column; gap: .5rem; padding-block: 1.25rem 1.5rem; font-size: .75rem; }
+  footer nav { gap: .4rem 1rem; }
+  footer nav a { padding-block: .4rem; }
+}
+@media (max-width: 420px) {
+  .top > header { min-height: 58px; }
+  .brand { font-size: 1rem; }
+}
+@media print {
+  .top, footer { display: none; }
+}
