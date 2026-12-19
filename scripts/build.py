@@ -9,6 +9,7 @@ from html import escape
 from pathlib import Path
 
 import agent_index
+import card_pages
 import cards
 import suite
 from entries import ROOT, SPEC, entries
@@ -53,6 +54,7 @@ def build(root=ROOT, out=None):
     agent_index.write(groups, out)
 
     nav = "".join(f'<a href="{name}.html">{escape(s["title"])}</a>' for name, s in spec.items())
+    nav += card_pages.NAV
     header = (ROOT / "header.html").read_text().replace("<!--NAV-->", nav)
     footer = (ROOT / "footer.html").read_text()
     for name, s in spec.items():
@@ -60,6 +62,7 @@ def build(root=ROOT, out=None):
     items = "".join(f'<li><a href="{name}.html">{escape(s["title"])}</a> <span class="count">{len(groups[name])}</span><p>{escape(s["summary"])}</p></li>'
                     for name, s in spec.items())
     (out / "index.html").write_text(page("index.html", HEADER=header, FOOTER=footer, LIST=items))
+    card_pages.write(out, header, footer, suite_v0, model_cards)
     return {name: len(group) for name, group in groups.items()}
 
 

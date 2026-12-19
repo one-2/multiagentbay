@@ -1,0 +1,39 @@
+/* Model card pages and grid page. Colour tokens are in style.css. */
+table { border-collapse: collapse; width: 100%; font-size: .9rem; line-height: 1.4; overflow-wrap: break-word; }
+th, td { text-align: left; vertical-align: top; padding: .5rem; border-bottom: 1px solid var(--line); }
+thead th { font-size: .8rem; color: var(--muted); }
+th[scope="row"] { font-weight: 400; }
+.area th { font-weight: 600; padding-top: 1.25rem; }
+.eval, .meta { display: block; }
+.meta, details { color: var(--muted); font-size: .75rem; }
+details p { margin: .25rem 0; }
+.number { font-size: 1.25rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.placeholder { font-style: italic; font-weight: 400; color: var(--muted); }
+span.placeholder { border: 1px dashed var(--muted); padding: 0 .3rem; }
+td.placeholder { background: repeating-linear-gradient(45deg, transparent 0 6px, light-dark(#eef1f4, #1c222b) 6px 12px); }
+.demo { border: 1px dashed var(--muted); padding: .5rem .75rem; }
+.facts { display: flex; flex-wrap: wrap; gap: .5rem 2rem; }
+.facts dt { font-size: .75rem; color: var(--muted); }
+.facts dd { margin: 0; }
+.card th[scope="row"] { width: 30%; }
+.card td:nth-of-type(4) { width: 26%; }
+
+.scroll { overflow-x: auto; }
+.grid { width: max-content; min-width: 100%; }
+.grid td, .grid thead th { width: 7.5rem; min-width: 7.5rem; max-width: 7.5rem; }
+.grid tr > :first-child { position: sticky; left: 0; background: var(--paper); width: 15rem; min-width: 15rem; max-width: 15rem; border-right: 1px solid var(--line); }
+.grid .area th { width: auto; max-width: none; position: static; border-right: 0; }
+.grid .area span { position: sticky; left: .5rem; }
+
+@media (max-width: 40rem) {
+  .grid tr > :first-child { width: 9rem; min-width: 9rem; max-width: 9rem; }
+  .card, .card tbody, .card tr, .card th, .card td { display: block; width: auto !important; }
+  .card thead { display: none; }
+  .card th, .card td { border-bottom: 0; padding: .25rem 0; }
+  .card tr { border-bottom: 1px solid var(--line); padding: .5rem 0; }
+  .card td { display: grid; grid-template-columns: 4.5rem 1fr; gap: .5rem; }
+  .card td::before { content: attr(data-label); color: var(--muted); font-size: .75rem; }
+  .card td:empty { display: none; }
+  .card td > * { grid-column: 2; }
+  .card td.placeholder { padding-left: .25rem; }
+}

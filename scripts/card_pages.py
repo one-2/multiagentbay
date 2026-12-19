@@ -1,0 +1,182 @@
+"""Build the model card pages card-<id>.html and the grid page grid.html. See docs/SPEC.md section 4.
+
+The cards are already validated by cards.py. All card text is escaped.
+A placeholder value shows the word "placeholder". A none value is empty. No page shows a grade or a composite score.
+"""
+import shutil
+from html import escape
+
+from entries import ROOT
+
+NAV = '<a href="grid.html">Model cards</a>'
+DEMO_LINE = "Demo: placeholder values are not results."
+RESULTS = ("sourced", "run")
+NOT_REPORTED = "not reported"
+
+
+def number(value):
+    return str(int(value)) if value == int(value) else str(value)
+
+
+def areas(suite_v):
+    """[(area, [suite rows])] in the order of first use."""
+    groups = {}
+    for row in suite_v["rows"]:
+        groups.setdefault(row["area"], []).append(row)
+    return list(groups.items())
+
+
+def coverage(card, suite_v):
+    """(sourced, placeholder, no data) counts of areas. An area counts once, by its best value."""
+    values = {value["row"]: value["status"] for value in card["values"]}
+    counts = [0, 0, 0]
+    for _, rows in areas(suite_v):
+        statuses = [values[row["id"]] for row in rows]
+        if any(s in RESULTS for s in statuses):
+            counts[0] += 1
+        elif "placeholder" in statuses:
+            counts[1] += 1
+        else:
+            counts[2] += 1
+    return tuple(counts)
+
+
+def coverage_line(card, suite_v):
+    sourced, placeholder, none = coverage(card, suite_v)
+    return f"Coverage: {sourced} areas with a sourced value, {placeholder} placeholder, {none} no data."
+
+
+def has_placeholder(card):
+    return any(field["status"] == "placeholder" for field in [card["release_date"], card["weights"], *card["values"]])
+
+
+def link(field):
+    """Source link of a sourced or run field, with its location as the title."""
+    if field["status"] not in RESULTS:
+        return ""
+    label = "run log" if field["status"] == "run" else "source"
+    return f'<a href="{escape(field["source"])}" title="{escape(field["location"])}">{label}</a>'
+
+
+def fact(field):
+    """Release date or weights in the card header."""
+    if field["status"] == "placeholder":
+        return '<span class="placeholder">placeholder</span>'
+    if field["status"] == "none":
+        return ""
+    return f"{escape(field['value'])} ({link(field)})"
+
+
+def row_label(row):
+    """Eval name, metric and direction."""
+    metric = row["metric"] or "metric not chosen"
+    if row["direction"] == "lower":
+        metric += " (lower is better)"
+    return f'<span class="eval">{escape(row["eval"])}</span><span class="meta">{escape(metric)}</span>'
+
+
+def cell(label, content, kind=""):
+    kind = f' class="{kind}"' if kind else ""
+    return f'<td{kind} data-label="{label}">{content}</td>'
+
+
+def card_row(row, value):
+    status = value["status"]
+    detail = ""
+    if value["note"]:
+        detail = f'<details><summary>Note</summary><p>{escape(value["note"])}</p></details>'
+    head = f'<th scope="row">{row_label(row)}{detail}</th>'
+    if status in RESULTS:
+        shown = f'<span class="number">{number(value["value"])}</span><span class="meta">{escape(value["unit"])}</span>'
+        n = NOT_REPORTED if value["n"] is None else str(value["n"])
+        spread = NOT_REPORTED if value["spread"] is None else value["spread"]
+        source = f'{link(value)}<span class="meta">{escape(value["location"])}. Read {escape(value["date_read"])}.</span>'
+        state = status
+        if value["checked"] == "dataset":
+            state += '<span class="meta">copied from the report card, not checked at the source</span>'
+        cells = [cell("Value", shown), cell("n", n), cell("Spread", escape(spread)), cell("Source", source), cell("Status", state)]
+    else:
+        word = "placeholder" if status == "placeholder" else ""
+        cells = [cell("Value", word, word), cell("n", ""), cell("Spread", ""), cell("Source", ""), cell("Status", word)]
+    return f"<tr>{head}{''.join(cells)}</tr>"
+
+
+def card_body(card, suite_v):
+    values = {value["row"]: value for value in card["values"]}
+    facts = [("Developer", escape(card["developer"])), ("Release date", fact(card["release_date"])),
+             ("Weights", fact(card["weights"])),
+             ("Suite", f'{escape(card["suite"]["version"])}, {escape(card["suite"]["date"])}')]
+    head = "".join(f"<th scope='col'>{name}</th>" for name in ("Eval", "Value", "n", "Spread", "Source", "Status"))
+    groups = "".join(
+        f'<tbody><tr class="area"><th colspan="6" scope="colgroup">{escape(area)}</th></tr>'
+        + "".join(card_row(row, values[row["id"]]) for row in rows) + "</tbody>"
+        for area, rows in areas(suite_v))
+    demo = f'<p class="demo">{DEMO_LINE}</p>' if has_placeholder(card) else ""
+    return (f'<h1>{escape(card["model"])}</h1>{demo}'
+            f'<dl class="facts">{"".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in facts)}</dl>'
+            f"<p>{coverage_line(card, suite_v)}</p>"
+            f'<table class="card"><thead><tr>{head}</tr></thead>{groups}</table>'
+            f'<p><a href="grid.html">All models</a> · <a href="cards/{escape(card["id"])}.json">Card as JSON</a></p>')
+
+
+def grid_cell(value):
+    if value["status"] == "none":
+        return "<td></td>"
+    if value["status"] == "placeholder":
+        return '<td class="placeholder">placeholder</td>'
+    n = NOT_REPORTED if value["n"] is None else value["n"]
+    spread = NOT_REPORTED if value["spread"] is None else value["spread"].split(" (")[0]
+    extra = ""
+    if value["status"] == "run":
+        extra += f'<span class="meta">{link(value)}</span>'
+    if value["checked"] == "dataset":
+        extra += '<span class="meta">not checked at the source</span>'
+    return (f'<td><span class="number">{number(value["value"])}</span>'
+            f'<span class="meta">n: {n}</span><span class="meta">spread: {escape(str(spread))}</span>{extra}</td>')
+
+
+def grid_body(cards, suite_v):
+    if not cards:
+        return "<h1>Model cards</h1><p>No model cards.</p>"
+    head = "".join(f'<th scope="col"><a href="card-{escape(c["id"])}.html">{escape(c["model"])}</a></th>' for c in cards)
+    values = [{value["row"]: value for value in card["values"]} for card in cards]
+    groups = "".join(
+        f'<tbody><tr class="area"><th colspan="{len(cards) + 1}" scope="colgroup"><span>{escape(area)}</span></th></tr>'
+        + "".join(f'<tr><th scope="row">{row_label(row)}</th>' + "".join(grid_cell(v[row["id"]]) for v in values) + "</tr>"
+                  for row in rows) + "</tbody>"
+        for area, rows in areas(suite_v))
+    cover = "".join(f"<td>{' / '.join(map(str, coverage(c, suite_v)))}</td>" for c in cards)
+    demo = f'<p class="demo">{DEMO_LINE}</p>' if any(map(has_placeholder, cards)) else ""
+    return (f"<h1>Model cards</h1>{demo}"
+            f'<p>Suite {escape(suite_v["version"])}, {escape(suite_v["date"])}. {len(cards)} models. '
+            f"Select a model name for its sources and notes. Spread is as reported by the source; the card page says what it is.</p>"
+            f'<div class="scroll" tabindex="0" role="region" aria-label="Model grid"><table class="grid">'
+            f'<thead><tr><th scope="col">Eval</th>{head}</tr></thead>{groups}'
+            f'<tfoot><tr><th scope="row">Areas: sourced / placeholder / no data</th>{cover}</tr></tfoot></table></div>')
+
+
+def document(title, body, header, footer):
+    return f"""<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>{escape(title)} · MultiAgentBay</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="cards.css">
+</head>
+<body>
+{header}
+<main id="main" class="wrap">{body}</main>
+{footer}
+</body>
+</html>
+"""
+
+
+def write(out, header, footer, suite_v, cards):
+    shutil.copy(ROOT / "cards.css", out / "cards.css")
+    (out / "grid.html").write_text(document("Model cards", grid_body(cards, suite_v), header, footer))
+    for card in cards:
+        (out / f"card-{card['id']}.html").write_text(document(card["model"], card_body(card, suite_v), header, footer))
