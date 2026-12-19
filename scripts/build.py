@@ -10,6 +10,7 @@ from pathlib import Path
 
 import agent_index
 import suite
+import news
 from entries import ROOT, SPEC, entries
 
 ASSETS = ("style.css", "catalog.js", "llms.txt")
@@ -47,13 +48,14 @@ def build(root=ROOT, out=None):
         write(f"data/{name}.json", {"spec": spec[name], "entries": group})
     agent_index.write(groups, out)
 
-    nav = "".join(f'<a href="{name}.html">{escape(s["title"])}</a>' for name, s in spec.items())
+    nav = "".join(f'<a href="{name}.html">{escape(s["title"])}</a>' for name, s in spec.items()) + '<a href="news.html">News</a>'
     header = (ROOT / "header.html").read_text().replace("<!--NAV-->", nav)
     footer = (ROOT / "footer.html").read_text()
     for name, s in spec.items():
         (out / f"{name}.html").write_text(page("catalog.html", HEADER=header, FOOTER=footer, CATALOG=name, TITLE=s["title"], DESCRIPTION=s["summary"]))
     items = "".join(f'<li><a href="{name}.html">{escape(s["title"])}</a> <span class="count">{len(groups[name])}</span><p>{escape(s["summary"])}</p></li>'
                     for name, s in spec.items())
+    news.write(out, header, footer)
     (out / "index.html").write_text(page("index.html", HEADER=header, FOOTER=footer, LIST=items))
     return {name: len(group) for name, group in groups.items()}
 

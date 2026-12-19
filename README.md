@@ -21,6 +21,8 @@ python3 -m http.server --bind 127.0.0.1 --directory _site 8000
 python3 scripts/local_server.py --port 8765
 ```
 
+The news page (`news.html`) is a copy of [Multi-Agent News](https://www.stelliott.online/multiagent-news/). `python3 scripts/news.py sync` updates it; see `scripts/news.py`.
+
 MCP client setup, run from the repository root after a build:
 
 ```json
