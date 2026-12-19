@@ -14,8 +14,8 @@ DATA = {"entries": {name: [dict(e) for e in group] for name, group in GROUPS.ite
 
 class Search(unittest.TestCase):
     def test_name_match_ranks_first(self):
-        first = local_server.search(DATA, "testdata-mitigations")[0]
-        self.assertEqual(first["page"], "mitigations.html#testdata-mitigations")
+        first = local_server.search(DATA, "testdata-control")[0]
+        self.assertEqual(first["page"], "control.html#testdata-control")
 
     def test_every_term_must_match(self):
         self.assertEqual(local_server.search(DATA, "testdata zzzznotaword"), [])

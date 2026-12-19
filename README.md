@@ -6,7 +6,7 @@ The tooling is a small copy of [GlassBay](https://github.com/one-2/glassbay). Py
 
 | Path | Content |
 | --- | --- |
-| `catalogs/spec.json` | Fields and kinds of the 5 catalogues: evals, environments, incidents, mitigations, taxonomies. |
+| `catalogs/spec.json` | Fields and kinds of the 7 catalogues: evals, environments, modelorgs (Model organisms), control, training, incidents (Datasets), taxonomies. |
 | `catalogs/<catalog>/<id>.json` | One entry per file. |
 | `suite/v1.json` | Eval suite v1: the rows of a model card. |
 | `cards/<id>.json` | One model card per file. Each value has a status, source URL, location, n, spread and date read. |
@@ -16,7 +16,7 @@ The tooling is a small copy of [GlassBay](https://github.com/one-2/glassbay). Py
 
 ## Selection rule
 
-The entries come from GlassBay `staging` at `3775ae3e`, without edits. An entry is multi-agent if one of these structured fields says so. Free text does not count.
+The entries come from GlassBay `staging` at `3775ae3e`, without edits (`control/`: see below). An entry is multi-agent if one of these structured fields says so. Free text does not count.
 
 - `type` is `Swarm`.
 - An eval `kind` is in the group "Multi-agent risks" (MIT 7.6).
@@ -24,6 +24,18 @@ The entries come from GlassBay `staging` at `3775ae3e`, without edits. An entry 
 - A `details` field has the value `multi-agent` or `collusion`.
 
 `tests/test_entries.py` checks each entry against this rule.
+
+| Catalogue | Entries here | Entries in GlassBay |
+| --- | --- | --- |
+| evals | 16 | 126 |
+| environments | 37 | 40 |
+| modelorgs | 26 | 2475 |
+| control | 2 | 95 (50 guardrails, 45 mitigations) |
+| training | 0 | (part of the 45 mitigations) |
+| incidents | 5 | 46 |
+| taxonomies | 8 | 45 |
+
+Control and Training follow [GlassBay PR 348](https://github.com/one-2/glassbay/pull/348). `details.stage` decides: `training` goes to Training, `runtime` and `post-hoc` go to Control. A guardrail has no stage and goes to Control. PR 348 is not merged, so GlassBay `staging` still has `guardrails` and `mitigations`. The 2 entries in `control/` are the PR 348 files: they differ from `staging` in the `catalog` field only.
 
 ## Commands
 

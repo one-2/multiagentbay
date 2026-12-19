@@ -1,9 +1,9 @@
 {
   "version": "1.0",
-  "catalog": "mitigations",
-  "id": "testdata-mitigations",
-  "name": "Test data mitigations entry",
-  "kind": "control-protocol",
+  "catalog": "training",
+  "id": "testdata-training",
+  "name": "Test data training entry",
+  "kind": "other",
   "type": "Tool",
   "added": "2026-12-14",
   "params": null,
@@ -14,7 +14,7 @@
     "test data",
     "schema"
   ],
-  "behavior": "Test data entry for the mitigations catalogue. It checks the schema and has no real source.",
+  "behavior": "Test data entry for the training catalogue. It checks the schema and has no real source.",
   "setup": "Test data setup. No real resource exists.",
   "evidence": "Test data evidence. No count was observed.",
   "limitation": "Test data. Do not read it as a real entry.",
@@ -27,7 +27,7 @@
       "sabotage",
       "collusion"
     ],
-    "stage": "runtime",
+    "stage": "training",
     "oversight": "hybrid",
     "setting": [
       "agentic-coding"

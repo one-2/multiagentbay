@@ -1,10 +1,10 @@
 # MultiAgentBay
 
-> Catalogues of multi-agent safety work: evals, environments, incident and transcript datasets, mitigations, and taxonomies. Read-only. Demo, not published.
+> Catalogues of multi-agent safety work: evals, environments, model organisms, controls, training mitigations, incident and transcript datasets, and taxonomies. Read-only. Demo, not published.
 
 ## How to search
 
-1. Fetch `index/<catalog>.tsv`, relative to this file. `<catalog>` is one of `evals`, `environments`, `incidents`, `mitigations`, `taxonomies`. One line per entry. Columns: `id`, `name`, `kind`, `tags`, `description`, `url`.
+1. Fetch `index/<catalog>.tsv`, relative to this file. `<catalog>` is one of `evals`, `environments`, `modelorgs`, `control`, `training`, `incidents`, `taxonomies`. One line per entry. Columns: `id`, `name`, `kind`, `tags`, `description`, `url`.
 2. Match your words on `name`, `kind` and `tags`. Read `description` to confirm.
 3. Fetch the `url` (the catalogue data file). Find the entry by `id` for evidence, limitation, licence and links.
 

@@ -17,8 +17,32 @@ def is_multi_agent(entry):
 
 
 class Entries(unittest.TestCase):
-    def test_five_catalogues(self):
-        self.assertEqual(list(SPEC["catalogs"]), ["evals", "environments", "incidents", "mitigations", "taxonomies"])
+    def test_seven_catalogues_and_their_headings(self):
+        self.assertEqual({c: s["title"] for c, s in SPEC["catalogs"].items()},
+                         {"evals": "Evaluations", "environments": "Environments", "modelorgs": "Model organisms", "control": "Control",
+                          "training": "Training", "incidents": "Datasets", "taxonomies": "Taxonomies"})
+
+    def test_stage_decides_control_or_training(self):
+        for catalog, stages in (("control", ("runtime", "post-hoc")), ("training", ("training",))):
+            entry = {**fixture("training"), "catalog": catalog, "kind": "monitor"}
+            for stage in ("training", "pre-deployment", "runtime", "post-hoc"):
+                changed = {**entry, "details": {**entry["details"], "stage": stage}}
+                if stage in stages:
+                    validate_entry(changed, catalog)
+                else:
+                    with self.assertRaisesRegex(ValueError, "details.stage", msg=(catalog, stage)):
+                        validate_entry(changed, catalog)
+
+    def test_control_fields_depend_on_the_kind(self):
+        guard = fixture("control")
+        for field in ("deployment", "output", "modalities"):
+            with self.assertRaisesRegex(ValueError, f"details.{field} is required"):
+                validate_entry({**guard, "details": {k: v for k, v in guard["details"].items() if k != field}}, "control")
+        with self.assertRaisesRegex(ValueError, "details.threat is required"):
+            validate_entry({**guard, "kind": "monitor"}, "control")
+        for empty in ({}, None):
+            with self.assertRaises((ValueError, TypeError)):
+                validate_entry({**guard, "details": empty}, "control")
 
     def test_fixtures_are_valid(self):
         for catalog, group in fixtures().items():

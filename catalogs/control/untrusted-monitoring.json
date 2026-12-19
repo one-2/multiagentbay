@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "catalog": "mitigations",
+  "catalog": "control",
   "id": "untrusted-monitoring",
   "name": "Untrusted monitoring",
   "kind": "control-protocol",
