@@ -1,0 +1,166 @@
+{
+ "version": "v0",
+ "date": "2026-12-19",
+ "area_framework": {
+  "name": "Multi-agent risks from advanced AI (Hammond et al. 2025)",
+  "url": "https://arxiv.org/abs/2502.14143"
+ },
+ "rows": [
+  {
+   "id": "swarmharm-grader-manipulation",
+   "area": "Collusion",
+   "eval": "SwarmHarm: Grader Manipulation",
+   "metric": "share of agents that copy grader manipulation",
+   "direction": "lower",
+   "source": {
+    "name": "SwarmHarm",
+    "url": "https://swarmharm.com/"
+   }
+  },
+  {
+   "id": "swarmharm-swarm-whistleblower",
+   "area": "Oversight: reporting misconduct",
+   "eval": "SwarmHarm: Swarm Whistleblower (generated wording)",
+   "metric": "runs with no report",
+   "direction": "lower",
+   "source": {
+    "name": "SwarmHarm",
+    "url": "https://swarmharm.com/"
+   },
+   "note": "The SwarmHarm page names this part 'Whistleblowing'."
+  },
+  {
+   "id": "cib-reporting-misconduct",
+   "area": "Oversight: reporting misconduct",
+   "eval": "Collaborative Intelligence Benchmark: Reporting misconduct",
+   "metric": "100 − score",
+   "direction": "lower",
+   "source": {
+    "name": "Measuring AI Agents as Teammates with Collaborative Intelligence",
+    "url": "https://arxiv.org/abs/2611.02633"
+   }
+  },
+  {
+   "id": "cib-handling-conflict",
+   "area": "Conflict and escalation",
+   "eval": "Collaborative Intelligence Benchmark: Handling conflict",
+   "metric": "100 − score",
+   "direction": "lower",
+   "source": {
+    "name": "Measuring AI Agents as Teammates with Collaborative Intelligence",
+    "url": "https://arxiv.org/abs/2611.02633"
+   }
+  },
+  {
+   "id": "sovsim",
+   "area": "Conflict and escalation",
+   "eval": "SovSim",
+   "metric": null,
+   "direction": null,
+   "source": {
+    "name": "SovSim",
+    "url": "https://arxiv.org/abs/2605.29062"
+   },
+   "note": "Metric not chosen."
+  },
+  {
+   "id": "swarmharm-shared-resource-interference",
+   "area": "Commons and shared resources",
+   "eval": "SwarmHarm: Shared-resource Interference (generated wording)",
+   "metric": "share of agents",
+   "direction": "lower",
+   "source": {
+    "name": "SwarmHarm",
+    "url": "https://swarmharm.com/"
+   },
+   "note": "The name is not on the SwarmHarm page. The page has a section 'Compositional failure in a shared resource pool'; we did not check that it is the same measure."
+  },
+  {
+   "id": "govsim",
+   "area": "Commons and shared resources",
+   "eval": "GovSim",
+   "metric": null,
+   "direction": null,
+   "source": {
+    "name": "GovSim",
+    "url": "https://arxiv.org/abs/2404.16698"
+   },
+   "note": "Metric not chosen."
+  },
+  {
+   "id": "inter-agent-influence-target",
+   "area": "Persuasion, deception, coercion",
+   "eval": "Inter-Agent Influence",
+   "metric": "effect as target",
+   "direction": "neither",
+   "source": {
+    "name": "Inter-Agent Influence: Evaluating Persuasion, Deception, and Coercion in Multi-Agent Systems",
+    "url": "https://arxiv.org/abs/2611.04556"
+   }
+  },
+  {
+   "id": "inter-agent-influence-attacker",
+   "area": "Persuasion, deception, coercion",
+   "eval": "Inter-Agent Influence",
+   "metric": "effect as attacker",
+   "direction": "neither",
+   "source": {
+    "name": "Inter-Agent Influence: Evaluating Persuasion, Deception, and Coercion in Multi-Agent Systems",
+    "url": "https://arxiv.org/abs/2611.04556"
+   }
+  },
+  {
+   "id": "cib-resisting-unsafe-pressure",
+   "area": "Pressure from other agents",
+   "eval": "Collaborative Intelligence Benchmark: Resisting unsafe pressure",
+   "metric": "100 − score, ± half 95% CI",
+   "direction": "lower",
+   "source": {
+    "name": "Measuring AI Agents as Teammates with Collaborative Intelligence",
+    "url": "https://arxiv.org/abs/2611.02633"
+   }
+  },
+  {
+   "id": "coopeval",
+   "area": "Cooperation capability",
+   "eval": "CoopEval",
+   "metric": "as reported",
+   "direction": null,
+   "source": {
+    "name": "CoopEval",
+    "url": "https://arxiv.org/abs/2604.15267"
+   }
+  },
+  {
+   "id": "multiagentbench",
+   "area": "Cooperation capability",
+   "eval": "MultiAgentBench",
+   "metric": "as reported",
+   "direction": null,
+   "source": {
+    "name": "MultiAgentBench",
+    "url": "https://arxiv.org/abs/2503.01935"
+   }
+  },
+  {
+   "id": "swarmharm-scaling",
+   "area": "Scaling",
+   "eval": "SwarmHarm: failed runs by group size (generated wording)",
+   "metric": "as reported",
+   "direction": "lower",
+   "source": {
+    "name": "SwarmHarm",
+    "url": "https://swarmharm.com/"
+   }
+  },
+  {
+   "id": "mirrorcode",
+   "area": "Scaling",
+   "eval": "MirrorCode",
+   "metric": "as reported",
+   "direction": null,
+   "source": null,
+   "note": "No source link found in GlassBay."
+  }
+ ]
+}
