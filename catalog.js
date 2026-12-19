@@ -16,7 +16,9 @@ function pickName(names, text) {
 
 function card(e) {
   const item = el('li', undefined, { id: e.id });
-  item.append(el('h2', e.name), el('p', [e.kind, ...e.tags].join(' · '), { class: 'meta' }), el('p', e.behavior));
+  const title = el('h2');
+  title.append(el('a', e.name, { href: `entry-${e.catalog}-${e.id}.html` }));
+  item.append(title, el('p', [e.kind, ...e.tags].join(' · '), { class: 'meta' }), el('p', e.behavior));
   const more = el('details');
   more.append(el('summary', 'Setup, evidence, limitation and links'));
   for (const key of ['setup', 'evidence', 'limitation']) more.append(el('h3', key), el('p', e[key]));

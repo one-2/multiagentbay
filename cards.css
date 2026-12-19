@@ -22,6 +22,15 @@ td.placeholder { background: repeating-linear-gradient(45deg, transparent 0 6px,
 .size .number { font-size: 1rem; }
 .card + h2 { margin-top: 2rem; }
 
+.entry-page { overflow-wrap: anywhere; }
+.entry-page h2 { font-size: 1rem; margin: 1.5rem 0 .5rem; }
+.entry-page pre { white-space: pre-wrap; font: .8rem/1.5 var(--mono); }
+.fields { margin: 0; }
+.fields > div { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: .25rem 1rem; padding: .35rem 0; border-bottom: 1px solid var(--line); }
+.fields dt { color: var(--muted); font-size: .8rem; }
+.fields dd { margin: 0; font-size: .9rem; }
+@media (max-width: 40rem) { .fields > div { grid-template-columns: minmax(0, 1fr); } }
+
 .scroll { overflow-x: auto; }
 .grid { width: max-content; min-width: 100%; }
 .grid td, .grid thead th { width: 7.5rem; min-width: 7.5rem; max-width: 7.5rem; }

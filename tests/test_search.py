@@ -54,7 +54,7 @@ class Home(unittest.TestCase):
         home = (out / "index.html").read_text()
         self.assertEqual(home.count('<p class="metrics">1 entry</p>'), len(CATALOGS))
         hrefs = [item["href"] for item in self.items(out)]
-        self.assertEqual(hrefs, ["card-testdata-model.html"] + [f"{name}.html#testdata-{name}" for name in CATALOGS])
+        self.assertEqual(hrefs, ["card-testdata-model.html"] + [f"entry-{name}-testdata-{name}.html" for name in CATALOGS])
         for name, spec in CATALOGS.items():
             self.assertIn(f'<a href="{name}.html">', home)
             self.assertIn(spec["title"], home)

@@ -13,6 +13,7 @@ import agent_index
 import brand
 import card_pages
 import cards
+import entry_pages
 import export
 import home
 import suite
@@ -91,6 +92,7 @@ def build(root=ROOT, out=None):
     news.write(out, current(header, "news.html"), footer)
     card_pages.write(out, current(header, "grid.html", "true"), footer, suite_v, model_cards, found,
                      {f"{catalog}/{e['id']}": e["name"] for catalog, group in groups.items() for e in group})
+    entry_pages.write(out, lambda name: current(header, f"{name}.html", "true"), footer, groups, found, model_cards)
     export.write(out, suite_v, model_cards)
     (out / "about.html").write_text(page("about.html", HEADER=current(header, "about.html"), FOOTER=footer,
                                          **about.counts(groups, model_cards, suite_v, found)))

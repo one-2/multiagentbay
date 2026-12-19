@@ -103,6 +103,15 @@ Export and About page:
 - `about.html` states what is sourced, placeholder, verified or unchecked. The build counts its numbers.
 - A feedback link is not in v1 (issue 22): the one public form available is titled for another site.
 
+## 4a. Entry page
+
+One page per catalogue entry: `entry-<catalog>-<id>.html` (issue 20). Pattern: the full view of GlassBay `entry.html`.
+Content, in order: catalogue link, name, kind and tags, behaviour, source links, setup, evidence, limitation, Inspect commands, fields, per-model results.
+- Fields: every entry field that has a value. Licence and check date show also without a value.
+- Per-model results: every row of the entry, grouped by metric, with value, n, spread, locator, source link and verified mark. A model with a card links to the card.
+- Spread and locator are as the source states them (section 4). The page says that AI agents, not persons, made the verified marks.
+- A catalogue list, the home search and the card result tables link to the entry page.
+
 ## 5. Data sources
 
 Order of preference:

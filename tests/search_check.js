@@ -35,7 +35,7 @@ async function run(query, reply) {
 (async () => {
   const hrefs = r => r.hits.map(h => h.href);
   assert.ok(hrefs(await run('testdata model')).includes('card-testdata-model.html'));
-  assert.ok(hrefs(await run('testdata')).includes('evals.html#testdata-evals'));
+  assert.ok(hrefs(await run('testdata')).includes('entry-evals-testdata-evals.html'));
   assert.strictEqual((await run('')).count, '');
   assert.ok((await run('zzzzqqqq')).count.startsWith('No matches for'));
   assert.strictEqual((await run('placeholder')).hits.length, 0);
