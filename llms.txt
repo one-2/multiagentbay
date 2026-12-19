@@ -1,6 +1,6 @@
 # MultiAgentBay
 
-> Catalogues of multi-agent safety work: evals, environments, model organisms, controls, training mitigations, incident and transcript datasets, and taxonomies. Read-only. Demo, not published.
+> Catalogues of multi-agent safety work: evals, environments, model organisms, controls, training mitigations, incident and transcript datasets, and taxonomies. Read-only. Demo.
 
 ## How to search
 
