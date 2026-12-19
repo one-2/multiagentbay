@@ -1,9 +1,9 @@
 import copy
 import re
+import shutil
 import unittest
-from pathlib import Path
 
-from common import make_root
+from common import ROOT, make_root
 
 import build
 import card_pages
@@ -75,8 +75,11 @@ class CardPagesTest(unittest.TestCase):
                 self.assertNotIn(bad, html)
 
     def test_build_writes_pages(self):
-        out = Path(make_root(self)) / "_site"
-        build.build(out.parent, out)
+        root = make_root(self)
+        shutil.copytree(ROOT / "cards", root / "cards", dirs_exist_ok=True)
+        (root / "cards/testdata-model.json").unlink()
+        out = root / "_site"
+        build.build(root, out)
         grid = (out / "grid.html").read_text()
         self.assertIn('<a href="grid.html">Model cards</a>', (out / "index.html").read_text())
         for card in CARDS:
