@@ -154,3 +154,57 @@ footer nav { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
 @media print {
   .top, footer { display: none; }
 }
+
+/* Home page, from GlassBay style.css: hero, counts band, search and Catalogs list. */
+.home main { padding-bottom: 2rem; overflow-wrap: anywhere; }
+.home .hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: 2rem; align-items: end; padding-top: clamp(2rem, 6vw, 4.5rem); }
+.hero-text { padding-bottom: clamp(2rem, 5vw, 4rem); }
+.hero h1 { font: 400 clamp(2.6rem, 8vw, 6rem)/.95 var(--serif); letter-spacing: -.035em; }
+.hero h1 em { font-style: italic; color: var(--disc); }
+.eyebrow { color: var(--disc); margin: 0 0 1.25rem; font: .72rem var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.statement { max-width: 46ch; margin: 1.75rem 0 0; font-size: clamp(1.15rem, 2.2vw, 1.4rem); line-height: 1.35; }
+.hero .note { margin: .9rem 0 0; color: var(--forest-muted); font-size: .9rem; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin: 2rem 0 0; }
+.button { background: var(--forest-ink); color: var(--forest); padding: .8rem 1.4rem; border-radius: 999px; font-weight: 600; font-size: .95rem; text-decoration: none; }
+.button:hover { background: #fff; }
+.quiet { font-size: .95rem; color: var(--forest-ink); }
+.mascot { align-self: center; justify-self: center; width: min(100%, 320px); }
+.hero-mark { display: block; width: 100%; height: auto; color: var(--disc); }
+.stats { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; border-top: 1px solid var(--forest-line); }
+.stats div { padding: 1.1rem 0 1.3rem; display: flex; align-items: baseline; gap: .75rem; }
+.stats div + div { border-left: 1px solid var(--forest-line); padding-left: 1.5rem; }
+.stats div:nth-child(4n+1) { border-left: 0; padding-left: 0; }
+.stats div:nth-child(n+5) { border-top: 1px solid var(--forest-line); }
+.stats dt { order: 2; color: var(--forest-muted); font: .68rem var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.stats dd { margin: 0; font: 400 2rem/1 var(--serif); font-variant-numeric: tabular-nums; }
+
+.home #search { padding-top: 1.5rem; }
+.home #model-cards, .home #catalogs { padding-top: clamp(1.5rem, 4vw, 2.5rem); }
+.home #model-cards > h2, .home #catalogs > h2 { font: 400 clamp(1.75rem, 4vw, 2.5rem)/1.05 var(--serif); letter-spacing: -.025em; margin-bottom: .75rem; }
+.tabsearch { display: block; }
+.tabsearch input { width: 100%; height: 42px; padding: 0 1rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; }
+.search-count { font-size: .82rem; color: var(--muted); margin: .4rem 0; }
+.search-list { list-style: none; padding: 0; margin: 0; }
+.search-list li { border-bottom: 1px solid var(--line); }
+.search-list a { display: grid; grid-template-columns: 1fr auto; gap: .1rem .75rem; padding: .55rem .2rem; text-decoration: none; }
+.search-list a:hover b { text-decoration: underline; }
+.search-cat { font: .72rem var(--mono); color: var(--muted); white-space: nowrap; }
+.search-text { grid-column: 1 / -1; font-size: .84rem; color: var(--muted); line-height: 1.45; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.cat-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); column-gap: clamp(1.5rem, 4vw, 3.5rem); border-top: 1px solid var(--ink); }
+.cat-list li { padding-block: .9rem; border-bottom: 1px solid var(--line); }
+.cat-list a { font: 400 1.15rem/1.25 var(--serif); text-decoration: none; }
+.cat-list a:hover { text-decoration: underline; }
+.cat-list .metrics { margin: .35rem 0 0; color: var(--muted); font: .75rem var(--mono); }
+.cat-list .summary { margin: .35rem 0 0; color: var(--muted); font-size: .92rem; }
+
+@media (max-width: 720px) {
+  .home .hero { grid-template-columns: minmax(0, 1fr); }
+  .hero-text { padding-bottom: 1.5rem; }
+  .mascot { display: none; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .stats div { padding: .9rem 0 1rem; }
+  .stats div:nth-child(odd) { border-left: 0; padding-left: 0; }
+  .stats div:nth-child(n+3) { border-top: 1px solid var(--forest-line); }
+  .stats dd { font-size: 1.6rem; }
+}

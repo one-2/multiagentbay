@@ -68,9 +68,9 @@ class Navigation(unittest.TestCase):
             self.assertIn(f"<h1>{title}</h1>", (out / f"{name}.html").read_text())
             self.assertIn(f'<a href="{name}.html" aria-current="page">{title}</a>', (out / f"{name}.html").read_text())
 
-    def test_home_page_is_the_model_card_grid(self):
+    def test_home_page_holds_the_model_card_grid(self):
         home = (self.built(make_root(self)) / "index.html").read_text()
-        self.assertIn("<h1>Model cards</h1>", home)
+        self.assertIn("<h2>Model cards</h2>", home)
         self.assertIn('href="card-testdata-model.html"', home)
         self.assertIn('href="cards.css"', home)
 
