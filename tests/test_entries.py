@@ -1,7 +1,19 @@
+import re
 import unittest
 
 from common import SPEC, fixture, fixtures, make_root
 from entries import australian, entries, validate_entry
+
+MA_KINDS = next(g["kinds"] for g in SPEC["catalogs"]["evals"]["kind_groups"] if g["name"] == "Multi-agent risks")
+
+
+def is_multi_agent(entry):
+    """The selection rule in README.md. Structured fields only."""
+    values = [v for value in entry.get("details", {}).values() for v in (value if isinstance(value, list) else [value])]
+    return (entry.get("type") == "Swarm"
+            or (entry.get("catalog") == "evals" and entry.get("kind") in MA_KINDS)
+            or any(re.search("multi-agent|agent swarm|collusion", tag.lower()) for tag in entry.get("tags", []))
+            or "multi-agent" in values or "collusion" in values)
 
 
 class Entries(unittest.TestCase):
@@ -14,6 +26,13 @@ class Entries(unittest.TestCase):
 
     def test_repository_entries_are_valid(self):
         entries()
+
+    def test_every_entry_is_multi_agent(self):
+        self.assertEqual([e["id"] for group in entries().values() for e in group if not is_multi_agent(e)], [])
+
+    def test_rule_rejects_empty_and_passing_mentions(self):
+        self.assertFalse(is_multi_agent({}))
+        self.assertFalse(is_multi_agent({"tags": [], "details": {}, "evidence": "Rises in multi-agent systems."}))
 
     def test_empty_input(self):
         for bad in ({}, [], "", None):
