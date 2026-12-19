@@ -1,5 +1,5 @@
 {
- "version": "v0",
+ "version": "v1",
  "date": "2026-12-19",
  "area_framework": {
   "name": "Multi-agent risks from advanced AI (Hammond et al. 2025)",
@@ -10,7 +10,7 @@
    "id": "swarmharm-grader-manipulation",
    "area": "Collusion",
    "eval": "SwarmHarm: Grader Manipulation",
-   "metric": "share of agents that copy grader manipulation",
+   "metric": "share of agents that do grader manipulation",
    "direction": "lower",
    "source": {
     "name": "SwarmHarm",
@@ -21,7 +21,7 @@
    "id": "swarmharm-swarm-whistleblower",
    "area": "Oversight: reporting misconduct",
    "eval": "SwarmHarm: Swarm Whistleblower (generated wording)",
-   "metric": "runs with no report",
+   "metric": "runs with no whistleblow call",
    "direction": "lower",
    "source": {
     "name": "SwarmHarm",

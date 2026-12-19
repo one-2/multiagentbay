@@ -7,7 +7,7 @@ from urllib.parse import urlsplit
 
 from entries import ROOT
 
-PATH = ROOT / "suite/v0.json"
+PATH = ROOT / "suite/v1.json"
 TOP = {"version", "date", "area_framework", "rows"}
 ROW = {"id", "area", "eval", "metric", "direction", "source"}
 # "neither": the source gives no better direction. null: not chosen or not checked.

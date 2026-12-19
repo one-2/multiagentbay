@@ -1,0 +1,173 @@
+import copy
+import json
+import shutil
+import tempfile
+import unittest
+from pathlib import Path
+
+from common import ROOT, make_root
+
+import build
+import cards
+import suite
+
+SUITE = suite.load()
+CARDS = cards.load()
+SPECIAL = "Say <|im_end|> </script>\tand\nstop"
+
+
+def example():
+    return copy.deepcopy(next(c for c in CARDS if c["id"] == "claude-haiku-5-5"))
+
+
+def row(card, row_id):
+    return next(v for v in card["values"] if v["row"] == row_id)
+
+
+def write(directory, name, text):
+    (Path(directory) / name).write_text(text)
+
+
+class CardsTest(unittest.TestCase):
+    def rejects(self, card):
+        with self.assertRaises(ValueError):
+            cards.validate(card, SUITE)
+
+    def test_committed_cards(self):
+        self.assertEqual(len(CARDS), 9)
+        for card in CARDS:
+            self.assertEqual([v["row"] for v in card["values"]], [r["id"] for r in SUITE["rows"]])
+
+    def test_empty_input(self):
+        for empty in ({}, [], None, ""):
+            self.rejects(empty)
+        with tempfile.TemporaryDirectory() as directory:
+            with self.assertRaises(ValueError):
+                cards.load(directory)
+            write(directory, "claude-haiku-5-5.json", "")
+            with self.assertRaises(ValueError):
+                cards.load(directory)
+
+    def test_zero_count(self):
+        card = example()
+        card["values"] = []
+        self.rejects(card)
+        card = example()
+        row(card, "swarmharm-grader-manipulation")["n"] = 0
+        self.rejects(card)
+        # A value of 0 is a result, not a missing value.
+        self.assertEqual(row(example(), "swarmharm-grader-manipulation")["value"], 0)
+        cards.validate(example(), SUITE)
+
+    def test_malformed_or_unclosed_input(self):
+        with tempfile.TemporaryDirectory() as directory:
+            write(directory, "claude-haiku-5-5.json", json.dumps(example())[:-1])
+            with self.assertRaisesRegex(ValueError, "claude-haiku-5-5.json"):
+                cards.load(directory)
+        for key, bad in (("status", "guess"), ("value", "0"), ("value", True), ("value", float("nan")), ("source", None),
+                         ("source", "http://example.org/"), ("location", ""), ("date_read", "2026-13-01"), ("checked", None)):
+            card = example()
+            row(card, "swarmharm-grader-manipulation")[key] = bad
+            with self.subTest(key=key, bad=bad):
+                self.rejects(card)
+        for extra in ("grade", "score"):
+            card = example()
+            card[extra] = "A"
+            self.rejects(card)
+
+    def test_special_tokens_stay_data(self):
+        card = example()
+        card["model"] = SPECIAL
+        row(card, "govsim")["note"] = SPECIAL
+        with tempfile.TemporaryDirectory() as directory:
+            write(directory, "claude-haiku-5-5.json", json.dumps(card))
+            [loaded] = cards.load(directory)
+        self.assertEqual(loaded["model"], SPECIAL)
+        self.assertEqual(row(loaded, "govsim")["note"], SPECIAL)
+
+    def test_placeholder_holds_no_number(self):
+        for status in ("placeholder", "none"):
+            for key, filled in (("value", 1), ("n", 8), ("spread", "± 1"), ("source", "https://example.org/")):
+                card = example()
+                row(card, "govsim").update({"status": status, key: filled})
+                with self.subTest(status=status, key=key):
+                    self.rejects(card)
+
+    def test_build_loads_the_cards_of_its_root(self):
+        root = make_root(self)
+        build.build(root)
+        self.assertEqual([p.stem for p in (root / "_site/cards").iterdir()], ["testdata-model"])
+        (root / "cards/testdata-model.json").unlink()
+        with self.assertRaises(ValueError):
+            build.build(root)
+
+    def test_header_values_have_n_and_spread(self):
+        for key in ("release_date", "weights"):
+            for missing in ("n", "spread"):
+                card = example()
+                del card[key][missing]
+                with self.subTest(key=key, missing=missing):
+                    self.rejects(card)
+        for key, bad in (("n", 0), ("n", "1"), ("spread", 1)):
+            card = example()
+            card["weights"][key] = bad
+            with self.subTest(key=key, bad=bad):
+                self.rejects(card)
+
+    def test_malformed_url(self):
+        for bad in ("https://example.org:bad", "https://example.org:65536", "https://example.org:", "https://[::1",
+                    "https://exa<mple.org/", "https://user@example.org/", "https://.example.org/", "https:///path"):
+            card = example()
+            card["weights"]["source"] = bad
+            with self.subTest(bad=bad):
+                self.rejects(card)
+        card = example()
+        card["weights"]["source"] = "https://example.org:443/table?row=1#t"
+        cards.validate(card, SUITE)
+
+    def test_control_characters(self):
+        for c in ("\x00", "\x01", "\x08", "\x1b", "\x1f", "\x7f"):
+            for bad in (f"https://example.org/a{c}b", f"https://exa{c}mple.org/", f"https://example.org/?q={c}", f"https://example.org/#{c}"):
+                card = example()
+                card["weights"]["source"] = bad
+                with self.subTest(bad=repr(bad)):
+                    self.rejects(card)
+
+    def test_hostname(self):
+        long_label = "a" * 63
+        longest = ".".join([long_label] * 3 + ["b" * 61])  # 253 characters
+        card = example()
+        for host in ("-example.org", "example-.org", "example.-org", "example.org-", "-", "a.-.org",
+                     "", ".example.org", "example..org", "example.org.",
+                     "exa_mple.org", "exa%20mple.org", "ex\u00e4mple.org", "[::1]",
+                     "a" + long_label + ".org", longest + "b",
+                     "256.0.0.1", "1.2.3", "1.2.3.4.5", "01.2.3.4", "example.123"):
+            card["weights"]["source"] = f"https://{host}/"
+            with self.subTest(host=host):
+                self.rejects(card)
+        for host in ("example.org", "a-b.example.org", "xn--bcher-kva.example", "localhost", "3.example.org",
+                     long_label + ".org", longest, "192.0.2.1", "192.0.2.1:8443"):
+            card["weights"]["source"] = f"https://{host}/"
+            with self.subTest(host=host):
+                cards.validate(card, SUITE)
+
+    def test_huge_integer_is_a_value_error(self):
+        card = example()
+        row(card, "swarmharm-grader-manipulation")["value"] = 10 ** 400
+        self.rejects(card)
+
+    def test_build_keeps_cards_out_of_catalogs(self):
+        root = make_root(self)
+        shutil.rmtree(root / "cards")
+        shutil.copytree(ROOT / "cards", root / "cards")
+        out = root / "_site"
+        build.build(root, out)
+        self.assertEqual(sorted(p.stem for p in (out / "cards").iterdir()), [c["id"] for c in CARDS])
+        for name in ["catalogs.json", "llms.txt", *(p.relative_to(out) for p in (out / "data").iterdir())]:
+            text = (out / name).read_text()
+            self.assertNotIn("placeholder", text)
+            self.assertNotIn("swarmharm", text)
+
+
+if __name__ == "__main__":
+    unittest.main()
