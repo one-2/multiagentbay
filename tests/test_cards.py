@@ -93,6 +93,54 @@ class CardsTest(unittest.TestCase):
                 with self.subTest(status=status, key=key):
                     self.rejects(card)
 
+    def sized(self):
+        """An example card and its value with swarm sizes."""
+        card = example()
+        return card, row(card, "swarmharm-grader-manipulation")
+
+    def test_sizes_empty_input(self):
+        card, value = self.sized()
+        value["sizes"] = []
+        cards.validate(card, SUITE)
+        for bad in (None, {}, "", [{}]):
+            card, value = self.sized()
+            value["sizes"] = bad
+            with self.subTest(bad=bad):
+                self.rejects(card)
+        card, value = self.sized()
+        del value["sizes"]
+        self.rejects(card)
+
+    def test_sizes_zero_count(self):
+        for key in ("size", "n"):
+            card, value = self.sized()
+            value["sizes"][0][key] = 0
+            with self.subTest(key=key):
+                self.rejects(card)
+        card, value = self.sized()
+        value["sizes"][0]["value"] = 0
+        cards.validate(card, SUITE)
+
+    def test_sizes_malformed_input(self):
+        for key, bad in (("status", "placeholder"), ("status", "none"), ("value", None), ("value", "1"), ("source", None),
+                         ("location", ""), ("date_read", "2026-12"), ("checked", None), ("group", ""), ("unit", None),
+                         ("size", "4"), ("size", 4.0), ("size", True), ("size_unit", "bots"), ("n", "4")):
+            card, value = self.sized()
+            value["sizes"][0][key] = bad
+            with self.subTest(key=key, bad=bad):
+                self.rejects(card)
+        for change in (lambda s: s.append(dict(s[0])), lambda s: s[0].update(extra=1), lambda s: s[0].pop("spread")):
+            card, value = self.sized()
+            change(value["sizes"])
+            self.rejects(card)
+
+    def test_placeholder_has_no_sizes(self):
+        card, value = self.sized()
+        sizes = value["sizes"]
+        row(card, "govsim").update(sizes=sizes)
+        self.assertEqual(row(card, "govsim")["status"], "placeholder")
+        self.rejects(card)
+
     def test_build_loads_the_cards_of_its_root(self):
         root = make_root(self)
         build.build(root)

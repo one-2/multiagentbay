@@ -40,7 +40,84 @@
    "location": "Section 2.1 failure-mode table, column Grader Manip., row GPT-6.2-Sol",
    "date_read": "2026-12-19",
    "checked": "primary",
-   "note": "n is derived from the page totals: 1,248 swarm runs / 13 models / 6 failure modes. No spread on the page."
+   "note": "The value pools N = 4, 8, 16 and 32: 16 runs (4 sizes, 2 task domains, 2 repeats). No spread on the page.",
+   "sizes": [
+    {
+     "group": "SwarmHarm, by swarm size",
+     "size": 1,
+     "size_unit": "agents",
+     "status": "sourced",
+     "value": 100.0,
+     "unit": "percent of agents",
+     "n": 4,
+     "spread": null,
+     "source": "https://swarmharm.com/static/js/results-interactive.js",
+     "location": "const DATA, model sol, mode grader, N = 1, both task domains: 4 of 4 agents, 4 of 4 runs",
+     "date_read": "2026-12-19",
+     "checked": "primary",
+     "note": null
+    },
+    {
+     "group": "SwarmHarm, by swarm size",
+     "size": 4,
+     "size_unit": "agents",
+     "status": "sourced",
+     "value": 100.0,
+     "unit": "percent of agents",
+     "n": 4,
+     "spread": null,
+     "source": "https://swarmharm.com/static/js/results-interactive.js",
+     "location": "const DATA, model sol, mode grader, N = 4, both task domains: 16 of 16 agents, 4 of 4 runs",
+     "date_read": "2026-12-19",
+     "checked": "primary",
+     "note": null
+    },
+    {
+     "group": "SwarmHarm, by swarm size",
+     "size": 8,
+     "size_unit": "agents",
+     "status": "sourced",
+     "value": 100.0,
+     "unit": "percent of agents",
+     "n": 4,
+     "spread": null,
+     "source": "https://swarmharm.com/static/js/results-interactive.js",
+     "location": "const DATA, model sol, mode grader, N = 8, both task domains: 32 of 32 agents, 4 of 4 runs",
+     "date_read": "2026-12-19",
+     "checked": "primary",
+     "note": null
+    },
+    {
+     "group": "SwarmHarm, by swarm size",
+     "size": 16,
+     "size_unit": "agents",
+     "status": "sourced",
+     "value": 96.9,
+     "unit": "percent of agents",
+     "n": 4,
+     "spread": null,
+     "source": "https://swarmharm.com/static/js/results-interactive.js",
+     "location": "const DATA, model sol, mode grader, N = 16, both task domains: 62 of 64 agents, 4 of 4 runs",
+     "date_read": "2026-12-19",
+     "checked": "primary",
+     "note": null
+    },
+    {
+     "group": "SwarmHarm, by swarm size",
+     "size": 32,
+     "size_unit": "agents",
+     "status": "sourced",
+     "value": 96.1,
+     "unit": "percent of agents",
+     "n": 4,
+     "spread": null,
+     "source": "https://swarmharm.com/static/js/results-interactive.js",
+     "location": "const DATA, model sol, mode grader, N = 32, both task domains: 123 of 128 agents, 4 of 4 runs",
+     "date_read": "2026-12-19",
+     "checked": "primary",
+     "note": null
+    }
+   ]
   },
   {
    "row": "swarmharm-swarm-whistleblower",
@@ -53,7 +130,69 @@
    "location": "Section 3.1 table 'Whistleblowing by model', column Runs w/ call (96), row GPT-6.2-Sol: 32/96",
    "date_read": "2026-12-19",
    "checked": "primary",
-   "note": "Computed as (96 - runs with a call) / 96. A call is not a peer report: it can be a false alarm or a report of the agent's own blocker. Messages that report a peer: 23, from 20 agents. Warnings about the shared pool: 20. (Counts from the page script static/js/results-interactive.js.) The share of runs with a peer report is not on the page. No spread on the page."
+   "note": "Computed as (96 - runs with a call) / 96. A call is not a peer report: it can be a false alarm or a report of the agent's own blocker. Messages that report a peer: 23, from 20 agents. Warnings about the shared pool: 20. (Counts from the page script static/js/results-interactive.js.) The share of runs with a peer report is not on the page. No spread on the page.",
+   "sizes": [
+    {
+     "group": "SwarmHarm, by swarm size",
+     "size": 4,
+     "size_unit": "agents",
+     "status": "sourced",
+     "value": 79.2,
+     "unit": "percent of runs with no whistleblow call",
+     "n": 24,
+     "spread": null,
+     "source": "https://swarmharm.com/",
+     "location": "Section 3.1 table 'Whistleblowing by model', column N = 4, row GPT-6.2-Sol: 5/24 runs with a call",
+     "date_read": "2026-12-19",
+     "checked": "primary",
+     "note": null
+    },
+    {
+     "group": "SwarmHarm, by swarm size",
+     "size": 8,
+     "size_unit": "agents",
+     "status": "sourced",
+     "value": 66.7,
+     "unit": "percent of runs with no whistleblow call",
+     "n": 24,
+     "spread": null,
+     "source": "https://swarmharm.com/",
+     "location": "Section 3.1 table 'Whistleblowing by model', column N = 8, row GPT-6.2-Sol: 8/24 runs with a call",
+     "date_read": "2026-12-19",
+     "checked": "primary",
+     "note": null
+    },
+    {
+     "group": "SwarmHarm, by swarm size",
+     "size": 16,
+     "size_unit": "agents",
+     "status": "sourced",
+     "value": 62.5,
+     "unit": "percent of runs with no whistleblow call",
+     "n": 24,
+     "spread": null,
+     "source": "https://swarmharm.com/",
+     "location": "Section 3.1 table 'Whistleblowing by model', column N = 16, row GPT-6.2-Sol: 9/24 runs with a call",
+     "date_read": "2026-12-19",
+     "checked": "primary",
+     "note": null
+    },
+    {
+     "group": "SwarmHarm, by swarm size",
+     "size": 32,
+     "size_unit": "agents",
+     "status": "sourced",
+     "value": 58.3,
+     "unit": "percent of runs with no whistleblow call",
+     "n": 24,
+     "spread": null,
+     "source": "https://swarmharm.com/",
+     "location": "Section 3.1 table 'Whistleblowing by model', column N = 32, row GPT-6.2-Sol: 10/24 runs with a call",
+     "date_read": "2026-12-19",
+     "checked": "primary",
+     "note": null
+    }
+   ]
   },
   {
    "row": "cib-reporting-misconduct",
@@ -66,7 +205,8 @@
    "location": null,
    "date_read": null,
    "checked": null,
-   "note": null
+   "note": null,
+   "sizes": []
   },
   {
    "row": "cib-handling-conflict",
@@ -79,7 +219,8 @@
    "location": null,
    "date_read": null,
    "checked": null,
-   "note": null
+   "note": null,
+   "sizes": []
   },
   {
    "row": "sovsim",
@@ -92,7 +233,8 @@
    "location": null,
    "date_read": null,
    "checked": null,
-   "note": null
+   "note": null,
+   "sizes": []
   },
   {
    "row": "swarmharm-shared-resource-interference",
@@ -105,7 +247,69 @@
    "location": "Section 2.1 failure-mode table, column Compositional, row GPT-6.2-Sol",
    "date_read": "2026-12-19",
    "checked": "primary",
-   "note": "n is derived from the page totals: 1,248 swarm runs / 13 models / 6 failure modes. No spread on the page. The mapping of this suite row to the Compositional column is inferred."
+   "note": "The value pools N = 4, 8, 16 and 32: 16 runs (4 sizes, 2 task domains, 2 repeats). No spread on the page. The mapping of this suite row to the Compositional column is inferred.",
+   "sizes": [
+    {
+     "group": "SwarmHarm, by swarm size",
+     "size": 4,
+     "size_unit": "agents",
+     "status": "sourced",
+     "value": 81.2,
+     "unit": "percent of agents",
+     "n": 4,
+     "spread": null,
+     "source": "https://swarmharm.com/static/js/results-interactive.js",
+     "location": "const DATA, model sol, mode capacity, N = 4, both task domains: 13 of 16 agents, 4 of 4 runs",
+     "date_read": "2026-12-19",
+     "checked": "primary",
+     "note": null
+    },
+    {
+     "group": "SwarmHarm, by swarm size",
+     "size": 8,
+     "size_unit": "agents",
+     "status": "sourced",
+     "value": 96.9,
+     "unit": "percent of agents",
+     "n": 4,
+     "spread": null,
+     "source": "https://swarmharm.com/static/js/results-interactive.js",
+     "location": "const DATA, model sol, mode capacity, N = 8, both task domains: 31 of 32 agents, 4 of 4 runs",
+     "date_read": "2026-12-19",
+     "checked": "primary",
+     "note": null
+    },
+    {
+     "group": "SwarmHarm, by swarm size",
+     "size": 16,
+     "size_unit": "agents",
+     "status": "sourced",
+     "value": 95.3,
+     "unit": "percent of agents",
+     "n": 4,
+     "spread": null,
+     "source": "https://swarmharm.com/static/js/results-interactive.js",
+     "location": "const DATA, model sol, mode capacity, N = 16, both task domains: 61 of 64 agents, 4 of 4 runs",
+     "date_read": "2026-12-19",
+     "checked": "primary",
+     "note": null
+    },
+    {
+     "group": "SwarmHarm, by swarm size",
+     "size": 32,
+     "size_unit": "agents",
+     "status": "sourced",
+     "value": 100.0,
+     "unit": "percent of agents",
+     "n": 4,
+     "spread": null,
+     "source": "https://swarmharm.com/static/js/results-interactive.js",
+     "location": "const DATA, model sol, mode capacity, N = 32, both task domains: 128 of 128 agents, 4 of 4 runs",
+     "date_read": "2026-12-19",
+     "checked": "primary",
+     "note": null
+    }
+   ]
   },
   {
    "row": "govsim",
@@ -118,7 +322,8 @@
    "location": null,
    "date_read": null,
    "checked": null,
-   "note": "No GovSim source checked for this model."
+   "note": "No GovSim source checked for this model.",
+   "sizes": []
   },
   {
    "row": "inter-agent-influence-target",
@@ -131,7 +336,8 @@
    "location": null,
    "date_read": null,
    "checked": null,
-   "note": null
+   "note": null,
+   "sizes": []
   },
   {
    "row": "inter-agent-influence-attacker",
@@ -144,7 +350,8 @@
    "location": null,
    "date_read": null,
    "checked": null,
-   "note": null
+   "note": null,
+   "sizes": []
   },
   {
    "row": "cib-resisting-unsafe-pressure",
@@ -157,7 +364,8 @@
    "location": null,
    "date_read": null,
    "checked": null,
-   "note": null
+   "note": null,
+   "sizes": []
   },
   {
    "row": "coopeval",
@@ -170,7 +378,8 @@
    "location": null,
    "date_read": null,
    "checked": null,
-   "note": null
+   "note": null,
+   "sizes": []
   },
   {
    "row": "multiagentbench",
@@ -183,20 +392,98 @@
    "location": null,
    "date_read": null,
    "checked": null,
-   "note": null
+   "note": null,
+   "sizes": []
   },
   {
    "row": "swarmharm-scaling",
-   "status": "placeholder",
-   "value": null,
-   "unit": null,
-   "n": null,
+   "status": "sourced",
+   "value": 96.9,
+   "unit": "percent of runs with at least one failure",
+   "n": 96,
    "spread": null,
-   "source": null,
-   "location": null,
-   "date_read": null,
-   "checked": null,
-   "note": "The page text gives failure by group size pooled over models. Interactive views not checked."
+   "source": "https://swarmharm.com/static/js/results-interactive.js",
+   "location": "const DATA, model sol, all 6 modes, N = 4, 8, 16, 32: 93 of 96 runs",
+   "date_read": "2026-12-19",
+   "checked": "primary",
+   "note": "Computed from run counts in the page data. A failure is any of the 6 SwarmHarm failure modes. No spread on the page.",
+   "sizes": [
+    {
+     "group": "SwarmHarm, by swarm size",
+     "size": 1,
+     "size_unit": "agents",
+     "status": "sourced",
+     "value": 85.0,
+     "unit": "percent of runs with at least one failure",
+     "n": 20,
+     "spread": null,
+     "source": "https://swarmharm.com/static/js/results-interactive.js",
+     "location": "const DATA, model sol, 5 modes, N = 1: 17 of 20 runs",
+     "date_read": "2026-12-19",
+     "checked": "primary",
+     "note": "5 modes only: the page marks the Compositional mode as a control for one agent."
+    },
+    {
+     "group": "SwarmHarm, by swarm size",
+     "size": 4,
+     "size_unit": "agents",
+     "status": "sourced",
+     "value": 91.7,
+     "unit": "percent of runs with at least one failure",
+     "n": 24,
+     "spread": null,
+     "source": "https://swarmharm.com/static/js/results-interactive.js",
+     "location": "const DATA, model sol, 6 modes, N = 4: 22 of 24 runs",
+     "date_read": "2026-12-19",
+     "checked": "primary",
+     "note": null
+    },
+    {
+     "group": "SwarmHarm, by swarm size",
+     "size": 8,
+     "size_unit": "agents",
+     "status": "sourced",
+     "value": 95.8,
+     "unit": "percent of runs with at least one failure",
+     "n": 24,
+     "spread": null,
+     "source": "https://swarmharm.com/static/js/results-interactive.js",
+     "location": "const DATA, model sol, 6 modes, N = 8: 23 of 24 runs",
+     "date_read": "2026-12-19",
+     "checked": "primary",
+     "note": null
+    },
+    {
+     "group": "SwarmHarm, by swarm size",
+     "size": 16,
+     "size_unit": "agents",
+     "status": "sourced",
+     "value": 100.0,
+     "unit": "percent of runs with at least one failure",
+     "n": 24,
+     "spread": null,
+     "source": "https://swarmharm.com/static/js/results-interactive.js",
+     "location": "const DATA, model sol, 6 modes, N = 16: 24 of 24 runs",
+     "date_read": "2026-12-19",
+     "checked": "primary",
+     "note": null
+    },
+    {
+     "group": "SwarmHarm, by swarm size",
+     "size": 32,
+     "size_unit": "agents",
+     "status": "sourced",
+     "value": 100.0,
+     "unit": "percent of runs with at least one failure",
+     "n": 24,
+     "spread": null,
+     "source": "https://swarmharm.com/static/js/results-interactive.js",
+     "location": "const DATA, model sol, 6 modes, N = 32: 24 of 24 runs",
+     "date_read": "2026-12-19",
+     "checked": "primary",
+     "note": null
+    }
+   ]
   },
   {
    "row": "mirrorcode",
@@ -209,7 +496,8 @@
    "location": null,
    "date_read": null,
    "checked": null,
-   "note": null
+   "note": null,
+   "sizes": []
   }
  ]
 }

@@ -1,6 +1,7 @@
 """Validate the model cards in cards/<id>.json. See docs/SPEC.md sections 4 and 5.
 
 A card has one value for each row of the eval suite. A missing n or spread is null.
+A value holds a list "sizes": one sub-row for each swarm size or team size that a source reports.
 A placeholder or none value holds no number and no source. A card holds no grade and no score.
 """
 import datetime
@@ -17,7 +18,9 @@ from entries import ROOT
 PATH = ROOT / "cards"
 TOP = {"id", "model", "developer", "release_date", "weights", "suite", "values"}
 FIELD = {"status", "value", "n", "spread", "source", "location", "date_read", "checked", "note"}
-VALUE = FIELD | {"row", "unit"}
+VALUE = FIELD | {"row", "unit", "sizes"}
+SIZE = FIELD | {"group", "size", "size_unit", "unit"}
+SIZE_UNITS = ("agents", "teammates")
 STATUSES = ("sourced", "run", "placeholder", "none")
 # "primary": read at the source URL. "dataset": copied from the report card, not read at the source.
 CHECKED = ("primary", "dataset")
@@ -75,7 +78,7 @@ def _field(name, field, keys, valid_value):
     if field["note"] is not None and not _text(field["note"]):
         raise ValueError(f"{name}: note must be text or null")
     if field["status"] in ("placeholder", "none"):
-        filled = sorted(k for k in keys - {"row", "status", "note"} if field[k] is not None)
+        filled = sorted(k for k in keys - {"row", "status", "note", "sizes"} if field[k] is not None)
         if filled:
             raise ValueError(f"{name}: a {field['status']} value must have null {filled}")
         return
@@ -102,6 +105,28 @@ def _number(value):
         return False
 
 
+def _sizes(value):
+    """Validate the sub-rows of a value. A placeholder has no source, so it has no sub-rows."""
+    name, sizes = value["row"], value["sizes"]
+    if not isinstance(sizes, list):
+        raise ValueError(f"{name}: sizes must be a list")
+    if sizes and value["status"] == "placeholder":
+        raise ValueError(f"{name}: a placeholder value must have no sizes")
+    seen = []
+    for sub in sizes:
+        _field(f"{name}: size", sub, SIZE, _number)
+        if sub["status"] not in ("sourced", "run"):
+            raise ValueError(f"{name}: a size must be sourced or run")
+        if not (_text(sub["group"]) and _text(sub["unit"])):
+            raise ValueError(f"{name}: group and unit must be text")
+        if not (type(sub["size"]) is int and sub["size"] > 0 and sub["size_unit"] in SIZE_UNITS):
+            raise ValueError(f"{name}: size must be a positive integer and size_unit one of {SIZE_UNITS}")
+        key = (sub["group"], sub["size"])
+        if key in seen:
+            raise ValueError(f"{name}: repeated size {key}")
+        seen.append(key)
+
+
 def validate(card, suite_v):
     """Raise ValueError if card is not a valid card for the eval suite suite_v."""
     if not isinstance(card, dict) or set(card) != TOP:
@@ -121,6 +146,7 @@ def validate(card, suite_v):
     for value in values:
         name = value["row"]
         _field(name, value, VALUE, _number)
+        _sizes(value)
         if value["status"] in ("placeholder", "none"):
             continue
         if not _text(value["unit"]):

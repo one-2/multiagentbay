@@ -2,6 +2,7 @@
 
 The cards are already validated by cards.py. All card text is escaped.
 A placeholder value shows the word "placeholder". A none value is empty. No page shows a grade or a composite score.
+Each swarm size or team size of a value is a sub-row below its eval row.
 """
 import shutil
 from html import escape
@@ -12,6 +13,7 @@ NAV = '<a href="grid.html">Model cards</a>'
 DEMO_LINE = "Demo: placeholder values are not results."
 RESULTS = ("sourced", "run")
 NOT_REPORTED = "not reported"
+N_LINE = "n is the number of measurements behind a value. Each eval says what its n counts. A sub-row gives one swarm size or team size."
 
 
 def number(value):
@@ -28,7 +30,7 @@ def areas(suite_v):
 
 def coverage(card, suite_v):
     """(sourced, placeholder, no data) counts of areas. An area counts once, by its best value."""
-    values = {value["row"]: value["status"] for value in card["values"]}
+    values = {value["row"]: "sourced" if value["sizes"] else value["status"] for value in card["values"]}
     counts = [0, 0, 0]
     for _, rows in areas(suite_v):
         statuses = [values[row["id"]] for row in rows]
@@ -79,7 +81,8 @@ def row_label(row):
     metric = row["metric"] or "metric not chosen"
     if row["direction"] == "lower":
         metric += " (lower is better)"
-    return f'<span class="eval">{escape(row["eval"])}</span><span class="meta">{escape(metric)}</span>'
+    return (f'<span class="eval">{escape(row["eval"])}</span><span class="meta">{escape(metric)}</span>'
+            f'<span class="meta">n counts: {escape(row["n_counts"])}</span>')
 
 
 def cell(label, content, kind=""):
@@ -87,22 +90,37 @@ def cell(label, content, kind=""):
     return f'<td{kind} data-label="{label}">{content}</td>'
 
 
+def size_label(sub):
+    """Swarm size or team size, then the experiment."""
+    unit = sub["size_unit"] if sub["size"] != 1 else sub["size_unit"][:-1]
+    return f'<span class="eval">{sub["size"]} {unit}</span><span class="meta">{escape(sub["group"])}</span>'
+
+
+def result_cells(value):
+    """Value, n, spread, source and status cells of a sourced or run value."""
+    shown = f'<span class="number">{number(value["value"])}</span><span class="meta">{escape(value["unit"])}</span>'
+    n = NOT_REPORTED if value["n"] is None else str(value["n"])
+    spread = NOT_REPORTED if value["spread"] is None else value["spread"]
+    source = f'{link(value)}<span class="meta">{escape(value["location"])}. Read {escape(value["date_read"])}.</span>'
+    state = value["status"]
+    if value["checked"] == "dataset":
+        state += '<span class="meta">copied from the report card, not checked at the source</span>'
+    return [cell("Value", shown), cell("n", n), cell("Spread", escape(spread)), cell("Source", source), cell("Status", state)]
+
+
 def card_row(row, value):
     status = value["status"]
     head = f'<th scope="row">{row_label(row)}{note(value)}</th>'
     if status in RESULTS:
-        shown = f'<span class="number">{number(value["value"])}</span><span class="meta">{escape(value["unit"])}</span>'
-        n = NOT_REPORTED if value["n"] is None else str(value["n"])
-        spread = NOT_REPORTED if value["spread"] is None else value["spread"]
-        source = f'{link(value)}<span class="meta">{escape(value["location"])}. Read {escape(value["date_read"])}.</span>'
-        state = status
-        if value["checked"] == "dataset":
-            state += '<span class="meta">copied from the report card, not checked at the source</span>'
-        cells = [cell("Value", shown), cell("n", n), cell("Spread", escape(spread)), cell("Source", source), cell("Status", state)]
+        cells = result_cells(value)
     else:
         word = "placeholder" if status == "placeholder" else ""
-        cells = [cell("Value", word, word), cell("n", ""), cell("Spread", ""), cell("Source", ""), cell("Status", word)]
-    return f"<tr>{head}{''.join(cells)}</tr>"
+        shown = '<span class="meta">by size, below</span>' if value["sizes"] else word
+        cells = [cell("Value", shown, word), cell("n", ""), cell("Spread", ""), cell("Source", ""), cell("Status", word)]
+    subs = "".join(
+        f'<tr class="size"><th scope="row">{size_label(sub)}{note(sub)}</th>{"".join(result_cells(sub))}</tr>'
+        for sub in value["sizes"])
+    return f"<tr>{head}{''.join(cells)}</tr>{subs}"
 
 
 def card_body(card, suite_v):
@@ -118,26 +136,40 @@ def card_body(card, suite_v):
     demo = f'<p class="demo">{DEMO_LINE}</p>' if has_placeholder(card) else ""
     return (f'<h1>{escape(card["model"])}</h1>{demo}'
             f'<dl class="facts">{"".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in facts)}</dl>'
-            f"<p>{coverage_line(card, suite_v)}</p>"
+            f"<p>{coverage_line(card, suite_v)}</p><p>{N_LINE}</p>"
             f'<table class="card"><thead><tr>{head}</tr></thead>{groups}</table>'
             f'<p><a href="grid.html">All models</a> · <a href="cards/{escape(card["id"])}.json">Card as JSON</a></p>')
 
 
-def grid_cell(value):
-    if value["status"] == "none":
+def grid_cell(value, source=False):
+    """One model in one row. With source, the cell also links to the source (sub-rows)."""
+    if value is None or value["status"] == "none":
         return "<td></td>"
     if value["status"] == "placeholder":
         return '<td class="placeholder">placeholder</td>'
     n = NOT_REPORTED if value["n"] is None else value["n"]
     spread = NOT_REPORTED if value["spread"] is None else value["spread"].split(" (")[0]
     extra = ""
-    if value["status"] == "run":
+    if value["status"] == "run" or source:
         extra += f'<span class="meta">{link(value)}</span>'
     if value["checked"] == "dataset":
         extra += '<span class="meta">not checked at the source</span>'
     return (f'<td><span class="number">{number(value["value"])}</span>'
             f'<span class="meta">{escape(value["unit"])}</span>'
             f'<span class="meta">n: {n}</span><span class="meta">spread: {escape(str(spread))}</span>{extra}</td>')
+
+
+def grid_sizes(row, values):
+    """The sub-rows of one eval row: one for each experiment and size that any card has."""
+    found = [{(sub["group"], sub["size"]): sub for sub in v[row["id"]]["sizes"]} for v in values]
+    groups = list(dict.fromkeys(group for by_key in found for group, _ in by_key))
+    keys = sorted({key for by_key in found for key in by_key}, key=lambda key: (groups.index(key[0]), key[1]))
+    out = []
+    for key in keys:
+        head = size_label(next(by_key[key] for by_key in found if key in by_key))
+        cells = "".join(grid_cell(by_key.get(key), source=True) for by_key in found)
+        out.append(f'<tr class="size"><th scope="row">{head}</th>{cells}</tr>')
+    return "".join(out)
 
 
 def grid_body(cards, suite_v):
@@ -148,13 +180,14 @@ def grid_body(cards, suite_v):
     groups = "".join(
         f'<tbody><tr class="area"><th colspan="{len(cards) + 1}" scope="colgroup"><span>{escape(area)}</span></th></tr>'
         + "".join(f'<tr><th scope="row">{row_label(row)}</th>' + "".join(grid_cell(v[row["id"]]) for v in values) + "</tr>"
-                  for row in rows) + "</tbody>"
+                  + grid_sizes(row, values) for row in rows) + "</tbody>"
         for area, rows in areas(suite_v))
     cover = "".join(f"<td>{' / '.join(map(str, coverage(c, suite_v)))}</td>" for c in cards)
     demo = f'<p class="demo">{DEMO_LINE}</p>' if any(map(has_placeholder, cards)) else ""
     return (f"<h1>Model cards</h1>{demo}"
             f'<p>Suite {escape(suite_v["version"])}, {escape(suite_v["date"])}. {len(cards)} models. '
-            f"Select a model name for its sources and notes. Spread is as reported by the source; the card page says what it is.</p>"
+            f"Select a model name for its sources and notes. Spread is as reported by the source; the card page says what it is. "
+            f"{N_LINE}</p>"
             f'<div class="scroll" tabindex="0" role="region" aria-label="Model grid"><table class="grid">'
             f'<thead><tr><th scope="col">Eval</th>{head}</tr></thead>{groups}'
             f'<tfoot><tr><th scope="row">Areas: sourced / placeholder / no data</th>{cover}</tr></tfoot></table></div>')

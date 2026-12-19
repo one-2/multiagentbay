@@ -9,7 +9,7 @@ from entries import ROOT
 
 PATH = ROOT / "suite/v1.json"
 TOP = {"version", "date", "area_framework", "rows"}
-ROW = {"id", "area", "eval", "metric", "direction", "source"}
+ROW = {"id", "area", "eval", "metric", "direction", "n_counts", "source"}
 # "neither": the source gives no better direction. null: not chosen or not checked.
 DIRECTIONS = ("lower", "higher", "neither", None)
 
@@ -46,8 +46,8 @@ def validate(suite):
         if not (_text(key) and re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", key)) or key in seen:
             raise ValueError(f"Invalid or repeated row id: {key!r}")
         seen.add(key)
-        if not (_text(row["area"]) and _text(row["eval"])):
-            raise ValueError(f"{key}: area and eval must be text")
+        if not all(_text(row[field]) for field in ("area", "eval", "n_counts")):
+            raise ValueError(f"{key}: area, eval and n_counts must be text")
         if not (row["metric"] is None or _text(row["metric"])):
             raise ValueError(f"{key}: metric must be text or null")
         if row["direction"] not in DIRECTIONS:

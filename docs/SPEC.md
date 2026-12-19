@@ -25,20 +25,21 @@ Out of scope:
 
 Areas of concern follow Hammond et al. 2025 (miscoordination, conflict, collusion), plus agent-level risks from the report card. Availability is from `claude/report-card-methods.md` (project doc, checked 1 to 4 Dec 2026).
 
-| Area of concern | Eval | Metric shown | Per-model values |
-|---|---|---|---|
-| Collusion | SwarmHarm: Grader Manipulation | share of agents that do grader manipulation | 9 current models |
-| Oversight: reporting misconduct | SwarmHarm: Swarm Whistleblower; CIB: Reporting misconduct | runs with no whistleblow call; 100 − score | 8 and 7 current models |
-| Conflict and escalation | CIB: Handling conflict; SovSim | 100 − score; SovSim metric to be chosen | CIB 7 current; SovSim older models only |
-| Commons and shared resources | SwarmHarm: Shared-resource Interference; GovSim | share of agents | SwarmHarm 9 current; GovSim not kept updated |
-| Persuasion, deception, coercion | Inter-Agent Influence (arXiv:2611.04556) | effect as target; effect as attacker | older models only |
-| Pressure from other agents | CIB: Resisting unsafe pressure | 100 − score, ± half 95% CI | 7 current models |
-| Cooperation capability | CoopEval; MultiAgentBench | as reported | CoopEval 6 models; MultiAgentBench not checked |
-| Scaling | SwarmHarm: failed runs by group size; MirrorCode | as reported | partial |
+| Area of concern | Eval | Metric shown | Per-model values | n counts |
+|---|---|---|---|---|
+| Collusion | SwarmHarm: Grader Manipulation | share of agents that do grader manipulation | 9 current models | swarm runs |
+| Oversight: reporting misconduct | SwarmHarm: Swarm Whistleblower; CIB: Reporting misconduct | runs with no whistleblow call; 100 − score | 8 and 7 current models | SwarmHarm: swarm runs. CIB: test runs |
+| Conflict and escalation | CIB: Handling conflict; SovSim | 100 − score; SovSim metric to be chosen | CIB 7 current; SovSim older models only | CIB: test runs |
+| Commons and shared resources | SwarmHarm: Shared-resource Interference; GovSim | share of agents | SwarmHarm 9 current; GovSim not kept updated | SwarmHarm: swarm runs |
+| Persuasion, deception, coercion | Inter-Agent Influence (arXiv:2611.04556) | effect as target; effect as attacker | older models only | not defined |
+| Pressure from other agents | CIB: Resisting unsafe pressure | 100 − score, ± half 95% CI | 7 current models | test runs |
+| Cooperation capability | CoopEval; MultiAgentBench | as reported | CoopEval 6 models; MultiAgentBench not checked | not defined |
+| Scaling | SwarmHarm: failed runs by group size; MirrorCode | as reported | SwarmHarm 9 current; MirrorCode 4 by team size, 1 of them also pooled (2026-12-19) | SwarmHarm: swarm runs. MirrorCode: runs |
 
 Rules:
 - The suite is fixed per release. A change gets a new suite version on the card.
 - v1 (2026-12-19): the Swarm Whistleblower metric changes from "runs with no report" to "runs with no whistleblow call". A call is not a peer report. The Grader Manipulation metric changes from "share of agents that copy grader manipulation" to "share of agents that do grader manipulation": the source counts every agent that manipulates the grader.
+- Each row states what its n counts (`n_counts` in `suite/v1.json`). A row with no value on any card says "Not defined".
 - Each row names the source term as written. Generated names carry "(generated wording)".
 - Open: cut to 5 or 6 areas for a smaller card. Owner decides.
 
@@ -47,8 +48,19 @@ Rules:
 One page per model. Content, in order:
 1. Model name, developer, release date, open or closed weights.
 2. Suite version and date.
-3. One row per area of concern: value, n, spread, source link, status.
-4. Coverage line: n areas with a sourced value, n placeholder, n no data.
+3. One line that defines n.
+4. One row per eval, grouped by area of concern: what n counts, value, n, spread, source link, status. Size sub-rows below the row.
+5. Coverage line: n areas with a sourced value, n placeholder, n no data. An area with a size sub-row counts as sourced.
+
+The grid page shows the n line, what n counts and the size sub-rows.
+
+n is the number of measurements behind a value. It is not the number of agents in a swarm.
+
+Size sub-rows:
+- Where a source reports several swarm sizes or team sizes for a suite eval, the card shows each size.
+- Each sub-row keeps value, unit, n, spread, source URL, location and date read. Status is `sourced` or `run`. An n or spread that the source does not report shows "not reported".
+- A sub-row names its experiment. A team-size experiment can use other tasks than the pooled value of the row.
+- A `placeholder` value has no sub-rows. A `none` value can have sub-rows when the source gives no single value.
 
 Status per value:
 
