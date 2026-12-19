@@ -45,7 +45,7 @@ class News(unittest.TestCase):
         self.assertIn("&lt;|im_end|&gt;", page)
         self.assertIn("{{TITLE}}", page)
 
-    def test_built_page_keeps_draft_label_and_links_and_stays_out_of_agent_outputs(self):
+    def test_built_page_keeps_labels_and_links_and_stays_out_of_agent_outputs(self):
         root = make_root(self)
         build(root)
         out, digest = root / "_site", news.load()
