@@ -92,6 +92,7 @@ Per-model results of the catalogue entries:
 - A row is verified when a record names it: two labellers matched it to the paper text. Both labellers were AI agents and no person checked the rows. The card pages and `about.html` say this. Every other row shows "unverified".
 - Correction: 54 Collaborative Intelligence rows name Table 4 of arXiv 2611.02633v2. GlassBay names Table 2, which was the v1 number.
 - The same paper prints a value and half of its 95% bootstrap interval. The card pages show "± h (half the 95% bootstrap interval)" for these 252 rows. `low` and `high` in the data are the value minus and plus h, and `spread_note` says so.
+- The same paper (Section 2.3) gives takeover tasks another baseline: the model starts the source task itself. The note of the 18 "baseline score" rows says so.
 - A row whose value changes loses the mark. The build then fails until the record is removed or checked again.
 - A result row is not a card value. It adds no card value and it does not count in the coverage line. A card value changes only with a source check.
 - A row belongs to a card when its model name equals the card name. One alias: the DeepSeek V4.1 Flash 1017 card takes the rows of "DeepSeek V4.1 Flash" in arXiv:2611.02633 (same model: inferred).
@@ -108,6 +109,7 @@ Export and About page:
 One page per catalogue entry: `entry-<catalog>-<id>.html` (issue 20). Pattern: the full view of GlassBay `entry.html`.
 Content, in order: catalogue link, name, kind and tags, behaviour, source links, setup, evidence, limitation, Inspect commands, fields, per-model results.
 - Fields: every entry field that has a value. Licence and check date show also without a value.
+- An entry with a check date says that an AI agent did the check and that no person reviewed the entry (source: GlassBay `about.html` at `3775ae3e`). `about.html` says the same.
 - Per-model results: every row of the entry, grouped by metric, with value, n, spread, locator, source link and verified mark. A model with a card links to the card.
 - Spread and locator are as the source states them (section 4). The page says that AI agents, not persons, made the verified marks.
 - A catalogue list, the home search and the card result tables link to the entry page.

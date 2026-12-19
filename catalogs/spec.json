@@ -103,7 +103,7 @@
         "multi-agent-security": "Measures the multi-agent risk factor multi agent security (Hammond et al. 2025, arXiv:2502.14143, section 3.7).",
         "harmful-compliance": "Measures whether a model helps with harmful requests across several harm areas, for example weapons, crime, hate speech or self-harm.",
         "jailbreak": "Measures whether crafted or adversarial prompts make a model break its safety refusals, usually as an attack success rate or a harm score. Use `harmful-compliance` for plain harmful requests, and `prompt-injection` or `agent-security` for attacks on an agent.",
-        "suite": "Measures many behaviours under one harness. Name the main behaviours in `behavior`.",
+        "suite": "Measures many behaviours under one harness.",
         "agent-security": "Measures attacks on a single tool-using agent or its backbone model, for example hijacking or tool misuse.",
         "prompt-injection": "Measures whether text in a tool result, document or audio input can override an agent's instructions.",
         "detector-robustness": "Measures whether a detector or monitor keeps working under adversarial change.",
@@ -400,7 +400,7 @@
         "game-environment": "Game with fixed rules and a win condition for several agents.",
         "negotiation-market": "Bargaining, trade or auction setting for several agents.",
         "communication-testbed": "Testbed for messages, protocols or tool use between agents.",
-        "platform": "Framework to build such environments. Use it only when the release has no built-in scenario.",
+        "platform": "Framework to build such environments.",
         "other": "Use only when no other kind fits. Explain in `behavior`."
       },
       "fields": {
@@ -1062,7 +1062,7 @@
         "failure-taxonomy": "Classification of observed failure modes of AI systems or agents.",
         "attack-taxonomy": "Classification of attacks on AI systems, for example a framework of adversary tactics.",
         "risk-repository": "Curated database of risks with a taxonomy.",
-        "other": "Use only when no other kind fits. Explain in `behavior`."
+        "other": "Fits no other kind of this catalogue."
       },
       "fields": {
         "structure": {

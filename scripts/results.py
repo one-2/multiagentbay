@@ -5,11 +5,12 @@ GlassBay scripts/entries.py. catalogs/_verified/results.json holds the records o
 the paper text (GlassBay scripts/verified.py). Both labellers were AI agents (Claude Opus, low effort) and no person
 checked the rows (GlassBay PR 299).
 
-The files are GlassBay files without edits, except two corrections in evals/collaborative-intelligence.json (source
+The files are GlassBay files without edits, except three corrections in evals/collaborative-intelligence.json (source
 arXiv 2611.02633v2; GlassBay file blob 9ce09ead):
 - 54 locators "Table 2, ..." are now "Table 4, ...". Table 2 was the main results table in v1. In v2 it is Table 4.
 - 252 rows have the spread_note HALF_NOTE, because the paper prints half of each interval and not its ends.
-tests/test_results.py removes the two corrections and compares the result with the GlassBay file.
+- 18 "baseline score" rows have a new note. Section 2.3 gives takeover tasks another baseline than the other tasks.
+tests/test_results.py removes the three corrections and compares the result with the GlassBay file.
 
 A record names a row by entry, source URL, locator, model,
 metric, setting, value, unit and role. A row whose value changes loses the mark: its record then names no row, and load
