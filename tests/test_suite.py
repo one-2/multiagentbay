@@ -15,7 +15,7 @@ class Suite(unittest.TestCase):
         self.suite = suite.load()
 
     def file(self, text):
-        path = make_root(self) / "v0.json"
+        path = make_root(self) / "v1.json"
         path.write_text(text)
         return path
 
@@ -27,11 +27,11 @@ class Suite(unittest.TestCase):
     def test_build_writes_the_suite(self):
         root = make_root(self)
         build(root)
-        self.assertEqual(json.loads((root / "_site/suite/v0.json").read_text()), self.suite)
+        self.assertEqual(json.loads((root / "_site/suite/v1.json").read_text()), self.suite)
 
     def test_empty_input(self):
         for text in ("", "{}", "[]", "null"):
-            with self.subTest(text=text), self.assertRaisesRegex(ValueError, "v0.json"):
+            with self.subTest(text=text), self.assertRaisesRegex(ValueError, "v1.json"):
                 suite.load(self.file(text))
 
     def test_zero_rows(self):
@@ -39,7 +39,7 @@ class Suite(unittest.TestCase):
             suite.validate({**self.suite, "rows": []})
 
     def test_malformed_or_unclosed_input(self):
-        with self.assertRaisesRegex(ValueError, "v0.json"):
+        with self.assertRaisesRegex(ValueError, "v1.json"):
             suite.load(self.file(json.dumps(self.suite)[:-1]))
         for field, value in (("id", "A b"), ("id", None), ("area", ""), ("metric", 1), ("direction", "up"),
                              ("source", "https://example.org"), ("source", {"name": "x", "url": "http://example.org"}), ("extra", 1)):

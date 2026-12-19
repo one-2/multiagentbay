@@ -22,10 +22,10 @@ def fixtures():
 def card_fixture():
     """An invented card with a placeholder in each row of the eval suite."""
     suite_v = suite.load()
-    empty = dict(status="placeholder", value=None, source=None, location=None, date_read=None, checked=None, note=None)
+    empty = dict(status="placeholder", value=None, n=None, spread=None, source=None, location=None, date_read=None, checked=None, note=None)
     return {"id": "testdata-model", "model": "Testdata model", "developer": "Testdata", "release_date": empty, "weights": empty,
             "suite": {"version": suite_v["version"], "date": suite_v["date"]},
-            "values": [dict(empty, row=row["id"], unit=None, n=None, spread=None) for row in suite_v["rows"]]}
+            "values": [dict(empty, row=row["id"], unit=None) for row in suite_v["rows"]]}
 
 
 def make_root(case, entries=()):

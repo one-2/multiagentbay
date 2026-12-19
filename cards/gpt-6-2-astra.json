@@ -5,6 +5,8 @@
  "release_date": {
   "status": "placeholder",
   "value": null,
+  "n": null,
+  "spread": null,
   "source": null,
   "location": null,
   "date_read": null,
@@ -14,6 +16,8 @@
  "weights": {
   "status": "placeholder",
   "value": null,
+  "n": null,
+  "spread": null,
   "source": null,
   "location": null,
   "date_read": null,
@@ -21,7 +25,7 @@
   "note": "No primary source checked."
  },
  "suite": {
-  "version": "v0",
+  "version": "v1",
   "date": "2026-12-19"
  },
  "values": [

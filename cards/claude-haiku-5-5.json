@@ -5,6 +5,8 @@
  "release_date": {
   "status": "placeholder",
   "value": null,
+  "n": null,
+  "spread": null,
   "source": null,
   "location": null,
   "date_read": null,
@@ -14,6 +16,8 @@
  "weights": {
   "status": "sourced",
   "value": "closed",
+  "n": null,
+  "spread": null,
   "source": "https://arxiv.org/abs/2611.02633",
   "location": "v2, Table 4, groups 'Closed models' and 'Open-weight models'",
   "date_read": "2026-12-19",
@@ -21,7 +25,7 @@
   "note": null
  },
  "suite": {
-  "version": "v0",
+  "version": "v1",
   "date": "2026-12-19"
  },
  "values": [
