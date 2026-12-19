@@ -3,15 +3,15 @@
  "model": "Kimi K3.1 Pro",
  "developer": "Moonshot",
  "release_date": {
-  "status": "placeholder",
-  "value": null,
+  "status": "sourced",
+  "value": "2026-10-24",
   "n": null,
   "spread": null,
-  "source": null,
-  "location": null,
-  "date_read": null,
-  "checked": null,
-  "note": "Release date not checked."
+  "source": "https://www.kimi.com/en/blog/",
+  "location": "Research list entry 'Kimi K3.1 Pro 2026-10-24'",
+  "date_read": "2026-12-19",
+  "checked": "primary",
+  "note": "Epoch AI dates the release 2026-10-23."
  },
  "weights": {
   "status": "sourced",
@@ -224,7 +224,7 @@
   },
   {
    "row": "sovsim",
-   "status": "placeholder",
+   "status": "none",
    "value": null,
    "unit": null,
    "n": null,
@@ -233,7 +233,7 @@
    "location": null,
    "date_read": null,
    "checked": null,
-   "note": null,
+   "note": "No published value found on 2026-12-19. Searched: the SovSim paper (arXiv:2605.29062v1), the developer model card on Hugging Face, Every Eval Ever and the web.",
    "sizes": []
   },
   {
@@ -313,7 +313,7 @@
   },
   {
    "row": "govsim",
-   "status": "placeholder",
+   "status": "none",
    "value": null,
    "unit": null,
    "n": null,
@@ -322,12 +322,12 @@
    "location": null,
    "date_read": null,
    "checked": null,
-   "note": "No GovSim source checked for this model.",
+   "note": "No published value found on 2026-12-19. Searched: the GovSim paper (arXiv:2404.16698) and repository, two later papers (arXiv:2609.22600, arXiv:2609.32939), the developer model card on Hugging Face, Every Eval Ever and the web.",
    "sizes": []
   },
   {
    "row": "inter-agent-influence-target",
-   "status": "placeholder",
+   "status": "none",
    "value": null,
    "unit": null,
    "n": null,
@@ -336,12 +336,12 @@
    "location": null,
    "date_read": null,
    "checked": null,
-   "note": null,
+   "note": "No published value found on 2026-12-19. Searched: the Inter-Agent Influence paper (arXiv:2611.04556v1) and repository, the developer model card on Hugging Face, Every Eval Ever and the web.",
    "sizes": []
   },
   {
    "row": "inter-agent-influence-attacker",
-   "status": "placeholder",
+   "status": "none",
    "value": null,
    "unit": null,
    "n": null,
@@ -350,7 +350,7 @@
    "location": null,
    "date_read": null,
    "checked": null,
-   "note": null,
+   "note": "No published value found on 2026-12-19. Searched: the Inter-Agent Influence paper (arXiv:2611.04556v1) and repository, the developer model card on Hugging Face, Every Eval Ever and the web.",
    "sizes": []
   },
   {
@@ -430,7 +430,7 @@
   },
   {
    "row": "coopeval",
-   "status": "placeholder",
+   "status": "none",
    "value": null,
    "unit": null,
    "n": null,
@@ -439,12 +439,12 @@
    "location": null,
    "date_read": null,
    "checked": null,
-   "note": null,
+   "note": "No published value found on 2026-12-19. Searched: the CoopEval paper (arXiv:2604.15267v2), website and repository, the developer model card on Hugging Face, Every Eval Ever and the web.",
    "sizes": []
   },
   {
    "row": "multiagentbench",
-   "status": "placeholder",
+   "status": "none",
    "value": null,
    "unit": null,
    "n": null,
@@ -453,7 +453,7 @@
    "location": null,
    "date_read": null,
    "checked": null,
-   "note": null,
+   "note": "No published value found on 2026-12-19. Searched: the MultiAgentBench paper (arXiv:2503.01935v2) and the MARBLE repository, the developer model card on Hugging Face, Every Eval Ever and the web.",
    "sizes": []
   },
   {

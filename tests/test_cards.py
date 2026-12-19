@@ -137,8 +137,9 @@ class CardsTest(unittest.TestCase):
     def test_placeholder_has_no_sizes(self):
         card, value = self.sized()
         sizes = value["sizes"]
-        row(card, "govsim").update(sizes=sizes)
-        self.assertEqual(row(card, "govsim")["status"], "placeholder")
+        value.update(status="placeholder", value=None, unit=None, n=None, spread=None, source=None, location=None,
+                     date_read=None, checked=None, sizes=sizes)
+        cards.validate(dict(card, values=[dict(v, sizes=[]) if v is value else v for v in card["values"]]), SUITE)
         self.rejects(card)
 
     def test_build_loads_the_cards_of_its_root(self):

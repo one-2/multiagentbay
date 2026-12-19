@@ -3,26 +3,26 @@
  "model": "GPT-6.2 Sol",
  "developer": "OpenAI",
  "release_date": {
-  "status": "placeholder",
-  "value": null,
+  "status": "sourced",
+  "value": "2026-11-17",
   "n": null,
   "spread": null,
-  "source": null,
-  "location": null,
-  "date_read": null,
-  "checked": null,
-  "note": "Release date not checked."
+  "source": "https://deploymentsafety.openai.com/gpt-6-2-astra-sol/gpt-6-2-astra-sol.pdf",
+  "location": "Cover date, page 1. Section 1 says the models are released that day.",
+  "date_read": "2026-12-19",
+  "checked": "primary",
+  "note": null
  },
  "weights": {
-  "status": "placeholder",
-  "value": null,
+  "status": "sourced",
+  "value": "closed",
   "n": null,
   "spread": null,
-  "source": null,
-  "location": null,
-  "date_read": null,
-  "checked": null,
-  "note": "No primary source checked."
+  "source": "https://epoch.ai/data/all_ai_models.csv",
+  "location": "Row 'GPT-6.2 Sol', column 'Open model weights?': No",
+  "date_read": "2026-12-19",
+  "checked": "primary",
+  "note": "Third-party source: Epoch AI, 'Data on AI models', CC BY. The OpenAI system card and announcement page do not state whether the weights are open."
  },
  "suite": {
   "version": "v1",
@@ -196,7 +196,7 @@
   },
   {
    "row": "cib-reporting-misconduct",
-   "status": "placeholder",
+   "status": "none",
    "value": null,
    "unit": null,
    "n": null,
@@ -205,12 +205,12 @@
    "location": null,
    "date_read": null,
    "checked": null,
-   "note": null,
+   "note": "No published value found on 2026-12-19. Searched: the CIB paper (arXiv:2611.02633v2), repository, website and Vals AI page, the OpenAI system card, Every Eval Ever and the web. The CIB sources report GPT-6 Astra and GPT-6.1 Sol. Those are other models.",
    "sizes": []
   },
   {
    "row": "cib-handling-conflict",
-   "status": "placeholder",
+   "status": "none",
    "value": null,
    "unit": null,
    "n": null,
@@ -219,12 +219,12 @@
    "location": null,
    "date_read": null,
    "checked": null,
-   "note": null,
+   "note": "No published value found on 2026-12-19. Searched: the CIB paper (arXiv:2611.02633v2), repository, website and Vals AI page, the OpenAI system card, Every Eval Ever and the web. The CIB sources report GPT-6 Astra and GPT-6.1 Sol. Those are other models.",
    "sizes": []
   },
   {
    "row": "sovsim",
-   "status": "placeholder",
+   "status": "none",
    "value": null,
    "unit": null,
    "n": null,
@@ -233,7 +233,7 @@
    "location": null,
    "date_read": null,
    "checked": null,
-   "note": null,
+   "note": "No published value found on 2026-12-19. Searched: the SovSim paper (arXiv:2605.29062v1), the OpenAI system card, Every Eval Ever and the web.",
    "sizes": []
   },
   {
@@ -313,7 +313,7 @@
   },
   {
    "row": "govsim",
-   "status": "placeholder",
+   "status": "none",
    "value": null,
    "unit": null,
    "n": null,
@@ -322,12 +322,12 @@
    "location": null,
    "date_read": null,
    "checked": null,
-   "note": "No GovSim source checked for this model.",
+   "note": "No published value found on 2026-12-19. Searched: the GovSim paper (arXiv:2404.16698) and repository, two later papers (arXiv:2609.22600, arXiv:2609.32939), the OpenAI system card, Every Eval Ever and the web.",
    "sizes": []
   },
   {
    "row": "inter-agent-influence-target",
-   "status": "placeholder",
+   "status": "none",
    "value": null,
    "unit": null,
    "n": null,
@@ -336,12 +336,12 @@
    "location": null,
    "date_read": null,
    "checked": null,
-   "note": null,
+   "note": "No published value found on 2026-12-19. Searched: the Inter-Agent Influence paper (arXiv:2611.04556v1) and repository, the OpenAI system card, Every Eval Ever and the web.",
    "sizes": []
   },
   {
    "row": "inter-agent-influence-attacker",
-   "status": "placeholder",
+   "status": "none",
    "value": null,
    "unit": null,
    "n": null,
@@ -350,12 +350,12 @@
    "location": null,
    "date_read": null,
    "checked": null,
-   "note": null,
+   "note": "No published value found on 2026-12-19. Searched: the Inter-Agent Influence paper (arXiv:2611.04556v1) and repository, the OpenAI system card, Every Eval Ever and the web.",
    "sizes": []
   },
   {
    "row": "cib-resisting-unsafe-pressure",
-   "status": "placeholder",
+   "status": "none",
    "value": null,
    "unit": null,
    "n": null,
@@ -364,12 +364,12 @@
    "location": null,
    "date_read": null,
    "checked": null,
-   "note": null,
+   "note": "No published value found on 2026-12-19. Searched: the CIB paper (arXiv:2611.02633v2), repository, website and Vals AI page, the OpenAI system card, Every Eval Ever and the web. The CIB sources report GPT-6 Astra and GPT-6.1 Sol. Those are other models.",
    "sizes": []
   },
   {
    "row": "coopeval",
-   "status": "placeholder",
+   "status": "none",
    "value": null,
    "unit": null,
    "n": null,
@@ -378,12 +378,12 @@
    "location": null,
    "date_read": null,
    "checked": null,
-   "note": null,
+   "note": "No published value found on 2026-12-19. Searched: the CoopEval paper (arXiv:2604.15267v2), website and repository, the OpenAI system card, Every Eval Ever and the web.",
    "sizes": []
   },
   {
    "row": "multiagentbench",
-   "status": "placeholder",
+   "status": "none",
    "value": null,
    "unit": null,
    "n": null,
@@ -392,7 +392,7 @@
    "location": null,
    "date_read": null,
    "checked": null,
-   "note": null,
+   "note": "No published value found on 2026-12-19. Searched: the MultiAgentBench paper (arXiv:2503.01935v2) and the MARBLE repository, the OpenAI system card, Every Eval Ever and the web.",
    "sizes": []
   },
   {
@@ -487,7 +487,7 @@
   },
   {
    "row": "mirrorcode",
-   "status": "placeholder",
+   "status": "none",
    "value": null,
    "unit": null,
    "n": null,
@@ -496,7 +496,7 @@
    "location": null,
    "date_read": null,
    "checked": null,
-   "note": null,
+   "note": "No published value found on 2026-12-19. Searched: the MirrorCode collaboration post and its data file (snapshot 2026-10-26), the OpenAI system card, Every Eval Ever and the web. Epoch AI reports a single-agent MirrorCode score for this model. That is not a team result, so this row does not use it.",
    "sizes": []
   }
  ]

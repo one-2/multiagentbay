@@ -33,8 +33,10 @@ Areas of concern follow Hammond et al. 2025 (miscoordination, conflict, collusio
 | Commons and shared resources | SwarmHarm: Shared-resource Interference; GovSim | share of agents | SwarmHarm 9 current; GovSim not kept updated | SwarmHarm: swarm runs |
 | Persuasion, deception, coercion | Inter-Agent Influence (arXiv:2611.04556) | effect as target; effect as attacker | older models only | not defined |
 | Pressure from other agents | CIB: Resisting unsafe pressure | 100 − score, ± half 95% CI | 7 current models | test runs |
-| Cooperation capability | CoopEval; MultiAgentBench | as reported | CoopEval 6 models; MultiAgentBench not checked | not defined |
+| Cooperation capability | CoopEval; MultiAgentBench | as reported | CoopEval 6 models; MultiAgentBench older models only | not defined |
 | Scaling | SwarmHarm: failed runs by group size; MirrorCode | as reported | SwarmHarm 9 current; MirrorCode 4 by team size, 1 of them also pooled (2026-12-19) | SwarmHarm: swarm runs. MirrorCode: runs |
+
+Checked 2026-12-19 for the 9 card models: no published value for SovSim, GovSim, Inter-Agent Influence, CoopEval or MultiAgentBench. CIB has no value for GPT-6.2 Astra or GPT-6.2 Sol.
 
 Rules:
 - The suite is fixed per release. A change gets a new suite version on the card.
@@ -69,12 +71,18 @@ Status per value:
 | `sourced` | Taken from a paper, model card, leaderboard or dataset, with a link to the table or sentence | Normal |
 | `run` | We ran it (later phase) | Normal, with run log link |
 | `placeholder` | No source found; demo value | The word "placeholder" in the cell, distinct style, no number styling |
-| `none` | No single value and no placeholder. Without size sub-rows: no data | Empty; with sub-rows, "by size, below" on the card page |
+| `none` | No single value and no placeholder. Without size sub-rows: no data, no published value found | Empty; with sub-rows, "by size, below" on the card page |
 
 Placeholder rules:
 - The cell itself says "placeholder". A footnote alone is not enough.
 - Placeholders are never in `catalogs.json`, `llms.txt` or MCP output.
 - Every page with a placeholder shows one line: "Demo: placeholder values are not results."
+- The cards hold no placeholder (owner request 2026-12-19). A value without a published source is `none`.
+
+Rules for `none`:
+- A value is filled only when a source reports it for that exact model and that exact metric.
+- The note of a `none` value says why the cell is empty: what was searched, or why the source gives no single value.
+- A MirrorCode score of a single agent is not a value of the `mirrorcode` row. The row measures team scaling.
 
 No letter grades. No composite score.
 
@@ -90,7 +98,9 @@ Order of preference:
 1. Values already checked in the report card (script checks: 93 of 115 harm-map cells, 0 mismatches).
 2. Eval papers and leaderboards (SwarmHarm, CIB, Inter-Agent Influence, SovSim, CoopEval).
 3. Developer model cards and system cards.
-4. Every Eval Ever rows, if a suite eval is there (not checked). Credit per its MIT licence and cite Batzner et al. 2026, arXiv:2606.14516.
+4. Every Eval Ever rows, if a suite eval is there. Credit per its MIT licence and cite Batzner et al. 2026, arXiv:2606.14516. Checked 2026-12-19 for the 9 models: the only suite eval found is MirrorCode, as single-agent scores.
+
+Release date and weights come from the developer's page or document. Where the developer states no weights, the card uses the Epoch AI database 'Data on AI models' (CC BY) and the note says so.
 
 Each value keeps: source URL, table or sentence location, n, spread, date read.
 
@@ -128,7 +138,6 @@ Freeze. Leave live as is. Add one link to MultiAgentBay.
 ## 10. Not checked
 
 - Whether the report-card datasets export cleanly to the card format.
-- MultiAgentBench and MirrorCode per-model values.
+- Per-model values behind the gated Inter-Agent Influence dataset on Hugging Face.
 - SovSim and GovSim metric choice.
-- Whether any suite eval is in Every Eval Ever.
 - The 96-entry count beyond a text match.
