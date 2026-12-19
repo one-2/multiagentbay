@@ -1,5 +1,6 @@
-name: Check
-# Build and test only. There is no deploy job: nothing is published.
+name: Check and deploy
+# Pull requests: build and test only.
+# Push to main: build and test, then deploy _site/ to GitHub Pages at www.stelliott.online/multiagentbay/.
 on:
   pull_request:
   push:
@@ -13,3 +14,25 @@ jobs:
       - uses: actions/checkout@v4
       - run: python3 scripts/build.py
       - run: python3 -m unittest discover -s tests
+  deploy:
+    needs: validate
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/build.py
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v4
+        id: pages

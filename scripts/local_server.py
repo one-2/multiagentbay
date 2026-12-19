@@ -19,7 +19,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
-BUILT = str(Path(__file__).resolve().parents[1] / "_site/catalogs.json")  # Nothing is published. Run scripts/build.py first.
+BUILT = str(Path(__file__).resolve().parents[1] / "_site/catalogs.json")  # Run scripts/build.py first.
 MAX_BODY = 100_000
 
 

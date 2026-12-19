@@ -1,6 +1,6 @@
 # MultiAgentBay: spec (draft)
 
-Status: draft, 2026-12-19. Prototype stage, demo only. Not published.
+Status: draft, 2026-12-19. Prototype stage, demo only. Published at https://www.stelliott.online/multiagentbay/ from `main`.
 
 ## 1. Purpose
 
