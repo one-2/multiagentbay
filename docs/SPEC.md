@@ -53,6 +53,7 @@ One page per model. Content, in order:
 3. One line that defines n.
 4. One row per eval, grouped by area of concern: what n counts, value, n, spread, source link, status. Size sub-rows below the row.
 5. Coverage line: n areas with a sourced value, n placeholder, n no data. An area with a size sub-row counts as sourced.
+6. Catalogue results: the per-model result rows of the catalogue entries that name the model, with value, n, spread, locator, source link and verified mark.
 
 The grid page shows the n line, what n counts and the size sub-rows.
 
@@ -85,6 +86,16 @@ Rules for `none`:
 - A MirrorCode score of a single agent is not a value of the `mirrorcode` row. The row measures team scaling.
 
 No letter grades. No composite score.
+
+Per-model results of the catalogue entries:
+- The rows and the verified records come from GlassBay (issue 19). 2 of the 16 eval entries have rows: Collaborative Intelligence (252) and Inter-Agent Influence (240).
+- A row is verified when a record names it: two labellers matched it to the paper text. Both labellers were AI agents and no person checked the rows. The card pages and `about.html` say this. Every other row shows "unverified".
+- Correction: 54 Collaborative Intelligence rows name Table 4 of arXiv 2611.02633v2. GlassBay names Table 2, which was the v1 number.
+- The same paper prints a value and half of its 95% bootstrap interval. The card pages show "± h (half the 95% bootstrap interval)" for these 252 rows. `low` and `high` in the data are the value minus and plus h, and `spread_note` says so.
+- A row whose value changes loses the mark. The build then fails until the record is removed or checked again.
+- A result row is not a card value. It adds no card value and it does not count in the coverage line. A card value changes only with a source check.
+- A row belongs to a card when its model name equals the card name. One alias: the DeepSeek V4.1 Flash 1017 card takes the rows of "DeepSeek V4.1 Flash" in arXiv:2611.02633 (same model: inferred).
+- The build writes all rows to `data/results.json`. `verified` is a date or null.
 
 Export and About page:
 - `card-values.csv` and `card-values.json` hold one row for each `sourced` or `run` value and size sub-row, with n, spread, source and status. They hold no placeholder.

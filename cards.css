@@ -20,6 +20,7 @@ td.placeholder { background: repeating-linear-gradient(45deg, transparent 0 6px,
 
 .size th[scope="row"] { padding-left: 1.5rem; }
 .size .number { font-size: 1rem; }
+.card + h2 { margin-top: 2rem; }
 
 .scroll { overflow-x: auto; }
 .grid { width: max-content; min-width: 100%; }

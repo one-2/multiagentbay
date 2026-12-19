@@ -1,4 +1,4 @@
-"""Validate every entry, the eval suite and the model cards, and build the static site into _site/. Adapted from GlassBay scripts/build.py.
+"""Validate every entry, the eval suite and the model cards, the per-model results, and build the static site into _site/. Adapted from GlassBay scripts/build.py.
 
 The build makes no network calls. It reads catalogs/, suite/ and cards/ and publishes nothing.
 Usage: python3 scripts/build.py, then python3 -m http.server --directory _site 8000
@@ -17,6 +17,7 @@ import export
 import home
 import suite
 import news
+import results
 from entries import ROOT, SPEC, entries
 
 ASSETS = ("style.css", "catalog.js", "params-slider.js", "fuzzy.js", "search.js", "llms.txt")
@@ -52,6 +53,7 @@ def build(root=ROOT, out=None):
     groups = entries(root)
     suite_v = suite.load()
     model_cards = cards.load(Path(root) / "cards", suite_v)
+    found = results.load(root, groups)
     if out.exists():
         shutil.rmtree(out)
     (out / "data").mkdir(parents=True)
@@ -72,6 +74,7 @@ def build(root=ROOT, out=None):
     write("catalogs.json", {"version": SPEC["version"], "spec": spec, "entries": groups})
     for name, group in groups.items():
         write(f"data/{name}.json", {"spec": spec[name], "enums": SPEC["shared_enums"], "entries": group})
+    write("data/results.json", found)
     agent_index.write(groups, out)
     write("search.json", home.search_index(spec, groups, model_cards, suite_v))
 
@@ -86,10 +89,11 @@ def build(root=ROOT, out=None):
                     for name, s in spec.items())
     (out / "catalogs.html").write_text(page("catalogs.html", HEADER=current(header, "catalogs.html"), FOOTER=footer, LIST=items))
     news.write(out, current(header, "news.html"), footer)
-    card_pages.write(out, current(header, "grid.html", "true"), footer, suite_v, model_cards)
+    card_pages.write(out, current(header, "grid.html", "true"), footer, suite_v, model_cards, found,
+                     {f"{catalog}/{e['id']}": e["name"] for catalog, group in groups.items() for e in group})
     export.write(out, suite_v, model_cards)
     (out / "about.html").write_text(page("about.html", HEADER=current(header, "about.html"), FOOTER=footer,
-                                         **about.counts(groups, model_cards, suite_v)))
+                                         **about.counts(groups, model_cards, suite_v, found)))
     # The home page: hero, search, the model cards text with a link to grid.html, then Catalogs.
     (out / "index.html").write_text(page("index.html", HEADER=top.replace("<!--HERO-->", home.hero(spec, groups, model_cards)),
                                          FOOTER=footer, SEARCH=home.SEARCH, LIST=home.catalog_list(spec, groups)))
