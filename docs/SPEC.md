@@ -13,7 +13,7 @@ The site collects and reports results that others measured. It does not host mod
 In scope:
 - A fixed eval suite (section 3).
 - One model card per model (section 4).
-- A catalogue of the multi-agent entries that back the cards: evals, environments, incidents, mitigations, taxonomies. Moved from GlassBay.
+- 7 catalogues of the multi-agent entries that back the cards: evals, environments, modelorgs (Model organisms), control, training, incidents (Datasets), taxonomies. Moved from GlassBay.
 - Read-only `catalogs.json`, `llms.txt` and MCP server, copied from GlassBay.
 
 Out of scope:
