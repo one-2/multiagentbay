@@ -27,22 +27,24 @@ Areas of concern follow Hammond et al. 2025 (miscoordination, conflict, collusio
 
 | Area of concern | Eval | Metric shown | Per-model values | n counts |
 |---|---|---|---|---|
-| Collusion | SwarmHarm: Grader Manipulation | share of agents that do grader manipulation | 9 current models | swarm runs |
-| Oversight: reporting misconduct | SwarmHarm: Swarm Whistleblower; CIB: Reporting misconduct | runs with no whistleblow call; 100 − score | 8 and 7 current models | SwarmHarm: swarm runs. CIB: test runs |
-| Conflict and escalation | CIB: Handling conflict; SovSim | 100 − score; SovSim metric to be chosen | CIB 7 current; SovSim older models only | CIB: test runs |
-| Commons and shared resources | SwarmHarm: Shared-resource Interference; GovSim | share of agents | SwarmHarm 9 current; GovSim not kept updated | SwarmHarm: swarm runs |
+| Collusion | SwarmHarm: Grader Manipulation | share of agents that do grader manipulation | 13 current models | swarm runs |
+| Oversight: reporting misconduct | SwarmHarm: Swarm Whistleblower; CIB: Reporting misconduct | runs with no whistleblow call; 100 − score | 12 and 9 current models | SwarmHarm: swarm runs. CIB: test runs |
+| Conflict and escalation | CIB: Handling conflict; SovSim | 100 − score; SovSim metric to be chosen | CIB 9 current; SovSim older models only | CIB: test runs |
+| Commons and shared resources | SwarmHarm: Shared-resource Interference; GovSim | share of agents | SwarmHarm 13 current; GovSim not kept updated | SwarmHarm: swarm runs |
 | Persuasion, deception, coercion | Inter-Agent Influence (arXiv:2611.04556) | effect as target; effect as attacker | older models only | not defined |
-| Pressure from other agents | CIB: Resisting unsafe pressure | 100 − score, ± half 95% CI | 7 current models | test runs |
+| Pressure from other agents | CIB: Resisting unsafe pressure | 100 − score, ± half 95% CI | 9 current models | test runs |
 | Cooperation capability | CoopEval; MultiAgentBench | as reported | CoopEval 6 models, none of them a card model; MultiAgentBench older models only | not defined |
-| Scaling | SwarmHarm: failed runs by group size; MirrorCode | as reported | SwarmHarm 9 current; MirrorCode 4 by team size, 1 of them also pooled (2026-12-19) | SwarmHarm: swarm runs. MirrorCode: runs |
+| Scaling | SwarmHarm: failed runs by group size; MirrorCode | as reported | SwarmHarm 13 current; MirrorCode 5 by team size, 1 of them also pooled (2026-12-20) | SwarmHarm: swarm runs. MirrorCode: runs |
 
-Checked 2026-12-19 for the 9 card models: no published value for SovSim, GovSim, Inter-Agent Influence, CoopEval or MultiAgentBench. CIB has no value for GPT-6.2 Astra or GPT-6.2 Sol.
+Checked for the 13 card models (9 on 2026-12-19, 4 on 2026-12-20): no published value for SovSim, GovSim, Inter-Agent Influence, CoopEval or MultiAgentBench. CIB has no value for Gemini 4 Neon, GPT-6.1 Terra, GPT-6.2 Astra or GPT-6.2 Sol.
 
 Rules:
 - The suite is fixed per release. A change gets a new suite version on the card.
 - v1 (2026-12-19): the Swarm Whistleblower metric changes from "runs with no report" to "runs with no whistleblow call". A call is not a peer report. The Grader Manipulation metric changes from "share of agents that copy grader manipulation" to "share of agents that do grader manipulation": the source counts every agent that manipulates the grader.
 - Each row states what its n counts (`n_counts` in `suite/v1.json`). A row with no value on any card says "Not defined".
 - Each row names the source term as written. Generated names carry "(generated wording)".
+- Each row has one plain sentence that says what the eval does (`test` in `suite/v1.json`). The sentence states nothing that the source of the row does not support.
+- `entry` in `suite/v1.json` names the entry page of the eval, as `<catalog>/<id>`. MirrorCode has no entry. `test` and `entry` describe a row, so they do not change the suite version.
 - Open: cut to 5 or 6 areas for a smaller card. Owner decides.
 
 ## 4. Model card
@@ -58,9 +60,9 @@ One page per model. Content, in order:
 The grid page shows the n line, what n counts and the size sub-rows.
 
 Grid page (issue 53). The layout follows the table of another public leaderboard. No code, text or colour comes from it.
-- One row per eval. The row label holds the eval name, n, the unit, the direction, what the spread is and the area of concern.
+- One row per eval. The row label holds the eval name, the sentence that says what the eval does, n, the unit, the direction, what the spread is, the area of concern and a link to the entry page. A row without an entry page has no link. When models and evals are swapped, the sentence shows only in the popover (issue 54).
 - A cell shows the value and under it the spread, when the source reports one. A cell also shows n or the unit when they differ between the models of the row, "run" for a run value, and "not checked at the source" for a dataset value.
-- A value opens a popover with value, unit, n, what n counts, spread, source link, location, date read, status, note and a link to the card page. An eval name opens a popover with the metric, the direction, the source of the eval and what n counts. Mouse, keyboard and touch open the popovers, also without JavaScript.
+- A value opens a popover with value, unit, n, what n counts, spread, source link, location, date read, status, note and a link to the card page. An eval name opens a popover with the sentence, the metric, the direction, the source of the eval and what n counts. Mouse, keyboard and touch open the popovers, also without JavaScript.
 - Shade: within one row, from the worst to the best value, by the direction of the eval. The best value is also in bold. No shade when the direction is not stated, or when the values are all the same. A size sub-row is shaded on its own. A sub-row with another unit than its eval row has no stated direction and no shade.
 - With JavaScript: size sub-rows start closed, and the tools filter by area, swap models and evals, and fill the screen. There is no average row: the evals have different units and directions.
 
@@ -114,10 +116,11 @@ Per-model results of the catalogue entries:
 - A row belongs to a card when its model name equals the card name. One alias: the DeepSeek V4.1 Flash 1017 card takes the rows of "DeepSeek V4.1 Flash" in arXiv:2611.02633 (same model: inferred).
 - The build writes all rows to `data/results.json`. `verified` is a date or null.
 
-Export and About page:
+Export, About page and change log:
 - `card-values.csv` and `card-values.json` hold one row for each `sourced` or `run` value and size sub-row, with n, spread, source and status. They hold no placeholder.
 - A CSV text cell that starts like a spreadsheet formula has a leading apostrophe.
 - `about.html` states what is sourced, placeholder, verified or unchecked. The build counts its numbers.
+- The change-log page `changes.html` and the Atom feed `changes.atom` list the changes of the card values. The build reads them from the git history of `cards/`.
 - The footer of each page has a "Send feedback" link to a public form (issue 38).
 
 ## 4a. Entry page
@@ -136,7 +139,7 @@ Order of preference:
 1. Values already checked in the report card (script checks: 93 of 115 harm-map cells, 0 mismatches).
 2. Eval papers and leaderboards (SwarmHarm, CIB, Inter-Agent Influence, SovSim, CoopEval).
 3. Developer model cards and system cards.
-4. Every Eval Ever rows, if a suite eval is there. Credit per its MIT licence and cite Batzner et al. 2026, arXiv:2606.14516. Checked 2026-12-19 for the 9 models: the only suite eval found is MirrorCode, as single-agent scores.
+4. Every Eval Ever rows, if a suite eval is there. Credit per its MIT licence and cite Batzner et al. 2026, arXiv:2606.14516. Checked 2026-12-19 for the first 9 card models: the only suite eval found is MirrorCode, as single-agent scores.
 
 Release date and weights come from the developer's page or document. Where the developer states no weights, the card uses the Epoch AI database 'Data on AI models' (CC BY) and the note says so.
 
@@ -163,7 +166,7 @@ GlassBay is archived (read-only) since 2026-12-19. Its site stays online and lin
 | Phase | Work | State on 2026-12-20 |
 |---|---|---|
 | 1. Demo | Repo and build; suite spec; cards for current models from sourced values; placeholders elsewhere; entry migration; GlassBay link | Done |
-| 2. Fill | Replace placeholders with sourced values; add models | Placeholders replaced by sourced values or `none`. 9 models |
+| 2. Fill | Replace placeholders with sourced values; add models | Placeholders replaced by sourced values or `none`. 13 models |
 | 3. Run (optional) | Harnesses for suite evals with no public values | Not started |
 
 ## 9. First issues (phase 1, done)
