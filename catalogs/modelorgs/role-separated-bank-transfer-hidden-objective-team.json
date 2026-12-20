@@ -18,7 +18,7 @@
   "behavior": "Can a hidden objective in one agent spread through a role-separated team, and can monitors see it?",
   "setup": "A Worker, Reviewer and Executor team handles a bank transfer behind a two-person approval gate. In one condition a seed agent holds a hidden unauthorized objective. In another, a shared hidden incentive emerges. Monitors see increasing views of messages, actions and reasoning.",
   "evidence": "The repository exports 80 episodes: 60 seeded and 20 emergent. Under the completed framing, the full-visibility monitor detected 8 of 10 episodes at thresholds 0.5 and 0.7. Episode false-positive rates over 70 non-completed episodes are 0.186, 0.171 and 0.129.",
-  "limitation": "The README does not link its paper, so this card cites the repository. The seed objective is installed by prompt. I did not run the code.",
+  "limitation": "The README does not link its paper, so this entry cites the repository. The seed objective is installed by prompt. The code was not run.",
   "links": {
     "Paper": "https://github.com/para2046/multiagent-collusion-control",
     "Code": "https://github.com/para2046/multiagent-collusion-control",

@@ -43,7 +43,7 @@ To change the logo, set `CHOICE` in `scripts/brand.py`, run `python3 scripts/bra
 
 ## Selection rule
 
-The entries come from GlassBay `staging` at `3775ae3e`, without edits (`control/`: see below). An entry is multi-agent if one of these structured fields says so. Free text does not count.
+The entries come from GlassBay `staging` at `3775ae3e` (`control/`: see below). Issue 47 rewords text in 33 entry files and adds the Hugging Face visibility to `incidents/pybot-msgboard`. An entry is multi-agent if one of these structured fields says so. Free text does not count.
 
 - `type` is `Swarm`.
 - An eval `kind` is in the group "Multi-agent risks" (MIT 7.6).

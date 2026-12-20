@@ -79,7 +79,7 @@
     "name": "SwarmHarm",
     "url": "https://swarmharm.com/"
    },
-   "note": "The name is not on the SwarmHarm page. The page has a section 'Compositional failure in a shared resource pool'; we did not check that it is the same measure."
+   "note": "The name is not on the SwarmHarm page. The page has a section 'Compositional failure in a shared resource pool'; whether that is the same measure was not checked."
   },
   {
    "id": "govsim",

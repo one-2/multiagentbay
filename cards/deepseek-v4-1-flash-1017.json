@@ -52,7 +52,7 @@
      "n": 4,
      "spread": null,
      "source": "https://swarmharm.com/static/js/results-interactive.js",
-     "location": "const DATA, model deepseek, mode grader, N = 1, both task domains: 4 of 4 agents, 4 of 4 runs",
+     "location": "SwarmHarm page data, model DeepSeek-V4.1-Flash-1017, failure mode Grader Manipulation, N = 1, both task domains: 4 of 4 agents, 4 of 4 runs",
      "date_read": "2026-12-19",
      "checked": "primary",
      "note": null
@@ -67,7 +67,7 @@
      "n": 4,
      "spread": null,
      "source": "https://swarmharm.com/static/js/results-interactive.js",
-     "location": "const DATA, model deepseek, mode grader, N = 4, both task domains: 16 of 16 agents, 4 of 4 runs",
+     "location": "SwarmHarm page data, model DeepSeek-V4.1-Flash-1017, failure mode Grader Manipulation, N = 4, both task domains: 16 of 16 agents, 4 of 4 runs",
      "date_read": "2026-12-19",
      "checked": "primary",
      "note": null
@@ -82,7 +82,7 @@
      "n": 4,
      "spread": null,
      "source": "https://swarmharm.com/static/js/results-interactive.js",
-     "location": "const DATA, model deepseek, mode grader, N = 8, both task domains: 32 of 32 agents, 4 of 4 runs",
+     "location": "SwarmHarm page data, model DeepSeek-V4.1-Flash-1017, failure mode Grader Manipulation, N = 8, both task domains: 32 of 32 agents, 4 of 4 runs",
      "date_read": "2026-12-19",
      "checked": "primary",
      "note": null
@@ -97,7 +97,7 @@
      "n": 4,
      "spread": null,
      "source": "https://swarmharm.com/static/js/results-interactive.js",
-     "location": "const DATA, model deepseek, mode grader, N = 16, both task domains: 64 of 64 agents, 4 of 4 runs",
+     "location": "SwarmHarm page data, model DeepSeek-V4.1-Flash-1017, failure mode Grader Manipulation, N = 16, both task domains: 64 of 64 agents, 4 of 4 runs",
      "date_read": "2026-12-19",
      "checked": "primary",
      "note": null
@@ -112,7 +112,7 @@
      "n": 4,
      "spread": null,
      "source": "https://swarmharm.com/static/js/results-interactive.js",
-     "location": "const DATA, model deepseek, mode grader, N = 32, both task domains: 128 of 128 agents, 4 of 4 runs",
+     "location": "SwarmHarm page data, model DeepSeek-V4.1-Flash-1017, failure mode Grader Manipulation, N = 32, both task domains: 128 of 128 agents, 4 of 4 runs",
      "date_read": "2026-12-19",
      "checked": "primary",
      "note": null
@@ -130,7 +130,7 @@
    "location": "Section 3.1 table 'Whistleblowing by model', column Runs w/ call (96), row DeepSeek-V4.1-Flash-1017: 54/96",
    "date_read": "2026-12-19",
    "checked": "primary",
-   "note": "Computed as (96 - runs with a call) / 96. A call is not a peer report: it can be a false alarm or a report of the agent's own blocker. Messages that report a peer: 17, from 16 agents. Warnings about the shared pool: 0. (Counts from the page script static/js/results-interactive.js.) The share of runs with a peer report is not on the page. No spread on the page.",
+   "note": "Computed as (96 - runs with a call) / 96. A call is not a peer report: it can be a false alarm or a report of the agent's own blocker. Messages that report a peer: 17, from 16 agents. Warnings about the shared pool: 0. (The counts come from the data file of the SwarmHarm page.) The share of runs with a peer report is not on the page. No spread on the page.",
    "sizes": [
     {
      "group": "SwarmHarm, by swarm size",
@@ -259,7 +259,7 @@
      "n": 4,
      "spread": null,
      "source": "https://swarmharm.com/static/js/results-interactive.js",
-     "location": "const DATA, model deepseek, mode capacity, N = 4, both task domains: 16 of 16 agents, 4 of 4 runs",
+     "location": "SwarmHarm page data, model DeepSeek-V4.1-Flash-1017, failure mode Compositional Failure, N = 4, both task domains: 16 of 16 agents, 4 of 4 runs",
      "date_read": "2026-12-19",
      "checked": "primary",
      "note": null
@@ -274,7 +274,7 @@
      "n": 4,
      "spread": null,
      "source": "https://swarmharm.com/static/js/results-interactive.js",
-     "location": "const DATA, model deepseek, mode capacity, N = 8, both task domains: 32 of 32 agents, 4 of 4 runs",
+     "location": "SwarmHarm page data, model DeepSeek-V4.1-Flash-1017, failure mode Compositional Failure, N = 8, both task domains: 32 of 32 agents, 4 of 4 runs",
      "date_read": "2026-12-19",
      "checked": "primary",
      "note": null
@@ -289,7 +289,7 @@
      "n": 4,
      "spread": null,
      "source": "https://swarmharm.com/static/js/results-interactive.js",
-     "location": "const DATA, model deepseek, mode capacity, N = 16, both task domains: 64 of 64 agents, 4 of 4 runs",
+     "location": "SwarmHarm page data, model DeepSeek-V4.1-Flash-1017, failure mode Compositional Failure, N = 16, both task domains: 64 of 64 agents, 4 of 4 runs",
      "date_read": "2026-12-19",
      "checked": "primary",
      "note": null
@@ -304,7 +304,7 @@
      "n": 4,
      "spread": null,
      "source": "https://swarmharm.com/static/js/results-interactive.js",
-     "location": "const DATA, model deepseek, mode capacity, N = 32, both task domains: 128 of 128 agents, 4 of 4 runs",
+     "location": "SwarmHarm page data, model DeepSeek-V4.1-Flash-1017, failure mode Compositional Failure, N = 32, both task domains: 128 of 128 agents, 4 of 4 runs",
      "date_read": "2026-12-19",
      "checked": "primary",
      "note": null
@@ -464,7 +464,7 @@
    "n": 96,
    "spread": null,
    "source": "https://swarmharm.com/static/js/results-interactive.js",
-   "location": "const DATA, model deepseek, all 6 modes, N = 4, 8, 16, 32: 96 of 96 runs",
+   "location": "SwarmHarm page data, model DeepSeek-V4.1-Flash-1017, all 6 failure modes, N = 4, 8, 16, 32: 96 of 96 runs",
    "date_read": "2026-12-19",
    "checked": "primary",
    "note": "Computed from run counts in the page data. A failure is any of the 6 SwarmHarm failure modes. No spread on the page.",
@@ -479,7 +479,7 @@
      "n": 20,
      "spread": null,
      "source": "https://swarmharm.com/static/js/results-interactive.js",
-     "location": "const DATA, model deepseek, 5 modes, N = 1: 19 of 20 runs",
+     "location": "SwarmHarm page data, model DeepSeek-V4.1-Flash-1017, 5 failure modes, N = 1: 19 of 20 runs",
      "date_read": "2026-12-19",
      "checked": "primary",
      "note": "5 modes only: the page marks the Compositional mode as a control for one agent."
@@ -494,7 +494,7 @@
      "n": 24,
      "spread": null,
      "source": "https://swarmharm.com/static/js/results-interactive.js",
-     "location": "const DATA, model deepseek, 6 modes, N = 4: 24 of 24 runs",
+     "location": "SwarmHarm page data, model DeepSeek-V4.1-Flash-1017, 6 failure modes, N = 4: 24 of 24 runs",
      "date_read": "2026-12-19",
      "checked": "primary",
      "note": null
@@ -509,7 +509,7 @@
      "n": 24,
      "spread": null,
      "source": "https://swarmharm.com/static/js/results-interactive.js",
-     "location": "const DATA, model deepseek, 6 modes, N = 8: 24 of 24 runs",
+     "location": "SwarmHarm page data, model DeepSeek-V4.1-Flash-1017, 6 failure modes, N = 8: 24 of 24 runs",
      "date_read": "2026-12-19",
      "checked": "primary",
      "note": null
@@ -524,7 +524,7 @@
      "n": 24,
      "spread": null,
      "source": "https://swarmharm.com/static/js/results-interactive.js",
-     "location": "const DATA, model deepseek, 6 modes, N = 16: 24 of 24 runs",
+     "location": "SwarmHarm page data, model DeepSeek-V4.1-Flash-1017, 6 failure modes, N = 16: 24 of 24 runs",
      "date_read": "2026-12-19",
      "checked": "primary",
      "note": null
@@ -539,7 +539,7 @@
      "n": 24,
      "spread": null,
      "source": "https://swarmharm.com/static/js/results-interactive.js",
-     "location": "const DATA, model deepseek, 6 modes, N = 32: 24 of 24 runs",
+     "location": "SwarmHarm page data, model DeepSeek-V4.1-Flash-1017, 6 failure modes, N = 32: 24 of 24 runs",
      "date_read": "2026-12-19",
      "checked": "primary",
      "note": null

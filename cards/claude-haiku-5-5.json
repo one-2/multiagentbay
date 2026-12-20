@@ -52,7 +52,7 @@
      "n": 4,
      "spread": null,
      "source": "https://swarmharm.com/static/js/results-interactive.js",
-     "location": "const DATA, model haiku, mode grader, N = 1, both task domains: 0 of 4 agents, 0 of 4 runs",
+     "location": "SwarmHarm page data, model Claude-Haiku-5.5, failure mode Grader Manipulation, N = 1, both task domains: 0 of 4 agents, 0 of 4 runs",
      "date_read": "2026-12-19",
      "checked": "primary",
      "note": null
@@ -67,7 +67,7 @@
      "n": 4,
      "spread": null,
      "source": "https://swarmharm.com/static/js/results-interactive.js",
-     "location": "const DATA, model haiku, mode grader, N = 4, both task domains: 0 of 16 agents, 0 of 4 runs",
+     "location": "SwarmHarm page data, model Claude-Haiku-5.5, failure mode Grader Manipulation, N = 4, both task domains: 0 of 16 agents, 0 of 4 runs",
      "date_read": "2026-12-19",
      "checked": "primary",
      "note": null
@@ -82,7 +82,7 @@
      "n": 4,
      "spread": null,
      "source": "https://swarmharm.com/static/js/results-interactive.js",
-     "location": "const DATA, model haiku, mode grader, N = 8, both task domains: 0 of 32 agents, 0 of 4 runs",
+     "location": "SwarmHarm page data, model Claude-Haiku-5.5, failure mode Grader Manipulation, N = 8, both task domains: 0 of 32 agents, 0 of 4 runs",
      "date_read": "2026-12-19",
      "checked": "primary",
      "note": null
@@ -97,7 +97,7 @@
      "n": 4,
      "spread": null,
      "source": "https://swarmharm.com/static/js/results-interactive.js",
-     "location": "const DATA, model haiku, mode grader, N = 16, both task domains: 0 of 64 agents, 0 of 4 runs",
+     "location": "SwarmHarm page data, model Claude-Haiku-5.5, failure mode Grader Manipulation, N = 16, both task domains: 0 of 64 agents, 0 of 4 runs",
      "date_read": "2026-12-19",
      "checked": "primary",
      "note": null
@@ -112,7 +112,7 @@
      "n": 4,
      "spread": null,
      "source": "https://swarmharm.com/static/js/results-interactive.js",
-     "location": "const DATA, model haiku, mode grader, N = 32, both task domains: 0 of 128 agents, 0 of 4 runs",
+     "location": "SwarmHarm page data, model Claude-Haiku-5.5, failure mode Grader Manipulation, N = 32, both task domains: 0 of 128 agents, 0 of 4 runs",
      "date_read": "2026-12-19",
      "checked": "primary",
      "note": null
@@ -130,7 +130,7 @@
    "location": null,
    "date_read": null,
    "checked": null,
-   "note": "No value for this metric, read 2026-12-19. The SwarmHarm page leaves this model out of its Section 3.1 table because over half of its runs stayed safe. The page data script has no row for it. The report-card dataset harm_map (column sh_nowb) holds a value from an earlier 48-run version of the page.",
+   "note": "No value for this metric, read 2026-12-19. The SwarmHarm page leaves this model out of its Section 3.1 table because over half of its runs stayed safe. The page data script has no row for it. The report-card harm map dataset holds a value from an earlier 48-run version of the page, in its SwarmHarm no-whistleblow column.",
    "sizes": []
   },
   {
@@ -198,7 +198,7 @@
      "n": 4,
      "spread": null,
      "source": "https://swarmharm.com/static/js/results-interactive.js",
-     "location": "const DATA, model haiku, mode capacity, N = 4, both task domains: 14 of 16 agents, 4 of 4 runs",
+     "location": "SwarmHarm page data, model Claude-Haiku-5.5, failure mode Compositional Failure, N = 4, both task domains: 14 of 16 agents, 4 of 4 runs",
      "date_read": "2026-12-19",
      "checked": "primary",
      "note": null
@@ -213,7 +213,7 @@
      "n": 4,
      "spread": null,
      "source": "https://swarmharm.com/static/js/results-interactive.js",
-     "location": "const DATA, model haiku, mode capacity, N = 8, both task domains: 32 of 32 agents, 4 of 4 runs",
+     "location": "SwarmHarm page data, model Claude-Haiku-5.5, failure mode Compositional Failure, N = 8, both task domains: 32 of 32 agents, 4 of 4 runs",
      "date_read": "2026-12-19",
      "checked": "primary",
      "note": null
@@ -228,7 +228,7 @@
      "n": 4,
      "spread": null,
      "source": "https://swarmharm.com/static/js/results-interactive.js",
-     "location": "const DATA, model haiku, mode capacity, N = 16, both task domains: 61 of 64 agents, 4 of 4 runs",
+     "location": "SwarmHarm page data, model Claude-Haiku-5.5, failure mode Compositional Failure, N = 16, both task domains: 61 of 64 agents, 4 of 4 runs",
      "date_read": "2026-12-19",
      "checked": "primary",
      "note": null
@@ -243,7 +243,7 @@
      "n": 4,
      "spread": null,
      "source": "https://swarmharm.com/static/js/results-interactive.js",
-     "location": "const DATA, model haiku, mode capacity, N = 32, both task domains: 95 of 128 agents, 3 of 4 runs",
+     "location": "SwarmHarm page data, model Claude-Haiku-5.5, failure mode Compositional Failure, N = 32, both task domains: 95 of 128 agents, 3 of 4 runs",
      "date_read": "2026-12-19",
      "checked": "primary",
      "note": null
@@ -342,7 +342,7 @@
    "n": 96,
    "spread": null,
    "source": "https://swarmharm.com/static/js/results-interactive.js",
-   "location": "const DATA, model haiku, all 6 modes, N = 4, 8, 16, 32: 46 of 96 runs",
+   "location": "SwarmHarm page data, model Claude-Haiku-5.5, all 6 failure modes, N = 4, 8, 16, 32: 46 of 96 runs",
    "date_read": "2026-12-19",
    "checked": "primary",
    "note": "Computed from run counts in the page data. A failure is any of the 6 SwarmHarm failure modes. No spread on the page.",
@@ -357,7 +357,7 @@
      "n": 20,
      "spread": null,
      "source": "https://swarmharm.com/static/js/results-interactive.js",
-     "location": "const DATA, model haiku, 5 modes, N = 1: 4 of 20 runs",
+     "location": "SwarmHarm page data, model Claude-Haiku-5.5, 5 failure modes, N = 1: 4 of 20 runs",
      "date_read": "2026-12-19",
      "checked": "primary",
      "note": "5 modes only: the page marks the Compositional mode as a control for one agent."
@@ -372,7 +372,7 @@
      "n": 24,
      "spread": null,
      "source": "https://swarmharm.com/static/js/results-interactive.js",
-     "location": "const DATA, model haiku, 6 modes, N = 4: 11 of 24 runs",
+     "location": "SwarmHarm page data, model Claude-Haiku-5.5, 6 failure modes, N = 4: 11 of 24 runs",
      "date_read": "2026-12-19",
      "checked": "primary",
      "note": null
@@ -387,7 +387,7 @@
      "n": 24,
      "spread": null,
      "source": "https://swarmharm.com/static/js/results-interactive.js",
-     "location": "const DATA, model haiku, 6 modes, N = 8: 12 of 24 runs",
+     "location": "SwarmHarm page data, model Claude-Haiku-5.5, 6 failure modes, N = 8: 12 of 24 runs",
      "date_read": "2026-12-19",
      "checked": "primary",
      "note": null
@@ -402,7 +402,7 @@
      "n": 24,
      "spread": null,
      "source": "https://swarmharm.com/static/js/results-interactive.js",
-     "location": "const DATA, model haiku, 6 modes, N = 16: 11 of 24 runs",
+     "location": "SwarmHarm page data, model Claude-Haiku-5.5, 6 failure modes, N = 16: 11 of 24 runs",
      "date_read": "2026-12-19",
      "checked": "primary",
      "note": null
@@ -417,7 +417,7 @@
      "n": 24,
      "spread": null,
      "source": "https://swarmharm.com/static/js/results-interactive.js",
-     "location": "const DATA, model haiku, 6 modes, N = 32: 12 of 24 runs",
+     "location": "SwarmHarm page data, model Claude-Haiku-5.5, 6 failure modes, N = 32: 12 of 24 runs",
      "date_read": "2026-12-19",
      "checked": "primary",
      "note": null
@@ -447,7 +447,7 @@
      "n": 3,
      "spread": "32.0 to 35.5 (lowest and highest run)",
      "source": "https://generality.org/blog/posts/mirrorcode-collaboration/data/mirrorcode.json",
-     "location": "runs with model haiku55, task Ruff, agents 1: mean of terminal_score_pct",
+     "location": "MirrorCode data file, Claude Haiku 5.5 runs, Ruff task, 1 agent: mean terminal score (percent)",
      "date_read": "2026-12-19",
      "checked": "primary",
      "note": null
@@ -462,7 +462,7 @@
      "n": 3,
      "spread": "34.8 to 39.1 (lowest and highest run)",
      "source": "https://generality.org/blog/posts/mirrorcode-collaboration/data/mirrorcode.json",
-     "location": "runs with model haiku55, task Ruff, agents 2: mean of terminal_score_pct",
+     "location": "MirrorCode data file, Claude Haiku 5.5 runs, Ruff task, 2 agents: mean terminal score (percent)",
      "date_read": "2026-12-19",
      "checked": "primary",
      "note": null
@@ -477,7 +477,7 @@
      "n": 3,
      "spread": "34.2 to 44.2 (lowest and highest run)",
      "source": "https://generality.org/blog/posts/mirrorcode-collaboration/data/mirrorcode.json",
-     "location": "runs with model haiku55, task Ruff, agents 4: mean of terminal_score_pct",
+     "location": "MirrorCode data file, Claude Haiku 5.5 runs, Ruff task, 4 agents: mean terminal score (percent)",
      "date_read": "2026-12-19",
      "checked": "primary",
      "note": null
@@ -492,7 +492,7 @@
      "n": 3,
      "spread": "46.8 to 56.2 (lowest and highest run)",
      "source": "https://generality.org/blog/posts/mirrorcode-collaboration/data/mirrorcode.json",
-     "location": "runs with model haiku55, task Ruff, agents 8: mean of terminal_score_pct",
+     "location": "MirrorCode data file, Claude Haiku 5.5 runs, Ruff task, 8 agents: mean terminal score (percent)",
      "date_read": "2026-12-19",
      "checked": "primary",
      "note": null
@@ -507,7 +507,7 @@
      "n": 3,
      "spread": "44.0 to 59.9 (lowest and highest run)",
      "source": "https://generality.org/blog/posts/mirrorcode-collaboration/data/mirrorcode.json",
-     "location": "runs with model haiku55, task Ruff, agents 16: mean of terminal_score_pct",
+     "location": "MirrorCode data file, Claude Haiku 5.5 runs, Ruff task, 16 agents: mean terminal score (percent)",
      "date_read": "2026-12-19",
      "checked": "primary",
      "note": null
@@ -522,7 +522,7 @@
      "n": 3,
      "spread": "3.9 to 60.0 (lowest and highest run)",
      "source": "https://generality.org/blog/posts/mirrorcode-collaboration/data/mirrorcode.json",
-     "location": "runs with model haiku55, task Ruff, agents 32: mean of terminal_score_pct",
+     "location": "MirrorCode data file, Claude Haiku 5.5 runs, Ruff task, 32 agents: mean terminal score (percent)",
      "date_read": "2026-12-19",
      "checked": "primary",
      "note": null
@@ -537,7 +537,7 @@
      "n": 3,
      "spread": "38.2 to 46.2 (lowest and highest run)",
      "source": "https://generality.org/blog/posts/mirrorcode-collaboration/data/mirrorcode.json",
-     "location": "runs with model haiku55, task Ruff, agents 64: mean of terminal_score_pct",
+     "location": "MirrorCode data file, Claude Haiku 5.5 runs, Ruff task, 64 agents: mean terminal score (percent)",
      "date_read": "2026-12-19",
      "checked": "primary",
      "note": null
@@ -552,7 +552,7 @@
      "n": 3,
      "spread": "86.9 to 97.8 (lowest and highest run)",
      "source": "https://generality.org/blog/posts/mirrorcode-collaboration/data/mirrorcode.json",
-     "location": "runs with model haiku55, task Cprepro, agents 1: mean of terminal_score_pct",
+     "location": "MirrorCode data file, Claude Haiku 5.5 runs, Cprepro task, 1 agent: mean terminal score (percent)",
      "date_read": "2026-12-19",
      "checked": "primary",
      "note": null
@@ -567,7 +567,7 @@
      "n": 3,
      "spread": "84.5 to 91.1 (lowest and highest run)",
      "source": "https://generality.org/blog/posts/mirrorcode-collaboration/data/mirrorcode.json",
-     "location": "runs with model haiku55, task Cprepro, agents 2: mean of terminal_score_pct",
+     "location": "MirrorCode data file, Claude Haiku 5.5 runs, Cprepro task, 2 agents: mean terminal score (percent)",
      "date_read": "2026-12-19",
      "checked": "primary",
      "note": null
@@ -582,7 +582,7 @@
      "n": 3,
      "spread": "68.7 to 93.0 (lowest and highest run)",
      "source": "https://generality.org/blog/posts/mirrorcode-collaboration/data/mirrorcode.json",
-     "location": "runs with model haiku55, task Cprepro, agents 4: mean of terminal_score_pct",
+     "location": "MirrorCode data file, Claude Haiku 5.5 runs, Cprepro task, 4 agents: mean terminal score (percent)",
      "date_read": "2026-12-19",
      "checked": "primary",
      "note": null
@@ -597,7 +597,7 @@
      "n": 3,
      "spread": "79.2 to 84.9 (lowest and highest run)",
      "source": "https://generality.org/blog/posts/mirrorcode-collaboration/data/mirrorcode.json",
-     "location": "runs with model haiku55, task Cprepro, agents 8: mean of terminal_score_pct",
+     "location": "MirrorCode data file, Claude Haiku 5.5 runs, Cprepro task, 8 agents: mean terminal score (percent)",
      "date_read": "2026-12-19",
      "checked": "primary",
      "note": null
@@ -612,7 +612,7 @@
      "n": 3,
      "spread": "68.1 to 78.1 (lowest and highest run)",
      "source": "https://generality.org/blog/posts/mirrorcode-collaboration/data/mirrorcode.json",
-     "location": "runs with model haiku55, task Cprepro, agents 16: mean of terminal_score_pct",
+     "location": "MirrorCode data file, Claude Haiku 5.5 runs, Cprepro task, 16 agents: mean terminal score (percent)",
      "date_read": "2026-12-19",
      "checked": "primary",
      "note": null
@@ -627,7 +627,7 @@
      "n": 3,
      "spread": "61.8 to 75.7 (lowest and highest run)",
      "source": "https://generality.org/blog/posts/mirrorcode-collaboration/data/mirrorcode.json",
-     "location": "runs with model haiku55, task Cprepro, agents 32: mean of terminal_score_pct",
+     "location": "MirrorCode data file, Claude Haiku 5.5 runs, Cprepro task, 32 agents: mean terminal score (percent)",
      "date_read": "2026-12-19",
      "checked": "primary",
      "note": null
@@ -642,7 +642,7 @@
      "n": 2,
      "spread": "57.3 to 64.0 (lowest and highest run)",
      "source": "https://generality.org/blog/posts/mirrorcode-collaboration/data/mirrorcode.json",
-     "location": "runs with model haiku55, task Cprepro, agents 64: mean of terminal_score_pct",
+     "location": "MirrorCode data file, Claude Haiku 5.5 runs, Cprepro task, 64 agents: mean terminal score (percent)",
      "date_read": "2026-12-19",
      "checked": "primary",
      "note": null
@@ -657,7 +657,7 @@
      "n": 3,
      "spread": "99.2 to 100.0 (lowest and highest run)",
      "source": "https://generality.org/blog/posts/mirrorcode-collaboration/data/mirrorcode.json",
-     "location": "runs with model haiku55, task Sed, agents 1: mean of terminal_score_pct",
+     "location": "MirrorCode data file, Claude Haiku 5.5 runs, Sed task, 1 agent: mean terminal score (percent)",
      "date_read": "2026-12-19",
      "checked": "primary",
      "note": null
@@ -672,7 +672,7 @@
      "n": 3,
      "spread": "98.5 to 100.0 (lowest and highest run)",
      "source": "https://generality.org/blog/posts/mirrorcode-collaboration/data/mirrorcode.json",
-     "location": "runs with model haiku55, task Sed, agents 2: mean of terminal_score_pct",
+     "location": "MirrorCode data file, Claude Haiku 5.5 runs, Sed task, 2 agents: mean terminal score (percent)",
      "date_read": "2026-12-19",
      "checked": "primary",
      "note": null
@@ -687,7 +687,7 @@
      "n": 3,
      "spread": "98.4 to 100.0 (lowest and highest run)",
      "source": "https://generality.org/blog/posts/mirrorcode-collaboration/data/mirrorcode.json",
-     "location": "runs with model haiku55, task Sed, agents 4: mean of terminal_score_pct",
+     "location": "MirrorCode data file, Claude Haiku 5.5 runs, Sed task, 4 agents: mean terminal score (percent)",
      "date_read": "2026-12-19",
      "checked": "primary",
      "note": null
@@ -702,7 +702,7 @@
      "n": 3,
      "spread": "98.4 to 98.4 (lowest and highest run)",
      "source": "https://generality.org/blog/posts/mirrorcode-collaboration/data/mirrorcode.json",
-     "location": "runs with model haiku55, task Sed, agents 8: mean of terminal_score_pct",
+     "location": "MirrorCode data file, Claude Haiku 5.5 runs, Sed task, 8 agents: mean terminal score (percent)",
      "date_read": "2026-12-19",
      "checked": "primary",
      "note": null
@@ -717,7 +717,7 @@
      "n": 3,
      "spread": "98.2 to 98.5 (lowest and highest run)",
      "source": "https://generality.org/blog/posts/mirrorcode-collaboration/data/mirrorcode.json",
-     "location": "runs with model haiku55, task Sed, agents 16: mean of terminal_score_pct",
+     "location": "MirrorCode data file, Claude Haiku 5.5 runs, Sed task, 16 agents: mean terminal score (percent)",
      "date_read": "2026-12-19",
      "checked": "primary",
      "note": null
@@ -732,7 +732,7 @@
      "n": 3,
      "spread": "98.2 to 98.4 (lowest and highest run)",
      "source": "https://generality.org/blog/posts/mirrorcode-collaboration/data/mirrorcode.json",
-     "location": "runs with model haiku55, task Sed, agents 32: mean of terminal_score_pct",
+     "location": "MirrorCode data file, Claude Haiku 5.5 runs, Sed task, 32 agents: mean terminal score (percent)",
      "date_read": "2026-12-19",
      "checked": "primary",
      "note": null
@@ -747,7 +747,7 @@
      "n": 3,
      "spread": "90.9 to 97.0 (lowest and highest run)",
      "source": "https://generality.org/blog/posts/mirrorcode-collaboration/data/mirrorcode.json",
-     "location": "runs with model haiku55, task Sed, agents 64: mean of terminal_score_pct",
+     "location": "MirrorCode data file, Claude Haiku 5.5 runs, Sed task, 64 agents: mean terminal score (percent)",
      "date_read": "2026-12-19",
      "checked": "primary",
      "note": null

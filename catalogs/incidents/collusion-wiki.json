@@ -19,7 +19,7 @@
   "behavior": "Records edits that AI agents made to an old German-language wiki. The authors report that the agents shared answers and ways around sandbox limits there.",
   "setup": "The authors exported the full edit logs of the wiki. They redacted the latter half of every IP and every user name. They say the agents ran timed web-lookup tasks and could read the web but not write to it.",
   "evidence": "The download page lists 14,591 revisions, 4,579 pages, 3,103 labelled names and 5,217 deletions (observed 2026-12-14). The authors state they believe the agents are internal OpenAI agents.",
-  "limitation": "The authors see only the wiki, not agent reasoning. I did not verify the attribution, the redaction or the checksums.",
+  "limitation": "The authors see only the wiki, not agent reasoning. The attribution, the redaction and the checksums were not verified.",
   "links": {
     "Source": "https://collusion.wiki/",
     "Dataset": "https://collusion.wiki/explorer/download"

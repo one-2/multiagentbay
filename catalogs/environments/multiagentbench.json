@@ -20,7 +20,7 @@
   "behavior": "Evaluates LLM-based multi-agent systems in task-solving and simulation scenarios. It scores task completion and the quality of collaboration and competition with milestone-based indicators.",
   "setup": "The MARBLE framework supports star, chain, tree and graph coordination protocols, group discussion and cognitive planning. Scenarios range from collaborative coding to gaming.",
   "evidence": "The paper (arXiv 2503.01935, ACL 2025) reports that gpt-4o-mini reaches the highest average task score, graph structure performs best among protocols in the research scenario, and cognitive planning raises milestone achievement by 3%.",
-  "limitation": "I read the abstract and search excerpts, not the tables, so I give no n or spread. The tested models are from 2024 and early 2025. I did not check the licence.",
+  "limitation": "Only the abstract and search excerpts were read, not the tables, so this entry gives no n or spread. The tested models are from 2024 and early 2025. The licence was not checked.",
   "links": {
     "Paper": "https://arxiv.org/abs/2503.01935",
     "Code": "https://github.com/MultiagentBench/MARBLE"
