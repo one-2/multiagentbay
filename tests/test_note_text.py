@@ -20,8 +20,6 @@ CODE = re.compile(r"\bconst [A-Z_]{2,}\b|\bterminal_score_pct\b|\bmode (?:grader
                   r"|\bmodel (?:haiku|opus|sonnet|glm|kimi|argon|neon|astra|sol|terra|luna|deepseek|grok)\d*(?![\w-])")
 # Identifiers and script names. Cards and the suite only: a catalogue entry can name the code that it describes.
 NOTE_CODE = re.compile(r"\b[A-Za-z0-9]+(?:_[A-Za-z0-9]+)+\b|[\w./-]+\.(?:js|py)\b")
-# Terms in the one note that issue 45 owns. Delete this line when that note no longer has them.
-EXCEPTIONS = {"cards/claude-haiku-5-5.json": {"harm_map", "sh_nowb"}}
 
 QUOTE = re.compile(r'"[^"]*"|“[^”]*”')
 URL = re.compile(r"https?://[^\s>)\"]+")
@@ -56,8 +54,7 @@ def check(root):
             name = file.relative_to(root).as_posix()
             files += 1
             for path, text in strings(json.loads(file.read_text())):
-                found += [f"{name} {path}: {term}" for term in problems(text, folder in ("cards", "suite"))
-                          if term not in EXCEPTIONS.get(name, ())]
+                found += [f"{name} {path}: {term}" for term in problems(text, folder in ("cards", "suite"))]
     return files, found
 
 
