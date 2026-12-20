@@ -35,7 +35,7 @@ The tooling is a small copy of [GlassBay](https://github.com/one-2/glassbay).
 | `scripts/card_pages.py`, `cards.css` | Build the grid page `grid.html` and one card page `card-<id>.html` per model. |
 | `grid.js` | Grid page: says which models are on screen, scrolls to the others and keeps a keyboard-focused link clear of the fixed row and column. `node tests/grid_check.js` runs it, called by the tests. |
 | `scripts/local_server.py` | Read-only JSON server on 127.0.0.1. |
-| `scripts/mcp_server.py` | Read-only MCP server over stdio. |
+| `scripts/mcp_server.py` | Read-only MCP server over stdio: catalogue entries and model card values. |
 
 ## Logo
 
@@ -78,3 +78,15 @@ MCP client setup, run from the repository root after a build:
 ```json
 {"mcpServers": {"multiagentbay": {"command": "python3", "args": ["scripts/mcp_server.py"]}}}
 ```
+
+| MCP tool | Arguments | Returns |
+| --- | --- | --- |
+| `search` | `q`, `catalog`, `kind`, `tag`, `limit` (all optional) | Catalogue entries, best match first. |
+| `get_entry` | `catalog`, `id` | One entry. |
+| `list_tags` | `catalog` (optional) | Tags with counts. |
+| `validate_entry` | `catalog`, `entry` | Whether a draft entry is valid. |
+| `list_cards` | none | Models with a card, and the evals of the card. |
+| `get_model_values` | `model`: card id or model name | All card values of one model. |
+| `get_eval_values` | `eval`: eval id or eval name | The card values of all models for one eval. |
+
+Each card value has its unit, direction, n, spread, status, source link, read date and notes. n or spread is "not reported" when the source gives none. A missing value is `null` with its reason in `missing`. The card tools read `cards/` and `suite/` of the checkout; `--source` does not change them.
