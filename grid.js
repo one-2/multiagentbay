@@ -35,8 +35,9 @@
     const [first, last] = shown();
     const text = (first === last ? `Model ${first}` : `Models ${first}–${last}`) + ` of ${heads.length}`;
     if (status.textContent !== text) status.textContent = text;
-    buttons[0].disabled = box.scrollLeft <= 1;
-    buttons[1].disabled = box.scrollLeft >= end - 1;
+    // Not the disabled attribute: it drops keyboard focus to the body. A click at an end does not scroll.
+    buttons[0].setAttribute('aria-disabled', box.scrollLeft <= 1);
+    buttons[1].setAttribute('aria-disabled', box.scrollLeft >= end - 1);
   }
 
   for (const button of buttons) {
@@ -47,7 +48,8 @@
   }
   // The browser does not know that the fixed row and column cover part of the box. Keep a focused link clear of them.
   box.addEventListener('focusin', event => {
-    if (!event.target.closest('tbody')) return;
+    // Keyboard focus only: a scroll on mouse down moves the link from the pointer, and the click is lost.
+    if (!event.target.closest('tbody') || !event.target.matches(':focus-visible')) return;
     const link = event.target.getBoundingClientRect(), fixed = corner.getBoundingClientRect();
     box.scrollBy({ left: Math.min(link.left - fixed.right - 4, 0), top: Math.min(link.top - fixed.bottom - 4, 0) });
   });

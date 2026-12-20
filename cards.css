@@ -43,7 +43,7 @@ td.placeholder { background: repeating-linear-gradient(45deg, transparent 0 6px,
 .pager[hidden] { display: none; }
 .pager [role=status] { flex-basis: 100%; }
 .pager button { min-width: 28px; min-height: 28px; font: 600 1rem/1 var(--sans); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
-.pager button:disabled { opacity: .4; cursor: default; }
+.pager button[aria-disabled=true] { opacity: .4; cursor: default; }
 .grid .area th { width: auto; max-width: none; position: static; border-right: 0; }
 .grid .area span { position: sticky; left: .5rem; }
 

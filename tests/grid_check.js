@@ -6,7 +6,7 @@ const { models, visible } = JSON.parse(process.env.GRID_CASE);
 const WIDTH = 100, FIRST = 150, BOX = FIRST + visible * WIDTH;
 
 const make = () => ({
-  children: [], attrs: {}, dataset: {}, listeners: {}, textContent: '', hidden: false, disabled: false,
+  children: [], attrs: {}, dataset: {}, listeners: {}, textContent: '', hidden: false,
   setAttribute(k, v) { this.attrs[k] = String(v); if (k === 'data-step') this.dataset.step = String(v); },
   append(...c) { this.children.push(...c); },
   addEventListener(type, fn) { this.listeners[type] = fn; },
@@ -30,7 +30,7 @@ vm.runInNewContext(fs.readFileSync(process.argv[2] + '/grid.js', 'utf8'), {
 });
 
 const pager = corner.children[0];
-const state = () => pager && { hidden: pager.hidden, text: pager.children[0].textContent, previous: pager.children[1].disabled, next: pager.children[2].disabled };
+const state = () => pager && { hidden: pager.hidden, text: pager.children[0].textContent, previous: pager.children[1].attrs['aria-disabled'] === 'true', next: pager.children[2].attrs['aria-disabled'] === 'true' };
 const out = { first: state() || null };
 if (pager && !pager.hidden) {
   pager.children[2].listeners.click();
@@ -38,11 +38,12 @@ if (pager && !pager.hidden) {
 }
 if (pager) {
   // A focused link under the fixed column or row moves out from under them. A clear one stays.
-  const link = (left, top) => ({ closest: () => true, getBoundingClientRect: () => ({ left, top }) });
+  const link = (left, top, keyboard = true) => ({ closest: () => true, matches: () => keyboard, getBoundingClientRect: () => ({ left, top }) });
   corner.getBoundingClientRect = () => ({ right: FIRST, bottom: 80 });
   box.listeners.focusin({ target: link(FIRST - 50, 30) });
   box.listeners.focusin({ target: link(FIRST + 50, 200) });
   box.listeners.focusin({ target: { closest: () => null } });
+  box.listeners.focusin({ target: link(FIRST - 50, 30, false) });  // a mouse click: no scroll
   out.moves = moves;
 }
 console.log(JSON.stringify(out));
