@@ -1,10 +1,22 @@
 # MultiAgentBay
 
-Multi-agent model cards for frontier models. Demo at [multiagentbay.org](https://multiagentbay.org/). The repository is private. Spec: [docs/SPEC.md](docs/SPEC.md).
+MultiAgentBay is a site of multi-agent model cards for frontier models. Each card shows results that others measured, with a source link. The catalogues list multi-agent evals, environments and other entries. The site is a demo: <https://multiagentbay.org/>. Spec: [docs/SPEC.md](docs/SPEC.md).
+
+## Build and test
+
+You need Python 3 (standard library only). Some tests also use Node.js; they are skipped without it.
+
+```sh
+python3 scripts/build.py
+python3 -m unittest discover -s tests
+python3 -m http.server --bind 127.0.0.1 --directory _site 8000
+```
+
+The build writes the site to `_site/`. The last command serves it on http://127.0.0.1:8000/.
 
 A push to `main` builds, tests and deploys the site to GitHub Pages. A pull request builds and tests only.
 
-The tooling is a small copy of [GlassBay](https://github.com/one-2/glassbay). Python 3, standard library only.
+The tooling is a small copy of [GlassBay](https://github.com/one-2/glassbay).
 
 | Path | Content |
 | --- | --- |
@@ -50,14 +62,11 @@ The entries come from GlassBay `staging` at `3775ae3e`, without edits (`control/
 | incidents | 5 | 46 |
 | taxonomies | 8 | 45 |
 
-Control and Training follow [GlassBay PR 348](https://github.com/one-2/glassbay/pull/348). `details.stage` decides: `training` goes to Training, `runtime` and `post-hoc` go to Control. A guardrail has no stage and goes to Control. PR 348 is not merged, so GlassBay `staging` still has `guardrails` and `mitigations`. The 2 entries in `control/` are the PR 348 files: they differ from `staging` in the `catalog` field only.
+Control and Training follow [GlassBay PR 348](https://github.com/one-2/glassbay/pull/348). `details.stage` decides: `training` goes to Training, `runtime` and `post-hoc` go to Control. A guardrail has no stage and goes to Control. PR 348 is closed without a merge, so GlassBay `staging` has `guardrails` and `mitigations`. The 2 entries in `control/` are the PR 348 files: they differ from `staging` in the `catalog` field only.
 
-## Commands
+## Other commands
 
 ```sh
-python3 scripts/build.py
-python3 -m unittest discover -s tests
-python3 -m http.server --bind 127.0.0.1 --directory _site 8000
 python3 scripts/local_server.py --port 8765
 ```
 
