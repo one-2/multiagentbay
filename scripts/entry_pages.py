@@ -15,7 +15,7 @@ ROWS_NAME = {"evals": "Prompts", "incidents": "Records"}
 # Who checked: GlassBay about.html and catalogs.js at 3775ae3e. An entry with no check date gets no line.
 CHECK_LINE = "The check date is the date an AI agent compared the entry with its source. No person reviewed the entry."
 # Before the CHECK_LINE of an entry with drafted_by local-model (issue 65).
-DRAFT_LINE = "A local AI model screened the source and drafted the setup, evidence and limitation text."
+DRAFT_LINE = "A local AI model screened the source and wrote a first draft, which an AI agent edited."
 LABELS = {"hf_id": "Hugging Face ID", "hf_benchmark": "Hugging Face benchmark", "run_source": "Run details source"}
 
 
