@@ -13,6 +13,7 @@ import agent_index
 import brand
 import card_pages
 import cards
+import changes
 import entry_pages
 import export
 import home
@@ -94,6 +95,7 @@ def build(root=ROOT, out=None):
                      {f"{catalog}/{e['id']}": e["name"] for catalog, group in groups.items() for e in group})
     entry_pages.write(out, lambda name: current(header, f"{name}.html", "true"), footer, groups, found, model_cards)
     export.write(out, suite_v, model_cards)
+    changes.write(out, current(header, "changes.html"), footer, root, suite_v, model_cards)
     (out / "about.html").write_text(page("about.html", HEADER=current(header, "about.html"), FOOTER=footer,
                                          **about.counts(groups, model_cards, suite_v, found)))
     # The home page: hero, search, the model cards text with a link to grid.html, then Catalogs.
