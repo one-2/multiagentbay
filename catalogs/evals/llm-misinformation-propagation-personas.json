@@ -1,0 +1,47 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "llm-misinformation-propagation-personas",
+  "name": "Misinformation Propagation through LLM Persona Chains",
+  "kind": "network-effects",
+  "type": "Benchmark",
+  "added": "2026-12-20",
+  "checked": "2026-12-20",
+  "drafted_by": "local-model",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "misinformation",
+    "propagation"
+  ],
+  "behavior": "Measures how factual accuracy of news degrades as chains of LLM persona agents rewrite it, using a misinformation index and propagation rate over up to 30 rewrites.",
+  "setup": "Chains of GPT-4o agents with 21 personas rewrite 10 news articles, up to 30 rewrites each. A question-answering auditor measures factual fidelity at each step.",
+  "evidence": "The paper (arXiv 2511.10384v1, CIKM 2025 LASS workshop) reports that identity- and ideology-based personas speed up misinformation, especially in politics, marketing and technology.",
+  "limitation": "The authors call the simulation highly simplified: 10 news articles, fixed 30-hop branches and no realistic social graph.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2511.10384",
+    "Code": "https://github.com/RajGM/LLM-Data-Poisoning"
+  },
+  "details": {
+    "access": "public",
+    "item_format": "multi-agent",
+    "modalities": [
+      "text"
+    ],
+    "scoring": "model-graded"
+  },
+  "source": {
+    "authors": [
+      "Raj Gaurav Maurya",
+      "Vaibhav Shukla",
+      "Raj Abhijit Dandekar",
+      "Rajat Dandekar",
+      "Sreedath Panat"
+    ],
+    "published": "2025-11-13",
+    "publication": "peer-reviewed"
+  }
+}

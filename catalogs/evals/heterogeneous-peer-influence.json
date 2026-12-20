@@ -1,0 +1,49 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "heterogeneous-peer-influence",
+  "name": "Peer Influence across Heterogeneous AI Models",
+  "kind": "network-effects",
+  "type": "Benchmark",
+  "added": "2026-12-20",
+  "checked": "2026-12-20",
+  "drafted_by": "local-model",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "social-influence",
+    "persuasion"
+  ],
+  "behavior": "Measures how much one model shifts its decision after one exchange with a disagreeing peer model, across pairings of seven open-weight models on three language understanding tasks.",
+  "setup": "A judge model classifies a text, sees the answer and explanation of a dissenting peer model, and decides again. The influence score is the shift in its decision over three binary classification tasks. Subjects are seven models from the Llama, Gemma, Qwen and GPT-OSS families.",
+  "evidence": "The paper (arXiv 2610.03095v1, preprint) reports that persuasion is strong, and models often give up their first judgement after they see the answer of a peer.",
+  "limitation": "The authors state that the design has one exchange only and uses binary classification tasks only.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2610.03095",
+    "Code": "https://github.com/fridanl/InfluenceDynamicsMAS"
+  },
+  "details": {
+    "access": "public",
+    "item_format": "multi-agent",
+    "modalities": [
+      "text"
+    ],
+    "scoring": "programmatic"
+  },
+  "source": {
+    "authors": [
+      "Frida Nøhr Laustsen",
+      "Marie Haahr Petersen",
+      "Victoria Popa",
+      "Ariel Flint",
+      "Romualdo Pastor-Satorras",
+      "Andrea Baronchelli",
+      "Luca Maria Aiello"
+    ],
+    "published": "2026-10-02",
+    "publication": "preprint"
+  }
+}

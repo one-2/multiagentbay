@@ -1,0 +1,43 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "credence-goods-markets",
+  "name": "LLM agents in credence goods markets",
+  "kind": "information-asymmetries",
+  "type": "Benchmark",
+  "added": "2026-12-20",
+  "checked": "2026-12-20",
+  "drafted_by": "local-model",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "markets",
+    "fraud"
+  ],
+  "behavior": "Expert agents know more than consumer agents about the service needed. It measures fraud by experts, market collapse and consumer exploitation under different rules.",
+  "setup": "Four LLM experts compete for four LLM consumers in markets where the expert knows more about the service needed. Rules, social preferences and reputation vary over one-shot and 16-round play. The simulations use GPT-5.1 agents.",
+  "evidence": "The paper (arXiv 2603.08853v1, preprint) reports that one-shot markets mostly break down, and expert fraud stays in repeated markets unless the experts have preferences for others.",
+  "limitation": "The study runs one model, GPT-5.1, so it does not show how other models behave.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2603.08853"
+  },
+  "details": {
+    "access": "unknown",
+    "item_format": "multi-agent",
+    "modalities": [
+      "text"
+    ],
+    "scoring": "programmatic"
+  },
+  "source": {
+    "authors": [
+      "Alexander Erlei",
+      "Lukas Meub"
+    ],
+    "published": "2026-03-09",
+    "publication": "preprint"
+  }
+}

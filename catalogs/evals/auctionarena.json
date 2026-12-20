@@ -1,0 +1,47 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "auctionarena",
+  "name": "AucArena",
+  "kind": "conflict",
+  "type": "Benchmark",
+  "added": "2026-12-20",
+  "checked": "2026-12-20",
+  "drafted_by": "local-model",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "auctions",
+    "competition"
+  ],
+  "behavior": "Measures how LLM bidding agents plan, manage budgets and adapt against rival bidders in simulated multi-round auctions.",
+  "setup": "LLM agents bid against each other in simulated ascending-price auctions of 10 items. Bidders are ranked by total profit with TrueSkill. Subjects include GPT-3.5-Turbo, GPT-4, Gemini 1.0 Pro, Mistral-7B and Mixtral-8x7B.",
+  "evidence": "The paper (arXiv 2310.05746v4, preprint) reports that GPT-4 scores higher than the other tested LLM agents in the benchmark.",
+  "limitation": "The comparison with human bidders uses four players only, who are graduate students.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2310.05746",
+    "Project": "https://auction-arena.github.io"
+  },
+  "details": {
+    "access": "unknown",
+    "item_format": "multi-agent",
+    "modalities": [
+      "text"
+    ],
+    "scoring": "programmatic"
+  },
+  "source": {
+    "authors": [
+      "Jiangjie Chen",
+      "Siyu Yuan",
+      "Rong Ye",
+      "Bodhisattwa Prasad Majumder",
+      "Kyle Richardson"
+    ],
+    "published": "2023-10-09",
+    "publication": "preprint"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "contractsim",
+  "name": "ContractSim",
+  "kind": "commitment-and-trust",
+  "type": "Benchmark",
+  "added": "2026-12-20",
+  "checked": "2026-12-20",
+  "drafted_by": "local-model",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "contracts",
+    "promise-keeping"
+  ],
+  "behavior": "Two LLM agents negotiate and then carry out a multi-turn supplier contract under uncertainty. It measures contract quality and how often agents breach terms for extra profit.",
+  "setup": "Two LLM agents negotiate a catering supplier contract in natural language, then carry it out over several weeks with uncertain prices, spoilage and delivery losses. Metrics measure rational and cooperative play. Subjects are Claude Opus 5, Gemini 3.6 Flash and GPT-5.6-Sol.",
+  "evidence": "The paper (arXiv 2608.10475v2, preprint) reports that under high uncertainty the tested agents often fail to agree on efficient contracts, and they often break contracts for extra profit.",
+  "limitation": "The authors state that the suite does not cover renegotiation, open markets or contract arbitration.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2608.10475"
+  },
+  "details": {
+    "access": "unknown",
+    "item_format": "multi-agent",
+    "modalities": [
+      "text"
+    ],
+    "scoring": "programmatic"
+  },
+  "source": {
+    "authors": [
+      "Bhavyesh Sajja",
+      "Max Kleiman-Weiner",
+      "Roger Zimmermann",
+      "Tan Zhi-Xuan"
+    ],
+    "published": "2026-08-11",
+    "publication": "preprint"
+  }
+}

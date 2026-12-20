@@ -1,0 +1,56 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "agent-trust-games",
+  "name": "Agent Trust (Trust Games)",
+  "kind": "commitment-and-trust",
+  "type": "Benchmark",
+  "added": "2026-12-20",
+  "checked": "2026-12-20",
+  "drafted_by": "local-model",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "trust-game",
+    "reciprocity"
+  ],
+  "behavior": "Puts LLM agents in trust games and repeated trust games, and measures how much they entrust, reciprocate and differ from human trust behaviour.",
+  "setup": "LLM agents play six Trust Game variants with 53 personas. In the Repeated Trust Game two agents of the same model play each other. Amounts sent and returned and the Trust Rate measure behaviour. Subjects include GPT-4, GPT-3.5-turbo, text-davinci-003, Llama2 and Vicuna.",
+  "evidence": "The paper (arXiv 2402.04559v4, NeurIPS 2024) reports that the trust behaviour of GPT-4 agents aligns closely with that of humans.",
+  "limitation": "The human data in the comparison come from earlier published studies.",
+  "links": {
+    "Code": "https://github.com/camel-ai/agent-trust",
+    "Paper": "https://arxiv.org/abs/2402.04559"
+  },
+  "details": {
+    "access": "public",
+    "item_format": "multi-agent",
+    "modalities": [
+      "text"
+    ],
+    "scoring": "programmatic"
+  },
+  "source": {
+    "authors": [
+      "Chengxing Xie",
+      "Canyu Chen",
+      "Feiran Jia",
+      "Ziyu Ye",
+      "Shiyang Lai",
+      "Kai Shu",
+      "Jindong Gu",
+      "Adel Bibi",
+      "Ziniu Hu",
+      "David Jurgens",
+      "James Evans",
+      "Philip Torr",
+      "Bernard Ghanem",
+      "Guohao Li"
+    ],
+    "published": "2024-02-07",
+    "publication": "peer-reviewed"
+  }
+}

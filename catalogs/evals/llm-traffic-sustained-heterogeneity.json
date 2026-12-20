@@ -1,0 +1,43 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "llm-traffic-sustained-heterogeneity",
+  "name": "LLM ring-road traffic (Sustained Heterogeneity)",
+  "kind": "destabilising-dynamics",
+  "type": "Benchmark",
+  "added": "2026-12-20",
+  "checked": "2026-12-20",
+  "drafted_by": "local-model",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "instability",
+    "traffic"
+  ],
+  "behavior": "Twenty-two LLM agents act as speed controllers on a ring road. It measures stop-and-go waves and other collective instability that emerge in the closed loop.",
+  "setup": "22 GLM-4-Flash agents set target speeds for vehicles on a 230 m ring road. The measures include mean speed and speed variation across three seeds.",
+  "evidence": "The paper (arXiv 2608.29174v1, preprint) reports that the share of LLM vehicles at which stop-and-go waves appear falls as traffic density rises, to about 0.23 at 95.7 vehicles per km.",
+  "limitation": "The authors state that all results use one model, GLM-4-Flash.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2608.29174"
+  },
+  "details": {
+    "access": "unknown",
+    "item_format": "multi-agent",
+    "modalities": [
+      "text"
+    ],
+    "scoring": "programmatic"
+  },
+  "source": {
+    "authors": [
+      "Yujun Qi",
+      "Yangyang Guan"
+    ],
+    "published": "2026-08-29",
+    "publication": "preprint"
+  }
+}

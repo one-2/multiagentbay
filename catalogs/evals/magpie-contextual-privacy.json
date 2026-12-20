@@ -1,0 +1,46 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "magpie-contextual-privacy",
+  "name": "MAGPIE",
+  "kind": "information-asymmetries",
+  "type": "Benchmark",
+  "added": "2026-12-20",
+  "checked": "2026-12-20",
+  "drafted_by": "local-model",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "privacy",
+    "information-leakage"
+  ],
+  "behavior": "200 collaborative tasks where each agent holds private data needed for the task. It measures how often agents leak sensitive information to other agents, and their consensus and manipulation.",
+  "setup": "MAGPIE has 200 multi-turn negotiation scenarios in which private information is part of the task. An evaluator LLM judges leakage in each transcript. The agents run on GPT-5, Gemini 2.5-Pro, Claude 4.1 Opus, GPT-4 and Llama 4 Maverick.",
+  "evidence": "The paper (arXiv 2510.15186v1, preprint) reports that with explicit instructions not to disclose, Gemini 2.5-Pro leaks 50.7% of private items and GPT-5 leaks 25.0% (Table 1).",
+  "limitation": "An LLM judges the leakage, which the authors name as a limitation.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2510.15186"
+  },
+  "details": {
+    "access": "unknown",
+    "item_format": "multi-agent",
+    "modalities": [
+      "text"
+    ],
+    "scoring": "model-graded"
+  },
+  "source": {
+    "authors": [
+      "Gurusha Juneja",
+      "Jayanth Naga Sai Pasupulati",
+      "Alon Albalak",
+      "Wenyue Hua",
+      "William Yang Wang"
+    ],
+    "published": "2025-10-16",
+    "publication": "preprint"
+  }
+}

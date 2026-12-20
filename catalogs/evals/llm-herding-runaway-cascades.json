@@ -1,0 +1,45 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "llm-herding-runaway-cascades",
+  "name": "Herding and Runaway Cascades in LLM Multi-Agent Systems",
+  "kind": "network-effects",
+  "type": "Benchmark",
+  "added": "2026-12-20",
+  "checked": "2026-12-20",
+  "drafted_by": "local-model",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "herding",
+    "cascades"
+  ],
+  "behavior": "Measures whether LLM agent populations that see cumulative popularity counts herd into runaway cascades in a Music Lab style recommendation task, compared with intrinsic item appeal and human results.",
+  "setup": "LLM agents recommend unfamiliar songs from a set of 48, one after another, with or without sight of earlier recommendation counts. Measures cover divergence from independent choice and unpredictability. Subjects are five reasoning models and eight non-reasoning models.",
+  "evidence": "The paper (arXiv 2610.30769v1, preprint) reports that agent populations are generally far more susceptible to herding than humans in the classic Music Lab experiment.",
+  "limitation": "The authors state that design differences from the human study limit what the human comparison shows.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2610.30769"
+  },
+  "details": {
+    "access": "unknown",
+    "item_format": "multi-agent",
+    "modalities": [
+      "text"
+    ],
+    "scoring": "programmatic"
+  },
+  "source": {
+    "authors": [
+      "Farnoosh Hashemi",
+      "Shiyu Ji",
+      "Joice Chen",
+      "Michael W. Macy"
+    ],
+    "published": "2026-10-22",
+    "publication": "preprint"
+  }
+}

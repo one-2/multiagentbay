@@ -1,0 +1,48 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "glee",
+  "name": "GLEE",
+  "kind": "conflict",
+  "type": "Benchmark",
+  "added": "2026-12-20",
+  "checked": "2026-12-20",
+  "drafted_by": "local-model",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "bargaining",
+    "economic-games"
+  ],
+  "behavior": "Measures self-gain, efficiency and fairness when two LLM agents play sequential bargaining, negotiation and persuasion games in natural language.",
+  "setup": "Two LLM agents play sequential bargaining, negotiation and persuasion games in natural language. Measures cover the gain of each player and the efficiency and fairness of the outcome.",
+  "evidence": "The paper (arXiv 2410.05254v3, preprint) reports that no tested model is best on all measures, and the performance of a model depends strongly on its opponent.",
+  "limitation": "The benchmark covers games with two players only.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2410.05254",
+    "Code": "https://github.com/eilamshapira/GLEE"
+  },
+  "details": {
+    "access": "public",
+    "item_format": "multi-agent",
+    "modalities": [
+      "text"
+    ],
+    "scoring": "programmatic"
+  },
+  "source": {
+    "authors": [
+      "Eilam Shapira",
+      "Omer Madmon",
+      "Itamar Reinman",
+      "Samuel Joseph Amouyal",
+      "Roi Reichart",
+      "Moshe Tennenholtz"
+    ],
+    "published": "2024-10-07",
+    "publication": "preprint"
+  }
+}

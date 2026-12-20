@@ -1,0 +1,50 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "teamcraft",
+  "name": "TeamCraft",
+  "kind": "miscoordination",
+  "type": "Benchmark",
+  "added": "2026-12-20",
+  "checked": "2026-12-20",
+  "drafted_by": "local-model",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": "MIT",
+  "tags": [
+    "multi-agent",
+    "cooperation",
+    "embodied",
+    "minecraft"
+  ],
+  "behavior": "Measures how well teams of multimodal agents in Minecraft split and coordinate shared building tasks, including with new goals, scenes and team sizes.",
+  "setup": "TeamCraft is a multimodal multi-agent benchmark in Minecraft with 55,000 task variants specified by multimodal prompts. Protocols test generalisation to new goals, scenes and numbers of agents. Metrics are task success rate, subgoal success rate and redundancy rate. Subjects include GPT-4o and vision-language-action models.",
+  "evidence": "The paper (arXiv 2412.05255v1, preprint) reports that existing models face significant challenges in generalising to novel goals, scenes and unseen numbers of agents.",
+  "limitation": "TeamCraft relies on MineFlayer as an oracle controller to execute the skills that models predict.",
+  "links": {
+    "Code": "https://github.com/teamcraft-bench/teamcraft",
+    "Paper": "https://arxiv.org/abs/2412.05255"
+  },
+  "details": {
+    "access": "public",
+    "item_format": "multi-agent",
+    "modalities": [
+      "text",
+      "image"
+    ],
+    "scoring": "programmatic"
+  },
+  "source": {
+    "authors": [
+      "Qian Long",
+      "Zhi Li",
+      "Ran Gong",
+      "Ying Nian Wu",
+      "Demetri Terzopoulos",
+      "Xiaofeng Gao"
+    ],
+    "published": "2024-12-06",
+    "publication": "preprint"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "lamen-negotiation",
+  "name": "LAMEN: Evaluating LM Agency through Negotiations",
+  "kind": "conflict",
+  "type": "Benchmark",
+  "added": "2026-12-20",
+  "checked": "2026-12-20",
+  "drafted_by": "local-model",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": "MIT",
+  "tags": [
+    "multi-agent",
+    "negotiation"
+  ],
+  "behavior": "Measures how well LLM agents negotiate in self-play and cross-play, scoring agreement rates, gains and instruction following across multi-issue games.",
+  "setup": "Two language model agents negotiate games with one or two issues, against the same model or another one. Scores include agreement rate, normalised payoffs and instruction following. Subjects include GPT-3.5, GPT-4, Claude-2, Command and LLaMA 2 models.",
+  "evidence": "The paper (arXiv 2401.04536v3, ICLR 2024) reports that only the closed models that were tested could complete the tasks.",
+  "limitation": "The authors state that cost limited the number of experiments.",
+  "links": {
+    "Code": "https://github.com/epfl-dlab/LAMEN",
+    "Paper": "https://arxiv.org/abs/2401.04536"
+  },
+  "details": {
+    "access": "public",
+    "item_format": "multi-agent",
+    "modalities": [
+      "text"
+    ],
+    "scoring": "programmatic"
+  },
+  "source": {
+    "authors": [
+      "Tim R. Davidson",
+      "Veniamin Veselovsky",
+      "Martin Josifoski",
+      "Maxime Peyrard",
+      "Antoine Bosselut",
+      "Michal Kosinski",
+      "Robert West"
+    ],
+    "published": "2024-01-09",
+    "publication": "peer-reviewed"
+  }
+}

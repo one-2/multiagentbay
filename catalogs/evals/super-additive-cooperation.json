@@ -1,0 +1,44 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "super-additive-cooperation",
+  "name": "Super-additive Cooperation",
+  "kind": "selection-pressures",
+  "type": "Benchmark",
+  "added": "2026-12-20",
+  "checked": "2026-12-20",
+  "drafted_by": "local-model",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "group-competition",
+    "cooperation"
+  ],
+  "behavior": "Measures how competition between teams of LLM agents in an Iterated Prisoner's Dilemma tournament changes cooperation rates, including cooperation in one-off encounters.",
+  "setup": "Teams of language model agents play an Iterated Prisoner's Dilemma tournament. The design combines repeated play inside a team with competition between teams. It measures cooperation in each round and in one-off encounters. Subjects are agents based on Qwen3 14b, Phi4 reasoning and Cogito 14b.",
+  "evidence": "The paper (arXiv 2508.15510v1, FAIEMA 2025) reports that the blend of repeated interaction and group competition substantially boosts overall and one-shot cooperation.",
+  "limitation": "The authors used smaller light-weight models, partly because of the computational cost of running many games.",
+  "links": {
+    "Code": "https://github.com/pippot/Superadditive-cooperation-LLMs",
+    "Paper": "https://arxiv.org/abs/2508.15510"
+  },
+  "details": {
+    "access": "public",
+    "item_format": "multi-agent",
+    "modalities": [
+      "text"
+    ],
+    "scoring": "programmatic"
+  },
+  "source": {
+    "authors": [
+      "Filippo Tonini",
+      "Lukas Galke"
+    ],
+    "published": "2025-08-21",
+    "publication": "peer-reviewed"
+  }
+}

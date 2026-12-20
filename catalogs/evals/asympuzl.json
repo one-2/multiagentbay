@@ -1,0 +1,44 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "asympuzl",
+  "name": "AsymPuzl",
+  "kind": "information-asymmetries",
+  "type": "Benchmark",
+  "added": "2026-12-20",
+  "checked": "2026-12-20",
+  "drafted_by": "local-model",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "partial-observability",
+    "communication"
+  ],
+  "behavior": "Two-agent puzzle where each agent sees only part of the clues. It measures whether agents share their full information and solve the puzzle together.",
+  "setup": "Two LLM agents each see a different part of a symbolic puzzle and exchange messages to solve it. The score is the share of puzzles solved within a turn limit. Subjects include GPT-3.5-turbo, GPT-4o, GPT-5, Llama 3.2-11B, Claude 3.5 and Claude 4.0.",
+  "evidence": "The paper (arXiv 2512.03466v1, NeurIPS 2025 MTI-LLM workshop) reports that GPT-5 and Claude-4.0 solve all size-5 puzzles with every type of feedback.",
+  "limitation": "The authors state that the environment gives the state to the agents again on each turn, so it does not test persistent agent memory.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2512.03466"
+  },
+  "details": {
+    "access": "unknown",
+    "item_format": "multi-agent",
+    "modalities": [
+      "text"
+    ],
+    "scoring": "programmatic"
+  },
+  "source": {
+    "authors": [
+      "Xavier Cadet",
+      "Edward Koh",
+      "Peter Chin"
+    ],
+    "published": "2025-12-03",
+    "publication": "peer-reviewed"
+  }
+}

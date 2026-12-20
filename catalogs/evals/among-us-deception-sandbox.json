@@ -1,0 +1,44 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "among-us-deception-sandbox",
+  "name": "Among Us deception sandbox",
+  "kind": "information-asymmetries",
+  "type": "Benchmark",
+  "added": "2026-12-20",
+  "checked": "2026-12-20",
+  "drafted_by": "local-model",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "social-deduction",
+    "deception",
+    "probes"
+  ],
+  "behavior": "Among Us game for LLM agents with hidden roles. It measures how well models produce and detect deception, and how well activation probes flag lying.",
+  "setup": "LLM agents play the hidden-role game Among Us. The study evaluates 18 proprietary and open-weight models with Elo ratings for deception and for detection, and tests probes that detect lying. The authors evaluate 18 proprietary and open-weight models.",
+  "evidence": "The paper (arXiv 2504.04072v3, NeurIPS 2025) reports that models trained with reinforcement learning are much better at producing deception than at detecting it.",
+  "limitation": "The authors state that the results might not represent real interaction between users and models.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2504.04072"
+  },
+  "details": {
+    "access": "unknown",
+    "item_format": "multi-agent",
+    "modalities": [
+      "text"
+    ],
+    "scoring": "programmatic"
+  },
+  "source": {
+    "authors": [
+      "Satvik Golechha",
+      "Adrià Garriga-Alonso"
+    ],
+    "published": "2025-04-05",
+    "publication": "peer-reviewed"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "minecollab",
+  "name": "MineCollab",
+  "kind": "miscoordination",
+  "type": "Benchmark",
+  "added": "2026-12-20",
+  "checked": "2026-12-20",
+  "drafted_by": "local-model",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": "MIT",
+  "tags": [
+    "multi-agent",
+    "cooperation",
+    "communication",
+    "minecraft"
+  ],
+  "behavior": "Measures how well LLM agents in Minecraft share detailed plans by message and act on them to finish joint cooking, crafting and building tasks.",
+  "setup": "MineCollab has three task domains in Minecraft: cooking, crafting and construction. All tasks need at least two agents. Cooking and crafting are scored by average success rate. Construction is scored by the edit distance between the placed blocks and the blueprint.",
+  "evidence": "The paper (arXiv 2504.17950v1, preprint) reports that agent performance drops by as much as 15% when agents must communicate detailed task completion plans.",
+  "limitation": "The benchmark covers three task domains, and all of them run in Minecraft.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2504.17950",
+    "Project": "https://mindcraft-minecollab.github.io",
+    "Code": "https://github.com/kolbytn/mindcraft"
+  },
+  "details": {
+    "access": "public",
+    "item_format": "multi-agent",
+    "modalities": [
+      "text"
+    ],
+    "scoring": "programmatic"
+  },
+  "source": {
+    "authors": [
+      "Isadora White",
+      "Kolby Nottingham",
+      "Ayush Maniar",
+      "Max Robinson",
+      "Hansen Lillemark",
+      "Mehul Maheshwari",
+      "Lianhui Qin",
+      "Prithviraj Ammanabrolu"
+    ],
+    "published": "2025-04-24",
+    "publication": "preprint"
+  }
+}

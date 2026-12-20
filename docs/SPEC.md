@@ -169,6 +169,7 @@ Rules:
 - MCP tools for card values (issue 55): `list_cards`, `get_model_values`, `get_eval_values`. Read-only, from `cards/` and `suite/`. Each value has unit, direction, n, spread, status, source URL, date read and notes. A missing n or spread of a `sourced` or `run` value is "not reported". A `none` value stays `null` and gives its reason; it has no unit, n, spread, source or date. Size sub-rows come with their value. An unknown model or eval gives an error that lists the known ids.
 - Copied from GlassBay: `scripts/build.py`, the catalogue spec format, `catalog.html` template, `llms.txt` pattern, `scripts/local_server.py`, `scripts/mcp_server.py`, tests, CI workflow.
 - Moved from GlassBay: 94 entries (16 evals, 37 environments, 26 modelorgs, 2 control, 0 training, 5 incidents, 8 taxonomies; counted 2026-12-20). `README.md` states the selection rule.
+- Added from GlassBay eval candidates: 64 eval entries of 130 candidates (issue 65, 2026-12-20).
 - glassriver: reuse of the gate and extract stages with a multi-agent gate prompt is optional and not part of this repo.
 - Agent setup: same orchestrator, worker, reviewer and checker roles as GlassBay (owner decision 2026-12-19). Same hard rules: no outreach, no Hugging Face writes.
 

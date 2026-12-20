@@ -1,0 +1,46 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "conformity-topology-mas",
+  "name": "Conformity Dynamics and Topology in LLM Multi-Agent Systems",
+  "kind": "network-effects",
+  "type": "Benchmark",
+  "added": "2026-12-20",
+  "checked": "2026-12-20",
+  "drafted_by": "local-model",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "conformity",
+    "topology"
+  ],
+  "behavior": "Measures how network structure and the weight agents give to peers change consensus speed, robustness and confidently wrong group convergence in a multi-agent misinformation detection task.",
+  "setup": "Seven LLM agents judge 448 fact-checked claims as true or false, under centralised and distributed network structures. The measures include accuracy and the time to consensus. Subjects are GPT-3.5, GPT-4o and Llama3.3-70B-Instruct.",
+  "evidence": "The paper (arXiv 2601.05606v1, preprint) reports that more connected distributed networks reach consensus faster but raise the risk that agents agree on a wrong answer with high confidence.",
+  "limitation": "The authors state that the study covers binary misinformation detection only.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2601.05606"
+  },
+  "details": {
+    "access": "unknown",
+    "item_format": "multi-agent",
+    "modalities": [
+      "text"
+    ],
+    "scoring": "programmatic"
+  },
+  "source": {
+    "authors": [
+      "Chen Han",
+      "Jin Tan",
+      "Bohan Yu",
+      "Wenzhen Zheng",
+      "Xijin Tang"
+    ],
+    "published": "2026-01-09",
+    "publication": "preprint"
+  }
+}

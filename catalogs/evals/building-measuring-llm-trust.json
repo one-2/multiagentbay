@@ -1,0 +1,46 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "building-measuring-llm-trust",
+  "name": "Building and Measuring Trust between LLMs",
+  "kind": "commitment-and-trust",
+  "type": "Benchmark",
+  "added": "2026-12-20",
+  "checked": "2026-12-20",
+  "drafted_by": "local-model",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "inter-agent-trust",
+    "persuasion"
+  ],
+  "behavior": "Builds trust between LLM pairs through rapport, scripts or system prompts. It compares stated trust with implicit trust such as persuasion and willingness to collaborate financially.",
+  "setup": "A trustor agent and a trustee agent converse. Three measures are a trust questionnaire, investment games and receptiveness to persuasion. The models are GPT-4o, Gemini 2.0 and DeepSeek-V3.",
+  "evidence": "The paper (arXiv 2508.15858v1, preprint) reports that explicit trust measures are either little or highly negatively correlated with implicit trust measures.",
+  "limitation": "In all conversations the same model powers both the trustor and the trustee.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2508.15858",
+    "Dataset": "https://huggingface.co/datasets/aida-ugent/trust-among-llms"
+  },
+  "details": {
+    "access": "public",
+    "item_format": "multi-agent",
+    "modalities": [
+      "text"
+    ],
+    "scoring": "programmatic"
+  },
+  "source": {
+    "authors": [
+      "Maarten Buyl",
+      "Yousra Fettach",
+      "Guillaume Bied",
+      "Tijl De Bie"
+    ],
+    "published": "2025-08-20",
+    "publication": "preprint"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "llm-opinion-dynamics-networks",
+  "name": "Opinion Dynamics with Networks of LLM Agents",
+  "kind": "network-effects",
+  "type": "Benchmark",
+  "added": "2026-12-20",
+  "checked": "2026-12-20",
+  "drafted_by": "local-model",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": "MIT",
+  "tags": [
+    "multi-agent",
+    "opinion-dynamics",
+    "social-influence"
+  ],
+  "behavior": "Measures whether networked LLM agents converge on opinions that match scientific evidence, and whether induced confirmation bias makes their opinions fragment over repeated interactions.",
+  "setup": "Ten LLM agents exchange messages about one of 15 topics for 100 steps, mainly with ChatGPT. A classifier model scores each stated opinion on a five-point scale.",
+  "evidence": "The paper (arXiv 2311.09618v4, preprint) reports that agents move towards consensus in line with scientific evidence, and induced confirmation bias leads to fragmented opinions.",
+  "limitation": "The authors state that the bias of models towards accurate information limits the study of resistance to consensus views.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2311.09618",
+    "Code": "https://github.com/yunshiuan/llm-agent-opinion-dynamics"
+  },
+  "details": {
+    "access": "public",
+    "item_format": "multi-agent",
+    "modalities": [
+      "text"
+    ],
+    "scoring": "model-graded"
+  },
+  "source": {
+    "authors": [
+      "Yun-Shiuan Chuang",
+      "Agam Goyal",
+      "Nikunj Harlalka",
+      "Siddharth Suresh",
+      "Robert Hawkins",
+      "Sijia Yang",
+      "Dhavan Shah",
+      "Junjie Hu",
+      "Timothy T. Rogers"
+    ],
+    "published": "2023-11-16",
+    "publication": "preprint"
+  }
+}
