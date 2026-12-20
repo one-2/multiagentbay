@@ -15,6 +15,10 @@ NAV = '<a href="grid.html">Model cards</a>'
 DEMO_LINE = "Demo: placeholder values are not results."
 RESULTS = ("sourced", "run")
 NOT_REPORTED = "not reported"
+# Why a grid cell has no value. The reason comes from the card status; the note on the card page gives the detail.
+NO_VALUE = "no published value"
+BY_SIZE = "no single value: see sizes below"
+NO_SIZE = "not reported at this size"
 N_LINE = "n is the number of measurements behind a value. Each eval says what its n counts. A sub-row gives one swarm size or team size."
 
 
@@ -122,7 +126,7 @@ def card_row(row, value):
     subs = "".join(
         f'<tr class="size"><th scope="row">{size_label(sub)}{note(sub)}</th>{"".join(result_cells(sub))}</tr>'
         for sub in value["sizes"])
-    return f"<tr>{head}{''.join(cells)}</tr>{subs}"
+    return f'<tr id="row-{escape(row["id"])}">{head}{"".join(cells)}</tr>{subs}'
 
 
 VERIFIED_LINE = ("Verified means that two labellers matched the row to the paper text. Both labellers were AI agents. "
@@ -194,10 +198,20 @@ def card_body(card, suite_v, found=None, names=None):
             f'<p><a href="grid.html">All models</a> · <a href="cards/{escape(card["id"])}.json">Card as JSON</a></p>')
 
 
-def grid_cell(value, source=False):
-    """One model in one row. With source, the cell also links to the source (sub-rows)."""
-    if value is None or value["status"] == "none":
-        return "<td></td>"
+def empty_cell(reason):
+    return f'<td><span class="meta">{reason}</span></td>'
+
+
+def grid_cell(value, source=False, card=None):
+    """One model in one row. With source, the cell also links to the source (sub-rows).
+    value is None for a size that the card does not report. card is the id of the card page that says why."""
+    if value is None:
+        return empty_cell(NO_SIZE)
+    if value["status"] == "none":
+        reason = BY_SIZE if value.get("sizes") else NO_VALUE
+        if card and value["note"]:
+            reason = f'<a href="card-{escape(card)}.html#row-{escape(value["row"])}">{reason}</a>'
+        return empty_cell(reason)
     if value["status"] == "placeholder":
         return '<td class="placeholder">placeholder</td>'
     n = NOT_REPORTED if value["n"] is None else value["n"]
@@ -225,6 +239,16 @@ def grid_sizes(row, values):
     return "".join(out)
 
 
+def grid_row(row, values, cards):
+    """One eval row. A row with no value on any card says so below the eval name."""
+    found = [v[row["id"]] for v in values]
+    blank = ""
+    if all(value["status"] == "none" and not value["sizes"] for value in found):
+        blank = '<span class="meta">No published value for any model here.</span>'
+    cells = "".join(grid_cell(value, card=c["id"]) for value, c in zip(found, cards))
+    return f'<tr><th scope="row">{row_label(row)}{blank}</th>{cells}</tr>'
+
+
 def grid_body(cards, suite_v):
     if not cards:
         return "<h1>Model cards</h1><p>No model cards.</p>"
@@ -232,8 +256,7 @@ def grid_body(cards, suite_v):
     values = [{value["row"]: value for value in card["values"]} for card in cards]
     groups = "".join(
         f'<tbody><tr class="area"><th colspan="{len(cards) + 1}" scope="colgroup"><span>{escape(area)}</span></th></tr>'
-        + "".join(f'<tr><th scope="row">{row_label(row)}</th>' + "".join(grid_cell(v[row["id"]]) for v in values) + "</tr>"
-                  + grid_sizes(row, values) for row in rows) + "</tbody>"
+        + "".join(grid_row(row, values, cards) + grid_sizes(row, values) for row in rows) + "</tbody>"
         for area, rows in areas(suite_v))
     cover = "".join(f"<td>{' / '.join(map(str, coverage(c, suite_v)))}</td>" for c in cards)
     demo = f'<p class="demo">{DEMO_LINE}</p>' if any(map(has_placeholder, cards)) else ""
@@ -248,7 +271,8 @@ def grid_body(cards, suite_v):
             f'<tfoot><tr><th scope="row">Areas: sourced / placeholder / no data</th>{cover}</tr></tfoot></table></div>')
 
 
-def document(title, body, header, footer):
+def document(title, body, header, footer, script=""):
+    script = f'\n  <script defer src="{script}"></script>' if script else ""
     return f"""<!doctype html>
 <html lang="en-AU">
 <head>
@@ -257,7 +281,7 @@ def document(title, body, header, footer):
   <meta name="robots" content="noindex">
   <title>{escape(title)} · MultiAgentBay</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="cards.css">
+  <link rel="stylesheet" href="cards.css">{script}
 </head>
 <body>
 {header}
@@ -269,7 +293,8 @@ def document(title, body, header, footer):
 
 
 def write(out, header, footer, suite_v, cards, found=None, names=None):
-    shutil.copy(ROOT / "cards.css", out / "cards.css")
-    (out / "grid.html").write_text(document("Model cards", grid_body(cards, suite_v), header, footer))
+    for name in ("cards.css", "grid.js"):
+        shutil.copy(ROOT / name, out / name)
+    (out / "grid.html").write_text(document("Model cards", grid_body(cards, suite_v), header, footer, "grid.js"))
     for card in cards:
         (out / f"card-{card['id']}.html").write_text(document(card["model"], card_body(card, suite_v, found, names), header, footer))

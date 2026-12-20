@@ -146,8 +146,14 @@ async function main() {
     csv: table, parquet: table, imagefolder: picture, audiofolder: wave,
     json: '<path d="M6 2.5c-2 0-2 1-2 2.5s0 2.5-1.5 3c1.5.5 1.5 1.5 1.5 3s0 2.5 2 2.5M10 2.5c2 0 2 1 2 2.5s0 2.5 1.5 3c-1.5.5-1.5 1.5-1.5 3s0 2.5-2 2.5"/>'
   };
+  // A value that does not start with a letter gets a glyph: a digit in the icon place reads as a count.
   const letter = value => {
-    const icon = cls('b', value[0].toUpperCase(), 'ico');
+    if (!/^\p{L}/u.test(value)) {
+      const glyph = cls('b', null, 'ico');
+      glyph.innerHTML = svg('other');
+      return glyph;
+    }
+    const icon = cls('b', value[0].toUpperCase(), 'ico letter');
     icon.style.setProperty('--c', 'hsl(' + ([...value].reduce((h, ch) => h * 31 + ch.charCodeAt(0), 7) % 360) + ' 55% 48%)');
     return icon;
   };
@@ -219,7 +225,7 @@ async function main() {
         const used = new Set(all.flatMap(e => agentBuckets(e).length ? agentBuckets(e) : ['unknown']));
         const tail = ['Over 100', 'Over 1,000'].filter(b => used.has(b) || state.agents === b);
         const list = ['2 to 5', '6 to 20', '21 to 100', ...tail, ...(used.has('unknown') ? ['unknown'] : [])];
-        return [['', 'Any', svg('any')], ...list.map(v => [v, nice(v)])];
+        return [['', 'Any', svg('any')], ...list.map(v => [v, nice(v), v === 'unknown' ? undefined : svg('Swarm')])];
       }
     }),
     // GB 269, GB 313: Swarm = cooperative and mixed-motive systems directed at a common objective.
