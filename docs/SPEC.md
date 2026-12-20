@@ -57,6 +57,13 @@ One page per model. Content, in order:
 
 The grid page shows the n line, what n counts and the size sub-rows.
 
+Grid page (issue 53). The layout follows the table of another public leaderboard. No code, text or colour comes from it.
+- One row per eval. The row label holds the eval name, n, the unit, the direction, what the spread is and the area of concern.
+- A cell shows the value and under it the spread, when the source reports one. A cell also shows n or the unit when they differ between the models of the row, "run" for a run value, and "not checked at the source" for a dataset value.
+- A value opens a popover with value, unit, n, what n counts, spread, source link, location, date read, status, note and a link to the card page. An eval name opens a popover with the metric, the direction, the source of the eval and what n counts. Mouse, keyboard and touch open the popovers, also without JavaScript.
+- Shade: within one row, from the worst to the best value, by the direction of the eval. The best value is also in bold. No shade when the direction is not stated, or when the values are all the same. A size sub-row is shaded on its own. A sub-row with another unit than its eval row has no stated direction and no shade.
+- With JavaScript: size sub-rows start closed, and the tools filter by area, swap models and evals, and fill the screen. There is no average row: the evals have different units and directions.
+
 n is the number of measurements behind a value. It is not the number of agents in a swarm.
 
 Size sub-rows:
@@ -89,8 +96,8 @@ Empty cells:
 
 | Case | Grid page | Card page |
 |---|---|---|
-| `none` without sub-rows | "no published value", a link to the note on the card page if the value has a note | Value, n, spread, source and status cells are empty; the note is below the eval name |
-| `none` with sub-rows | "no single value: see sizes below", a link if the value has a note | "by size, below" |
+| `none` without sub-rows | "no published value". If the value has a note, the cell opens the note and a link to the card page | Value, n, spread, source and status cells are empty; the note is below the eval name |
+| `none` with sub-rows | "no single value: see sizes". If the value has a note, the cell opens it as above | "by size, below" |
 | A size that a card does not report | "not reported at this size" | No sub-row |
 | Every card has `none` without sub-rows in a row | Also "No published value for any model here." below the eval name | Not applicable |
 

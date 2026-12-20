@@ -2,9 +2,12 @@
 
 The cards are already validated by cards.py. All card text is escaped.
 A placeholder value shows the word "placeholder". A none value is empty. No page shows a grade or a composite score.
-Each swarm size or team size of a value is a sub-row below its eval row.
+Each swarm size or team size of a value is a sub-row below its eval row. A grid cell shows the value and the spread;
+its popover shows the rest.
 A second table shows the per-model results of the catalogue entries for the model, verified or unverified.
 """
+import itertools
+import re
 import shutil
 from html import escape
 
@@ -17,7 +20,7 @@ RESULTS = ("sourced", "run")
 NOT_REPORTED = "not reported"
 # Why a grid cell has no value. The reason comes from the card status; the note on the card page gives the detail.
 NO_VALUE = "no published value"
-BY_SIZE = "no single value: see sizes below"
+BY_SIZE = "no single value: see sizes"
 NO_SIZE = "not reported at this size"
 N_LINE = "n is the number of measurements behind a value. Each eval says what its n counts. A sub-row gives one swarm size or team size."
 
@@ -198,55 +201,201 @@ def card_body(card, suite_v, found=None, names=None):
             f'<p><a href="grid.html">All models</a> · <a href="cards/{escape(card["id"])}.json">Card as JSON</a></p>')
 
 
+DIRECTIONS = {"lower": "lower is better", "higher": "higher is better", "neither": "no better direction",
+              None: "direction not stated"}
+UNIT_UNSTATED = "direction not stated for this measure"
+
+
+def filled(fields):
+    return [field for field in fields if field and field["status"] in RESULTS]
+
+
+def shown_n(n):
+    return f"n {NOT_REPORTED}" if n is None else f"n = {n}"
+
+
+def spread_kind(spread):
+    """What a spread is: the text in brackets at its end, or None."""
+    found = re.search(r" \(([^()]*)\)$", spread or "")
+    return found[1] if found else None
+
+
+def differences(fields):
+    """The parts of the values of one row that differ, so the row label cannot give them: n, unit, spread."""
+    found = filled(fields)
+    differ = {key for key in ("n", "unit") if len({field[key] for field in found}) > 1}
+    if len({spread_kind(field["spread"]) for field in found if field["spread"] is not None}) > 1:
+        differ.add("spread")
+    return differ
+
+
+def row_facts(fields):
+    """n and spread of the values of one row, for the row label."""
+    found = filled(fields)
+    if not found:
+        return []
+    differ = differences(fields)
+    facts = ["n differs, see each value" if "n" in differ else shown_n(found[0]["n"])]
+    spreads = [field["spread"] for field in found if field["spread"] is not None]
+    kinds = list(dict.fromkeys(kind for kind in map(spread_kind, spreads) if kind))
+    if not spreads:
+        facts.append(f"spread {NOT_REPORTED}")
+    elif kinds:
+        facts.append("spread: " + " or ".join(kinds))
+    return facts
+
+
+def shared_unit(fields):
+    """The one unit of the values of a row, or None."""
+    units = {field["unit"] for field in filled(fields)}
+    return units.pop() if len(units) == 1 else None
+
+
+def goodness(fields, direction):
+    """For each value of one row: 0 (worst) to 1 (best). None means no shade. No shade when the direction is not
+    stated, when the units differ or when the values are all the same."""
+    numbers = [field["value"] for field in filled(fields)]
+    if direction not in ("lower", "higher") or shared_unit(fields) is None or len(set(numbers)) < 2:
+        return [None] * len(fields)
+    low, high = min(numbers), max(numbers)
+
+    def good(field):
+        if not filled([field]):
+            return None
+        part = (field["value"] - low) / (high - low)
+        return 1 - part if direction == "lower" else part
+
+    return [good(field) for field in fields]
+
+
+def popup(pop, title, context, items, extra=""):
+    """A native popover: it opens by mouse, keyboard or touch, also without JavaScript. All arguments are HTML."""
+    items = "".join(f"<div><dt>{key}</dt><dd>{value}</dd></div>" for key, value in items)
+    return (f'<div popover id="{pop}" class="pop" role="dialog" aria-label="{title}">'
+            f'<p class="pop-title">{title}</p><p class="meta">{context}</p><dl>{items}</dl>'
+            f'<p class="pop-foot">{extra}<button type="button" popovertarget="{pop}" popovertargetaction="hide">Close</button></p></div>')
+
+
+def opener(pop, content, kind):
+    return f'<button type="button" class="{kind}" popovertarget="{pop}">{content}</button>'
+
+
 def empty_cell(reason):
     return f'<td><span class="meta">{reason}</span></td>'
 
 
-def grid_cell(value, source=False, card=None):
-    """One model in one row. With source, the cell also links to the source (sub-rows).
-    value is None for a size that the card does not report. card is the id of the card page that says why."""
+def grid_cell(value, card=None, pop="pop", title="", context="", n_counts="", differ=(), good=None):
+    """One model in one row: the value, the spread under it, and a popover with all of the value.
+    value is None for a size that the card does not report. card is the id of the card page of the model.
+    pop is the id of the popover, title and context (both HTML) head it. differ names what the cell must show."""
     if value is None:
         return empty_cell(NO_SIZE)
-    if value["status"] == "none":
-        reason = BY_SIZE if value.get("sizes") else NO_VALUE
-        if card and value["note"]:
-            reason = f'<a href="card-{escape(card)}.html#row-{escape(value["row"])}">{reason}</a>'
-        return empty_cell(reason)
     if value["status"] == "placeholder":
         return '<td class="placeholder">placeholder</td>'
-    n = NOT_REPORTED if value["n"] is None else value["n"]
-    spread = NOT_REPORTED if value["spread"] is None else value["spread"].split(" (")[0]
-    extra = ""
-    if value["status"] == "run" or source:
-        extra += f'<span class="meta">{link(value)}</span>'
+    page = f'<a href="card-{escape(card)}.html#row-{escape(value.get("row", ""))}">Card page</a>' if card else ""
+    note_item = [("Note", escape(value["note"]))] if value["note"] else []
+    if value["status"] == "none":
+        reason = BY_SIZE if value.get("sizes") else NO_VALUE
+        if not (card and value["note"]):
+            return empty_cell(reason)
+        shown = f'<span class="meta">{reason}</span>'
+        return f'<td>{opener(pop, shown, "val")}{popup(pop, title, context, note_item, page)}</td>'
+    spread = value["spread"]
+    under = ""
+    if spread is not None:
+        under = f'<span class="meta">{escape(spread if "spread" in differ else spread.split(" (")[0])}</span>'
+    if "n" in differ:
+        under += f'<span class="meta">{shown_n(value["n"])}</span>'
+    if "unit" in differ:
+        under += f'<span class="meta">{escape(value["unit"])}</span>'
+    if value["status"] == "run":
+        under += '<span class="meta">run</span>'
+    state = value["status"]
     if value["checked"] == "dataset":
-        extra += '<span class="meta">not checked at the source</span>'
-    return (f'<td><span class="number">{number(value["value"])}</span>'
-            f'<span class="meta">{escape(value["unit"])}</span>'
-            f'<span class="meta">n: {n}</span><span class="meta">spread: {escape(str(spread))}</span>{extra}</td>')
+        under += '<span class="meta">not checked at the source</span>'
+        state += ", copied from the report card, not checked at the source"
+    shade = ""
+    if good is not None:
+        best = " best" if good == 1 else ""
+        shade = f' class="shade{best}" style="--good:{good:.3f}"'
+        if best:
+            under += '<span class="visually-hidden">best value</span>'
+    items = [("Value", f'{number(value["value"])} {escape(value["unit"])}'),
+             ("n", NOT_REPORTED if value["n"] is None else str(value["n"])),
+             *([("n counts", escape(n_counts))] if n_counts else []),
+             ("Spread", escape(NOT_REPORTED if spread is None else spread)),
+             ("Source", link(value)), ("Location", escape(value["location"])), ("Read", escape(value["date_read"])),
+             ("Status", state), *note_item]
+    shown = f'<span class="number">{number(value["value"])}</span>{under}'
+    return f'<td{shade}>{opener(pop, shown, "val")}{popup(pop, title, context, items, page)}</td>'
 
 
-def grid_sizes(row, values):
-    """The sub-rows of one eval row: one for each experiment and size that any card has."""
-    found = [{(sub["group"], sub["size"]): sub for sub in v[row["id"]]["sizes"]} for v in values]
-    groups = list(dict.fromkeys(group for by_key in found for group, _ in by_key))
-    keys = sorted({key for by_key in found for key in by_key}, key=lambda key: (groups.index(key[0]), key[1]))
-    out = []
-    for key in keys:
-        head = size_label(next(by_key[key] for by_key in found if key in by_key))
-        cells = "".join(grid_cell(by_key.get(key), source=True) for by_key in found)
-        out.append(f'<tr class="size"><th scope="row">{head}</th>{cells}</tr>')
-    return "".join(out)
+def eval_label(row, fields, category, pop, extra=""):
+    """Eval name, n, unit, direction and category of one grid row. The name opens what the row measures."""
+    unit = shared_unit(fields)
+    measure = unit or ("unit differs, see each value" if filled(fields) else row["metric"] or "metric not chosen")
+    facts = " · ".join(escape(fact) for fact in [*row_facts(fields), measure, DIRECTIONS[row["direction"]]])
+    items = [("Metric", escape(row["metric"] or "not chosen")), ("Direction", DIRECTIONS[row["direction"]])]
+    source = row["source"]
+    if source:
+        items.append(("Eval", f'<a href="{escape(source["url"])}">{escape(source["name"])}</a>'))
+    if row.get("note"):
+        items.append(("Note", escape(row["note"])))
+    detail = f'<span class="meta">n counts: {escape(row["n_counts"])}</span>'
+    return (f'<th scope="row">{opener(pop, escape(row["eval"]), "name")}<span class="meta">{facts}</span>'
+            f'<span class="cat">{escape(category)}</span>{extra}'
+            f'{popup(pop, escape(row["eval"]), escape(category), items, detail)}</th>')
 
 
-def grid_row(row, values, cards):
-    """One eval row. A row with no value on any card says so below the eval name."""
+def size_head(row, sub, fields, row_unit):
+    """Label of a sub-row: size, experiment, n and spread, and the measure when it is not that of the eval row."""
+    facts = row_facts(fields)
+    unit = shared_unit(fields)
+    if unit is None:
+        facts.append("unit differs, see each value")
+    elif unit != row_unit:
+        facts += [unit, UNIT_UNSTATED]
+    return (f'<th scope="row"><span class="parent meta">{escape(row["eval"])}</span>{size_label(sub)}'
+            f'<span class="meta">{" · ".join(escape(fact) for fact in facts)}</span></th>')
+
+
+def grid_line(row, category, values, cards, number_pop):
+    """One eval row and its sub-rows: one for each experiment and size that any card has.
+    Each row is shaded on its own, so it compares the models at one size."""
     found = [v[row["id"]] for v in values]
+    unit = shared_unit(found)
+
+    def cells(fields, direction, size=""):
+        differ = differences(fields)
+        return "".join(
+            grid_cell(value, card=card["id"], pop=number_pop(), title=escape(card["model"]),
+                      context=escape(row["eval"]) + size, n_counts=row["n_counts"], differ=differ, good=good)
+            for value, card, good in zip(fields, cards, goodness(fields, direction)))
+
     blank = ""
     if all(value["status"] == "none" and not value["sizes"] for value in found):
         blank = '<span class="meta">No published value for any model here.</span>'
-    cells = "".join(grid_cell(value, card=c["id"]) for value, c in zip(found, cards))
-    return f'<tr><th scope="row">{row_label(row)}{blank}</th>{cells}</tr>'
+    out = [f'<tr data-cat="{category[0]}">{eval_label(row, found, category[1], number_pop(), blank)}'
+           f'{cells(found, row["direction"])}</tr>']
+    by_model = [{(sub["group"], sub["size"]): sub for sub in value["sizes"]} for value in found]
+    groups = list(dict.fromkeys(group for by_key in by_model for group, _ in by_key))
+    keys = sorted({key for by_key in by_model for key in by_key}, key=lambda key: (groups.index(key[0]), key[1]))
+    for key in keys:
+        subs = [by_key.get(key) for by_key in by_model]
+        sub = next(filter(None, subs))
+        # A sub-row with another measure than its eval row has no stated direction, so it has no shade.
+        direction = row["direction"] if shared_unit(subs) == unit else None
+        size = f' · {sub["size"]} {escape(sub["size_unit"])} · {escape(sub["group"])}'
+        out.append(f'<tr class="size" data-cat="{category[0]}">{size_head(row, sub, subs, unit)}'
+                   f'{cells(subs, direction, size)}</tr>')
+    return "".join(out)
+
+
+TOOLS = ('<div class="tools" hidden><label>Category <select><option value="">All categories</option>{}</select></label>'
+         '<button type="button" data-act="flip" aria-pressed="false">Transpose</button>'
+         '<button type="button" data-act="full">Full screen</button></div>')
+KEY = ("Shade compares the models on one eval, or on one size of an eval: a stronger shade is better, "
+       "and the best value is in bold. No shade: the direction is not stated, or the values are all the same.")
 
 
 def grid_body(cards, suite_v):
@@ -254,21 +403,23 @@ def grid_body(cards, suite_v):
         return "<h1>Model cards</h1><p>No model cards.</p>"
     head = "".join(f'<th scope="col"><a href="card-{escape(c["id"])}.html">{escape(c["model"])}</a></th>' for c in cards)
     values = [{value["row"]: value for value in card["values"]} for card in cards]
-    groups = "".join(
-        f'<tbody><tr class="area"><th colspan="{len(cards) + 1}" scope="colgroup"><span>{escape(area)}</span></th></tr>'
-        + "".join(grid_row(row, values, cards) + grid_sizes(row, values) for row in rows) + "</tbody>"
-        for area, rows in areas(suite_v))
+    pops = itertools.count()
+    groups = areas(suite_v)
+    rows = "".join(grid_line(row, (key, area), values, cards, lambda: f"pop-{next(pops)}")
+                   for key, (area, found) in enumerate(groups) for row in found)
+    options = "".join(f'<option value="{key}">{escape(area)}</option>' for key, (area, _) in enumerate(groups))
     cover = "".join(f"<td>{' / '.join(map(str, coverage(c, suite_v)))}</td>" for c in cards)
     demo = f'<p class="demo">{DEMO_LINE}</p>' if any(map(has_placeholder, cards)) else ""
     return (f"<h1>Model cards</h1>{demo}"
             f'<p>Suite {escape(suite_v["version"])}, {escape(suite_v["date"])}. {len(cards)} models. '
-            f"Select a model name for its sources and notes. Spread is as reported by the source; the card page says what it is. "
-            f"{N_LINE}</p>"
+            f"Select a value for its spread, n, unit, source and note. Select an eval name for what it measures "
+            f"and a model name for its card. {N_LINE}</p>"
             f'<p>Export of sourced and run values: <a href="card-values.csv" download>CSV</a> · '
             f'<a href="card-values.json" download>JSON</a></p>'
+            f'<div class="frame">{TOOLS.format(options)}<p class="meta">{KEY}</p>'
             f'<div class="scroll" tabindex="0" role="region" aria-label="Model grid"><table class="grid">'
-            f'<thead><tr><th scope="col">Eval</th>{head}</tr></thead>{groups}'
-            f'<tfoot><tr><th scope="row">Areas: sourced / placeholder / no data</th>{cover}</tr></tfoot></table></div>')
+            f'<thead><tr><th scope="col"><span class="corner">Eval</span></th>{head}</tr></thead><tbody>{rows}</tbody>'
+            f'<tfoot><tr><th scope="row">Areas: sourced / placeholder / no data</th>{cover}</tr></tfoot></table></div></div>')
 
 
 def document(title, body, header, footer, script=""):
