@@ -72,7 +72,7 @@ Status per value:
 | `sourced` | Taken from a paper, model card, leaderboard or dataset, with a link to the table or sentence | Normal |
 | `run` | We ran it (later phase) | Normal, with run log link |
 | `placeholder` | No source found; demo value | The word "placeholder" in the cell, distinct style, no number styling |
-| `none` | No single value and no placeholder. Without size sub-rows: no data, no published value found | Empty; with sub-rows, "by size, below" on the card page |
+| `none` | No single value and no placeholder. Without size sub-rows: no data, no published value found | See "Empty cells" below |
 
 Placeholder rules:
 - The cell itself says "placeholder". A footnote alone is not enough.
@@ -84,6 +84,15 @@ Rules for `none`:
 - A value is filled only when a source reports it for that exact model and that exact metric.
 - The note of a `none` value says why the cell is empty: what was searched, or why the source gives no single value.
 - A MirrorCode score of a single agent is not a value of the `mirrorcode` row. The row measures team scaling.
+
+Empty cells:
+
+| Case | Grid page | Card page |
+|---|---|---|
+| `none` without sub-rows | "no published value", a link to the note on the card page if the value has a note | Value, n, spread, source and status cells are empty; the note is below the eval name |
+| `none` with sub-rows | "no single value: see sizes below", a link if the value has a note | "by size, below" |
+| A size that a card does not report | "not reported at this size" | No sub-row |
+| Every card has `none` without sub-rows in a row | Also "No published value for any model here." below the eval name | Not applicable |
 
 No letter grades. No composite score.
 

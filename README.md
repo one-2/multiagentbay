@@ -33,6 +33,7 @@ The tooling is a small copy of [GlassBay](https://github.com/one-2/glassbay).
 | `scripts/export.py` | Writes `card-values.csv` and `card-values.json`: the sourced and run values, without placeholders. |
 | `about.html`, `scripts/about.py` | The About page. The build counts its numbers from the data. |
 | `scripts/card_pages.py`, `cards.css` | Build the grid page `grid.html` and one card page `card-<id>.html` per model. |
+| `grid.js` | Grid page: says which models are on screen, scrolls to the others and keeps a keyboard-focused link clear of the fixed row and column. `node tests/grid_check.js` runs it, called by the tests. |
 | `scripts/local_server.py` | Read-only JSON server on 127.0.0.1. |
 | `scripts/mcp_server.py` | Read-only MCP server over stdio. |
 
