@@ -33,6 +33,7 @@ The tooling is a small copy of [GlassBay](https://github.com/one-2/glassbay).
 | `scripts/export.py` | Writes `card-values.csv` and `card-values.json`: the sourced and run values, without placeholders. |
 | `about.html`, `scripts/about.py` | The About page. The build counts its numbers from the data. |
 | `scripts/card_pages.py`, `cards.css` | Build the grid page `grid.html` and one card page `card-<id>.html` per model. |
+| `scripts/size_charts.py`, `sizes.css` | Build one page `sizes-<row id>.html` for each eval with values at 2 or more swarm or team sizes: static SVG charts and a table of the same numbers. |
 | `grid.js` | Grid page: filters by area, swaps models and evals, opens team sizes and fills the screen. Says which columns are on screen, scrolls to the others and keeps a keyboard-focused control clear of the fixed row and column. `node tests/grid_check.js` runs it, called by the tests. |
 | `scripts/local_server.py` | Read-only JSON server on 127.0.0.1. |
 | `scripts/mcp_server.py` | Read-only MCP server over stdio: catalogue entries and model card values. |

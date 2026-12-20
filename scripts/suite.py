@@ -10,6 +10,8 @@ from entries import ROOT
 PATH = ROOT / "suite/v1.json"
 TOP = {"version", "date", "area_framework", "rows"}
 ROW = {"id", "area", "eval", "metric", "direction", "n_counts", "source"}
+# note: a remark on the row. size_metric: the measure of the size sub-rows, when it is not the metric of the row.
+OPTIONAL = {"note", "size_metric"}
 # "neither": the source gives no better direction. null: not chosen or not checked.
 DIRECTIONS = ("lower", "higher", "neither", None)
 
@@ -40,8 +42,8 @@ def validate(suite):
         raise ValueError("rows must be a non-empty list")
     seen = set()
     for row in suite["rows"]:
-        if not isinstance(row, dict) or not ROW <= set(row) <= ROW | {"note"}:
-            raise ValueError(f"A row needs {sorted(ROW)} and may add note")
+        if not isinstance(row, dict) or not ROW <= set(row) <= ROW | OPTIONAL:
+            raise ValueError(f"A row needs {sorted(ROW)} and may add {sorted(OPTIONAL)}")
         key = row["id"]
         if not (_text(key) and re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", key)) or key in seen:
             raise ValueError(f"Invalid or repeated row id: {key!r}")
@@ -54,10 +56,16 @@ def validate(suite):
             raise ValueError(f"{key}: direction must be one of {DIRECTIONS}")
         if not (row["source"] is None or _source(row["source"])):
             raise ValueError(f"{key}: source must be null or a name and an HTTPS url")
-        if "note" in row and not _text(row["note"]):
-            raise ValueError(f"{key}: note must be text")
+        for field in sorted(OPTIONAL & set(row)):
+            if not _text(row[field]):
+                raise ValueError(f"{key}: {field} must be text")
         if (row["source"] is None or row["metric"] is None) and "note" not in row:
             raise ValueError(f"{key}: a row without source or metric needs a note")
+
+
+def metric(row, sized):
+    """The metric of a pooled value, or of a size sub-row."""
+    return row.get("size_metric", row["metric"]) if sized else row["metric"]
 
 
 def load(path=PATH):

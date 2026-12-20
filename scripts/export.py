@@ -6,6 +6,7 @@ but the sub-rows of a none value do. A missing n or spread is null in JSON and a
 import csv
 import json
 
+import suite
 from card_pages import RESULTS
 
 COLUMNS = ("model_id", "model", "developer", "suite_version", "area", "row", "eval", "metric", "direction",
@@ -28,7 +29,8 @@ def rows(cards, suite_v):
             for field in [value, *value["sizes"]]:
                 if field["status"] not in RESULTS:
                     continue
-                found = dict(head, experiment=field.get("group"), size=field.get("size"), size_unit=field.get("size_unit"),
+                found = dict(head, metric=suite.metric(row, "group" in field), experiment=field.get("group"),
+                             size=field.get("size"), size_unit=field.get("size_unit"),
                              **{key: field[key] for key in ("value", "unit", "n", "spread", "status", "checked",
                                                             "source", "location", "date_read", "note")})
                 out.append({key: found[key] for key in COLUMNS})

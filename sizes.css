@@ -1,0 +1,23 @@
+/* Charts of value against swarm or team size (sizes-*.html). Colour tokens are in style.css. */
+.sizes-page h2 { font-size: 1.1rem; margin: 2rem 0 .5rem; }
+.panels { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr)); gap: 1rem; margin: .75rem 0; }
+.panels figure { margin: 0; padding: .6rem .6rem .4rem; border: 1px solid var(--line); border-radius: 8px; }
+.panels figcaption { font-size: .9rem; font-weight: 600; margin-bottom: .25rem; }
+.panels figcaption .meta { font-weight: 400; }
+.panels svg { display: block; width: 100%; height: auto; font-family: var(--mono); font-size: 11px; }
+.panels .grid-line { stroke: var(--line); stroke-width: 1; }
+.panels polyline { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.panels .other { stroke: var(--muted); stroke-width: 1; opacity: .35; }
+.panels .model { stroke: var(--accent); stroke-width: 2; }
+.panels .range { fill: none; stroke: var(--accent); stroke-width: 1.5; opacity: .6; }
+.panels .point { fill: var(--accent); stroke: var(--paper); stroke-width: 1.5; }
+.panels .tick { fill: var(--muted); }
+.panels .value { fill: var(--ink); font-weight: 600; }
+.numbers summary { font-size: .85rem; color: var(--ink); cursor: pointer; min-height: 24px; }
+.numbers .wide { overflow-x: auto; }
+.numbers table { width: 100%; }
+.numbers th, .numbers td { min-width: 6rem; }
+.numbers .number { font-size: 1rem; }
+/* The model names stay on screen while the sizes scroll. */
+.numbers tr > :first-child { position: sticky; left: 0; background: var(--paper); min-width: 8rem; max-width: 10rem; }
+@media (forced-colors: active) { .panels .model, .panels .range { stroke: CanvasText; } .panels .point { fill: CanvasText; } }

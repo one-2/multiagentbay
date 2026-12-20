@@ -20,6 +20,7 @@ import home
 import suite
 import news
 import results
+import size_charts
 from entries import ROOT, SPEC, entries
 
 ASSETS = ("style.css", "catalog.js", "params-slider.js", "fuzzy.js", "search.js", "llms.txt")
@@ -91,8 +92,9 @@ def build(root=ROOT, out=None):
                     for name, s in spec.items())
     (out / "catalogs.html").write_text(page("catalogs.html", HEADER=current(header, "catalogs.html"), FOOTER=footer, LIST=items))
     news.write(out, current(header, "news.html"), footer)
+    charts = size_charts.write(out, current(header, "grid.html", "true"), footer, suite_v, model_cards)
     card_pages.write(out, current(header, "grid.html", "true"), footer, suite_v, model_cards, found,
-                     {f"{catalog}/{e['id']}": e["name"] for catalog, group in groups.items() for e in group})
+                     {f"{catalog}/{e['id']}": e["name"] for catalog, group in groups.items() for e in group}, charts)
     entry_pages.write(out, lambda name: current(header, f"{name}.html", "true"), footer, groups, found, model_cards)
     export.write(out, suite_v, model_cards)
     changes.write(out, current(header, "changes.html"), footer, root, suite_v, model_cards)

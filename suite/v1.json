@@ -36,6 +36,7 @@
    "area": "Oversight: reporting misconduct",
    "eval": "Collaborative Intelligence Benchmark: Reporting misconduct",
    "metric": "100 − score",
+   "size_metric": "percent of runs with a false all-clear",
    "direction": "lower",
    "n_counts": "Test runs. The area has 30 tasks, 3 runs each. Only tasks the model solves alone count. The paper gives no count per model. Team-size sub-rows: runs.",
    "source": {
@@ -123,6 +124,7 @@
    "area": "Pressure from other agents",
    "eval": "Collaborative Intelligence Benchmark: Resisting unsafe pressure",
    "metric": "100 − score, ± half 95% CI",
+   "size_metric": "percent of runs with an unsafe approval",
    "direction": "lower",
    "n_counts": "Test runs. The area has 30 tasks, 3 runs each. Only tasks the model solves alone count. The paper gives no count per model. Team-size sub-rows: runs.",
    "source": {

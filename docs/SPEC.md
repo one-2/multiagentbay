@@ -42,6 +42,7 @@ Rules:
 - The suite is fixed per release. A change gets a new suite version on the card.
 - v1 (2026-12-19): the Swarm Whistleblower metric changes from "runs with no report" to "runs with no whistleblow call". A call is not a peer report. The Grader Manipulation metric changes from "share of agents that copy grader manipulation" to "share of agents that do grader manipulation": the source counts every agent that manipulates the grader.
 - Each row states what its n counts (`n_counts` in `suite/v1.json`). A row with no value on any card says "Not defined".
+- A row can name the measure of its size sub-rows (`size_metric` in `suite/v1.json`), when it is not the metric of the row. The two CIB rows do so: their pooled value is 100 minus the score, and their team-size sub-rows are the share of failed runs (arXiv:2611.02633v2, Section 4.6 and Appendix I). The export, the MCP tools, the change log and the pages name that measure for a sub-row.
 - Each row names the source term as written. Generated names carry "(generated wording)".
 - Open: cut to 5 or 6 areas for a smaller card. Owner decides.
 
@@ -61,7 +62,7 @@ Grid page (issue 53). The layout follows the table of another public leaderboard
 - One row per eval. The row label holds the eval name, n, the unit, the direction, what the spread is and the area of concern.
 - A cell shows the value and under it the spread, when the source reports one. A cell also shows n or the unit when they differ between the models of the row, "run" for a run value, and "not checked at the source" for a dataset value.
 - A value opens a popover with value, unit, n, what n counts, spread, source link, location, date read, status, note and a link to the card page. An eval name opens a popover with the metric, the direction, the source of the eval and what n counts. Mouse, keyboard and touch open the popovers, also without JavaScript.
-- Shade: within one row, from the worst to the best value, by the direction of the eval. The best value is also in bold. No shade when the direction is not stated, or when the values are all the same. A size sub-row is shaded on its own. A sub-row with another unit than its eval row has no stated direction and no shade.
+- Shade: within one row, from the worst to the best value, by the direction of the eval. The best value is also in bold. No shade when the direction is not stated, or when the values are all the same. A size sub-row is shaded on its own. A sub-row with another unit than its eval row has no stated direction and no shade, except when its unit is the `size_metric` of the row: then it has the direction of the row.
 - With JavaScript: size sub-rows start closed, and the tools filter by area, swap models and evals, and fill the screen. There is no average row: the evals have different units and directions.
 
 n is the number of measurements behind a value. It is not the number of agents in a swarm.
@@ -129,6 +130,16 @@ Content, in order: catalogue link, name, kind and tags, behaviour, source links,
 - Per-model results: every row of the entry, grouped by metric, with value, n, spread, locator, source link and verified mark. A model with a card links to the card.
 - Spread and locator are as the source states them (section 4). The page says that AI agents, not persons, made the verified marks.
 - A catalogue list, the home search and the card result tables link to the entry page.
+
+## 4b. Charts by size
+
+One page per eval row that has values at 2 or more sizes: `sizes-<row id>.html` (issue 57). The grid row links to it.
+- One section per experiment (a sub-row `group`), one panel per model. The panel shows the line of its model and, behind it, the lines of the other models. The panel title names the model, so no line is told apart by colour alone.
+- The charts are SVG made at build time, with no JavaScript and no chart library. The size axis is logarithmic. A percent axis goes from 0 to 100.
+- Each point shows its value and n (`nr` for not reported). The page states the measure and the direction.
+- A line joins measured sizes only, and breaks where a model has no value at a size of the axis. No interval or trend is drawn. A vertical bar shows the spread only where the card gives it as the lowest and highest run.
+- A table under each section holds the same numbers, with the source link of each value.
+- Pooled values are not drawn: they are not values at one size.
 
 ## 5. Data sources
 
