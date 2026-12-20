@@ -185,8 +185,8 @@ def check_optional(entry, catalog):
         check_source(entry["source"])
     if not maybe(entry.get("checked"), lambda v: re.fullmatch(r"\d{4}-\d{2}-\d{2}", v) and is_date(v)):
         raise ValueError("checked must be YYYY-MM-DD or null")
-    if "checked_by" in entry and (entry["checked_by"] != "local-model" or not entry.get("checked")):
-        raise ValueError("checked_by is local-model, on an entry with a check date")
+    if "drafted_by" in entry and (entry["drafted_by"] != "local-model" or not entry.get("checked")):
+        raise ValueError("drafted_by is local-model, on an entry with a check date")
     for key in ("license_name", "license_link"):
         if entry.get(key) is not None and (entry["license"] != "other" or not text(entry[key], 300)):
             raise ValueError(f"{key} is only for license other, as a short string")

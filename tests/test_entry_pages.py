@@ -87,30 +87,28 @@ class WhoChecked(unittest.TestCase):
                 self.page({**fixture("evals"), "checked": checked})
 
     def test_about_page_with_zero_entries_and_with_real_entries(self):
+        said = "the date an AI agent compared the entry with its source. No person reviewed these entries."
         about = (built(self, []) / "about.html").read_text()
-        self.assertIn("0 entries have a check date of an AI agent:", about)
-        self.assertIn("0 entries have a check date of a local AI model:", about)
-        self.assertIn("No person reviewed an entry with a check date. 0 entries have no check date.", about)
+        self.assertIn(f"0 entries have a check date: {said} For 0 of them, a local AI model first", about)
+        self.assertIn("0 entries have no check date.", about)
+        self.assertIn(said, (ROOT / "about.html").read_text(encoding="utf-8"))
 
-    def test_about_page_counts_each_kind_of_check_once(self):
-        made = [{**fixture("evals"), "id": "a", "checked": "2026-12-20", "checked_by": "local-model"},
+    def test_about_page_counts_the_entries_that_a_local_model_drafted(self):
+        made = [{**fixture("evals"), "id": "a", "checked": "2026-12-20", "drafted_by": "local-model"},
                 {**fixture("evals"), "id": "b", "checked": "2026-12-16"},
                 {**fixture("evals"), "id": "c", "checked": None}]
         about = (built(self, made) / "about.html").read_text()
-        for said in ("1 entries have a check date of an AI agent:", "1 entries have a check date of a local AI model:",
-                     "1 entries have no check date."):
-            self.assertIn(said, about)
+        for text in ("2 entries have a check date:", "For 1 of them, a local AI model", "1 entries have no check date."):
+            self.assertIn(text, about)
 
-    def test_local_model_check_does_not_say_that_an_agent_checked_the_entry(self):
-        page = self.page({**fixture("evals"), "checked": "2026-12-20", "checked_by": "local-model", "behavior": SPECIAL})
-        self.assertIn(f'<p class="meta">{entry_pages.LOCAL_CHECK_LINE}</p>', page)
-        self.assertNotIn(entry_pages.CHECK_LINE, page)
-        self.assertIn("a local AI model", entry_pages.LOCAL_CHECK_LINE)
-        self.assertIn("No person reviewed the entry.", entry_pages.LOCAL_CHECK_LINE)
+    def test_locally_drafted_entry_names_the_model_and_the_agent_check(self):
+        page = self.page({**fixture("evals"), "checked": "2026-12-20", "drafted_by": "local-model", "behavior": SPECIAL})
+        self.assertIn(f'<p class="meta">{entry_pages.DRAFT_LINE} {entry_pages.CHECK_LINE}</p>', page)
+        self.assertIn("A local AI model", entry_pages.DRAFT_LINE)
 
-    def test_checked_by_needs_the_known_value_and_a_check_date(self):
-        for changes in ({"checked_by": ""}, {"checked_by": None}, {"checked_by": SPECIAL},
-                        {"checked_by": "local-model", "checked": None}):
+    def test_drafted_by_needs_the_known_value_and_a_check_date(self):
+        for changes in ({"drafted_by": ""}, {"drafted_by": None}, {"drafted_by": SPECIAL},
+                        {"drafted_by": "local-model", "checked": None}):
             with self.subTest(changes=changes), self.assertRaises(ValueError):
                 self.page({**fixture("evals"), "checked": "2026-12-20", **changes})
 

@@ -37,8 +37,8 @@ def counts(groups, cards, suite_v, per_model=None):
         "PER_MODEL_CARDS": len(on_cards),
         "PER_MODEL_CARDS_VERIFIED": sum(bool(r["verified"]) for r in on_cards),
         "ENTRIES": len(entries),
-        "ENTRIES_CHECKED": sum(bool(e.get("checked")) and "checked_by" not in e for e in entries),
-        "ENTRIES_CHECKED_LOCAL": sum(e.get("checked_by") == "local-model" for e in entries),
+        "ENTRIES_CHECKED": sum(bool(e.get("checked")) for e in entries),
+        "ENTRIES_DRAFTED_LOCAL": sum(e.get("drafted_by") == "local-model" for e in entries),
         "ENTRIES_UNCHECKED": sum(not e.get("checked") for e in entries),
     }
     return {mark: str(count) for mark, count in found.items()}
