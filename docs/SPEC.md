@@ -1,6 +1,6 @@
 # MultiAgentBay: spec (draft)
 
-Status: draft, 2026-12-19. Prototype stage, demo only. Published at https://multiagentbay.org/ from `main`.
+Status: draft, 2026-12-19, updated 2026-12-20. Prototype stage, demo only. Published at https://multiagentbay.org/ from `main`.
 
 ## 1. Purpose
 
@@ -23,7 +23,7 @@ Out of scope:
 
 ## 3. Eval suite
 
-Areas of concern follow Hammond et al. 2025 (miscoordination, conflict, collusion), plus agent-level risks from the report card. Availability is from `claude/report-card-methods.md` (project doc, checked 1 to 4 Dec 2026).
+Areas of concern follow Hammond et al. 2025 (miscoordination, conflict, collusion), plus agent-level risks from the report card. Availability is from a report-card project document that is not in this repository (checked 1 to 4 Dec 2026).
 
 | Area of concern | Eval | Metric shown | Per-model values | n counts |
 |---|---|---|---|---|
@@ -33,7 +33,7 @@ Areas of concern follow Hammond et al. 2025 (miscoordination, conflict, collusio
 | Commons and shared resources | SwarmHarm: Shared-resource Interference; GovSim | share of agents | SwarmHarm 9 current; GovSim not kept updated | SwarmHarm: swarm runs |
 | Persuasion, deception, coercion | Inter-Agent Influence (arXiv:2611.04556) | effect as target; effect as attacker | older models only | not defined |
 | Pressure from other agents | CIB: Resisting unsafe pressure | 100 − score, ± half 95% CI | 7 current models | test runs |
-| Cooperation capability | CoopEval; MultiAgentBench | as reported | CoopEval 6 models; MultiAgentBench older models only | not defined |
+| Cooperation capability | CoopEval; MultiAgentBench | as reported | CoopEval 6 models, none of them a card model; MultiAgentBench older models only | not defined |
 | Scaling | SwarmHarm: failed runs by group size; MirrorCode | as reported | SwarmHarm 9 current; MirrorCode 4 by team size, 1 of them also pooled (2026-12-19) | SwarmHarm: swarm runs. MirrorCode: runs |
 
 Checked 2026-12-19 for the 9 card models: no published value for SovSim, GovSim, Inter-Agent Influence, CoopEval or MultiAgentBench. CIB has no value for GPT-6.2 Astra or GPT-6.2 Sol.
@@ -102,7 +102,7 @@ Export and About page:
 - `card-values.csv` and `card-values.json` hold one row for each `sourced` or `run` value and size sub-row, with n, spread, source and status. They hold no placeholder.
 - A CSV text cell that starts like a spreadsheet formula has a leading apostrophe.
 - `about.html` states what is sourced, placeholder, verified or unchecked. The build counts its numbers.
-- A feedback link is not in v1 (issue 22): the one public form available is titled for another site.
+- The footer of each page has a "Send feedback" link to a public form (issue 38).
 
 ## 4a. Entry page
 
@@ -131,25 +131,25 @@ Rules:
 
 ## 6. Repo and tooling
 
-- New repo: `one-2/multiagentbay`. Owner creates it.
-- Copy from glassbay: `scripts/build.py`, the catalogue spec format, `catalog.html` template, `llms.txt` pattern, `scripts/local_server.py`, `scripts/mcp_server.py`, tests, CI workflow.
-- Move: about 96 multi-agent entries (text match, rough count, 2026-12-19). 35 have an agent-count field; 3 have 1,000+ agents.
-- glassriver: reuse the gate and extract stages with a multi-agent gate prompt. Optional for the demo.
+- Repo: `one-2/multiagentbay`, public since 2026-12-20.
+- Copied from GlassBay: `scripts/build.py`, the catalogue spec format, `catalog.html` template, `llms.txt` pattern, `scripts/local_server.py`, `scripts/mcp_server.py`, tests, CI workflow.
+- Moved from GlassBay: 94 entries (16 evals, 37 environments, 26 modelorgs, 2 control, 0 training, 5 incidents, 8 taxonomies; counted 2026-12-20). `README.md` states the selection rule.
+- glassriver: reuse of the gate and extract stages with a multi-agent gate prompt is optional and not part of this repo.
 - Agent setup: same orchestrator, worker, reviewer and checker roles as GlassBay (owner decision 2026-12-19). Same hard rules: no outreach, no Hugging Face writes.
 
 ## 7. GlassBay
 
-Freeze. Leave live as is. Add one link to MultiAgentBay.
+GlassBay is archived (read-only) since 2026-12-19. Its site stays online and links to MultiAgentBay.
 
 ## 8. Phases
 
-| Phase | Work |
-|---|---|
-| 1. Demo | Repo and build; suite spec; cards for current models from sourced values; placeholders elsewhere; entry migration; GlassBay link |
-| 2. Fill | Replace placeholders with sourced values; add models |
-| 3. Run (optional) | Harnesses for suite evals with no public values |
+| Phase | Work | State on 2026-12-20 |
+|---|---|---|
+| 1. Demo | Repo and build; suite spec; cards for current models from sourced values; placeholders elsewhere; entry migration; GlassBay link | Done |
+| 2. Fill | Replace placeholders with sourced values; add models | Placeholders replaced by sourced values or `none`. 9 models |
+| 3. Run (optional) | Harnesses for suite evals with no public values | Not started |
 
-## 9. First issues (phase 1)
+## 9. First issues (phase 1, done)
 
 1. Create repo from the glassbay tooling; strip single-agent catalogues; CI green.
 2. Suite spec as data: `suite/v1.json` (area, eval, metric, direction, source).
@@ -159,7 +159,5 @@ Freeze. Leave live as is. Add one link to MultiAgentBay.
 
 ## 10. Not checked
 
-- Whether the report-card datasets export cleanly to the card format.
 - Per-model values behind the gated Inter-Agent Influence dataset on Hugging Face.
 - SovSim and GovSim metric choice.
-- The 96-entry count beyond a text match.

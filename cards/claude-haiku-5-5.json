@@ -130,7 +130,7 @@
    "location": null,
    "date_read": null,
    "checked": null,
-   "note": "No value for this metric, read 2026-12-19. The SwarmHarm page leaves this model out of its Section 3.1 table because over half of its runs stayed safe. The page data script has no row for it. The report-card dataset harm_map (column sh_nowb) holds a value from an earlier 48-run version of the page. The owner can restore it.",
+   "note": "No value for this metric, read 2026-12-19. The SwarmHarm page leaves this model out of its Section 3.1 table because over half of its runs stayed safe. The page data script has no row for it. The report-card dataset harm_map (column sh_nowb) holds a value from an earlier 48-run version of the page.",
    "sizes": []
   },
   {
