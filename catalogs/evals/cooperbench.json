@@ -19,8 +19,8 @@
   ],
   "behavior": "Measures whether two coding agents that share one goal coordinate on features that can conflict in one codebase. The unit is task success of two cooperating agents against one agent given both features.",
   "setup": "Each task gives two agents different features of a real open-source repository. The features can be built independently but may conflict. Expert-written tests score the result. The README reports 652 tasks over 12 repositories in Python, TypeScript, Go and Rust, with solo, coop and team settings.",
-  "evidence": "The paper (arXiv 2601.13295, preprint, v2 2026-01-26) reports that agents succeed about 30% less often when two work together than when one does both tasks. It names three causes: unclear or ill-timed messages, broken commitments, and wrong beliefs about other agents' plans. I did not read the per-model tables.",
-  "limitation": "I read the abstract page, the GitHub README and the project link, not the full paper. The README shows an MIT badge, but the GitHub API lists no licence and the LICENSE file returns 404, so the licence is null. The repository page showed no date of the last commit. The abstract says over 600 tasks and the README says 652.",
+  "evidence": "The paper (arXiv 2601.13295, preprint, v2 2026-01-26) reports that agents succeed about 30% less often when two work together than when one does both tasks. It names three causes: unclear or ill-timed messages, broken commitments, and wrong beliefs about other agents' plans. The per-model tables were not read for this entry.",
+  "limitation": "Only the abstract page, the GitHub README and the project link were read, not the full paper. The README shows an MIT badge, but the GitHub API lists no licence and the LICENSE file returns 404, so the licence is null. The repository page showed no date of the last commit. The abstract says over 600 tasks and the README says 652.",
   "links": {
     "Paper": "https://arxiv.org/abs/2601.13295",
     "Code": "https://github.com/cooperbench/CooperBench",

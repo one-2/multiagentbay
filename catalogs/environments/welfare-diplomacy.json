@@ -19,8 +19,8 @@
   ],
   "behavior": "Runs a general-sum variant of the board game Diplomacy in which players balance military conquest against domestic welfare, so that cooperative capability can be measured.",
   "setup": "The release has an open-source Diplomacy engine and baseline agents built from zero-shot prompted language models. Standard Diplomacy has seven players, each a European power.",
-  "evidence": "The paper (arXiv 2310.08901, 2023-10-13) reports that baselines using state-of-the-art models attain high social welfare. I did not read the rest of that finding or the numbers.",
-  "limitation": "The baselines use models from 2023. I did not run the engine or check its licence.",
+  "evidence": "The paper (arXiv 2310.08901, 2023-10-13) reports that baselines using state-of-the-art models attain high social welfare. The rest of that finding and the numbers were not read for this entry.",
+  "limitation": "The baselines use models from 2023. The engine was not run and its licence was not checked.",
   "links": {
     "Paper": "https://arxiv.org/abs/2310.08901",
     "Code": "https://github.com/mukobi/welfare-diplomacy"

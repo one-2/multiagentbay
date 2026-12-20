@@ -19,7 +19,7 @@
   "behavior": "A threat modelling framework for agentic AI that splits a system into seven layers.",
   "setup": "Seven layers: foundation models, data operations, agent frameworks, deployment and infrastructure, evaluation and observability, security and compliance (a vertical layer across the others), and agent ecosystem.",
   "evidence": "Layer names and count from the post dated 2025-02-06.",
-  "limitation": "A blog post, not peer reviewed. The post gives no derivation and no downloadable data. I read the post summary only.",
+  "limitation": "A blog post, not peer reviewed. The post gives no derivation and no downloadable data. Only the post summary was read for this entry.",
   "links": {
     "Source": "https://cloudsecurityalliance.org/blog/2025/02/06/agentic-ai-threat-modeling-framework-maestro"
   },
