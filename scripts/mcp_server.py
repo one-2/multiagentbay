@@ -67,7 +67,7 @@ def record(card, row, field):
     """One value or size sub-row, with all that is needed to cite it. A missing value stays null and has a reason."""
     out = {"model_id": card["id"], "model": card["model"], "developer": card["developer"],
            "suite_version": card["suite"]["version"], "eval_id": row["id"], "eval": row["eval"], "area": row["area"],
-           "metric": row["metric"] or NOT_DEFINED, "direction": row["direction"] or NOT_DEFINED}
+           "metric": suite.metric(row, "group" in field) or NOT_DEFINED, "direction": row["direction"] or NOT_DEFINED}
     if "group" in field:
         out.update(experiment=field["group"], size=field["size"], size_unit=field["size_unit"])
     out.update({key: field[key] for key in ("status", "value", "unit", "n", "spread", "source", "location",
@@ -76,7 +76,7 @@ def record(card, row, field):
     if field["status"] in cards.STATUSES[:2]:  # sourced or run
         for key in ("n", "spread"):
             if out[key] is None:
-                out[key] = NOT_REPORTED
+                out[key] = field.get("spread_note", NOT_REPORTED) if key == "spread" else NOT_REPORTED
     else:
         out["missing"] = missing_reason(field)
     if "sizes" in field:

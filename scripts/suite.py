@@ -10,8 +10,9 @@ from entries import ROOT
 PATH = ROOT / "suite/v1.json"
 TOP = {"version", "date", "area_framework", "rows"}
 ROW = {"id", "area", "eval", "metric", "direction", "n_counts", "source"}
-# test: one plain sentence that says what the eval does. entry: "<catalog>/<id>" of its entry page.
-OPTIONAL = {"note", "test", "entry"}
+# note: a remark on the row. test: one plain sentence that says what the eval does. entry: "<catalog>/<id>" of its
+# entry page. size_metric: the measure of the size sub-rows, when it is not the metric of the row.
+OPTIONAL = {"note", "test", "entry", "size_metric"}
 # "neither": the source gives no better direction. null: not chosen or not checked.
 DIRECTIONS = ("lower", "higher", "neither", None)
 
@@ -61,6 +62,11 @@ def validate(suite):
                 raise ValueError(f"{key}: {field} must be text")
         if (row["source"] is None or row["metric"] is None) and "note" not in row:
             raise ValueError(f"{key}: a row without source or metric needs a note")
+
+
+def metric(row, sized):
+    """The metric of a pooled value, or of a size sub-row."""
+    return row.get("size_metric", row["metric"]) if sized else row["metric"]
 
 
 def load(path=PATH):

@@ -90,6 +90,8 @@ def row_label(row):
     metric = row["metric"] or "metric not chosen"
     if row["direction"] == "lower":
         metric += " (lower is better)"
+    if row.get("size_metric"):
+        metric += f". Team-size sub-rows: {row['size_metric']}"
     return (f'<span class="eval">{escape(row["eval"])}</span><span class="meta">{escape(metric)}</span>'
             f'<span class="meta">n counts: {escape(row["n_counts"])}</span>')
 
@@ -105,11 +107,16 @@ def size_label(sub):
     return f'<span class="eval">{sub["size"]} {unit}</span><span class="meta">{escape(sub["group"])}</span>'
 
 
+def shown_spread(value):
+    """The spread of a value. When it is null: the spread note of the card, or "not reported"."""
+    return value.get("spread_note", NOT_REPORTED) if value["spread"] is None else value["spread"]
+
+
 def result_cells(value):
     """Value, n, spread, source and status cells of a sourced or run value."""
     shown = f'<span class="number">{number(value["value"])}</span><span class="meta">{escape(value["unit"])}</span>'
     n = NOT_REPORTED if value["n"] is None else str(value["n"])
-    spread = NOT_REPORTED if value["spread"] is None else value["spread"]
+    spread = shown_spread(value)
     source = f'{link(value)}<span class="meta">{escape(value["location"])}. Read {escape(value["date_read"])}.</span>'
     state = value["status"]
     if value["checked"] == "dataset":
@@ -239,7 +246,8 @@ def row_facts(fields):
     spreads = [field["spread"] for field in found if field["spread"] is not None]
     kinds = list(dict.fromkeys(kind for kind in map(spread_kind, spreads) if kind))
     if not spreads:
-        facts.append(f"spread {NOT_REPORTED}")
+        noted = any("spread_note" in field for field in found)
+        facts.append("spread not in the card, see each value" if noted else f"spread {NOT_REPORTED}")
     elif kinds:
         facts.append("spread: " + " or ".join(kinds))
     return facts
@@ -249,6 +257,12 @@ def shared_unit(fields):
     """The one unit of the values of a row, or None."""
     units = {field["unit"] for field in filled(fields)}
     return units.pop() if len(units) == 1 else None
+
+
+def sub_direction(row, unit, row_unit):
+    """The direction of a size sub-row in unit. It is that of the eval row when the sub-row has the unit of the row or
+    the measure that the suite names for sub-rows. None means not stated."""
+    return row["direction"] if unit is not None and unit in (row_unit, row.get("size_metric")) else None
 
 
 def goodness(fields, direction):
@@ -325,7 +339,7 @@ def grid_cell(value, card=None, pop="pop", title="", context="", n_counts="", di
     items = [("Value", f'{number(value["value"])} {escape(value["unit"])}'),
              ("n", NOT_REPORTED if value["n"] is None else str(value["n"])),
              *([("n counts", escape(n_counts))] if n_counts else []),
-             ("Spread", escape(NOT_REPORTED if spread is None else spread)),
+             ("Spread", escape(shown_spread(value))),
              ("Source", link(value)), ("Location", escape(value["location"])), ("Read", escape(value["date_read"])),
              ("Status", state), *note_item]
     shown = f'<span class="number">{number(value["value"])}</span>{under}'
@@ -342,6 +356,8 @@ def eval_label(row, fields, category, pop, extra="", entries=()):
     test = escape(row.get("test", ""))
     items = [*([("Test", test)] if test else []),
              ("Metric", escape(row["metric"] or "not chosen")), ("Direction", DIRECTIONS[row["direction"]])]
+    if row.get("size_metric"):
+        items.append(("Team-size sub-rows", escape(row["size_metric"])))
     source = row["source"]
     if source:
         items.append(("Eval", f'<a href="{escape(source["url"])}">{escape(source["name"])}</a>'))
@@ -365,12 +381,12 @@ def size_head(row, sub, fields, row_unit):
     if unit is None:
         facts.append("unit differs, see each value")
     elif unit != row_unit:
-        facts += [unit, UNIT_UNSTATED]
+        facts += [unit, UNIT_UNSTATED if sub_direction(row, unit, row_unit) is None else DIRECTIONS[row["direction"]]]
     return (f'<th scope="row"><span class="parent meta">{escape(row["eval"])}</span>{size_label(sub)}'
             f'<span class="meta">{" · ".join(escape(fact) for fact in facts)}</span></th>')
 
 
-def grid_line(row, category, values, cards, number_pop, entries=()):
+def grid_line(row, category, values, cards, number_pop, entries=(), chart=None):
     """One eval row and its sub-rows: one for each experiment and size that any card has.
     Each row is shaded on its own, so it compares the models at one size."""
     found = [v[row["id"]] for v in values]
@@ -387,6 +403,8 @@ def grid_line(row, category, values, cards, number_pop, entries=()):
     blank = ""
     if all(value["status"] == "none" and not value["sizes"] for value in found):
         blank = '<span class="meta">No published value for any model here.</span>'
+    if chart:
+        blank += f'<a class="meta" href="{escape(chart)}">Chart by size</a>'
     out = [f'<tr data-cat="{category[0]}">{eval_label(row, found, category[1], number_pop(), blank, entries)}'
            f'{cells(found, row["direction"])}</tr>']
     by_model = [{(sub["group"], sub["size"]): sub for sub in value["sizes"]} for value in found]
@@ -395,8 +413,8 @@ def grid_line(row, category, values, cards, number_pop, entries=()):
     for key in keys:
         subs = [by_key.get(key) for by_key in by_model]
         sub = next(filter(None, subs))
-        # A sub-row with another measure than its eval row has no stated direction, so it has no shade.
-        direction = row["direction"] if shared_unit(subs) == unit else None
+        # A sub-row with a measure that the suite does not name has no stated direction, so it has no shade.
+        direction = sub_direction(row, shared_unit(subs), unit)
         size = f' · {sub["size"]} {escape(sub["size_unit"])} · {escape(sub["group"])}'
         out.append(f'<tr class="size" data-cat="{category[0]}">{size_head(row, sub, subs, unit)}'
                    f'{cells(subs, direction, size)}</tr>')
@@ -410,14 +428,15 @@ KEY = ("Shade compares the models on one eval, or on one size of an eval: a stro
        "and the best value is in bold. No shade: the direction is not stated, or the values are all the same.")
 
 
-def grid_body(cards, suite_v, entries=()):
+def grid_body(cards, suite_v, entries=(), charts=None):
     if not cards:
         return "<h1>Model cards</h1><p>No model cards.</p>"
     head = "".join(f'<th scope="col"><a href="card-{escape(c["id"])}.html">{escape(c["model"])}</a></th>' for c in cards)
     values = [{value["row"]: value for value in card["values"]} for card in cards]
     pops = itertools.count()
     groups = areas(suite_v)
-    rows = "".join(grid_line(row, (key, area), values, cards, lambda: f"pop-{next(pops)}", entries)
+    rows = "".join(grid_line(row, (key, area), values, cards, lambda: f"pop-{next(pops)}", entries,
+                             (charts or {}).get(row["id"]))
                    for key, (area, found) in enumerate(groups) for row in found)
     options = "".join(f'<option value="{key}">{escape(area)}</option>' for key, (area, _) in enumerate(groups))
     cover = "".join(f"<td>{' / '.join(map(str, coverage(c, suite_v)))}</td>" for c in cards)
@@ -455,9 +474,10 @@ def document(title, body, header, footer, script=""):
 """
 
 
-def write(out, header, footer, suite_v, cards, found=None, names=None):
+def write(out, header, footer, suite_v, cards, found=None, names=None, charts=None):
     for name in ("cards.css", "grid.js"):
         shutil.copy(ROOT / name, out / name)
-    (out / "grid.html").write_text(document("Model cards", grid_body(cards, suite_v, names or ()), header, footer, "grid.js"))
+    (out / "grid.html").write_text(document("Model cards", grid_body(cards, suite_v, names or (), charts), header, footer,
+                                            "grid.js"))
     for card in cards:
         (out / f"card-{card['id']}.html").write_text(document(card["model"], card_body(card, suite_v, found, names), header, footer))

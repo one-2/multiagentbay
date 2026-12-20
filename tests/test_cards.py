@@ -134,6 +134,21 @@ class CardsTest(unittest.TestCase):
             change(value["sizes"])
             self.rejects(card)
 
+    def test_sizes_series_and_spread_note(self):
+        card, value = self.sized()
+        value["sizes"][0].update(series="5 modes", spread_note="A bar in the source.", spread=None)
+        cards.validate(card, SUITE)
+        for key, bad in (("series", ""), ("series", "  "), ("series", 0), ("series", None), ("spread_note", ""),
+                         ("spread_note", 0), ("spread_note", ["x"]), ("spread", "± 1")):
+            changed = copy.deepcopy(card)
+            row(changed, "swarmharm-grader-manipulation")["sizes"][0][key] = bad
+            with self.subTest(key=key, bad=bad):
+                self.rejects(changed)
+        value["sizes"][0].update(series="<|im_end|> </script>", spread_note="{{TITLE}} <!--HEADER-->")
+        cards.validate(card, SUITE)
+        value["series"] = "only a sub-row has a set"
+        self.rejects(card)
+
     def test_placeholder_has_no_sizes(self):
         card, value = self.sized()
         sizes = value["sizes"]

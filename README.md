@@ -34,6 +34,7 @@ The tooling is a small copy of [GlassBay](https://github.com/one-2/glassbay).
 | `about.html`, `scripts/about.py` | The About page. The build counts its numbers from the data. |
 | `changes.html`, `scripts/changes.py` | The change-log page `changes.html` and the Atom feed `changes.atom`: the changes of the card values, from the git history of `cards/`. The build needs the full history. |
 | `scripts/card_pages.py`, `cards.css` | Build the grid page `grid.html` and one card page `card-<id>.html` per model. |
+| `scripts/size_charts.py`, `sizes.css` | Build one page `sizes-<row id>.html` for each eval with values at 2 or more swarm or team sizes: static SVG charts and a table of the same numbers. |
 | `grid.js` | Grid page: filters by area, swaps models and evals, opens team sizes and fills the screen. Says which columns are on screen, scrolls to the others and keeps a keyboard-focused control clear of the fixed row and column. `node tests/grid_check.js` runs it, called by the tests. |
 | `scripts/local_server.py` | Read-only JSON server on 127.0.0.1. |
 | `scripts/mcp_server.py` | Read-only MCP server over stdio: catalogue entries and model card values. |
@@ -90,4 +91,4 @@ MCP client setup, run from the repository root after a build:
 | `get_model_values` | `model`: card id or model name | All card values of one model. |
 | `get_eval_values` | `eval`: eval id or eval name | The card values of all models for one eval. |
 
-Each card value has its unit, direction, n, spread, status, source link, read date and notes. n or spread is "not reported" when the source gives none. A missing value is `null` with its reason in `missing`. The card tools read `cards/` and `suite/` of the checkout; `--source` does not change them.
+Each card value has its unit, direction, n, spread, status, source link, read date and notes. n or spread is "not reported" when the source gives none, or the `spread_note` of the card when the source shows an interval and prints no numbers. A missing value is `null` with its reason in `missing`. The card tools read `cards/` and `suite/` of the checkout; `--source` does not change them.

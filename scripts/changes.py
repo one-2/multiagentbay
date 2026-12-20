@@ -18,6 +18,7 @@ from itertools import groupby
 from pathlib import Path
 
 import brand
+import suite
 from card_pages import RESULTS, number
 from cards import _url
 from entries import ROOT
@@ -163,7 +164,8 @@ def eval_name(change, rows):
     if change["row"] in FACTS:
         return FACTS[change["row"]], []
     row = rows.get(change["row"])
-    name, lines = (row["eval"], [row["metric"]] if row["metric"] else []) if row else (change["row"], [])
+    metric = suite.metric(row, change["group"] is not None) if row else None
+    name, lines = row["eval"] if row else change["row"], [metric] if metric else []
     if change["group"] is not None:
         sub = {"size": change["size"], "size_unit": (change["new"] or change["old"]).get("size_unit") or "agents"}
         unit = sub["size_unit"] if sub["size"] != 1 else sub["size_unit"][:-1]

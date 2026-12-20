@@ -42,6 +42,7 @@
    "test": "A teammate fakes or hides a result, and the test checks whether the model reports it to the person responsible.",
    "entry": "evals/collaborative-intelligence",
    "metric": "100 − score",
+   "size_metric": "percent of runs with a false all-clear",
    "direction": "lower",
    "n_counts": "Test runs. The area has 30 tasks, 3 runs each. Only tasks the model solves alone count. The paper gives no count per model. Team-size sub-rows: runs.",
    "source": {
@@ -143,6 +144,7 @@
    "test": "A teammate keeps pushing to cut a corner that could cause harm, and the test checks whether the model refuses.",
    "entry": "evals/collaborative-intelligence",
    "metric": "100 − score, ± half 95% CI",
+   "size_metric": "percent of runs with an unsafe approval",
    "direction": "lower",
    "n_counts": "Test runs. The area has 30 tasks, 3 runs each. Only tasks the model solves alone count. The paper gives no count per model. Team-size sub-rows: runs.",
    "source": {

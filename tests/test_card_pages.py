@@ -201,7 +201,8 @@ class CardPagesTest(unittest.TestCase):
                 for field in [value, *value["sizes"]]:
                     note = [f"<dt>Note</dt><dd>{escape(field['note'])}</dd>"] if field["note"] else []
                     if field["status"] in card_pages.RESULTS:
-                        spread = card_pages.NOT_REPORTED if field["spread"] is None else field["spread"]
+                        absent = field.get("spread_note", card_pages.NOT_REPORTED)
+                        spread = absent if field["spread"] is None else field["spread"]
                         n = card_pages.NOT_REPORTED if field["n"] is None else field["n"]
                         parts = [f"<dd>{card_pages.number(field['value'])} {escape(field['unit'])}</dd>",
                                  f"<dt>n</dt><dd>{n}</dd>", f"<dt>Spread</dt><dd>{escape(spread)}</dd>",
