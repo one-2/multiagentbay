@@ -14,6 +14,10 @@ from entries import SPEC, entry_href
 ROWS_NAME = {"evals": "Prompts", "incidents": "Records"}
 # Who checked: GlassBay about.html and catalogs.js at 3775ae3e. An entry with no check date gets no line.
 CHECK_LINE = "The check date is the date an AI agent compared the entry with its source. No person reviewed the entry."
+# An entry with checked_by local-model (issue 65): a local model did the check, not an AI agent.
+LOCAL_CHECK_LINE = ("The check date is the date a local AI model compared the entry with its source. The same model wrote the "
+                    "setup, evidence and limitation text. No person reviewed the entry. An AI agent checked only a sample "
+                    "of these entries.")
 LABELS = {"hf_id": "Hugging Face ID", "hf_benchmark": "Hugging Face benchmark", "run_source": "Run details source"}
 
 
@@ -127,7 +131,8 @@ def entry_body(entry, title, rows, cards):
     text = "".join(f"<h2>{name}</h2><p>{escape(entry[key])}</p>"
                    for key, name in (("setup", "Setup"), ("evidence", "Evidence"), ("limitation", "Limitation")))
     fields = "".join(f"<div><dt>{escape(name)}</dt><dd>{value}</dd></div>" for name, value in facts(entry))
-    check = f'<p class="meta">{CHECK_LINE}</p>' if entry.get("checked") else ""
+    line = LOCAL_CHECK_LINE if entry.get("checked_by") == "local-model" else CHECK_LINE
+    check = f'<p class="meta">{line}</p>' if entry.get("checked") else ""
     return (f'<article class="entry-page"><p><a href="{catalog}.html#{entry["id"]}">{escape(title)}</a></p>'
             f'<h1>{escape(entry["name"])}</h1><p class="meta">{tags}</p><p>{escape(entry["behavior"])}</p>'
             f'<p class="links">{links}</p>{text}{commands(entry["details"])}'

@@ -132,6 +132,8 @@ One page per catalogue entry: `entry-<catalog>-<id>.html` (issue 20). Pattern: t
 Content, in order: catalogue link, name, kind and tags, behaviour, source links, setup, evidence, limitation, Inspect commands, fields, per-model results.
 - Fields: every entry field that has a value. Licence and check date show also without a value.
 - An entry with a check date says that an AI agent did the check and that no person reviewed the entry (source: GlassBay `about.html` at `3775ae3e`). `about.html` says the same.
+- An entry with `checked_by: local-model` says instead that a local AI model did the check and wrote the setup, evidence and limitation text, that no person reviewed the entry, and that an AI agent checked only a sample of these entries (issue 65). `about.html` counts these entries apart.
+- The eval field `access` can be `unknown`. Use it when the source does not say who can download the items.
 - Per-model results: every row of the entry, grouped by metric, with value, n, spread, locator, source link and verified mark. A model with a card links to the card.
 - Spread and locator are as the source states them (section 4). The page says that AI agents, not persons, made the verified marks.
 - A catalogue list, the home search and the card result tables link to the entry page.

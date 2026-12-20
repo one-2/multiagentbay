@@ -87,10 +87,39 @@ class WhoChecked(unittest.TestCase):
                 self.page({**fixture("evals"), "checked": checked})
 
     def test_about_page_with_zero_entries_and_with_real_entries(self):
-        said = "the date an AI agent compared the entry with its source. No person reviewed these entries."
         about = (built(self, []) / "about.html").read_text()
-        self.assertIn(f"0 entries have a check date: {said} 0 entries have no check date.", about)
-        self.assertIn(said, (ROOT / "about.html").read_text(encoding="utf-8"))
+        self.assertIn("0 entries have a check date of an AI agent:", about)
+        self.assertIn("0 entries have a check date of a local AI model:", about)
+        self.assertIn("No person reviewed an entry with a check date. 0 entries have no check date.", about)
+
+    def test_about_page_counts_each_kind_of_check_once(self):
+        made = [{**fixture("evals"), "id": "a", "checked": "2026-12-20", "checked_by": "local-model"},
+                {**fixture("evals"), "id": "b", "checked": "2026-12-16"},
+                {**fixture("evals"), "id": "c", "checked": None}]
+        about = (built(self, made) / "about.html").read_text()
+        for said in ("1 entries have a check date of an AI agent:", "1 entries have a check date of a local AI model:",
+                     "1 entries have no check date."):
+            self.assertIn(said, about)
+
+    def test_local_model_check_does_not_say_that_an_agent_checked_the_entry(self):
+        page = self.page({**fixture("evals"), "checked": "2026-12-20", "checked_by": "local-model", "behavior": SPECIAL})
+        self.assertIn(f'<p class="meta">{entry_pages.LOCAL_CHECK_LINE}</p>', page)
+        self.assertNotIn(entry_pages.CHECK_LINE, page)
+        self.assertIn("a local AI model", entry_pages.LOCAL_CHECK_LINE)
+        self.assertIn("No person reviewed the entry.", entry_pages.LOCAL_CHECK_LINE)
+
+    def test_checked_by_needs_the_known_value_and_a_check_date(self):
+        for changes in ({"checked_by": ""}, {"checked_by": None}, {"checked_by": SPECIAL},
+                        {"checked_by": "local-model", "checked": None}):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                self.page({**fixture("evals"), "checked": "2026-12-20", **changes})
+
+    def test_access_can_be_unknown(self):
+        entry = fixture("evals")
+        page = self.page({**entry, "details": {**entry["details"], "access": "unknown"}})
+        self.assertIn("<dt>Access</dt><dd>unknown</dd>", page)
+        with self.assertRaises(ValueError):
+            self.page({**entry, "details": {**entry["details"], "access": ""}})
 
 
 class RealEntries(unittest.TestCase):
