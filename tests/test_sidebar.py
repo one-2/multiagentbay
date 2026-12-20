@@ -81,6 +81,13 @@ class Sidebar(unittest.TestCase):
             self.assertTrue(markup.startswith("<svg "), markup[:80])
             self.assertNotIn("alert", markup)
 
+    def test_no_chip_shows_a_digit_as_its_icon(self):
+        two = [entry(1, swarm={"agents": 3}, details={"data_format": ["3D"]}), entry(2, swarm={"agents": 30}, details={"data_format": ["Zip"]})]
+        got = self.run_case(entries=two, filters=["agents", "data_format"])["first"]
+        self.assertEqual(sorted(got["panels"]["Agents"]), ["2 to 5 1", "21 to 100 1", "Any 2"])
+        self.assertEqual([icon for icon in got["icons"] if icon[:1].isdigit()], [])
+        self.assertIn("Z", got["icons"])
+
     def test_each_catalogue_lists_the_glassbay_filters(self):
         for name, filters in GLASSBAY.items():
             self.assertEqual(filters - set(SPEC["catalogs"][name]["filters"]), set(), name)

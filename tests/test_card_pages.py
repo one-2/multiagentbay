@@ -1,6 +1,9 @@
 import copy
+import json
+import os
 import re
 import shutil
+import subprocess
 import unittest
 from html import escape
 
@@ -140,6 +143,50 @@ class CardPagesTest(unittest.TestCase):
         for html in (card_pages.card_body(card, SUITE), card_pages.grid_body([card], SUITE)):
             for bad in ("<img", "</script>", "<|", "<b", "<!--", '"onmouseover'):
                 self.assertNotIn(bad, html)
+
+    def test_an_empty_grid_cell_says_why(self):
+        grid = card_pages.grid_body(CARDS, SUITE)
+        self.assertNotIn("<td></td>", grid)
+        blank = [row["id"] for i, row in enumerate(SUITE["rows"])
+                 if all(c["values"][i]["status"] == "none" and not c["values"][i]["sizes"] for c in CARDS)]
+        self.assertEqual(grid.count("No published value for any model here."), len(blank))
+        for card in CARDS:
+            page = card_pages.card_body(card, SUITE)
+            for target in re.findall(rf'href="card-{card["id"]}\.html#(row-[^"]+)"', grid):
+                self.assertIn(f'<tr id="{target}">', page)
+
+    def test_empty_cell_reasons(self):
+        card = card_with("none")
+        self.assertIn(f'<span class="meta">{card_pages.NO_VALUE}</span>', card_pages.grid_body([card], SUITE))
+        self.assertEqual(card_pages.grid_cell(None), f'<td><span class="meta">{card_pages.NO_SIZE}</span></td>')
+        sized = next(v for c in CARDS for v in c["values"] if v["status"] == "none" and v["sizes"])
+        self.assertIn(card_pages.BY_SIZE, card_pages.grid_cell(sized))
+        # Special tokens and an unclosed tag in a card id or row stay data.
+        value = dict(sized, row=SPECIAL + " <b", note=SPECIAL)
+        cell = card_pages.grid_cell(value, card=SPECIAL + " <b")
+        for bad in ("<img", "</script>", "<|", "<b", "<!--"):
+            self.assertNotIn(bad, cell)
+
+    @unittest.skipUnless(shutil.which("node"), "node is not installed")
+    def test_grid_pager(self):
+        out = make_root(self) / "_site"
+        build.build(out.parent, out)
+        self.assertIn('<script defer src="grid.js"></script>', (out / "grid.html").read_text())
+
+        def run(models, visible):
+            done = subprocess.run(["node", str(ROOT / "tests/grid_check.js"), str(out)], capture_output=True, text=True,
+                                  timeout=30, env=dict(os.environ, GRID_CASE=json.dumps({"models": models, "visible": visible})))
+            self.assertEqual(done.returncode, 0, done.stderr)
+            return json.loads(done.stdout)
+
+        self.assertIsNone(run(None, 2)["first"])  # no grid on the page
+        self.assertIsNone(run(0, 2)["first"])  # no model column
+        self.assertTrue(run(2, 2)["first"]["hidden"])  # every model fits
+        got = run(9, 7)
+        self.assertEqual(got["first"], {"hidden": False, "text": "Models 1–7 of 9", "previous": True, "next": False})
+        self.assertEqual(got["next"], {"hidden": False, "text": "Models 3–9 of 9", "previous": False, "next": True})
+        self.assertEqual(run(9, 1)["next"]["text"], "Model 2 of 9")
+        self.assertEqual(got["moves"], [[-54, -54], [0, 0]])
 
     def test_build_writes_pages(self):
         root = make_root(self)

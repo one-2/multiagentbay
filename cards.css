@@ -31,15 +31,25 @@ td.placeholder { background: repeating-linear-gradient(45deg, transparent 0 6px,
 .fields dd { margin: 0; font-size: .9rem; }
 @media (max-width: 40rem) { .fields > div { grid-template-columns: minmax(0, 1fr); } }
 
-.scroll { overflow-x: auto; }
-.grid { width: max-content; min-width: 100%; }
+/* The grid scrolls inside its own box, so the model names stay at the top and the side scrollbar stays near.
+   The height leaves room for the footer: at the end of the page the model names are still on screen. */
+.scroll { overflow: auto; max-height: max(20rem, calc(100vh - 15rem)); max-height: max(20rem, calc(100dvh - 15rem)); }
+.grid { width: max-content; min-width: 100%; border-collapse: separate; border-spacing: 0; }
 .grid td, .grid thead th { width: 7.5rem; min-width: 7.5rem; max-width: 7.5rem; }
-.grid tr > :first-child { position: sticky; left: 0; background: var(--paper); width: 15rem; min-width: 15rem; max-width: 15rem; border-right: 1px solid var(--line); }
+.grid tr > :first-child { position: sticky; left: 0; background: var(--paper); width: 15rem; min-width: 15rem; max-width: 15rem; border-right: 1px solid var(--line); z-index: 1; }
+.grid thead th { position: sticky; top: 0; z-index: 2; background: var(--paper); }
+.grid thead th:first-child { z-index: 3; }
+.pager { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem; margin-top: .25rem; text-transform: none; letter-spacing: 0; }
+.pager[hidden] { display: none; }
+.pager [role=status] { flex-basis: 100%; }
+.pager button { min-width: 28px; min-height: 28px; font: 600 1rem/1 var(--sans); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+.pager button:disabled { opacity: .4; cursor: default; }
 .grid .area th { width: auto; max-width: none; position: static; border-right: 0; }
 .grid .area span { position: sticky; left: .5rem; }
 
 @media (max-width: 40rem) {
-  .grid tr > :first-child { width: 9rem; min-width: 9rem; max-width: 9rem; }
+  .grid tr > :first-child { width: 8.5rem; min-width: 8.5rem; max-width: 8.5rem; }
+  .grid td, .grid thead th:not(:first-child) { width: 6.5rem; min-width: 6.5rem; max-width: 6.5rem; }
   .card, .card tbody, .card tr, .card th, .card td { display: block; width: auto !important; }
   .card thead { display: none; }
   .card th, .card td { border-bottom: 0; padding: .25rem 0; }
@@ -62,3 +72,5 @@ h1 + p, h1 + .demo { margin-top: .75rem; }
 .area th, .grid .area th { background: var(--subtle); }
 .grid tfoot th, .grid tfoot td { border-bottom: 0; color: var(--muted); }
 .number { font-family: var(--mono); }
+.card tr[id] { scroll-margin-top: 5rem; }
+@media print { .scroll { max-height: none; overflow: visible; } .pager { display: none; } }

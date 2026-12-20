@@ -40,6 +40,7 @@ const make = tag => {
   ids['catalog-rows'].append(title);
   const data = JSON.parse(fs.readFileSync(site + '/data/evals.json', 'utf8'));
   if (given.entries) data.entries = given.entries;
+  if (given.filters) data.spec.filters = given.filters;
   let url = given.search || '';
   const sandbox = {
     window: {}, URLSearchParams, Option: function (text, value) { const o = make('option'); o.textContent = text; o.value = value; return o; },
@@ -59,7 +60,9 @@ const make = tag => {
     section.children[0].children[0].textContent,
     walk(section).filter(n => n.className.startsWith('chip ')).map(n => n.children[2].textContent),
   ]));
-  const state = () => ({ count: ids.count.textContent, panels: panels(), results: ids.results.children.length, url,
+  // The text in the icon place of each chip. A chip with a glyph has none.
+  const icons = () => walk(ids['dynamic-filters']).filter(n => n.className.startsWith('chip ')).map(n => n.children[1].textContent);
+  const state = () => ({ icons: icons(), count: ids.count.textContent, panels: panels(), results: ids.results.children.length, url,
     buttonHidden: ids['filters-toggle'].hidden, sliders: { params: !ids['catalog-params'].hidden, rows: !ids['catalog-rows'].hidden },
     rows: ids['rows-slider'].textContent, markup: Object.values(ids).flatMap(walk).filter(n => n.html !== null).map(n => n.html) });
   const out = { first: state() };
