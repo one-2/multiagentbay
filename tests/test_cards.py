@@ -34,7 +34,7 @@ class CardsTest(unittest.TestCase):
             cards.validate(card, SUITE)
 
     def test_committed_cards(self):
-        self.assertEqual(len(CARDS), 9)
+        self.assertEqual(len(CARDS), 13)
         for card in CARDS:
             self.assertEqual([v["row"] for v in card["values"]], [r["id"] for r in SUITE["rows"]])
 
