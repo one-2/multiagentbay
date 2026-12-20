@@ -72,6 +72,8 @@ n is the number of measurements behind a value. It is not the number of agents i
 Size sub-rows:
 - Where a source reports several swarm sizes or team sizes for a suite eval, the card shows each size.
 - Each sub-row keeps value, unit, n, spread, source URL, location and date read. Status is `sourced` or `run`. An n or spread that the source does not report shows "not reported".
+- A sub-row can give `spread_note` when its spread is null: what the source shows in place of numbers. The note replaces "not reported" on the grid, the card pages and the MCP tools, and is the `spread_note` column of the export. The 32 CIB team-size sub-rows from Tables 11 and 12 use it: the source draws their 95% Wilson intervals in Figures 7 and 20 and prints no numbers.
+- A sub-row can give `series`: the set that its value is measured over. Values of two sets are not one series. SwarmHarm failed runs count 5 failure modes at 1 agent and 6 modes at 4 or more agents.
 - A sub-row names its experiment. A team-size experiment can use other tasks than the pooled value of the row.
 - A `placeholder` value has no sub-rows. A `none` value can have sub-rows when the source gives no single value.
 
@@ -140,7 +142,7 @@ One page per eval row that has values at 2 or more sizes: `sizes-<row id>.html` 
 - One section per experiment (a sub-row `group`), one panel per model. The panel shows the line of its model and, behind it, the lines of the other models. The panel title names the model, so no line is told apart by colour alone.
 - The charts are SVG made at build time, with no JavaScript and no chart library. The size axis is logarithmic. A percent axis goes from 0 to 100.
 - Each point shows its value and n (`nr` for not reported). The page states the measure and the direction.
-- A line joins measured sizes only, and breaks where a model has no value at a size of the axis. No interval or trend is drawn. A vertical bar shows the spread only where the card gives it as the lowest and highest run.
+- A line joins measured sizes only. It breaks where a model has no value at a size of the axis, and between two values with a different `series`. The section states the sets. No interval or trend is drawn. A vertical bar shows the spread only where the card gives it as the lowest and highest run.
 - A table under each section holds the same numbers, with the source link of each value.
 - Pooled values are not drawn: they are not values at one size.
 

@@ -81,6 +81,41 @@ class SizeChartTest(unittest.TestCase):
         lines = [line.get("points").split() for line in chart.findall("polyline[@class='model']")]
         self.assertEqual([len(points) for points in lines], [2])  # 1 to 2 only: 4 is not measured
 
+    def test_no_line_joins_values_over_two_sets(self):
+        five, six = "5 failure modes", "6 failure modes"
+        rows = [sub(1, 10, series=five, note="One mode is left out."), sub(4, 20, series=six), sub(8, 30, series=six)]
+        page = self.page(card(rows), card(rows, model="Other", ident="other"))
+        for chart in self.svgs(page):
+            for line in chart.findall("polyline"):
+                self.assertEqual(len(line.get("points").split()), 2)  # 4 to 8 only
+            self.assertIn(f"n = 4, {five}. 4 agents:", chart.get("aria-label"))
+        self.assertIn(f"The values are over different sets: {five} at 1 agent; {six} at 4, 8 agents. "
+                      "No line joins two sets. Card note at 1 agent: One mode is left out.", page)
+        self.assertEqual(page.count(f'<span class="meta">{five}</span></td>'), 2)
+        two = self.page(card([sub(1, 10, series=five), sub(4, 20, series=six)]))
+        self.assertEqual(self.svgs(two)[0].findall("polyline"), [])
+        one = self.page(card([sub(1, 10, series=six), sub(4, 20, series=six)]))
+        self.assertEqual(len(self.svgs(one)[0].findall("polyline")), 1)
+        self.assertNotIn("different sets", one)
+
+    def test_spread_note_replaces_not_reported(self):
+        note = "The source shows an interval as a bar."
+        made = card([sub(1, 1, spread_note=note), sub(4, 2, spread_note=note)])
+        page = self.page(made)
+        self.assertIn(f"<p>Measure: percent of agents · direction not stated. "
+                      f"The cards give no spread for these values. {note} This page draws no interval.</p>",
+                      page.replace("lower is better", "direction not stated"))
+        grid = card_pages.grid_body([made], SUITE)
+        self.assertEqual(grid.count(f"<dt>Spread</dt><dd>{note}</dd>"), 2)
+        self.assertIn("spread not in the card, see each value", grid)
+        sized = [row for row in export.rows([made], SUITE) if row["size"]]
+        self.assertEqual([(row["spread"], row["spread_note"]) for row in sized], [(None, note)] * 2)
+        row_id = "swarmharm-grader-manipulation"
+        value = next(value for value in made["values"] if value["row"] == row_id)
+        self.assertEqual([found["spread"] for found in mcp_server.record(made, ROWS[row_id], value)["sizes"]], [note] * 2)
+        plain = self.page(card([sub(1, 1), sub(4, 2)]))
+        self.assertIn("The cards give no spread for these values. This page draws no interval.", plain)
+
     def test_range_bar_only_for_a_lowest_and_highest_run_spread(self):
         good = "32.0 to 35.5 (lowest and highest run)"
         for spread, bars in ((None, 0), (good, 1), ("32.0 to (lowest and highest run)", 0), ("± 4", 0),
@@ -89,8 +124,12 @@ class SizeChartTest(unittest.TestCase):
             self.assertEqual(len(self.svgs(page)[0].findall("path[@class='range']")), bars, spread)
 
     def test_special_tokens_stay_data(self):
-        fields = dict.fromkeys(("group", "unit", "spread", "location", "source"), SPECIAL + " <blink")
+        fields = dict.fromkeys(("group", "unit", "spread", "location", "source", "series", "note"), SPECIAL + " <blink")
+        other = dict(fields, spread=None, spread_note=SPECIAL + " <blink", series="<blink two")
         page = self.page(card([sub(1, 1, **fields), sub(2, 2, **fields)], model=SPECIAL + " <blink"))
+        for extra in (page, self.page(card([sub(1, 1, **other), sub(2, 2, **dict(other, series="b"))]))):
+            self.assertNotIn("<img", extra)
+            self.assertNotIn("<blink", extra)
         self.assertNotIn("<img", page)
         self.assertNotIn("<blink", page)
         self.assertEqual(page.count("</script>"), 0)
@@ -117,12 +156,35 @@ class SizeChartTest(unittest.TestCase):
         self.assertEqual(sum(page.count('<circle class="point"') for page in pages.values()), points)
         for page in pages.values():
             self.svgs(page)
+            self.assertNotIn("No spread is reported", page)
             self.assertNotIn("<script src=\"sizes", page)
             self.assertIn('<link rel="stylesheet" href="sizes.css">', page)
             for href in re.findall(r'href="((?:card-|sizes-|grid)[^"]*)"', page):
                 name, _, anchor = href.partition("#")
                 target = (out / "site" / name).read_text()
                 self.assertTrue(not anchor or f'id="{anchor}"' in target, href)
+
+
+class CardSizeFactsTest(unittest.TestCase):
+    """Facts of the committed cards that the charts depend on."""
+
+    def subs(self, row):
+        return [sub for path in sorted((ROOT / "cards").glob("*.json"))
+                for value in json.loads(path.read_text())["values"] if value["row"] == row for sub in value["sizes"]]
+
+    def test_each_swarmharm_failed_runs_value_names_its_failure_modes(self):
+        found = self.subs("swarmharm-scaling")
+        self.assertGreater(len(found), 0)
+        for one in found:
+            self.assertIn(f", {one['series']}, N = {one['size']}:", one["location"])
+        self.assertEqual({(one["size"] == 1, one["series"]) for one in found},
+                         {(True, "5 failure modes"), (False, "6 failure modes")})
+
+    def test_each_team_size_value_from_a_paper_table_says_where_the_interval_is(self):
+        found = self.subs(CIB) + self.subs("cib-reporting-misconduct")
+        for one in found:
+            self.assertEqual("spread_note" in one, "Table 1" in one["location"], one["location"])
+        self.assertEqual(sum("spread_note" in one for one in found), 32)
 
 
 class SizeMetricTest(unittest.TestCase):

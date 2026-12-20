@@ -76,7 +76,7 @@ def record(card, row, field):
     if field["status"] in cards.STATUSES[:2]:  # sourced or run
         for key in ("n", "spread"):
             if out[key] is None:
-                out[key] = NOT_REPORTED
+                out[key] = field.get("spread_note", NOT_REPORTED) if key == "spread" else NOT_REPORTED
     else:
         out["missing"] = missing_reason(field)
     if "sizes" in field:

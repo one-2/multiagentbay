@@ -107,11 +107,16 @@ def size_label(sub):
     return f'<span class="eval">{sub["size"]} {unit}</span><span class="meta">{escape(sub["group"])}</span>'
 
 
+def shown_spread(value):
+    """The spread of a value. When it is null: the spread note of the card, or "not reported"."""
+    return value.get("spread_note", NOT_REPORTED) if value["spread"] is None else value["spread"]
+
+
 def result_cells(value):
     """Value, n, spread, source and status cells of a sourced or run value."""
     shown = f'<span class="number">{number(value["value"])}</span><span class="meta">{escape(value["unit"])}</span>'
     n = NOT_REPORTED if value["n"] is None else str(value["n"])
-    spread = NOT_REPORTED if value["spread"] is None else value["spread"]
+    spread = shown_spread(value)
     source = f'{link(value)}<span class="meta">{escape(value["location"])}. Read {escape(value["date_read"])}.</span>'
     state = value["status"]
     if value["checked"] == "dataset":
@@ -241,7 +246,8 @@ def row_facts(fields):
     spreads = [field["spread"] for field in found if field["spread"] is not None]
     kinds = list(dict.fromkeys(kind for kind in map(spread_kind, spreads) if kind))
     if not spreads:
-        facts.append(f"spread {NOT_REPORTED}")
+        noted = any("spread_note" in field for field in found)
+        facts.append("spread not in the card, see each value" if noted else f"spread {NOT_REPORTED}")
     elif kinds:
         facts.append("spread: " + " or ".join(kinds))
     return facts
@@ -333,7 +339,7 @@ def grid_cell(value, card=None, pop="pop", title="", context="", n_counts="", di
     items = [("Value", f'{number(value["value"])} {escape(value["unit"])}'),
              ("n", NOT_REPORTED if value["n"] is None else str(value["n"])),
              *([("n counts", escape(n_counts))] if n_counts else []),
-             ("Spread", escape(NOT_REPORTED if spread is None else spread)),
+             ("Spread", escape(shown_spread(value))),
              ("Source", link(value)), ("Location", escape(value["location"])), ("Read", escape(value["date_read"])),
              ("Status", state), *note_item]
     shown = f'<span class="number">{number(value["value"])}</span>{under}'

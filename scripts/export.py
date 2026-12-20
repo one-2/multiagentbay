@@ -11,7 +11,7 @@ from card_pages import RESULTS
 
 COLUMNS = ("model_id", "model", "developer", "suite_version", "area", "row", "eval", "metric", "direction",
            "experiment", "size", "size_unit", "value", "unit", "n", "n_counts", "spread", "status", "checked",
-           "source", "location", "date_read", "note")
+           "source", "location", "date_read", "note", "spread_note")
 # A spreadsheet reads a text cell that starts with one of these as a formula.
 FORMULA = ("=", "+", "-", "@", "\t", "\r")
 
@@ -33,6 +33,7 @@ def rows(cards, suite_v):
                              size=field.get("size"), size_unit=field.get("size_unit"),
                              **{key: field[key] for key in ("value", "unit", "n", "spread", "status", "checked",
                                                             "source", "location", "date_read", "note")})
+                found["spread_note"] = field.get("spread_note")
                 out.append({key: found[key] for key in COLUMNS})
     return out
 

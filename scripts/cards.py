@@ -20,6 +20,9 @@ TOP = {"id", "model", "developer", "release_date", "weights", "suite", "values"}
 FIELD = {"status", "value", "n", "spread", "source", "location", "date_read", "checked", "note"}
 VALUE = FIELD | {"row", "unit", "sizes"}
 SIZE = FIELD | {"group", "size", "size_unit", "unit"}
+# A sub-row can also give "series", the set that its value is measured over (values of two sets are not one series),
+# and "spread_note", what the source shows when the spread is null.
+SIZE_OPTIONAL = {"series", "spread_note"}
 SIZE_UNITS = ("agents", "teammates")
 STATUSES = ("sourced", "run", "placeholder", "none")
 # "primary": read at the source URL. "dataset": copied from the report card, not read at the source.
@@ -70,8 +73,8 @@ def _url(value):
     return url.scheme == "https" and netloc is not None and _host(netloc[1])
 
 
-def _field(name, field, keys, valid_value):
-    if not isinstance(field, dict) or set(field) != keys:
+def _field(name, field, keys, valid_value, optional=frozenset()):
+    if not isinstance(field, dict) or set(field) - optional != keys:
         raise ValueError(f"{name}: needs exactly these fields: {sorted(keys)}")
     if field["status"] not in STATUSES:
         raise ValueError(f"{name}: status must be one of {STATUSES}")
@@ -114,7 +117,11 @@ def _sizes(value):
         raise ValueError(f"{name}: a placeholder value must have no sizes")
     seen = []
     for sub in sizes:
-        _field(f"{name}: size", sub, SIZE, _number)
+        _field(f"{name}: size", sub, SIZE, _number, SIZE_OPTIONAL)
+        if not all(_text(sub[key]) for key in SIZE_OPTIONAL & set(sub)):
+            raise ValueError(f"{name}: {sorted(SIZE_OPTIONAL)} must be text")
+        if "spread_note" in sub and sub["spread"] is not None:
+            raise ValueError(f"{name}: spread_note is for a null spread")
         if sub["status"] not in ("sourced", "run"):
             raise ValueError(f"{name}: a size must be sourced or run")
         if not (_text(sub["group"]) and _text(sub["unit"])):

@@ -91,4 +91,4 @@ MCP client setup, run from the repository root after a build:
 | `get_model_values` | `model`: card id or model name | All card values of one model. |
 | `get_eval_values` | `eval`: eval id or eval name | The card values of all models for one eval. |
 
-Each card value has its unit, direction, n, spread, status, source link, read date and notes. n or spread is "not reported" when the source gives none. A missing value is `null` with its reason in `missing`. The card tools read `cards/` and `suite/` of the checkout; `--source` does not change them.
+Each card value has its unit, direction, n, spread, status, source link, read date and notes. n or spread is "not reported" when the source gives none, or the `spread_note` of the card when the source shows an interval and prints no numbers. A missing value is `null` with its reason in `missing`. The card tools read `cards/` and `suite/` of the checkout; `--source` does not change them.

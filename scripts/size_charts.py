@@ -2,7 +2,8 @@
 
 A page has one section for each experiment and one panel for each model. A panel shows the line of its model and,
 behind it, the lines of the other models of the experiment. A line joins two measured sizes that are next to each
-other on the axis, so it breaks where a model has no value. A range bar is drawn only for a spread that the card
+other on the axis, so it breaks where a model has no value and where the two values are measured over different sets
+("series" of the sub-row). A range bar is drawn only for a spread that the card
 gives as the lowest and highest run. All card text is escaped.
 """
 import math
@@ -74,15 +75,18 @@ def span(sub):
 
 
 def lines(sizes, points, x, y, kind):
-    """One polyline for each run of 2 or more sizes of the axis that the model has next to each other."""
-    runs, run = [], []
+    """One polyline for each run of 2 or more sizes of the axis that the model has next to each other and that are
+    measured over the same set."""
+    runs, run, series = [], [], None
     for size in [*sizes, None]:
-        if size in points:
-            run.append(f"{x(size)},{y(points[size]['value'])}")
-            continue
-        if len(run) > 1:
-            runs.append(run)
-        run = []
+        sub = points.get(size)
+        if sub is None or sub.get("series") != series:
+            if len(run) > 1:
+                runs.append(run)
+            run = []
+        if sub is not None:
+            run.append(f"{x(size)},{y(sub['value'])}")
+            series = sub.get("series")
     return "".join(f'<polyline class="{kind}" points="{" ".join(run)}"/>' for run in runs)
 
 
@@ -93,8 +97,9 @@ def shown_n(sub):
 def spoken(sub, size):
     """All facts of one point, for the tooltip and the label of the chart."""
     spread = f", spread {sub['spread']}" if sub["spread"] is not None else ""
+    series = f", {sub['series']}" if "series" in sub else ""
     return (f"{size} {unit_of(sub['size_unit'], size)}: {number(sub['value'])} {sub['unit']}, "
-            f"n = {shown_n(sub)}{spread}")
+            f"n = {shown_n(sub)}{spread}{series}")
 
 
 def panel_svg(model, sizes, models, points, unit, size_unit):
@@ -140,6 +145,8 @@ def table(row, sizes, models, size_unit, caption):
                 cells.append(f'<td><span class="meta">{card_pages.NO_SIZE}</span></td>')
                 continue
             extra = f'<span class="meta">n = {shown_n(sub)}</span>'
+            if "series" in sub:
+                extra += f'<span class="meta">{escape(sub["series"])}</span>'
             if sub["spread"] is not None:
                 extra += f'<span class="meta">{escape(sub["spread"])}</span>'
             if sub["status"] == "run":
@@ -157,26 +164,50 @@ def table(row, sizes, models, size_unit, caption):
             f"which gives the location of each value.</p></details>")
 
 
+def series_note(sizes, models, size_unit):
+    """Why lines break, when the values of one experiment are measured over 2 or more sets. Otherwise ""."""
+    found, notes = {}, {}
+    for size in sizes:
+        for _, points in models:
+            sub = points.get(size)
+            if sub is None or "series" not in sub:
+                continue
+            found.setdefault(sub["series"], {})[size] = None
+            if sub["note"]:
+                notes[f"{size} {unit_of(size_unit, size)}: {sub['note']}"] = None
+    if len(found) < 2:
+        return ""
+    sets = "; ".join(f"{series} at {', '.join(map(str, at))} {unit_of(size_unit, max(at))}" for series, at in found.items())
+    cards_say = "".join(f" Card note at {note}" for note in notes)
+    return f" The values are over different sets: {sets}. No line joins two sets.{cards_say}"
+
+
+def spread_text(subs):
+    """What the page says about the spread of the values of one experiment."""
+    spreads = [sub for sub in subs if sub["spread"] is not None]
+    if any(map(span, spreads)):
+        return "A vertical bar goes from the lowest to the highest run, where the card gives them."
+    if spreads:
+        return "The spread of each value is in the table."
+    notes = dict.fromkeys(sub["spread_note"] for sub in subs if "spread_note" in sub)
+    return " ".join(["The cards give no spread for these values.", *notes, "This page draws no interval."])
+
+
 def section(row, chart, row_unit, anchor):
     """One experiment: the measure, the panels and the table."""
     group, unit, size_unit, models = chart
     sizes = sorted({size for _, points in models for size in points})
     direction = card_pages.sub_direction(row, unit, row_unit)
     measure = f"{unit} · {card_pages.DIRECTIONS[direction]}"
-    spreads = [sub for _, points in models for sub in points.values() if sub["spread"] is not None]
-    if not spreads:
-        note = "No spread is reported for these values."
-    elif any(map(span, spreads)):
-        note = "A vertical bar goes from the lowest to the highest run, where the card gives them."
-    else:
-        note = "The spread of each value is in the table."
+    note = spread_text([sub for _, points in models for sub in points.values()])
+    note += series_note(sizes, models, size_unit)
     panels = "".join(
         f'<figure><figcaption><a href="card-{escape(card["id"])}.html#row-{escape(row["id"])}">{escape(card["model"])}</a>'
         f'<span class="meta">{escape(measure)}</span></figcaption>'
         f'{panel_svg(card["model"], sizes, models, points, unit, size_unit)}</figure>'
         for card, points in models)
     return (f'<section aria-labelledby="{anchor}"><h2 id="{anchor}">{escape(group)}</h2>'
-            f"<p>Measure: {escape(measure)}. {note}</p>"
+            f"<p>Measure: {escape(measure)}. {escape(note)}</p>"
             f'<div class="panels">{panels}</div>{table(row, sizes, models, size_unit, f"Numbers: {group}")}</section>')
 
 
