@@ -171,7 +171,8 @@ class CardPagesTest(unittest.TestCase):
         self.assertEqual(grid.count("No published value for any model here."), len(blank))
         for card in CARDS:
             page = card_pages.card_body(card, SUITE)
-            for target in re.findall(rf'href="card-{card["id"]}\.html#(row-[^"]+)"', grid):
+            # [^"]* so that an empty "#row-" anchor fails: sub-row popovers had it.
+            for target in re.findall(rf'href="card-{card["id"]}\.html#([^"]*)"', grid):
                 self.assertIn(f'<tr id="{target}">', page)
 
     def test_empty_cell_reasons(self):
@@ -182,7 +183,7 @@ class CardPagesTest(unittest.TestCase):
         self.assertIn(card_pages.BY_SIZE, card_pages.grid_cell(sized))
         # Special tokens and an unclosed tag in a card id or row stay data.
         value = dict(sized, row=SPECIAL + " <blink", note=SPECIAL)
-        cell = card_pages.grid_cell(value, card=SPECIAL + " <blink")
+        cell = card_pages.grid_cell(value, card=SPECIAL + " <blink", row=SPECIAL + " <blink")
         for bad in ("<img", "</script>", "<|", "<blink", "<!--"):
             self.assertNotIn(bad, cell)
 
@@ -307,6 +308,37 @@ class CardPagesTest(unittest.TestCase):
         self.assertEqual(run(12, 7, hidden=2)["first"]["text"], "Models 1–7 of 10")  # hidden columns do not count
         # Under the fixed column and row; clear; past the right and bottom edges; in the fixed column; in the fixed row.
         self.assertEqual(got["moves"], [[-54, -54], [0, 0], [74, 24], [0, -54], [-54, 0]])
+
+    def test_every_suite_row_says_what_the_eval_does(self):
+        grid = card_pages.grid_body(CARDS, SUITE)
+        for row in SUITE["rows"]:
+            with self.subTest(row=row["id"]):
+                self.assertRegex(row["test"], r"^[A-Z][^.!?]*\.$")  # one sentence
+                self.assertIn(f'<span class="meta does">{escape(row["test"])}</span>', grid)
+                self.assertIsNotNone(row["source"])
+
+    def test_every_entry_link_has_a_page(self):
+        out = make_root(self) / "_site"
+        build.build(ROOT, out)
+        grid = (out / "grid.html").read_text()
+        links = re.findall(r'<a class="about" href="([^"]+)"', grid)
+        self.assertEqual(len(links), sum("entry" in row for row in SUITE["rows"]))
+        self.assertEqual(len(links), 13)
+        self.assertEqual([link for link in links if not (out / link).is_file()], [])
+
+    def test_a_row_without_an_entry_page_has_no_link(self):
+        rows = SUITE["rows"]
+        self.assertEqual([row["id"] for row in rows if "entry" not in row], ["mirrorcode"])
+        self.assertNotIn('class="about"', card_pages.grid_body(CARDS, SUITE))  # a build with no entries
+        self.assertNotIn('class="about"', card_pages.grid_body(CARDS, SUITE, {"evals/no-such-entry"}))
+        self.assertIn('class="about" href="entry-evals-swarmharm.html"',
+                      card_pages.grid_body(CARDS, SUITE, {"evals/swarmharm"}))
+
+    def test_special_tokens_in_a_sentence_stay_data(self):
+        row = dict(SUITE["rows"][0], test=SPECIAL, eval=SPECIAL, entry="evals/x <blink")
+        label = card_pages.eval_label(row, [], "area", "pop-0", entries={"evals/x <blink"})
+        for bad in ("<img", "</script>", "<|", "<blink", "<!--"):
+            self.assertNotIn(bad, label)
 
     def test_build_writes_pages(self):
         root = make_root(self)

@@ -284,15 +284,17 @@ def empty_cell(reason):
     return f'<td><span class="meta">{reason}</span></td>'
 
 
-def grid_cell(value, card=None, pop="pop", title="", context="", n_counts="", differ=(), good=None):
+def grid_cell(value, card=None, pop="pop", title="", context="", n_counts="", differ=(), good=None, row=""):
     """One model in one row: the value, the spread under it, and a popover with all of the value.
-    value is None for a size that the card does not report. card is the id of the card page of the model.
+    value is None for a size that the card does not report. card is the id of the card page of the model, row the
+    id of the suite row.
     pop is the id of the popover, title and context (both HTML) head it. differ names what the cell must show."""
     if value is None:
         return empty_cell(NO_SIZE)
     if value["status"] == "placeholder":
         return '<td class="placeholder">placeholder</td>'
-    page = f'<a href="card-{escape(card)}.html#row-{escape(value.get("row", ""))}">Card page</a>' if card else ""
+    anchor = f"#row-{escape(row)}" if row else ""
+    page = f'<a href="card-{escape(card)}.html{anchor}">Card page</a>' if card else ""
     note_item = [("Note", escape(value["note"]))] if value["note"] else []
     if value["status"] == "none":
         reason = BY_SIZE if value.get("sizes") else NO_VALUE
@@ -330,20 +332,29 @@ def grid_cell(value, card=None, pop="pop", title="", context="", n_counts="", di
     return f'<td{shade}>{opener(pop, shown, "val")}{popup(pop, title, context, items, page)}</td>'
 
 
-def eval_label(row, fields, category, pop, extra=""):
-    """Eval name, n, unit, direction and category of one grid row. The name opens what the row measures."""
+def eval_label(row, fields, category, pop, extra="", entries=()):
+    """Eval name, what the eval does, n, unit, direction, category and entry page of one grid row. The name opens what
+    the row measures and the source. entries holds the "<catalog>/<id>" of the entry pages that the build writes: a row
+    without such a page has no entry link."""
     unit = shared_unit(fields)
     measure = unit or ("unit differs, see each value" if filled(fields) else row["metric"] or "metric not chosen")
     facts = " · ".join(escape(fact) for fact in [*row_facts(fields), measure, DIRECTIONS[row["direction"]]])
-    items = [("Metric", escape(row["metric"] or "not chosen")), ("Direction", DIRECTIONS[row["direction"]])]
+    test = escape(row.get("test", ""))
+    items = [*([("Test", test)] if test else []),
+             ("Metric", escape(row["metric"] or "not chosen")), ("Direction", DIRECTIONS[row["direction"]])]
     source = row["source"]
     if source:
         items.append(("Eval", f'<a href="{escape(source["url"])}">{escape(source["name"])}</a>'))
     if row.get("note"):
         items.append(("Note", escape(row["note"])))
     detail = f'<span class="meta">n counts: {escape(row["n_counts"])}</span>'
-    return (f'<th scope="row">{opener(pop, escape(row["eval"]), "name")}<span class="meta">{facts}</span>'
-            f'<span class="cat">{escape(category)}</span>{extra}'
+    does = f'<span class="meta does">{test}</span>' if test else ""
+    about = ""
+    if row.get("entry") in entries:
+        about = (f'<a class="about" href="{escape(entry_href(*row["entry"].split("/")))}">About this eval'
+                 f'<span class="visually-hidden">: {escape(row["eval"])}, {escape(row["metric"] or "")}</span></a>')
+    return (f'<th scope="row">{opener(pop, escape(row["eval"]), "name")}{does}<span class="meta">{facts}</span>'
+            f'<span class="cat">{escape(category)}</span>{extra}{about}'
             f'{popup(pop, escape(row["eval"]), escape(category), items, detail)}</th>')
 
 
@@ -359,7 +370,7 @@ def size_head(row, sub, fields, row_unit):
             f'<span class="meta">{" · ".join(escape(fact) for fact in facts)}</span></th>')
 
 
-def grid_line(row, category, values, cards, number_pop):
+def grid_line(row, category, values, cards, number_pop, entries=()):
     """One eval row and its sub-rows: one for each experiment and size that any card has.
     Each row is shaded on its own, so it compares the models at one size."""
     found = [v[row["id"]] for v in values]
@@ -369,13 +380,14 @@ def grid_line(row, category, values, cards, number_pop):
         differ = differences(fields)
         return "".join(
             grid_cell(value, card=card["id"], pop=number_pop(), title=escape(card["model"]),
-                      context=escape(row["eval"]) + size, n_counts=row["n_counts"], differ=differ, good=good)
+                      context=escape(row["eval"]) + size, n_counts=row["n_counts"], differ=differ, good=good,
+                      row=row["id"])
             for value, card, good in zip(fields, cards, goodness(fields, direction)))
 
     blank = ""
     if all(value["status"] == "none" and not value["sizes"] for value in found):
         blank = '<span class="meta">No published value for any model here.</span>'
-    out = [f'<tr data-cat="{category[0]}">{eval_label(row, found, category[1], number_pop(), blank)}'
+    out = [f'<tr data-cat="{category[0]}">{eval_label(row, found, category[1], number_pop(), blank, entries)}'
            f'{cells(found, row["direction"])}</tr>']
     by_model = [{(sub["group"], sub["size"]): sub for sub in value["sizes"]} for value in found]
     groups = list(dict.fromkeys(group for by_key in by_model for group, _ in by_key))
@@ -398,14 +410,14 @@ KEY = ("Shade compares the models on one eval, or on one size of an eval: a stro
        "and the best value is in bold. No shade: the direction is not stated, or the values are all the same.")
 
 
-def grid_body(cards, suite_v):
+def grid_body(cards, suite_v, entries=()):
     if not cards:
         return "<h1>Model cards</h1><p>No model cards.</p>"
     head = "".join(f'<th scope="col"><a href="card-{escape(c["id"])}.html">{escape(c["model"])}</a></th>' for c in cards)
     values = [{value["row"]: value for value in card["values"]} for card in cards]
     pops = itertools.count()
     groups = areas(suite_v)
-    rows = "".join(grid_line(row, (key, area), values, cards, lambda: f"pop-{next(pops)}")
+    rows = "".join(grid_line(row, (key, area), values, cards, lambda: f"pop-{next(pops)}", entries)
                    for key, (area, found) in enumerate(groups) for row in found)
     options = "".join(f'<option value="{key}">{escape(area)}</option>' for key, (area, _) in enumerate(groups))
     cover = "".join(f"<td>{' / '.join(map(str, coverage(c, suite_v)))}</td>" for c in cards)
@@ -446,6 +458,6 @@ def document(title, body, header, footer, script=""):
 def write(out, header, footer, suite_v, cards, found=None, names=None):
     for name in ("cards.css", "grid.js"):
         shutil.copy(ROOT / name, out / name)
-    (out / "grid.html").write_text(document("Model cards", grid_body(cards, suite_v), header, footer, "grid.js"))
+    (out / "grid.html").write_text(document("Model cards", grid_body(cards, suite_v, names or ()), header, footer, "grid.js"))
     for card in cards:
         (out / f"card-{card['id']}.html").write_text(document(card["model"], card_body(card, suite_v, found, names), header, footer))
