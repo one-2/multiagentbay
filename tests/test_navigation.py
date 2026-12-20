@@ -62,6 +62,14 @@ class Navigation(unittest.TestCase):
             self.assertIn('id="theme-toggle"', text, path.name)
             self.assertIn('href="style.css"', text, path.name)
 
+    def test_each_page_has_one_feedback_link(self):
+        out = self.built(make_root(self))
+        link = '<a href="https://forms.gle/4qPtuKmdebGFTc5S7">Send feedback</a>'
+        for path in out.glob("*.html"):
+            text = path.read_text()
+            self.assertEqual(text.count(link), 1, path.name)
+            self.assertIn(link, text.split("<footer")[1].split("</footer>")[0], path.name)
+
     def test_headings(self):
         out = self.built(make_root(self))
         for name, title in (("environments", "Environments"), ("modelorgs", "Model organisms"), ("control", "Control")):
