@@ -48,6 +48,14 @@ class Suite(unittest.TestCase):
             with self.subTest(field=field, value=value), self.assertRaises(ValueError):
                 suite.validate(bad)
 
+    def test_empty_or_wrong_sentence_and_entry(self):
+        for field in ("test", "entry"):
+            for value in ("", " ", None, 1):
+                bad = copy.deepcopy(self.suite)
+                bad["rows"][0][field] = value
+                with self.subTest(field=field, value=value), self.assertRaisesRegex(ValueError, f"{field} must be text"):
+                    suite.validate(bad)
+
     def test_repeated_id_and_missing_note(self):
         with self.assertRaisesRegex(ValueError, "repeated"):
             suite.validate({**self.suite, "rows": self.suite["rows"][:1] * 2})

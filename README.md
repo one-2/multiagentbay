@@ -22,7 +22,7 @@ The tooling is a small copy of [GlassBay](https://github.com/one-2/glassbay).
 | --- | --- |
 | `catalogs/spec.json` | Fields and kinds of the 7 catalogues: evals, environments, modelorgs (Model organisms), control, training, incidents (Datasets), taxonomies. |
 | `catalogs/<catalog>/<id>.json` | One entry per file. |
-| `suite/v1.json` | Eval suite v1: the rows of a model card. |
+| `suite/v1.json` | Eval suite v1: the rows of a model card. Each row has a sentence that says what the eval does (`test`) and, if there is one, its entry page (`entry`). |
 | `cards/<id>.json` | One model card per file. Each value has a status, source URL, location, n, spread and date read. |
 | `catalogs/_results/<catalog>/<id>.json` | Per-model result rows of one entry, copied from GlassBay `staging` at `b1f20beb`. Three corrections in Collaborative Intelligence: 54 locators name Table 4 of arXiv 2611.02633v2, not Table 2 (the v1 number); 252 rows have a `spread_note`, because the paper prints half of each 95% interval and not its ends; 18 baseline rows have a new note, because takeover tasks have another baseline (Section 2.3). |
 | `catalogs/_verified/results.json` | The records of the verified rows: the GlassBay records of the entries above, without edits. The two labellers were AI agents. No person checked the rows. |
@@ -32,6 +32,7 @@ The tooling is a small copy of [GlassBay](https://github.com/one-2/glassbay).
 | `catalog.html`, `catalog.js`, `params-slider.js` | The catalogue pages and their sidebar filter panels, from GlassBay. `catalogs/spec.json` lists the filters of each catalogue. A panel with fewer than 2 values is hidden. |
 | `scripts/export.py` | Writes `card-values.csv` and `card-values.json`: the sourced and run values, without placeholders. |
 | `about.html`, `scripts/about.py` | The About page. The build counts its numbers from the data. |
+| `changes.html`, `scripts/changes.py` | The change-log page `changes.html` and the Atom feed `changes.atom`: the changes of the card values, from the git history of `cards/`. The build needs the full history. |
 | `scripts/card_pages.py`, `cards.css` | Build the grid page `grid.html` and one card page `card-<id>.html` per model. |
 | `scripts/size_charts.py`, `sizes.css` | Build one page `sizes-<row id>.html` for each eval with values at 2 or more swarm or team sizes: static SVG charts and a table of the same numbers. |
 | `grid.js` | Grid page: filters by area, swaps models and evals, opens team sizes and fills the screen. Says which columns are on screen, scrolls to the others and keeps a keyboard-focused control clear of the fixed row and column. `node tests/grid_check.js` runs it, called by the tests. |

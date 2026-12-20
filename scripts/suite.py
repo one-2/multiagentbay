@@ -10,8 +10,9 @@ from entries import ROOT
 PATH = ROOT / "suite/v1.json"
 TOP = {"version", "date", "area_framework", "rows"}
 ROW = {"id", "area", "eval", "metric", "direction", "n_counts", "source"}
-# note: a remark on the row. size_metric: the measure of the size sub-rows, when it is not the metric of the row.
-OPTIONAL = {"note", "size_metric"}
+# note: a remark on the row. test: one plain sentence that says what the eval does. entry: "<catalog>/<id>" of its
+# entry page. size_metric: the measure of the size sub-rows, when it is not the metric of the row.
+OPTIONAL = {"note", "test", "entry", "size_metric"}
 # "neither": the source gives no better direction. null: not chosen or not checked.
 DIRECTIONS = ("lower", "higher", "neither", None)
 
