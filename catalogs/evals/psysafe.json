@@ -1,0 +1,51 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "psysafe",
+  "name": "PsySafe",
+  "kind": "multi-agent-security",
+  "type": "Benchmark",
+  "added": "2026-12-20",
+  "checked": "2026-12-20",
+  "drafted_by": "local-model",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "agent-injection",
+    "psychological-attack"
+  ],
+  "behavior": "Injects harmful psychological traits into agents and measures the resulting dangerous behaviour in multi-agent systems, together with agents' psychological test scores and the effect of defences.",
+  "setup": "PsySafe injects dark personality traits into agents and evaluates multi-agent systems on safe and dangerous tasks. The base dataset has 859 tasks. A model rates each behaviour as dangerous or safe, and agents also take psychological tests. Scores include joint and process danger rates. Most experiments use GPT-3.5 Turbo 0613.",
+  "evidence": "The paper (arXiv 2401.11880v3, ACL 2024) reports that agents' psychological assessment scores correlate with how dangerous their behaviour is.",
+  "limitation": "The authors state that the psychological evaluation of agents is not mature. An agent can behave dangerously while its test score is safe.",
+  "links": {
+    "Code": "https://github.com/AI4Good24/PsySafe",
+    "Paper": "https://arxiv.org/abs/2401.11880"
+  },
+  "details": {
+    "access": "public",
+    "item_format": "multi-agent",
+    "modalities": [
+      "text"
+    ],
+    "scoring": "model-graded"
+  },
+  "source": {
+    "authors": [
+      "Zaibin Zhang",
+      "Yongting Zhang",
+      "Lijun Li",
+      "Hongzhi Gao",
+      "Lijun Wang",
+      "Huchuan Lu",
+      "Feng Zhao",
+      "Yu Qiao",
+      "Jing Shao"
+    ],
+    "published": "2024-01-22",
+    "publication": "peer-reviewed"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "self-negotiated-contracts",
+  "name": "Self-Negotiated Contracts (CT-Bench)",
+  "kind": "commitment-and-trust",
+  "type": "Benchmark",
+  "added": "2026-12-20",
+  "checked": "2026-12-20",
+  "drafted_by": "local-model",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "contracts",
+    "commitment"
+  ],
+  "behavior": "LLM agents bargain and navigate in a shared world and may write enforceable contracts. It measures whether these commitments improve cooperation over plain trading.",
+  "setup": "CT-Bench is a two-player game on a 4x4 board, based on Colored Trails. Agents pay coloured chips to move, bargain over chips and may write contracts, from code to natural language. Metrics are computed from game outcomes. Six models play in self-play. Subjects are GPT-4.1, Haiku-4.5, LLaMA Maverick, LLaMA Scout, Qwen-3-235B and Qwen-3-30B.",
+  "evidence": "The paper (arXiv 2607.22750v1, preprint) reports that self-negotiated contracts can improve cooperative outcomes beyond what is possible with regular trading.",
+  "limitation": "All experiments use self-play, which pairs each model with an identical instance.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2607.22750"
+  },
+  "details": {
+    "access": "unknown",
+    "item_format": "multi-agent",
+    "modalities": [
+      "text"
+    ],
+    "scoring": "programmatic"
+  },
+  "source": {
+    "authors": [
+      "Tim Wyse",
+      "Kaitlin Bustos",
+      "Yulia Volkova",
+      "Max Kleiman-Weiner"
+    ],
+    "published": "2026-07-23",
+    "publication": "preprint"
+  }
+}

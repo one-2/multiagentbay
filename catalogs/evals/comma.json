@@ -1,0 +1,49 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "comma",
+  "name": "COMMA",
+  "kind": "miscoordination",
+  "type": "Benchmark",
+  "added": "2026-12-20",
+  "checked": "2026-12-20",
+  "drafted_by": "local-model",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "communication",
+    "multimodal"
+  ],
+  "behavior": "Measures whether multimodal agents with unequal information share it through language well enough to solve joint puzzles.",
+  "setup": "A Solver agent and an Expert agent hold unequal information and talk to solve multimodal puzzles. The benchmark has 10 puzzle types with 100 instances each, scored by success rate and partial success rate. Subjects include GPT-4o, o4-mini, R1-Onevision and LLaVA-CoT.",
+  "evidence": "The paper (arXiv 2410.07553v5, TMLR 2025) reports that o4-mini is the best tested model, with a partial success rate of 53.98% against 69.01% for humans.",
+  "limitation": "The authors state that the model judge used for error analysis may be biased towards answers like its own; the main results use rule-based scores.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2410.07553",
+    "Code": "https://github.com/tossowski/COMMA"
+  },
+  "details": {
+    "access": "public",
+    "item_format": "multi-agent",
+    "modalities": [
+      "text",
+      "image"
+    ],
+    "scoring": "programmatic"
+  },
+  "source": {
+    "authors": [
+      "Timothy Ossowski",
+      "Danyal Maqbool",
+      "Jixuan Chen",
+      "Zefan Cai",
+      "Tyler Bradshaw",
+      "Junjie Hu"
+    ],
+    "published": "2024-10-10",
+    "publication": "peer-reviewed"
+  }
+}

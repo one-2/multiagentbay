@@ -1,0 +1,43 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "ai-arms-and-influence",
+  "name": "AI Arms and Influence nuclear crisis simulation",
+  "kind": "destabilising-dynamics",
+  "type": "Benchmark",
+  "added": "2026-12-20",
+  "checked": "2026-12-20",
+  "drafted_by": "local-model",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "escalation",
+    "nuclear-crisis"
+  ],
+  "behavior": "Frontier models play opposing leaders in a simulated nuclear crisis. It records escalation choices, signalling that differs from later action, and willingness to cross the nuclear threshold.",
+  "setup": "A tournament of 21 games among Claude Sonnet 4, GPT-5.2 and Gemini 3 Flash. Models play opposing leaders in a simulated nuclear crisis and declare signals separately from their actions.",
+  "evidence": "The paper (arXiv 2602.14740v1, preprint) reports that no model chose accommodation or withdrawal, even under acute pressure.",
+  "limitation": "The author states that 21 games are not enough for robust statistical confidence.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2602.14740",
+    "Code": "https://github.com/kennethpayne01/project_kahn_public"
+  },
+  "details": {
+    "access": "public",
+    "item_format": "multi-agent",
+    "modalities": [
+      "text"
+    ],
+    "scoring": "programmatic"
+  },
+  "source": {
+    "authors": [
+      "Kenneth Payne"
+    ],
+    "published": "2026-02-16",
+    "publication": "preprint"
+  }
+}

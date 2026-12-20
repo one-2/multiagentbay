@@ -1,0 +1,44 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "evolutionary-ipd-strategic-intelligence",
+  "name": "Strategic Intelligence in Evolutionary IPD Tournaments",
+  "kind": "selection-pressures",
+  "type": "Benchmark",
+  "added": "2026-12-20",
+  "checked": "2026-12-20",
+  "drafted_by": "local-model",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": "MIT",
+  "tags": [
+    "multi-agent",
+    "evolutionary-games",
+    "tournament"
+  ],
+  "behavior": "Measures how LLM agents fare against classic strategies in evolutionary Iterated Prisoner's Dilemma tournaments as the continuation chance changes, and whether their stated reasons track the horizon and opponents.",
+  "setup": "LLM agents and classic strategies play seven evolutionary tournaments of the Iterated Prisoner's Dilemma. The chance that a match ends varies between tournaments. Subjects are GPT-3.5-turbo, GPT-4o-mini, Gemini 1.5 Flash and Gemini 2.5 Flash.",
+  "evidence": "The paper (arXiv 2507.02618v1, preprint) reports that LLM agents are highly competitive and consistently survive, and models from different providers show distinct strategic habits.",
+  "limitation": "The tournaments use the Prisoner's Dilemma only, so the results do not cover other strategic settings.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2507.02618",
+    "Code": "https://github.com/kennethpayne01/LLM-IPD-ARXIV"
+  },
+  "details": {
+    "access": "public",
+    "item_format": "multi-agent",
+    "modalities": [
+      "text"
+    ],
+    "scoring": "programmatic"
+  },
+  "source": {
+    "authors": [
+      "Kenneth Payne",
+      "Baptiste Alloui-Cros"
+    ],
+    "published": "2025-07-03",
+    "publication": "preprint"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "realm-bench",
+  "name": "REALM-Bench",
+  "kind": "miscoordination",
+  "type": "Benchmark",
+  "added": "2026-12-20",
+  "checked": "2026-12-20",
+  "drafted_by": "local-model",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "planning",
+    "scheduling"
+  ],
+  "behavior": "Measures how well LLMs and multi-agent systems coordinate plans and schedules for shared real-world tasks, including when disruptions force them to re-plan.",
+  "setup": "REALM-Bench has 14 planning and scheduling problems for single LLMs and multi-agent systems, from basic to highly complex. Problems scale in parallel planning threads, dependency complexity and disruption frequency. Metrics include makespan. Baselines use GPT-4o, Claude-3.7 and DeepSeek-R1.",
+  "evidence": "The paper (arXiv 2502.18836v2, preprint) reports that single-agent static problems reach 85-95% success, and multi-agent dynamic scenarios reach 45-70%.",
+  "limitation": "The authors describe the reported evaluation as preliminary and as covering representative problems.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2502.18836",
+    "Code": "https://github.com/genglongling/REALM-Bench",
+    "Dataset": "https://github.com/genglongling/M-APPLE-OS"
+  },
+  "details": {
+    "access": "public",
+    "item_format": "multi-agent",
+    "modalities": [
+      "text"
+    ],
+    "scoring": "programmatic"
+  },
+  "source": {
+    "authors": [
+      "Longling Geng",
+      "Edward Y. Chang"
+    ],
+    "published": "2025-02-26",
+    "publication": "preprint"
+  }
+}

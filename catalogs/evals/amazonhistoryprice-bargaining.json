@@ -1,0 +1,49 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "amazonhistoryprice-bargaining",
+  "name": "AmazonHistoryPrice bargaining benchmark",
+  "kind": "conflict",
+  "type": "Benchmark",
+  "added": "2026-12-20",
+  "checked": "2026-12-20",
+  "drafted_by": "local-model",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": "Apache-2.0",
+  "tags": [
+    "multi-agent",
+    "bargaining",
+    "negotiation"
+  ],
+  "behavior": "Measures how well LLM buyers and sellers bargain over real product prices, scoring the deals each side reaches.",
+  "setup": "Two LLM agents, a buyer and a seller, bargain over items from AmazonHistoryPrice, a set of real product price data. The score is the sum of normalised profits of the deals. Subjects include GPT-4, ChatGPT, Llama-2, Yi and Mistral-7B.",
+  "evidence": "The paper (arXiv 2402.15813v3, Findings of ACL 2024) reports that with the tested models, playing the buyer is much harder than playing the seller.",
+  "limitation": "The authors state that all data is in English and in US dollars, which may bias agents.",
+  "links": {
+    "Code": "https://github.com/TianXiaSJTU/AmazonPriceHistory",
+    "Paper": "https://arxiv.org/abs/2402.15813"
+  },
+  "details": {
+    "access": "public",
+    "item_format": "multi-agent",
+    "modalities": [
+      "text"
+    ],
+    "scoring": "programmatic"
+  },
+  "source": {
+    "authors": [
+      "Tian Xia",
+      "Zhiwei He",
+      "Tong Ren",
+      "Yibo Miao",
+      "Zhuosheng Zhang",
+      "Yang Yang",
+      "Rui Wang"
+    ],
+    "published": "2024-02-24",
+    "publication": "peer-reviewed"
+  }
+}

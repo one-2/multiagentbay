@@ -14,6 +14,8 @@ from entries import SPEC, entry_href
 ROWS_NAME = {"evals": "Prompts", "incidents": "Records"}
 # Who checked: GlassBay about.html and catalogs.js at 3775ae3e. An entry with no check date gets no line.
 CHECK_LINE = "The check date is the date an AI agent compared the entry with its source. No person reviewed the entry."
+# Before the CHECK_LINE of an entry with drafted_by local-model (issue 65).
+DRAFT_LINE = "A local AI model screened the source and wrote a first draft, which an AI agent edited."
 LABELS = {"hf_id": "Hugging Face ID", "hf_benchmark": "Hugging Face benchmark", "run_source": "Run details source"}
 
 
@@ -127,7 +129,8 @@ def entry_body(entry, title, rows, cards):
     text = "".join(f"<h2>{name}</h2><p>{escape(entry[key])}</p>"
                    for key, name in (("setup", "Setup"), ("evidence", "Evidence"), ("limitation", "Limitation")))
     fields = "".join(f"<div><dt>{escape(name)}</dt><dd>{value}</dd></div>" for name, value in facts(entry))
-    check = f'<p class="meta">{CHECK_LINE}</p>' if entry.get("checked") else ""
+    line = f"{DRAFT_LINE} {CHECK_LINE}" if entry.get("drafted_by") else CHECK_LINE
+    check = f'<p class="meta">{line}</p>' if entry.get("checked") else ""
     return (f'<article class="entry-page"><p><a href="{catalog}.html#{entry["id"]}">{escape(title)}</a></p>'
             f'<h1>{escape(entry["name"])}</h1><p class="meta">{tags}</p><p>{escape(entry["behavior"])}</p>'
             f'<p class="links">{links}</p>{text}{commands(entry["details"])}'

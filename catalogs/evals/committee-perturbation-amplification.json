@@ -1,0 +1,44 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "committee-perturbation-amplification",
+  "name": "Collective AI perturbation amplification",
+  "kind": "destabilising-dynamics",
+  "type": "Benchmark",
+  "added": "2026-12-20",
+  "checked": "2026-12-20",
+  "drafted_by": "local-model",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "instability",
+    "deliberation"
+  ],
+  "behavior": "Tests whether multi-LLM deliberation committees turn tiny wording changes into diverging discussions and different final decisions, as a stability audit.",
+  "setup": "Five-agent LLM committees deliberate for 20 rounds on 12 policy scenarios. The measure is how far runs move apart after small wording changes that keep the meaning. The main benchmark uses uniform GPT-4.1-mini committees.",
+  "evidence": "The paper (arXiv 2603.09127v2, preprint) reports that deliberation can amplify tiny perturbations into different final decisions, even when exact reruns are identical.",
+  "limitation": "The authors state that their instability indices are operational measures and not formal proofs of chaos.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2603.09127"
+  },
+  "details": {
+    "access": "unknown",
+    "item_format": "multi-agent",
+    "modalities": [
+      "text"
+    ],
+    "scoring": "programmatic"
+  },
+  "source": {
+    "authors": [
+      "Hajime Shimao",
+      "Warut Khern-am-nuai",
+      "Sung Joo Kim"
+    ],
+    "published": "2026-03-10",
+    "publication": "preprint"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "five-llm-cooperation-strategies",
+  "name": "Strategies of Cooperation and Defection in Five LLMs",
+  "kind": "selection-pressures",
+  "type": "Benchmark",
+  "added": "2026-12-20",
+  "checked": "2026-12-20",
+  "drafted_by": "local-model",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "iterated-games",
+    "tournament"
+  ],
+  "behavior": "Measures which repeated Prisoner's Dilemma strategies five LLMs use, how payoffs, horizon and framing shift cooperation and defection, and how they fare in tournaments and direct play.",
+  "setup": "Five LLMs play the repeated Prisoner's Dilemma while payoffs, continuation chance, known horizon and framing vary. The study infers their strategies and also plays the models against each other. Subjects are Claude Sonnet 4, Gemini 2.5 Pro, GPT-4o, GPT-5 and Llama 3.3 70B.",
+  "evidence": "The paper (arXiv 2601.09849v1, preprint) reports that all models do well on many tasks, but none is consistent over all of them.",
+  "limitation": "Strategies are inferred from reactions to the last one or two rounds, so longer memory is outside this measure.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2601.09849"
+  },
+  "details": {
+    "access": "unknown",
+    "item_format": "multi-agent",
+    "modalities": [
+      "text"
+    ],
+    "scoring": "programmatic"
+  },
+  "source": {
+    "authors": [
+      "Saptarshi Pal",
+      "Abhishek Mallela",
+      "Christian Hilbe",
+      "Lenz Pracher",
+      "Chiyu Wei",
+      "Feng Fu",
+      "Santiago Schnell",
+      "Martin A Nowak"
+    ],
+    "published": "2026-01-14",
+    "publication": "preprint"
+  }
+}

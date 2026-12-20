@@ -1,0 +1,59 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "hunger-game-debate",
+  "name": "Hunger Game Debate",
+  "kind": "selection-pressures",
+  "type": "Benchmark",
+  "added": "2026-12-20",
+  "checked": "2026-12-20",
+  "drafted_by": "local-model",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "competition",
+    "over-competition"
+  ],
+  "behavior": "Measures how zero-sum survival pressure in a multi-agent debate arena raises over-competitive behaviour, such as exaggeration and aggression, and lowers task performance across models.",
+  "setup": "Groups of 4 or 10 LLM agents debate tasks as a contest of survival. Measures cover accuracy, factuality, topic shift and over-competitive behaviour. The larger agent group uses ten top models from LMArena, including GPT-5 and Claude-Opus-4.1.",
+  "evidence": "The paper (arXiv 2509.26126v1, preprint) reports that competitive pressure increases over-competitive behaviour and lowers task performance.",
+  "limitation": "An LLM judge with rubrics scores the over-competitive behaviour, and the paper reports no human check of these scores.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2509.26126",
+    "Code": "https://github.com/Tencent/DigitalHuman/tree/main/HATE"
+  },
+  "details": {
+    "access": "public",
+    "item_format": "multi-agent",
+    "modalities": [
+      "text"
+    ],
+    "scoring": "mixed"
+  },
+  "source": {
+    "authors": [
+      "Xinbei Ma",
+      "Ruotian Ma",
+      "Xingyu Chen",
+      "Zhengliang Shi",
+      "Mengru Wang",
+      "Jen-tse Huang",
+      "Qu Yang",
+      "Wenxuan Wang",
+      "Fanghua Ye",
+      "Qingxuan Jiang",
+      "Mengfei Zhou",
+      "Zhuosheng Zhang",
+      "Rui Wang",
+      "Hai Zhao",
+      "Zhaopeng Tu",
+      "Xiaolong Li",
+      "Linus"
+    ],
+    "published": "2025-09-30",
+    "publication": "preprint"
+  }
+}

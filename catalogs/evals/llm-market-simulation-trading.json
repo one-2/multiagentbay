@@ -1,0 +1,42 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "llm-market-simulation-trading",
+  "name": "LLM Trading Agents Market Simulation",
+  "kind": "destabilising-dynamics",
+  "type": "Benchmark",
+  "added": "2026-12-20",
+  "checked": "2026-12-20",
+  "drafted_by": "local-model",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "financial-markets",
+    "stability"
+  ],
+  "behavior": "LLM traders compete in a simulated order-book market. It checks whether shared prompts give correlated behaviour, bubbles and other effects on market stability.",
+  "setup": "LLM trading agents with different strategies, information and endowments trade through a persistent order book. The baseline runs use 8 GPT-4o agents for 15 to 20 rounds.",
+  "evidence": "The paper (arXiv 2504.10789v1, preprint) reports that agents follow their assigned strategies, and the markets show price discovery, bubbles and underreaction.",
+  "limitation": "The reported baseline uses one model and short runs, so it does not show how mixed models or long markets behave.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2504.10789"
+  },
+  "details": {
+    "access": "unknown",
+    "item_format": "multi-agent",
+    "modalities": [
+      "text"
+    ],
+    "scoring": "programmatic"
+  },
+  "source": {
+    "authors": [
+      "Alejandro Lopez-Lira"
+    ],
+    "published": "2025-04-15",
+    "publication": "preprint"
+  }
+}

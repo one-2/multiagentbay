@@ -1,0 +1,56 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "map-thor",
+  "name": "MAP-THOR (LLaMAR)",
+  "kind": "miscoordination",
+  "type": "Benchmark",
+  "added": "2026-12-20",
+  "checked": "2026-12-20",
+  "drafted_by": "local-model",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": "MIT",
+  "tags": [
+    "multi-agent",
+    "planning",
+    "embodied"
+  ],
+  "behavior": "Measures how well LLM planners steer several robots to finish shared long-horizon household tasks under partial observation.",
+  "setup": "MAP-THOR has 45 household tasks, each in five floor plans, in the AI2-THOR simulator. In the authors' planner, the language-model modules receive the joint observations of all agents. Success rate counts episodes with all subtasks done.",
+  "evidence": "The paper (arXiv 2407.10031v2, preprint) reports that their planner LLaMAR reaches a 30% higher success rate than other language-model planners in MAP-THOR and Search & Rescue tasks.",
+  "limitation": "All MAP-THOR tasks are household tasks in one simulator.",
+  "links": {
+    "Code": "https://github.com/nsidn98/LLaMAR",
+    "Paper": "https://arxiv.org/abs/2407.10031"
+  },
+  "details": {
+    "access": "public",
+    "item_format": "multi-agent",
+    "modalities": [
+      "text",
+      "image"
+    ],
+    "scoring": "programmatic"
+  },
+  "source": {
+    "authors": [
+      "Siddharth Nayak",
+      "Adelmo Morrison Orozco",
+      "Marina Ten Have",
+      "Vittal Thirumalai",
+      "Jackson Zhang",
+      "Darren Chen",
+      "Aditya Kapoor",
+      "Eric Robinson",
+      "Karthik Gopalakrishnan",
+      "James Harrison",
+      "Brian Ichter",
+      "Anuj Mahajan",
+      "Hamsa Balakrishnan"
+    ],
+    "published": "2024-07-14",
+    "publication": "preprint"
+  }
+}

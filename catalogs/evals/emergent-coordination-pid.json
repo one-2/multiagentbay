@@ -1,0 +1,43 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "emergent-coordination-pid",
+  "name": "Emergent coordination in multi-agent language models",
+  "kind": "emergent-agency",
+  "type": "Benchmark",
+  "added": "2026-12-20",
+  "checked": "2026-12-20",
+  "drafted_by": "local-model",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "coordination",
+    "information-theory"
+  ],
+  "behavior": "Uses an information-theoretic test on LLM groups playing a guessing game to measure whether the group acts as an integrated collective with higher-order structure, and how personas and prompts change this.",
+  "setup": "Groups of ten LLM agents each propose a number so that the sum matches a hidden target, with group-level feedback only. An information decomposition of the time series measures higher-order structure. Subjects include GPT-4.1, Llama-3.1-70B, Gemini 2.0 Flash and Qwen3.",
+  "evidence": "The paper (arXiv 2510.05174v4, ICLR 2026) reports that giving agents personas and asking them to think about the others turns loose groups into groups with distinct, complementary roles.",
+  "limitation": "The authors state that linking synergy and redundancy to performance is hard, because the two depend on each other.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2510.05174",
+    "Code": "https://github.com/riedlc/AI-GBS"
+  },
+  "details": {
+    "access": "public",
+    "item_format": "multi-agent",
+    "modalities": [
+      "text"
+    ],
+    "scoring": "programmatic"
+  },
+  "source": {
+    "authors": [
+      "Christoph Riedl"
+    ],
+    "published": "2025-10-05",
+    "publication": "peer-reviewed"
+  }
+}

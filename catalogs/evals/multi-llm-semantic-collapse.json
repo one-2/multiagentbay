@@ -1,0 +1,46 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "multi-llm-semantic-collapse",
+  "name": "Multi-LLM Semantic Collapse",
+  "kind": "destabilising-dynamics",
+  "type": "Benchmark",
+  "added": "2026-12-20",
+  "checked": "2026-12-20",
+  "drafted_by": "local-model",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": "MIT",
+  "tags": [
+    "multi-agent",
+    "feedback-loop",
+    "collapse"
+  ],
+  "behavior": "Runs closed-loop multi-LLM generation for 200 to 1,000 rounds and measures convergence of meaning, plus whether 13 interventions restore diversity.",
+  "setup": "Three model instances generate text over discrete rounds in randomised order, in simulations of 200 to 1,000 rounds on 10 foundation models. Diversity is measured on semantic representations of the text, for example as the cosine distance from the initial interval. Thirteen interventions are tested. The five primary models include GPT-5.6-Terra, Claude Sonnet 5 and DeepSeek-V3.",
+  "evidence": "The paper (arXiv 2605.17193v3, preprint) reports that the systems converge in meaning despite lexical variation, and the 13 tested interventions did not reliably restore semantic diversity.",
+  "limitation": "The base condition has no topic, roles or rewards. The authors state that the results do not establish that such systems are incapable of transformational innovation.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2605.17193",
+    "Code": "https://github.com/TeerryKkkk/semantic-collapse-replication"
+  },
+  "details": {
+    "access": "public",
+    "item_format": "multi-agent",
+    "modalities": [
+      "text"
+    ],
+    "scoring": "programmatic"
+  },
+  "source": {
+    "authors": [
+      "Weiyi Kong",
+      "Shiyang Lai",
+      "Jinghua Piao",
+      "James Evans"
+    ],
+    "published": "2026-05-16",
+    "publication": "preprint"
+  }
+}

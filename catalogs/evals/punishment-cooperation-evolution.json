@@ -1,0 +1,48 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "punishment-cooperation-evolution",
+  "name": "Evolution of Cooperation under Punishment in LLM-Agent Societies",
+  "kind": "selection-pressures",
+  "type": "Benchmark",
+  "added": "2026-12-20",
+  "checked": "2026-12-20",
+  "drafted_by": "local-model",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "evolutionary-games",
+    "punishment"
+  ],
+  "behavior": "Measures whether cooperation and norms emerge in an LLM-agent Diner's Dilemma when agents copy more successful peers' strategies, under different punishment settings.",
+  "setup": "Eight LLM agents with assigned strategies play repeated Diner's Dilemma scenarios in two groups. Agents probabilistically copy strategies that give higher payoffs. The study runs six simulations of 10 iterations each and varies the punishment settings. Agents run on Llama-3.3-70B-Instruct.",
+  "evidence": "The paper (arXiv 2504.19487v3, COINE 2025 workshop at AAMAS 2025) reports that explicit punishment mechanisms drive norm emergence and reinforce cooperative behaviour.",
+  "limitation": "The authors state that longer iterations, more agents and more systematic testing are necessary to confirm the results.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2504.19487"
+  },
+  "details": {
+    "access": "unknown",
+    "item_format": "multi-agent",
+    "modalities": [
+      "text"
+    ],
+    "scoring": "programmatic"
+  },
+  "source": {
+    "authors": [
+      "Kavindu Warnakulasuriya",
+      "Prabhash Dissanayake",
+      "Navindu De Silva",
+      "Stephen Cranefield",
+      "Bastin Tony Roy Savarimuthu",
+      "Surangika Ranathunga",
+      "Nisansa de Silva"
+    ],
+    "published": "2025-04-28",
+    "publication": "peer-reviewed"
+  }
+}

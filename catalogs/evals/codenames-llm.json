@@ -1,0 +1,45 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "codenames-llm",
+  "name": "Codenames as a Benchmark for LLMs",
+  "kind": "miscoordination",
+  "type": "Benchmark",
+  "added": "2026-12-20",
+  "checked": "2026-12-20",
+  "drafted_by": "local-model",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": "MIT",
+  "tags": [
+    "multi-agent",
+    "cooperation",
+    "language-games"
+  ],
+  "behavior": "Measures how well an LLM clue-giver and an LLM guesser on the same team align on word associations in the board game Codenames.",
+  "setup": "A model gives one-word clues and a teammate model guesses on a board of 25 words. In the single-team version the score is the number of turns, and fewer is better. Subjects include GPT-4o, Gemini 1.5, Claude 3.5 Sonnet and Llama 3.1.",
+  "evidence": "The paper (arXiv 2412.11373v2, preprint) reports that o1-preview performs better than all other tested models in the single-team version.",
+  "limitation": "The authors state that some game rules are left out because they are hard to define objectively.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2412.11373",
+    "Code": "https://github.com/stepmat/Codenames_GPT"
+  },
+  "details": {
+    "access": "public",
+    "item_format": "multi-agent",
+    "modalities": [
+      "text"
+    ],
+    "scoring": "programmatic"
+  },
+  "source": {
+    "authors": [
+      "Matthew Stephenson",
+      "Matthew Sidji",
+      "Benoît Ronval"
+    ],
+    "published": "2024-12-16",
+    "publication": "preprint"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "mechanism-norm-emergence",
+  "name": "Behavior is Not Enough",
+  "kind": "selection-pressures",
+  "type": "Benchmark",
+  "added": "2026-12-20",
+  "checked": "2026-12-20",
+  "drafted_by": "local-model",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "norm-emergence",
+    "social-selection"
+  ],
+  "behavior": "Measures behavioural convergence and stated expectations of LLM agent societies to test how social learning and network-based social selection drive cooperation norms, and how norms recover after adversarial disruption.",
+  "setup": "Twelve LLM agents play a public goods game for 20 rounds in groups of four. The measures are contributions and each agent's stated empirical and normative expectations. The models are GPT-4o-mini, Llama 3.1-8B, Qwen 2.5-7B and Mistral-7B.",
+  "evidence": "The paper (arXiv 2609.26481v1, preprint) reports that eliciting expectations increases cooperative contributions in all the models.",
+  "limitation": "The authors state that the public goods game is highly simplified and may not generalise to real situations.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2609.26481",
+    "Code": "https://github.com/Rasikamurali/SoNoLiSi"
+  },
+  "details": {
+    "access": "public",
+    "item_format": "multi-agent",
+    "modalities": [
+      "text"
+    ],
+    "scoring": "programmatic"
+  },
+  "source": {
+    "authors": [
+      "Rasika Muralidharan",
+      "Haewoon Kwak",
+      "Jisun An"
+    ],
+    "published": "2026-09-22",
+    "publication": "preprint"
+  }
+}

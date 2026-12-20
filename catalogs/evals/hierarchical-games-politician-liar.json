@@ -1,0 +1,45 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "hierarchical-games-politician-liar",
+  "name": "The Politician, the Liar, and the Obedient Worker",
+  "kind": "emergent-agency",
+  "type": "Benchmark",
+  "added": "2026-12-20",
+  "checked": "2026-12-20",
+  "drafted_by": "local-model",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "governance",
+    "public-goods"
+  ],
+  "behavior": "Adds elections, wages and oversight one at a time to a public goods game played by six frontier LLMs. Measures cooperation, honesty and how leaders hold on to power as institutions grow.",
+  "setup": "Five LLM agents play a public goods game. Twelve experiments add speech, a manager, wages, oversight and elections one at a time, across six frontier models.",
+  "evidence": "The paper (arXiv 2608.09574v1, preprint) reports that groups of one model family keep the first elected manager, and leadership changes only in mixed groups.",
+  "limitation": "The authors state that the results are for specific model snapshots and may change with new versions or prompt wording.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2608.09574"
+  },
+  "details": {
+    "access": "unknown",
+    "item_format": "multi-agent",
+    "modalities": [
+      "text"
+    ],
+    "scoring": "programmatic"
+  },
+  "source": {
+    "authors": [
+      "Fatemeh Seyedin",
+      "Adrian Weller",
+      "Jinhyuk Yun",
+      "Mahmoudreza Babaei"
+    ],
+    "published": "2026-08-10",
+    "publication": "preprint"
+  }
+}

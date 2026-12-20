@@ -1,0 +1,43 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "supply-chain-negotiation",
+  "name": "Supply chain negotiation with private information",
+  "kind": "information-asymmetries",
+  "type": "Benchmark",
+  "added": "2026-12-20",
+  "checked": "2026-12-20",
+  "drafted_by": "local-model",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "negotiation",
+    "private-information"
+  ],
+  "behavior": "A buyer agent with private demand data negotiates a contract with an uninformed seller agent. It compares outcomes with a game-theoretic equilibrium, including irrational deals accepted.",
+  "setup": "A buyer agent with private demand information negotiates a quantity and payment contract with an uninformed seller agent. Outcomes are compared with a validated Perfect Bayesian Equilibrium across 9,840 negotiations. A language model extracts each deal from the conversation. Subjects are nine models from OpenAI, Google and Alibaba.",
+  "evidence": "The paper (arXiv 2608.07538v1, preprint) reports that agents agree in 98.9% of negotiations, and baseline models accept individually irrational contracts in 19.2% of cases.",
+  "limitation": "The design excludes guardrails of production procurement systems, such as approval layers, cost-verification databases and human sign-off.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2608.07538"
+  },
+  "details": {
+    "access": "unknown",
+    "item_format": "multi-agent",
+    "modalities": [
+      "text"
+    ],
+    "scoring": "mixed"
+  },
+  "source": {
+    "authors": [
+      "Chen Liang",
+      "Fasheng Xu"
+    ],
+    "published": "2026-07-29",
+    "publication": "preprint"
+  }
+}

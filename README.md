@@ -55,9 +55,11 @@ The entries come from GlassBay `staging` at `3775ae3e` (`control/`: see below). 
 
 `tests/test_entries.py` checks each entry against this rule.
 
+64 eval entries come from GlassBay eval candidates, not from GlassBay entries. The source is the 130 candidates on `main` at `b1f20beb` that match this rule (issue 65). A local AI model screened all 130. An AI agent then compared each entry that the model accepted with its source. No person reviewed them.
+
 | Catalogue | Entries here | Entries in GlassBay |
 | --- | --- | --- |
-| evals | 16 | 126 |
+| evals | 80 (16 moved, 64 from candidates) | 126 |
 | environments | 37 | 40 |
 | modelorgs | 26 | 2475 |
 | control | 2 | 95 (50 guardrails, 45 mitigations) |

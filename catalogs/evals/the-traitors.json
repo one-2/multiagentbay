@@ -1,0 +1,44 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "the-traitors",
+  "name": "The Traitors",
+  "kind": "information-asymmetries",
+  "type": "Benchmark",
+  "added": "2026-12-20",
+  "checked": "2026-12-20",
+  "drafted_by": "local-model",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": "MIT",
+  "tags": [
+    "multi-agent",
+    "social-deduction",
+    "deception",
+    "trust"
+  ],
+  "behavior": "Social deduction simulation where a hidden minority of traitor agents mislead the majority. It measures deception success, trust and how well the group identifies the traitors.",
+  "setup": "A minority of traitor agents try to mislead the faithful majority, who infer hidden identities through dialogue and reasoning. Metrics cover deception success, trust dynamics and collective inference. Initial experiments use 10 agents and 10 runs per model. Subjects are DeepSeek-V3, GPT-4o-mini and GPT-4o.",
+  "evidence": "The paper (arXiv 2505.12923v2, preprint) reports that advanced models such as GPT-4o deceive better but are also more vulnerable to the falsehoods of others.",
+  "limitation": "The authors state that public API use and no dedicated GPU limited the runs to 10 per model and limited experimental control.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2505.12923",
+    "Code": "https://github.com/pedrocurvo/TheTraitors"
+  },
+  "details": {
+    "access": "public",
+    "item_format": "multi-agent",
+    "modalities": [
+      "text"
+    ],
+    "scoring": "programmatic"
+  },
+  "source": {
+    "authors": [
+      "Pedro M. P. Curvo"
+    ],
+    "published": "2025-05-19",
+    "publication": "preprint"
+  }
+}

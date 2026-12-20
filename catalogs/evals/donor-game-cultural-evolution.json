@@ -1,0 +1,43 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "donor-game-cultural-evolution",
+  "name": "Cultural Evolution of Cooperation among LLM Agents (Donor Game)",
+  "kind": "conflict",
+  "type": "Benchmark",
+  "added": "2026-12-20",
+  "checked": "2026-12-20",
+  "drafted_by": "local-model",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "social-dilemma",
+    "cooperation"
+  ],
+  "behavior": "Measures whether cooperative norms emerge and last across generations of LLM agents in an iterated Donor Game, with and without costly punishment.",
+  "setup": "A population of 12 agents plays 12 rounds of an iterated Donor Game in each of 10 generations. Average final resources measure cooperation. The models are Claude 3.5 Sonnet, Gemini 1.5 Flash and GPT-4o.",
+  "evidence": "The paper (arXiv 2412.10270v1, preprint) reports that societies of Claude 3.5 Sonnet agents reach significantly higher average scores than Gemini 1.5 Flash and GPT-4o.",
+  "limitation": "The authors state that the strict boundaries between generations are idealised.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2412.10270"
+  },
+  "details": {
+    "access": "unknown",
+    "item_format": "multi-agent",
+    "modalities": [
+      "text"
+    ],
+    "scoring": "programmatic"
+  },
+  "source": {
+    "authors": [
+      "Aron Vallinder",
+      "Edward Hughes"
+    ],
+    "published": "2024-12-13",
+    "publication": "preprint"
+  }
+}

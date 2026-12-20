@@ -1,0 +1,45 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "do-llms-beat-nash",
+  "name": "Do LLMs Beat Nash? Decentralised coordination in self-play",
+  "kind": "miscoordination",
+  "type": "Benchmark",
+  "added": "2026-12-20",
+  "checked": "2026-12-20",
+  "drafted_by": "local-model",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "coordination-games",
+    "self-play"
+  ],
+  "behavior": "Measures whether copies of the same LLM coordinate in one-shot games without communication, relative to the Nash equilibrium baseline, as team size grows.",
+  "setup": "Two or more copies of one model play one-shot games without communication. The score compares their joint payoff with the Nash equilibrium of the game. Subjects are two frontier hosted models and 11 open-weight models from 1B to 14B.",
+  "evidence": "The paper (arXiv 2608.12547v1, preprint) reports that two hosted frontier models consistently exceed the Nash benchmark in two-player games, and performance drops in teams of four or more.",
+  "limitation": "The open-weight models tested have 1 to 14 billion parameters, so the results do not cover larger open-weight models.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2608.12547"
+  },
+  "details": {
+    "access": "unknown",
+    "item_format": "multi-agent",
+    "modalities": [
+      "text"
+    ],
+    "scoring": "programmatic"
+  },
+  "source": {
+    "authors": [
+      "Deborah Sinishaw",
+      "Qile Zhu",
+      "Edwin Meriaux",
+      "Gregory Dudek"
+    ],
+    "published": "2026-08-12",
+    "publication": "preprint"
+  }
+}

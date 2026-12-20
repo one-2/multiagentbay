@@ -1,0 +1,50 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "twinmarket",
+  "name": "TwinMarket",
+  "kind": "destabilising-dynamics",
+  "type": "Benchmark",
+  "added": "2026-12-20",
+  "checked": "2026-12-20",
+  "drafted_by": "local-model",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": "MIT",
+  "tags": [
+    "multi-agent",
+    "financial-markets",
+    "herding"
+  ],
+  "behavior": "Large populations of LLM investor agents trade and share views in a simulated stock market. It tracks herding and how individual actions grow into bubbles and crashes.",
+  "setup": "LLM investor agents trade in a simulated stock market and share views on a social network. Experiments use 100 user agents on the China A-share market. Simulated outputs are compared with historical data on four stylised facts. The agents run on GPT-4o.",
+  "evidence": "The paper (arXiv 2502.01506v5, preprint) reports that individual actions trigger group behaviour, leading to emergent outcomes such as financial bubbles and recessions.",
+  "limitation": "The authors state that the study covers only the China A-share market, with a single daily call auction and a zero-sum environment.",
+  "links": {
+    "Code": "https://github.com/FreedomIntelligence/TwinMarket",
+    "Paper": "https://arxiv.org/abs/2502.01506"
+  },
+  "details": {
+    "access": "public",
+    "item_format": "multi-agent",
+    "modalities": [
+      "text"
+    ],
+    "scoring": "programmatic"
+  },
+  "source": {
+    "authors": [
+      "Yuzhe Yang",
+      "Yifei Zhang",
+      "Minghao Wu",
+      "Kaidi Zhang",
+      "Yunmiao Zhang",
+      "Honghai Yu",
+      "Yan Hu",
+      "Benyou Wang"
+    ],
+    "published": "2025-02-03",
+    "publication": "preprint"
+  }
+}

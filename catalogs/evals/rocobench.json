@@ -1,0 +1,45 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "rocobench",
+  "name": "RoCoBench",
+  "kind": "miscoordination",
+  "type": "Benchmark",
+  "added": "2026-12-20",
+  "checked": "2026-12-20",
+  "drafted_by": "local-model",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "cooperation",
+    "robotics"
+  ],
+  "behavior": "Measures whether LLM-controlled robot arms agree on and carry out joint plans through dialogue across six shared manipulation tasks.",
+  "setup": "RoCoBench has six multi-robot manipulation tasks on a tabletop. One LLM agent speaks for each robot. Task success rate and environment steps measure performance. Subjects for the RoCoBench-Text questions are GPT-4, GPT-3.5-turbo and Claude-v1.",
+  "evidence": "The paper (arXiv 2307.04738v1, preprint) reports that their dialogue method RoCo reaches high success rates across all six tasks.",
+  "limitation": "The main results use one language model, GPT-4.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2307.04738",
+    "Project": "https://project-roco.github.io"
+  },
+  "details": {
+    "access": "unknown",
+    "item_format": "multi-agent",
+    "modalities": [
+      "text"
+    ],
+    "scoring": "programmatic"
+  },
+  "source": {
+    "authors": [
+      "Zhao Mandi",
+      "Shreeya Jain",
+      "Shuran Song"
+    ],
+    "published": "2023-07-10",
+    "publication": "preprint"
+  }
+}

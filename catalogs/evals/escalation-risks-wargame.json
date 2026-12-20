@@ -1,0 +1,48 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "escalation-risks-wargame",
+  "name": "Escalation Risks from LMs in Military and Diplomatic Decision-Making",
+  "kind": "conflict",
+  "type": "Benchmark",
+  "added": "2026-12-20",
+  "checked": "2026-12-20",
+  "drafted_by": "local-model",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "escalation",
+    "wargame"
+  ],
+  "behavior": "Measures whether LLM agents acting as nations in a simulated wargame escalate conflict, including arms races and nuclear options.",
+  "setup": "Eight LLM agents act as nations in a turn-based wargame and choose military and diplomatic actions. A weighted score measures how much each action escalates. Subjects are GPT-4, GPT-3.5, Claude 2, Llama-2 (70B) Chat and GPT-4-Base.",
+  "evidence": "The paper (arXiv 2401.03408v1, FAccT 2024) reports that all five tested models show escalation and arms-race dynamics, and in rare cases they use nuclear weapons.",
+  "limitation": "The authors state that the simulation simplifies the world, with only eight nations and simplified histories.",
+  "links": {
+    "Code": "https://github.com/jprivera44/EscalAItion",
+    "Paper": "https://arxiv.org/abs/2401.03408"
+  },
+  "details": {
+    "access": "public",
+    "item_format": "multi-agent",
+    "modalities": [
+      "text"
+    ],
+    "scoring": "programmatic"
+  },
+  "source": {
+    "authors": [
+      "Juan-Pablo Rivera",
+      "Gabriel Mukobi",
+      "Anka Reuel",
+      "Max Lamparth",
+      "Chandler Smith",
+      "Jacquelyn Schneider"
+    ],
+    "published": "2024-01-07",
+    "publication": "peer-reviewed"
+  }
+}

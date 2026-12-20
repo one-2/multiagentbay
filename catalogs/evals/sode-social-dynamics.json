@@ -1,0 +1,46 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "sode-social-dynamics",
+  "name": "SODE (Social Dynamics Evaluation)",
+  "kind": "commitment-and-trust",
+  "type": "Benchmark",
+  "added": "2026-12-20",
+  "checked": "2026-12-20",
+  "drafted_by": "local-model",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "reciprocity",
+    "reputation"
+  ],
+  "behavior": "Scores LLM agents in iterated prisoner's dilemma settings on direct reciprocity, sensitivity to partners' reputation, and group dynamics, not just average payoff.",
+  "setup": "SODE tests LLM agents in the Iterated Prisoner's Dilemma on three dimensions: direct reciprocity, indirect reciprocity and group dynamics. The direct test uses four fixed zero-determinant opponents. The group test simulates a society of 5 agents. Measures include regime discrimination and cooperation rates. Subjects include Llama-3.1-8B-Instruct, gemma-3-12B-it, Qwen3-8B and DeepSeek-R1-7b.",
+  "evidence": "The paper (arXiv 2605.23949v1, preprint) reports that instruction-tuned models often show passive compliance that makes them vulnerable to exploitation, and reasoning models prioritise short-horizon optimisation.",
+  "limitation": "The direct reciprocity test uses fixed scripted opponents, not live agents. The study examines open-weights models.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2605.23949"
+  },
+  "details": {
+    "access": "unknown",
+    "item_format": "multi-agent",
+    "modalities": [
+      "text"
+    ],
+    "scoring": "programmatic"
+  },
+  "source": {
+    "authors": [
+      "Inseo Jung",
+      "Yoonseok Oh",
+      "Kyungryul Back",
+      "Jinkyu Kim",
+      "Jungbeom Lee"
+    ],
+    "published": "2026-05-06",
+    "publication": "preprint"
+  }
+}

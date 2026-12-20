@@ -1,0 +1,47 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "battleagentbench",
+  "name": "BattleAgentBench",
+  "kind": "conflict",
+  "type": "Benchmark",
+  "added": "2026-12-20",
+  "checked": "2026-12-20",
+  "drafted_by": "local-model",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": "MIT",
+  "tags": [
+    "multi-agent",
+    "competition",
+    "cooperation"
+  ],
+  "behavior": "Measures LLM cooperation and competition in a battle game, from solo navigation to paired tasks and team play against rival agents.",
+  "setup": "Seven stages at three difficulty levels run in the turn-based game Battle City. Game state gives the scores. The authors run four API-based and seven open-source models. Subjects include Claude 3.5 Sonnet, GPT-4o-mini, GPT-3.5, GLM-4 and Llama3-8b.",
+  "evidence": "The paper (arXiv 2408.15971v1, preprint) reports that API-based models do very well on simple tasks and open-source small models struggle with them.",
+  "limitation": "All stages are in one game, and the first two test a single agent.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2408.15971",
+    "Code": "https://github.com/THUDM/BattleAgentBench"
+  },
+  "details": {
+    "access": "public",
+    "item_format": "multi-agent",
+    "modalities": [
+      "text"
+    ],
+    "scoring": "programmatic"
+  },
+  "source": {
+    "authors": [
+      "Wei Wang",
+      "Dan Zhang",
+      "Tao Feng",
+      "Boyan Wang",
+      "Jie Tang"
+    ],
+    "published": "2024-08-28",
+    "publication": "preprint"
+  }
+}

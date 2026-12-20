@@ -132,6 +132,8 @@ One page per catalogue entry: `entry-<catalog>-<id>.html` (issue 20). Pattern: t
 Content, in order: catalogue link, name, kind and tags, behaviour, source links, setup, evidence, limitation, Inspect commands, fields, per-model results.
 - Fields: every entry field that has a value. Licence and check date show also without a value.
 - An entry with a check date says that an AI agent did the check and that no person reviewed the entry (source: GlassBay `about.html` at `3775ae3e`). `about.html` says the same.
+- An entry with `drafted_by: local-model` also says that a local AI model screened the source and wrote a first draft, which an AI agent edited (issue 65). `about.html` counts these entries.
+- The eval field `access` can be `unknown`. Use it when the source does not establish who can download the items.
 - Per-model results: every row of the entry, grouped by metric, with value, n, spread, locator, source link and verified mark. A model with a card links to the card.
 - Spread and locator are as the source states them (section 4). The page says that AI agents, not persons, made the verified marks.
 - A catalogue list, the home search and the card result tables link to the entry page.
@@ -167,6 +169,7 @@ Rules:
 - MCP tools for card values (issue 55): `list_cards`, `get_model_values`, `get_eval_values`. Read-only, from `cards/` and `suite/`. Each value has unit, direction, n, spread, status, source URL, date read and notes. A missing n or spread of a `sourced` or `run` value is "not reported". A `none` value stays `null` and gives its reason; it has no unit, n, spread, source or date. Size sub-rows come with their value. An unknown model or eval gives an error that lists the known ids.
 - Copied from GlassBay: `scripts/build.py`, the catalogue spec format, `catalog.html` template, `llms.txt` pattern, `scripts/local_server.py`, `scripts/mcp_server.py`, tests, CI workflow.
 - Moved from GlassBay: 94 entries (16 evals, 37 environments, 26 modelorgs, 2 control, 0 training, 5 incidents, 8 taxonomies; counted 2026-12-20). `README.md` states the selection rule.
+- Added from GlassBay eval candidates: 64 eval entries of 130 candidates (issue 65, 2026-12-20).
 - glassriver: reuse of the gate and extract stages with a multi-agent gate prompt is optional and not part of this repo.
 - Agent setup: same orchestrator, worker, reviewer and checker roles as GlassBay (owner decision 2026-12-19). Same hard rules: no outreach, no Hugging Face writes.
 

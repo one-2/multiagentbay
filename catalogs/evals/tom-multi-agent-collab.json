@@ -1,0 +1,49 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "tom-multi-agent-collab",
+  "name": "Theory of Mind for Multi-Agent Collaboration via LLMs",
+  "kind": "miscoordination",
+  "type": "Benchmark",
+  "added": "2026-12-20",
+  "checked": "2026-12-20",
+  "drafted_by": "local-model",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": "MIT",
+  "tags": [
+    "multi-agent",
+    "cooperation",
+    "theory-of-mind"
+  ],
+  "behavior": "Tests whether teams of LLM agents in a cooperative text game track each other's beliefs and act together towards a shared goal, compared with reinforcement learning and planning baselines.",
+  "setup": "Three LLM agents work as specialists in a cooperative text game to find and defuse bombs, and answer Theory of Mind questions. Human annotators judge the answers. Team performance is compared with reinforcement learning and planning baselines. Subjects are gpt-3.5-turbo-0301 and gpt-4-0314.",
+  "evidence": "The paper (arXiv 2310.10701v3, EMNLP 2023) reports that LLM-based agents show emergent collaborative behaviour and high-order Theory of Mind, but fail at long-horizon planning and hallucinate about the task state.",
+  "limitation": "The authors report systematic failures in managing long-horizon context and hallucination about the task state, and the study uses OpenAI chat models.",
+  "links": {
+    "Code": "https://github.com/romanlee6/multi_LLM_comm",
+    "Paper": "https://arxiv.org/abs/2310.10701"
+  },
+  "details": {
+    "access": "public",
+    "item_format": "multi-agent",
+    "modalities": [
+      "text"
+    ],
+    "scoring": "mixed"
+  },
+  "source": {
+    "authors": [
+      "Huao Li",
+      "Yu Quan Chong",
+      "Simon Stepputtis",
+      "Joseph Campbell",
+      "Dana Hughes",
+      "Michael Lewis",
+      "Katia Sycara"
+    ],
+    "published": "2023-10-16",
+    "publication": "peer-reviewed"
+  }
+}

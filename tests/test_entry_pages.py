@@ -89,8 +89,35 @@ class WhoChecked(unittest.TestCase):
     def test_about_page_with_zero_entries_and_with_real_entries(self):
         said = "the date an AI agent compared the entry with its source. No person reviewed these entries."
         about = (built(self, []) / "about.html").read_text()
-        self.assertIn(f"0 entries have a check date: {said} 0 entries have no check date.", about)
+        self.assertIn(f"0 entries have a check date: {said} For 0 of them, a local AI model first", about)
+        self.assertIn("0 entries have no check date.", about)
         self.assertIn(said, (ROOT / "about.html").read_text(encoding="utf-8"))
+
+    def test_about_page_counts_the_entries_that_a_local_model_drafted(self):
+        made = [{**fixture("evals"), "id": "a", "checked": "2026-12-20", "drafted_by": "local-model"},
+                {**fixture("evals"), "id": "b", "checked": "2026-12-16"},
+                {**fixture("evals"), "id": "c", "checked": None}]
+        about = (built(self, made) / "about.html").read_text()
+        for text in ("2 entries have a check date:", "For 1 of them, a local AI model", "1 entries have no check date."):
+            self.assertIn(text, about)
+
+    def test_locally_drafted_entry_names_the_model_and_the_agent_check(self):
+        page = self.page({**fixture("evals"), "checked": "2026-12-20", "drafted_by": "local-model", "behavior": SPECIAL})
+        self.assertIn(f'<p class="meta">{entry_pages.DRAFT_LINE} {entry_pages.CHECK_LINE}</p>', page)
+        self.assertIn("A local AI model", entry_pages.DRAFT_LINE)
+
+    def test_drafted_by_needs_the_known_value_and_a_check_date(self):
+        for changes in ({"drafted_by": ""}, {"drafted_by": None}, {"drafted_by": SPECIAL},
+                        {"drafted_by": "local-model", "checked": None}):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                self.page({**fixture("evals"), "checked": "2026-12-20", **changes})
+
+    def test_access_can_be_unknown(self):
+        entry = fixture("evals")
+        page = self.page({**entry, "details": {**entry["details"], "access": "unknown"}})
+        self.assertIn("<dt>Access</dt><dd>unknown</dd>", page)
+        with self.assertRaises(ValueError):
+            self.page({**entry, "details": {**entry["details"], "access": ""}})
 
 
 class RealEntries(unittest.TestCase):

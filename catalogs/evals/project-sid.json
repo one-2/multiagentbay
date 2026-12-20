@@ -1,0 +1,55 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "project-sid",
+  "name": "Project Sid: many-agent simulations toward AI civilisation",
+  "kind": "emergent-agency",
+  "type": "Benchmark",
+  "added": "2026-12-20",
+  "checked": "2026-12-20",
+  "drafted_by": "local-model",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "civilisation-benchmarks",
+    "self-organisation"
+  ],
+  "behavior": "Places 10 to over 1,000 agents in Minecraft and measures society-level outcomes: role specialisation, adherence to and change of collective rules, and spread of culture and religion across the population.",
+  "setup": "Agents act in Minecraft. The report measures specialisation into roles, adherence to and amendment of taxation laws, and the spread of memes and a religion. Roles are inferred by GPT-4o from the social goals that agents generate. Specialisation runs use 30 agents, and cultural transmission uses 500 agents.",
+  "evidence": "The paper (arXiv 2411.00114v1, preprint) reports that agents specialise into roles, follow and change collective rules, and transmit culture and religion, and the authors call these results preliminary.",
+  "limitation": "Runs with over 1,000 agents exceeded the limits of the Minecraft server, so the culture results come from a single 500-agent simulation.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2411.00114"
+  },
+  "details": {
+    "access": "unknown",
+    "item_format": "multi-agent",
+    "modalities": [
+      "text"
+    ],
+    "scoring": "mixed"
+  },
+  "source": {
+    "authors": [
+      "Altera. AL",
+      "Andrew Ahn",
+      "Nic Becker",
+      "Stephanie Carroll",
+      "Nico Christie",
+      "Manuel Cortes",
+      "Arda Demirci",
+      "Melissa Du",
+      "Frankie Li",
+      "Shuying Luo",
+      "Peter Y Wang",
+      "Mathew Willows",
+      "Feitong Yang",
+      "Guangyu Robert Yang"
+    ],
+    "published": "2024-10-31",
+    "publication": "preprint"
+  }
+}

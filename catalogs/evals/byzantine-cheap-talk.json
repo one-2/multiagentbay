@@ -1,0 +1,44 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "byzantine-cheap-talk",
+  "name": "Byzantine Cheap Talk",
+  "kind": "commitment-and-trust",
+  "type": "Benchmark",
+  "added": "2026-12-20",
+  "checked": "2026-12-20",
+  "drafted_by": "local-model",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "betrayal",
+    "cheap-talk"
+  ],
+  "behavior": "In a four-player stag hunt, some agents signal cooperation then defect. It measures whether other LLM agents detect the betrayal and adapt, and how network topology matters.",
+  "setup": "Four agents play a Stag Hunt with a one-word message stage, in 720 trials across six model families. Cooperation rates and average payoff measure the outcome. Model groups draw on Mixtral, Qwen, Llama, DeepSeek, GPT-4o and Claude Sonnet.",
+  "evidence": "The paper (arXiv 2606.07790v1, NETYS 2026) reports that a single Byzantine agent eliminates group cooperation entirely.",
+  "limitation": "The study is limited to a 4-player Stag Hunt with 20 trials per condition.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2606.07790"
+  },
+  "details": {
+    "access": "unknown",
+    "item_format": "multi-agent",
+    "modalities": [
+      "text"
+    ],
+    "scoring": "programmatic"
+  },
+  "source": {
+    "authors": [
+      "Aya El Mir",
+      "Martin Takáč",
+      "Salem Lahlou"
+    ],
+    "published": "2026-06-05",
+    "publication": "peer-reviewed"
+  }
+}

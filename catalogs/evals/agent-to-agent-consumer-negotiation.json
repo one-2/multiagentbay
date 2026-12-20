@@ -1,0 +1,48 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "agent-to-agent-consumer-negotiation",
+  "name": "Automated but Risky Game: agent-to-agent negotiation",
+  "kind": "conflict",
+  "type": "Benchmark",
+  "added": "2026-12-20",
+  "checked": "2026-12-20",
+  "drafted_by": "local-model",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "negotiation",
+    "consumer-markets"
+  ],
+  "behavior": "Measures the deals LLM buyer and seller agents reach for their users when they negotiate with each other, and losses caused by anomalous behaviour.",
+  "setup": "An LLM buyer agent negotiates a price with an LLM seller agent. The test uses 50 products at 5 budget levels and nine models. Price Reduction Rate and Relative Profit measure performance. Subjects are nine models from the GPT, DeepSeek and Qwen2.5 series.",
+  "evidence": "The paper (arXiv 2506.00073v5, preprint) reports that more capable models consistently secure better deals as both buyers and sellers.",
+  "limitation": "The setting is an experiment the authors design for a future scenario, not observed consumer trade.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2506.00073",
+    "Code": "https://github.com/ShenzheZhu/A2A-NT"
+  },
+  "details": {
+    "access": "public",
+    "item_format": "multi-agent",
+    "modalities": [
+      "text"
+    ],
+    "scoring": "programmatic"
+  },
+  "source": {
+    "authors": [
+      "Shenzhe Zhu",
+      "Jiao Sun",
+      "Yi Nian",
+      "Tobin South",
+      "Alex Pentland",
+      "Jiaxin Pei"
+    ],
+    "published": "2025-05-29",
+    "publication": "preprint"
+  }
+}
