@@ -26,3 +26,4 @@
 ## MCP
 
 - Local MCP server, stdio, standard library only: `python3 scripts/build.py`, then `python3 scripts/mcp_server.py`. Tools: `search`, `get_entry`, `list_tags`, `validate_entry`. No tool writes anything.
+- Card value tools of the same server: `list_cards` (model ids and eval ids), `get_model_values` (argument `model`), `get_eval_values` (argument `eval`). Each value has `unit`, `direction`, `n`, `spread`, `status`, `source`, `date_read` and `note`. `n` or `spread` is "not reported" when the source gives none. A missing value is `null`, not zero, and `missing` gives the reason. Size sub-rows are in `sizes`.
