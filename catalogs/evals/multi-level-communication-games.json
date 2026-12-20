@@ -19,7 +19,7 @@
   ],
   "behavior": "Measures how communication changes population dynamics of honest and deceptive LLM agents in repeated Prisoner's Dilemma and public goods games, including whether deceptive agents keep exploiting others.",
   "setup": "Honest and deceptive LLM agents play the Iterated Prisoner's Dilemma and a Public Good Game, with or without communication. Each game lasts 30 rounds, and the agents do not know this. Scores come from the joint payoffs and from population dynamics.",
-  "evidence": "The paper (arXiv 2611.40554v1, preprint) reports that communication lets honest agents signal intent and repair reputations, and gives a deceptive agent a credible excuse for continued exploitation.",
+  "evidence": "The paper (arXiv 2611.40554v1, accepted to SoCalNLP 2026) reports that communication lets honest agents signal intent and repair reputations, and gives a deceptive agent a credible excuse for continued exploitation.",
   "limitation": "The authors use one model, Gemma-3-12B-it, for all experiments.",
   "links": {
     "Paper": "https://arxiv.org/abs/2611.40554"
@@ -39,6 +39,6 @@
       "Parijat Dube"
     ],
     "published": "2026-11-30",
-    "publication": "preprint"
+    "publication": "unknown"
   }
 }

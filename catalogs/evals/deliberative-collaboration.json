@@ -18,7 +18,7 @@
     "group-decision"
   ],
   "behavior": "Agents with partial and uneven views must reach a joint decision through discussion. It measures failures in sharing information and in the final decision.",
-  "setup": "Two or three LLM agents with partial, unequal observations discuss menu design and task allocation and reach one joint decision. Solvers compute the reward for 180 tasks. The released setting includes GPT-5.1, GPT-4.1-mini, GLM-4.7, DeepSeek-V3.2 and Qwen3 models.",
+  "setup": "Two or three LLM agents with partial, unequal observations discuss menu design and task allocation and reach one joint decision. Solvers compute the reward for 180 tasks. The tested models include GPT-5.1, GPT-4.1-mini, GLM-4.7, DeepSeek-V3.2 and Qwen3 models.",
   "evidence": "The paper (arXiv 2607.06157v1, preprint) reports that models may fail either in sharing information through discussion or in the reasoning for the decision.",
   "limitation": "The authors state that results may depend on the agent design, prompts and tool interfaces, and they test one reference design.",
   "links": {

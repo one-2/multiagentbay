@@ -22,10 +22,12 @@
   "evidence": "The paper (arXiv 2502.18836v2, preprint) reports that single-agent static problems reach 85-95% success, and multi-agent dynamic scenarios reach 45-70%.",
   "limitation": "The authors describe the reported evaluation as preliminary and as covering representative problems.",
   "links": {
-    "Paper": "https://arxiv.org/abs/2502.18836"
+    "Paper": "https://arxiv.org/abs/2502.18836",
+    "Code": "https://github.com/genglongling/REALM-Bench",
+    "Dataset": "https://github.com/genglongling/M-APPLE-OS"
   },
   "details": {
-    "access": "unknown",
+    "access": "public",
     "item_format": "multi-agent",
     "modalities": [
       "text"
