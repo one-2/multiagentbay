@@ -38,7 +38,7 @@ async function main() {
   if (!reply.ok) throw new Error(reply.status);
   const { entries: all, spec, enums = {} } = await reply.json();
   const params = new URLSearchParams(location.search);
-  const KEYS = ['type', 'kind', 'measures', 'modality', 'format', 'rows', 'inference', 'subject', 'base', 'evaluator', 'threat', 'stage', 'oversight', 'output', 'setting', 'updates', 'params', 'group', 'agents', 'relationship'];
+  const KEYS = ['type', 'kind', 'measures', 'modality', 'format', 'rows', 'inference', 'subject', 'base', 'evaluator', 'threat', 'stage', 'oversight', 'output', 'setting', 'updates', 'params', 'group', 'agents', 'relationship', 'system_type', 'validated_on', 'execution'];
   const state = { q: params.get('q') || '', groupOnly: '' };
   for (const key of KEYS) state[key] = params.get(key) || '';
   const openGroups = new Set();
@@ -219,7 +219,7 @@ async function main() {
   const detail = (name, title, cls, key = name) => facet(key, title, cls, e => [e.details[name] || []].flat(), fieldValues(name));
   const FILTERS = {
     kind: { key: 'kind', title: 'Type', cls: 'c-topic', options: kindOptions, test: (e, v) => e.kind === v },
-    type: { key: 'type', title: 'System type', cls: 'c-type', options: () => [['', 'All', svg('')], ...(enums.type || []).map(v => [v, v, svg(SVG[v] ? v : 'other')])], test: (e, v) => e.type === v },
+    type: { key: 'type', title: 'Entry type', cls: 'c-type', options: () => [['', 'All', svg('')], ...(enums.type || []).map(v => [v, v, svg(SVG[v] ? v : 'other')])], test: (e, v) => e.type === v },
     agents: facet('agents', 'Agents', 'c-art', agentBuckets, [], {
       options: () => {
         const used = new Set(all.flatMap(e => agentBuckets(e).length ? agentBuckets(e) : ['unknown']));
@@ -230,6 +230,10 @@ async function main() {
     }),
     // GB 269, GB 313: Swarm = cooperative and mixed-motive systems directed at a common objective.
     relationship: facet('relationship', 'Relationship', 'c-topic', e => { const o = e.swarm && e.swarm.objectives; return o && o !== 'unknown' ? (o === 'competitive' ? [o] : [o, 'swarm']) : []; }, ['cooperative', 'competitive', 'mixed-motive', 'swarm'], { labels: { swarm: 'Swarm: cooperative or mixed-motive' }, note: ['Swarm: cooperative and mixed-motive systems directed at a common objective.'] }),
+    // Issue 74: platform fields. The values of one field are a list, so one entry can match several chips.
+    system_type: facet('system_type', 'System type', 'c-topic', e => (e.system_type || {}).values || [], enums.system_type || [], { labels: { unknown: 'Not stated' } }),
+    validated_on: facet('validated_on', 'Validated on', 'c-art', e => (e.validated_on || {}).values || [], enums.validated_on || [], { labels: { unknown: 'Not stated' } }),
+    execution: facet('execution', 'Execution', 'c-tool', e => (e.execution || {}).values || [], enums.execution || [], { labels: { unknown: 'Not stated' } }),
     measures: detail('measures', 'Measures', 'c-art'),
     modalities: facet('modality', 'Modality', 'c-art', e => e.details.modalities || [], []),
     data_format: facet('format', 'Data format', 'c-art', e => e.details.data_format || [], []),
@@ -245,7 +249,7 @@ async function main() {
     updates: detail('updates', 'Updates', 'c-art')
   };
   // The panel order of GlassBay. spec.filters names the panels of this catalogue.
-  const ORDER = ['type', 'kind', 'agents', 'relationship', 'measures', 'modalities', 'data_format', 'inference', 'subject', 'base_model', 'evaluator', 'threat', 'stage', 'oversight', 'output', 'setting', 'updates'];
+  const ORDER = ['type', 'kind', 'agents', 'relationship', 'system_type', 'validated_on', 'execution', 'measures', 'modalities', 'data_format', 'inference', 'subject', 'base_model', 'evaluator', 'threat', 'stage', 'oversight', 'output', 'setting', 'updates'];
   const shownFilters = ORDER.filter(name => spec.filters.includes(name));
   const useParams = spec.filters.includes('params') && all.some(e => e.params);
   const useRows = spec.filters.includes('rows') && all.some(e => e.details.rows);

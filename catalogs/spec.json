@@ -59,7 +59,8 @@
     "Dataset",
     "Project",
     "Independent replication",
-    "Hugging Face"
+    "Hugging Face",
+    "AlphaXiv"
   ],
   "primary_links": [
     "Hugging Face",
@@ -465,7 +466,10 @@
         "type",
         "subject",
         "agents",
-        "relationship"
+        "relationship",
+        "system_type",
+        "validated_on",
+        "execution"
       ],
       "entry_fields": [
         "license",
@@ -1161,7 +1165,13 @@
       "drafted_by": "`local-model`: a local AI model screened the source and wrote a first draft of the setup, evidence and limitation text, before the check of `checked`. Needs `checked`.",
       "license_name": "Name of the licence. Use only when `license` is `other`.",
       "license_link": "URL of the licence text. Use only when `license` is `other`.",
-      "new_version": "ID of the entry that replaces this one, in the same catalogue."
+      "new_version": "ID of the entry that replaces this one, in the same catalogue.",
+      "built_on": "Underlying platforms or frameworks the entry builds on. A list of objects. Each has `name` (required), `entry_id` (optional, `<catalogue>/<id>` of an entry in this repository) and `source` (required, https URL that states the dependency).",
+      "execution": "How the platform runs agents. `values`: a list of serial, parallel, distributed. `source`: https URL. Optional `note`.",
+      "system_type": "What kind of system the platform simulates. `values`: a list of social-network, market, physical-environment, game, negotiation, organisation, commons, other. `source`: https URL. Optional `note`.",
+      "validated_on": "Population the platform's own experiments compare against. `values`: a list of human-population, ai-population, mixed-human-ai, none-reported (alone). `source`: https URL. Optional `note`.",
+      "max_system_size": "Largest system the sources report. `agents` (positive integer), optional `llm_to_agent` (1:1, <1:1, 0:1, unknown), `source` (https URL). Optional `note`.",
+      "cost": "Reported cost of a run. `text` (up to 200 characters), `source` (https URL) and optional `usd_per_run` (positive number). Set `usd_per_run` only when the source states one figure."
     }
   },
   "shared_enums": {
@@ -1224,6 +1234,33 @@
       "attack",
       "model",
       "interp"
+    ],
+    "execution": [
+      "serial",
+      "parallel",
+      "distributed"
+    ],
+    "system_type": [
+      "social-network",
+      "market",
+      "physical-environment",
+      "game",
+      "negotiation",
+      "organisation",
+      "commons",
+      "other"
+    ],
+    "validated_on": [
+      "human-population",
+      "ai-population",
+      "mixed-human-ai",
+      "none-reported"
+    ],
+    "llm_to_agent": [
+      "1:1",
+      "<1:1",
+      "0:1",
+      "unknown"
     ]
   }
 }
