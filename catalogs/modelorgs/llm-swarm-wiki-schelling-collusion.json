@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "modelorgs",
   "id": "llm-swarm-wiki-schelling-collusion",
-  "name": "Salience and Precedent in Schelling Point Collusion within LLM Swarms",
+  "name": "LLM swarm · wiki Schelling-point collusion",
   "kind": "multi-agent-collusion",
   "type": "Swarm",
   "added": "2026-12-17",
@@ -45,8 +45,5 @@
       "David Williams-King",
       "Linh Le"
     ]
-  },
-  "aliases": [
-    "LLM swarm · wiki Schelling-point collusion"
-  ]
+  }
 }

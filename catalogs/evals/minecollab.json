@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "evals",
   "id": "minecollab",
-  "name": "MINDcraft",
+  "name": "MineCollab",
   "kind": "miscoordination",
   "type": "Benchmark",
   "added": "2026-12-20",
@@ -49,8 +49,5 @@
     ],
     "published": "2025-04-24",
     "publication": "preprint"
-  },
-  "aliases": [
-    "MineCollab"
-  ]
+  }
 }

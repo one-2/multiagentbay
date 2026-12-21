@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "environments",
   "id": "causalmp-network-interference-benchmark",
-  "name": "distribution-preserving network bootstrap",
+  "name": "CausalMP benchmark: LLM social network environment",
   "kind": "social-simulation",
   "type": "Swarm",
   "added": "2026-12-21",
@@ -75,8 +75,5 @@
   "cost": {
     "text": "About 100,000 GPT-3.5 API calls per run (N = 1,000, T = 31). No USD figure.",
     "source": "https://arxiv.org/abs/2502.01106"
-  },
-  "aliases": [
-    "CausalMP benchmark: LLM social network environment"
-  ]
+  }
 }

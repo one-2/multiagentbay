@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "evals",
   "id": "lamen-negotiation",
-  "name": "Evaluating Language Model Agency through Negotiations",
+  "name": "LAMEN: Evaluating LM Agency through Negotiations",
   "kind": "conflict",
   "type": "Benchmark",
   "added": "2026-12-20",
@@ -45,8 +45,5 @@
     ],
     "published": "2024-01-09",
     "publication": "peer-reviewed"
-  },
-  "aliases": [
-    "LAMEN: Evaluating LM Agency through Negotiations"
-  ]
+  }
 }

@@ -35,7 +35,7 @@
     "Paper": "https://arxiv.org/abs/2611.02633",
     "AlphaXiv": "https://www.alphaxiv.org/abs/2611.02633"
   },
-  "name": "Collaborative Intelligence Benchmark",
+  "name": "Collaborative Intelligence",
   "params": null,
   "setup": "The benchmark contains 240 tasks, with 160 public and 80 held-out. The Inspect implementation uses the upstream repository at commit 5cd6880. Models are scored only on tasks they solve alone.",
   "source": {
@@ -61,8 +61,5 @@
     "Inspect"
   ],
   "type": "Benchmark",
-  "version": "1.0",
-  "aliases": [
-    "Collaborative Intelligence"
-  ]
+  "version": "1.0"
 }

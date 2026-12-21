@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "environments",
   "id": "we-have-a-deal",
-  "name": "Before AI Agents Negotiate for Us",
+  "name": "We Have a Deal",
   "kind": "negotiation-market",
   "type": "Swarm",
   "added": "2026-12-16",
@@ -89,8 +89,5 @@
     "source": "https://arxiv.org/abs/2611.15838",
     "llm_to_agent": "unknown",
     "note": "nine architectures on each side (9 carriers vs 9 shippers) run simultaneously"
-  },
-  "aliases": [
-    "We Have a Deal"
-  ]
+  }
 }

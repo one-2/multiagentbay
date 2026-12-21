@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "evals",
   "id": "colludebench",
-  "name": "Audit the Whisper",
+  "name": "ColludeBench-v0 (Audit the Whisper)",
   "kind": "collusion",
   "type": "Benchmark",
   "added": "2026-12-20",
@@ -40,8 +40,5 @@
     ],
     "published": "2025-10-05",
     "publication": "preprint"
-  },
-  "aliases": [
-    "ColludeBench-v0 (Audit the Whisper)"
-  ]
+  }
 }

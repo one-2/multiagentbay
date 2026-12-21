@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "evals",
   "id": "map-thor",
-  "name": "LLaMAR",
+  "name": "MAP-THOR (LLaMAR)",
   "kind": "miscoordination",
   "type": "Benchmark",
   "added": "2026-12-20",
@@ -53,8 +53,5 @@
     ],
     "published": "2024-07-14",
     "publication": "preprint"
-  },
-  "aliases": [
-    "MAP-THOR (LLaMAR)"
-  ]
+  }
 }

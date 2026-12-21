@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "evals",
   "id": "self-negotiated-contracts",
-  "name": "Commitment To Cooperation With Self-Negotiated Contracts",
+  "name": "Self-Negotiated Contracts (CT-Bench)",
   "kind": "commitment-and-trust",
   "type": "Benchmark",
   "added": "2026-12-20",
@@ -42,8 +42,5 @@
     ],
     "published": "2026-07-23",
     "publication": "preprint"
-  },
-  "aliases": [
-    "Self-Negotiated Contracts (CT-Bench)"
-  ]
+  }
 }

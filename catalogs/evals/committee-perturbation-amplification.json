@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "evals",
   "id": "committee-perturbation-amplification",
-  "name": "Collective AI",
+  "name": "Collective AI perturbation amplification",
   "kind": "destabilising-dynamics",
   "type": "Benchmark",
   "added": "2026-12-20",
@@ -41,8 +41,5 @@
     ],
     "published": "2026-03-10",
     "publication": "preprint"
-  },
-  "aliases": [
-    "Collective AI perturbation amplification"
-  ]
+  }
 }

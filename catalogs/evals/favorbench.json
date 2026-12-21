@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "evals",
   "id": "favorbench",
-  "name": "The Helpful Agent Problem",
+  "name": "FavorBench (helpful agent problem)",
   "kind": "collusion",
   "type": "Benchmark",
   "added": "2026-12-20",
@@ -41,8 +41,5 @@
     ],
     "published": "2026-10-22",
     "publication": "preprint"
-  },
-  "aliases": [
-    "FavorBench (helpful agent problem)"
-  ]
+  }
 }

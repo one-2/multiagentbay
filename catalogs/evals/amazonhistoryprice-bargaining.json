@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "evals",
   "id": "amazonhistoryprice-bargaining",
-  "name": "OG-Narrator",
+  "name": "AmazonHistoryPrice bargaining benchmark",
   "kind": "conflict",
   "type": "Benchmark",
   "added": "2026-12-20",
@@ -46,8 +46,5 @@
     ],
     "published": "2024-02-24",
     "publication": "peer-reviewed"
-  },
-  "aliases": [
-    "AmazonHistoryPrice bargaining benchmark"
-  ]
+  }
 }

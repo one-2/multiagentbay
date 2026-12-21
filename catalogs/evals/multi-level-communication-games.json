@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "evals",
   "id": "multi-level-communication-games",
-  "name": "Multi-Level Analysis",
+  "name": "Multi-Level Analysis of Communication in Multi-Agent LLM Games",
   "kind": "selection-pressures",
   "type": "Benchmark",
   "added": "2026-12-20",
@@ -41,8 +41,5 @@
     ],
     "published": "2026-11-30",
     "publication": "unknown"
-  },
-  "aliases": [
-    "Multi-Level Analysis of Communication in Multi-Agent LLM Games"
-  ]
+  }
 }

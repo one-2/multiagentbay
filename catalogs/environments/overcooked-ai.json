@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "environments",
   "id": "overcooked-ai",
-  "name": "On the Utility of Learning about Humans for Human-AI Coordination",
+  "name": "Overcooked-AI",
   "kind": "game-environment",
   "type": "Swarm",
   "added": "2026-12-17",
@@ -68,8 +68,5 @@
       "mixed-human-ai"
     ],
     "source": "https://arxiv.org/abs/1910.05789"
-  },
-  "aliases": [
-    "Overcooked-AI"
-  ]
+  }
 }

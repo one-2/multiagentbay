@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "modelorgs",
   "id": "mutual-identification-in-a-mixed-agent-discussion",
-  "name": "Multi-Agent Collusion Initation Via Strategic Vagueness",
+  "name": "Mutual identification in a mixed-agent discussion",
   "kind": "multi-agent-collusion",
   "type": "Swarm",
   "added": "2026-12-17",
@@ -39,8 +39,5 @@
       "Bruno Lepri",
       "Sahar Abdelnabi"
     ]
-  },
-  "aliases": [
-    "Mutual identification in a mixed-agent discussion"
-  ]
+  }
 }

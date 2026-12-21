@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "modelorgs",
   "id": "deepseek-v3-1-regulated-pricing-duopoly",
-  "name": "Mitigating Emergent Collusion in LLM Pricing Agents",
+  "name": "DeepSeek V3.1 · regulated pricing duopoly",
   "kind": "multi-agent-collusion",
   "type": "Swarm",
   "added": "2026-12-17",
@@ -33,8 +33,5 @@
     "authors": [
       "Abdullah Garra"
     ]
-  },
-  "aliases": [
-    "DeepSeek V3.1 · regulated pricing duopoly"
-  ]
+  }
 }

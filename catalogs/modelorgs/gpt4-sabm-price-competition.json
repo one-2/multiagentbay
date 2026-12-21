@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "modelorgs",
   "id": "gpt4-sabm-price-competition",
-  "name": "Smart Agent-Based Modeling",
+  "name": "GPT-4 firms · price competition with communication",
   "kind": "multi-agent-collusion",
   "type": "Swarm",
   "added": "2026-12-17",
@@ -36,8 +36,5 @@
       "Zengqing Wu",
       "Chuan Xiao"
     ]
-  },
-  "aliases": [
-    "GPT-4 firms · price competition with communication"
-  ]
+  }
 }
