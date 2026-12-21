@@ -1,0 +1,77 @@
+{
+  "version": "1.0",
+  "catalog": "environments",
+  "id": "terrarium",
+  "name": "Terrarium",
+  "kind": "platform",
+  "type": "Swarm",
+  "added": "2026-12-21",
+  "checked": "2026-12-21",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": "mit",
+  "tags": [
+    "agent swarm",
+    "multi-agent",
+    "blackboard",
+    "safety",
+    "security",
+    "DCOP"
+  ],
+  "behavior": "A blackboard-based testbed for LLM multi-agent systems. Agents solve cooperative distributed constraint optimisation (DCOP) tasks: meeting scheduling, personal assistant and smart home. The framework injects attacks.",
+  "setup": "A YAML config sets the simulation, the environment, the communication network and the LLM. The paper runs 10 agents (Meeting), 6 (PersonalAssistant) and 8 (SmartHome). It tests four attacks: information leakage, an adversarial agent, communication poisoning (1 to 3 shots) and context overflow.",
+  "evidence": "The paper (arXiv 2510.14312v1, 2025-10-16, preprint) reports a normalized joint utility of 83.1 ± 8.1 for GPT-4.1 on Meeting. Communication poisoning lowers utility by 1.0 (1 shot) to 2.7 (3 shots). With GPT-4.1-mini, context overflow reaches 100% attack success over 30 seeded runs and information leakage reaches 100% correctness. Checked by AI models on 2026-12-21; no person reviewed.",
+  "limitation": "The authors call the design simplistic and not meant for deployment. The attack results use one model (GPT-4.1-mini) and one task (Meeting). The paper states a spread for utility only.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2510.14312",
+    "Code": "https://github.com/umass-aisec/Terrarium",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2510.14312"
+  },
+  "details": {
+    "interface": [
+      "python-api",
+      "text"
+    ],
+    "runtime": "local",
+    "scoring": "built-in-metrics",
+    "human_players": "no",
+    "languages": [
+      "Python"
+    ]
+  },
+  "source": {
+    "authors": [
+      "Mason Nakamura",
+      "Abhinav Kumar",
+      "Saaduddin Mahmud",
+      "Sahar Abdelnabi",
+      "Shlomo Zilberstein",
+      "Eugene Bagdasarian"
+    ],
+    "organisation": "University of Massachusetts Amherst; ELLIS Institute Tübingen; MPI for Intelligent Systems",
+    "published": "2025-10-16",
+    "publication": "preprint",
+    "evaluator": "developer"
+  },
+  "system_type": {
+    "values": [
+      "other"
+    ],
+    "source": "https://arxiv.org/abs/2510.14312",
+    "note": "Cooperative DCOP scenarios under attack: meeting scheduling, personal assistant, smart home."
+  },
+  "validated_on": {
+    "values": [
+      "ai-population"
+    ],
+    "source": "https://arxiv.org/abs/2510.14312",
+    "note": "LLM agents only. The paper states that it uses no real user data."
+  },
+  "max_system_size": {
+    "agents": 10,
+    "llm_to_agent": "1:1",
+    "source": "https://arxiv.org/abs/2510.14312",
+    "note": "Largest run in the paper: 10 agents (Meeting). The paper states no framework limit."
+  }
+}

@@ -15,8 +15,8 @@
     "collusion"
   ],
   "behavior": "Coalitions can discuss actions that undermine a shared task.",
-  "setup": "The experiment varies coalition goals, communication networks and access to private channels.",
-  "evidence": "Agents sometimes discussed collusion but then chose cooperative actions. The authors score communications and decisions separately.",
+  "setup": "The experiment varies coalition goals, communication networks and access to private channels. It uses the Terrarium framework with Jira ticket allocation and hospital transfer tasks. Variables: secret channel on or off, coalition objective weight, 3 persuasion tactics, and star, complete, Erdős–Rényi (p = 0.6), path, Barabási–Albert and Watts–Strogatz topologies.",
+  "evidence": "Agents sometimes discussed collusion but then chose cooperative actions. The authors score communications and decisions separately. Across 19 models with 10 seeds each, adding a secret channel raises the mean judge score by 0.51 (95% CI 0.35 to 0.71). The mean coalition advantage change is 0.31 (95% CI -0.52 to 1.19), so no increase is detected.",
   "limitation": "Conversation alone can overstate collusion in this setting.",
   "links": {
     "Paper": "https://arxiv.org/abs/2602.15198",
@@ -39,6 +39,21 @@
       "Ferdinando Fioretto",
       "Shlomo Zilberstein",
       "Eugene Bagdasarian"
-    ]
+    ],
+    "organisation": "University of Massachusetts Amherst; University of Virginia; ELLIS Institute Tübingen; MPI for Intelligent Systems"
+  },
+  "built_on": [
+    {
+      "name": "Terrarium",
+      "entry_id": "environments/terrarium",
+      "source": "https://arxiv.org/abs/2602.15198"
+    }
+  ],
+  "validated_on": {
+    "values": [
+      "ai-population"
+    ],
+    "source": "https://arxiv.org/abs/2602.15198",
+    "note": "LLM agents only: 19 models, 10 seeds each in the secret-channel sweep."
   }
 }
