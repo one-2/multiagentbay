@@ -28,7 +28,6 @@ def hero(spec, groups, cards):
         <p class="eyebrow">Multi-agent safety, catalogued</p>
         <h1>Multi<em>Agent</em>Bay</h1>
         <p class="statement">Model cards on the multi-agent behaviour of frontier models.</p>
-        <p class="note">Work in progress. Labels can be wrong. Check the source before you rely on an entry.</p>
         <p class="actions"><a class="button" href="grid.html">Browse the model cards</a> <a class="quiet" href="#catalogs">Catalogs</a></p>
       </div>
       <div class="mascot">{brand.mark("hero-mark", 420)}</div>

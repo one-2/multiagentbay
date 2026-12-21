@@ -488,7 +488,7 @@
     },
     "modelorgs": {
       "title": "Model organisms",
-      "summary": "Models and agent swarms that researchers built or prompted to show a misaligned behaviour. Taken from the Model Organism Zoo.",
+      "summary": "Models and agent swarms that researchers built or prompted to show a misaligned behaviour.",
       "extra_links": [
         "Source"
       ],
@@ -1050,7 +1050,7 @@
     },
     "taxonomies": {
       "title": "Taxonomies",
-      "summary": "Threat models and risk taxonomies for AI systems. An eval can name one in its taxonomy field.",
+      "summary": "Threat models and risk taxonomies for AI systems.",
       "extra_links": [
         "Source"
       ],

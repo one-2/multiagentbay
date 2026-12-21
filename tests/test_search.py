@@ -32,7 +32,7 @@ class Home(unittest.TestCase):
 
     def test_hero_then_search_then_cards_then_catalogs(self):
         home = (self.built() / "index.html").read_text()
-        marks = ['<body class="home">', "<h1>Multi<em>Agent</em>Bay</h1>", "Work in progress.", 'id="search-all"',
+        marks = ['<body class="home">', "<h1>Multi<em>Agent</em>Bay</h1>", 'id="search-all"',
                  "<h2>Model cards</h2>", '<ul class="cat-list">']
         self.assertEqual(sorted(marks, key=home.index), marks)
         self.assertEqual(home.count("<h1"), 1)
