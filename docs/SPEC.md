@@ -200,6 +200,7 @@ Rules:
 - Moved from GlassBay: 94 entries (16 evals, 37 environments, 26 modelorgs, 2 control, 0 training, 5 incidents, 8 taxonomies; counted 2026-12-20). `README.md` states the selection rule.
 - Added from GlassBay eval candidates: 64 eval entries of 130 candidates (issue 65, 2026-12-20).
 - Added from sources that the owner vetted (issue 76, 2026-12-21): 11 eval entries and 8 environment entries, so 91 evals and 45 environments in total. Six existing entries got corrections and platform fields. Each new entry has a check date, so its page says that AI models checked it and no person reviewed it. The entries carry no `drafted_by`, because no local model drafted them.
+- Added from a lab review (issue 83, 2026-12-21): 1 environment entry (Terrarium), so 46 environments in total. The Colosseum model organism entry got an organisation, a `built_on` link to Terrarium and a `validated_on` field. The organisation is the affiliation printed on the paper.
 - glassriver: reuse of the gate and extract stages with a multi-agent gate prompt is optional and not part of this repo.
 - Agent setup: same orchestrator, worker, reviewer and checker roles as GlassBay (owner decision 2026-12-19). Same hard rules: no outreach, no Hugging Face writes.
 
