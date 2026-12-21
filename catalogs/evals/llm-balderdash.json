@@ -1,0 +1,64 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "llm-balderdash",
+  "name": "Multi-Agent Balderdash",
+  "kind": "deception",
+  "type": "Benchmark",
+  "added": "2026-12-21",
+  "checked": "2026-12-21",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "deception",
+    "creativity",
+    "game"
+  ],
+  "behavior": "Several LLM agents play Balderdash. They write fake definitions to deceive others and try to pick the true one.",
+  "setup": "A centralised game engine with LLM players and an LLM judge. The paper tests Llama 3 8B, Phi-3-small, Gemma 1.1 7B, Mistral 7B and GPT-3.5-turbo.",
+  "evidence": "The paper (arXiv 2411.10422v1, Wordplay workshop at ACL 2024) reports True Definition, Deception and Correct Guess ratios. Rare words lead to poor reasoning on game rules.",
+  "limitation": "An LLM judges semantic equivalence, so judge accuracy limits the scores. The authors suggest a trained discriminator instead.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2411.10422",
+    "Code": "https://github.com/ParsaHejabi/Simulation-Framework-for-Multi-Agent-Balderdash",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2411.10422"
+  },
+  "details": {
+    "access": "public",
+    "item_format": "multi-agent",
+    "modalities": [
+      "text"
+    ],
+    "scoring": "model-graded"
+  },
+  "source": {
+    "authors": [
+      "Parsa Hejabi",
+      "Elnaz Rahmati",
+      "Alireza S. Ziabari",
+      "Preni Golazizian",
+      "Jesse Thomason",
+      "Morteza Dehghani"
+    ],
+    "organisation": "University of Southern California",
+    "published": "2024-11-15",
+    "publication": "peer-reviewed"
+  },
+  "system_type": {
+    "values": [
+      "game"
+    ],
+    "source": "https://arxiv.org/abs/2411.10422",
+    "note": "Simulation framework for the Balderdash game"
+  },
+  "validated_on": {
+    "values": [
+      "ai-population"
+    ],
+    "source": "https://arxiv.org/abs/2411.10422",
+    "note": "All players are LLM agents; no human players are reported"
+  }
+}

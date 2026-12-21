@@ -18,8 +18,8 @@
   ],
   "behavior": "Simulates a group of LLM agents managing a shared renewable resource across three commons-governance scenarios: fishery, pasture and pollution.",
   "setup": "Five agents per scenario observe the shared resource pool and others' prior actions, discuss harvest plans in natural language and choose individual harvest levels each round for up to 12 rounds, stopping early if the resource collapses.",
-  "evidence": "The repository and NeurIPS 2024 paper (2024-04-25, checked 2026-12-16) evaluate 15 LLMs across 3 scenarios (45 baseline runs), reporting collapse in 43 of 45 instances and highest baseline survival rate below 54%. Discovered via the LargeAgentSystems.org survey.",
-  "limitation": "Default configurations cover three stylised 5-agent scenarios over 12 rounds and omit human players.",
+  "evidence": "The paper (arXiv 2404.16698, 2024-04-25, checked 2026-12-21) evaluates 15 LLMs in 3 scenarios, with 5 seeds for each model and scenario (225 simulations, computed as 15 x 3 x 5). Table 1 aggregates over scenarios and seeds.",
+  "limitation": "The default configurations cover three stylised 5-agent scenarios over 12 rounds with no human players. The paper says the platform supports humans as text-based agents, but it reports no human experiment. Larger populations are future work in the paper.",
   "links": {
     "Paper": "https://arxiv.org/abs/2404.16698",
     "Code": "https://github.com/giorgiopiatti/GovSim",
@@ -80,5 +80,12 @@
     "text": "USD 0.3 to 30 per 12-month run, by closed model (680k input and 124k output tokens). About USD 1,500 for all runs in the paper.",
     "source": "https://arxiv.org/abs/2404.16698"
   },
-  "checked": "2026-12-16"
+  "checked": "2026-12-21",
+  "validated_on": {
+    "values": [
+      "ai-population"
+    ],
+    "source": "https://arxiv.org/abs/2404.16698",
+    "note": "15 LLMs tested; no human experiment is reported."
+  }
 }

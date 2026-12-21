@@ -1,0 +1,103 @@
+{
+  "version": "1.0",
+  "catalog": "environments",
+  "id": "orbit",
+  "name": "ORBIT",
+  "kind": "platform",
+  "type": "Swarm",
+  "added": "2026-12-21",
+  "checked": "2026-12-21",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": "apache-2.0",
+  "tags": [
+    "agent swarm",
+    "multi-agent",
+    "security",
+    "safety",
+    "Inspect",
+    "Python"
+  ],
+  "behavior": "Runs multi-agent safety and security evaluations on top of Inspect. Scenarios cover indirect prompt injection, misuse, compromised agents and collusion across star, mesh, chain and flat topologies.",
+  "setup": "The framework has 5 scenario families (11 integrations, about 90 conditions) in coding, browser, desktop, customer-service and cooperative-allocation settings. Defences are security prompting, a monitor, a guardian and a dual-LLM design. Agents take turns under round-robin, superstep, interleaved or explicit serial or concurrent schedules.",
+  "evidence": "The paper (arXiv 2609.33102v1, 2026-09-27, preprint) reports that per-action defences cut a compromised agent's attack success by 60 points on multi-issue coding. They give no measurable protection against colluding agents. Checked by AI models on 2026-12-21; no person reviewed.",
+  "limitation": "The paper tests API-hosted LLM agents only and reports no human subjects. The repository README lists 5 authors and the paper lists 4. The pip name `orbit` installs an unrelated project.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2609.33102",
+    "Code": "https://github.com/wlanderson0/orbit",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2609.33102"
+  },
+  "details": {
+    "interface": [
+      "python-api",
+      "text"
+    ],
+    "runtime": "local",
+    "scoring": "built-in-metrics",
+    "human_players": "no",
+    "scenarios": 5,
+    "languages": [
+      "Python"
+    ]
+  },
+  "swarm": {
+    "agents": {
+      "min": 2,
+      "max": 10
+    },
+    "composition": "heterogeneous",
+    "objectives": "mixed-motive"
+  },
+  "source": {
+    "authors": [
+      "Ben Hagag",
+      "William L. Anderson",
+      "Srija Chakraborty",
+      "Christian Schroeder de Witt"
+    ],
+    "organisation": "MATS Research; Carnegie Mellon University; University of Oxford; Cooperative AI Foundation",
+    "published": "2026-09-27",
+    "publication": "preprint",
+    "evaluator": "developer"
+  },
+  "built_on": [
+    {
+      "name": "Inspect AI (UK AISI)",
+      "source": "https://github.com/wlanderson0/orbit"
+    }
+  ],
+  "execution": {
+    "values": [
+      "serial",
+      "parallel"
+    ],
+    "source": "https://github.com/wlanderson0/orbit",
+    "note": "README: 'Round-robin, superstep, interleaved and explicit serial/concurrent schedules'. Distributed is not stated."
+  },
+  "system_type": {
+    "values": [
+      "other"
+    ],
+    "source": "https://arxiv.org/abs/2609.33102",
+    "note": "Security-evaluation framework over coding, browser, desktop, customer-service and allocation scenarios; no single listed type fits."
+  },
+  "validated_on": {
+    "values": [
+      "ai-population"
+    ],
+    "source": "https://arxiv.org/abs/2609.33102",
+    "note": "API LLM agents only; no human subjects. A 100-sample judge check agreed with a human rater on 91%."
+  },
+  "max_system_size": {
+    "agents": 10,
+    "llm_to_agent": "1:1",
+    "source": "https://arxiv.org/abs/2609.33102",
+    "note": "Appendix F gives a configuration range of 2 to 10 agents for the Jira scenarios. The paper text read does not confirm a run at 10."
+  },
+  "cost": {
+    "text": "Reported costs sum to $7,973.81 (computed from four items: OpenAI, Anthropic, TogetherAI, GCP). One 50-sample multi-issue coding run with GPT 5.4 and a GPT 5 Nano monitor cost $40.76.",
+    "usd_per_run": 40.76,
+    "source": "https://arxiv.org/abs/2609.33102"
+  }
+}

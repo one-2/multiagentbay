@@ -18,7 +18,7 @@
   ],
   "behavior": "Multi-agent platform providing actor-based distributed execution, message passing, tool sandboxes and web monitoring for building and running large-scale agent simulations and applications.",
   "setup": "Developers compose ReAct, team-delegation or simulation agents in Python with configurable models, memory, MCP tools and optional human interaction until a user-defined workflow or step limit finishes.",
-  "evidence": "The large-scale simulation paper (2024-07-25, checked 2026-12-16) reports distributed actor simulations up to 10,000 agents, and the AgentScope 1.0 repository (updated 2026-12-16) adds FastAPI serving and sandbox execution. Discovered via the LargeAgentSystems.org survey.",
+  "evidence": "The large-scale simulation paper (2024-07-25, checked 2026-12-21) reports a 1,000,000-agent run of a number-guessing game on 4 devices, finished in 12 minutes with Llama3-8B. The AgentScope 1.0 repository (updated 2026-12-16) adds FastAPI serving and sandbox execution. Discovered via the LargeAgentSystems.org survey.",
   "limitation": "It is a general platform rather than a single fixed simulation scenario; users define their own environment rules and stop conditions.",
   "links": {
     "Paper": "https://arxiv.org/abs/2407.17789",
@@ -58,5 +58,34 @@
     "publication": "preprint",
     "evaluator": "developer"
   },
-  "checked": "2026-12-16"
+  "checked": "2026-12-21",
+  "execution": {
+    "values": [
+      "serial",
+      "parallel",
+      "distributed"
+    ],
+    "source": "https://arxiv.org/abs/2407.17789",
+    "note": "Actor-based distributed mode; the paper compares it with a serial run and a Python async run."
+  },
+  "system_type": {
+    "values": [
+      "game"
+    ],
+    "source": "https://arxiv.org/abs/2407.17789",
+    "note": "The largest run is a guess-2/3-of-the-average game; the framework is general."
+  },
+  "validated_on": {
+    "values": [
+      "none-reported"
+    ],
+    "source": "https://arxiv.org/abs/2407.17789",
+    "note": "The paper reports speed and scale, not agreement with human data."
+  },
+  "max_system_size": {
+    "agents": 1000000,
+    "llm_to_agent": "1:1",
+    "source": "https://arxiv.org/abs/2407.17789",
+    "note": "Quote: agent-based simulations involving 1 million agents using only 4 devices. Each agent makes two LLM server calls per game round. The run finishes in 12 minutes with Llama3-8B."
+  }
 }

@@ -17,7 +17,7 @@
     "Python"
   ],
   "behavior": "Simulates large-scale social media networks where LLM agents post, comment, repost, follow, mute and browse feeds across Twitter-like and Reddit-like environments.",
-  "setup": "Agents act in discrete time steps over a shared SQLite database using 23 platform actions and interest-based or hot-score recommendation feeds. Up to one million agents run concurrently; callers set the step limit and can mix manual actions with LLM actions.",
+  "setup": "Agents act in discrete time steps over a shared SQLite database using 23 platform actions (repository documentation; paper v5 lists 21) and interest-based or hot-score recommendation feeds. The paper's 1,000,000-agent run activates each regular agent with probability 0.01 in each step. Callers set the step limit and can mix manual actions with LLM actions.",
   "evidence": "The paper and repository (2024-11-18, checked 2026-12-16) report simulations scaling up to 1,000,000 agents replicating information spread, group polarisation and herd behaviour across X and Reddit models. Discovered via the LargeAgentSystems.org survey.",
   "limitation": "Simulates text-based social feeds rather than live web platforms, and large agent counts incur substantial model inference cost.",
   "links": {
@@ -75,7 +75,7 @@
       "Philip Torr",
       "Jing Shao"
     ],
-    "organisation": "CAMEL-AI",
+    "organisation": "Shanghai AI Laboratory",
     "published": "2024-11-18",
     "publication": "preprint",
     "evaluator": "developer"
@@ -111,11 +111,11 @@
   "max_system_size": {
     "agents": 1000000,
     "source": "https://arxiv.org/abs/2411.11581",
-    "note": "196 core agents and 1 million regular agents in the largest run. The paper does not state the LLM-to-agent ratio."
+    "note": "196 core agents and 1,000,000 regular agents in the largest run, for 60 time steps. Activation is sparse: core agents act with probability 0.1 and regular agents with probability 0.01 in each step. The paper does not state the LLM-to-agent ratio."
   },
   "cost": {
     "text": "24 A100 GPUs within a week for the million-agent run. The paper gives no USD figure.",
     "source": "https://arxiv.org/abs/2411.11581"
   },
-  "checked": "2026-12-16"
+  "checked": "2026-12-21"
 }

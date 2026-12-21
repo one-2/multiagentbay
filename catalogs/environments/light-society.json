@@ -1,0 +1,96 @@
+{
+  "version": "1.0",
+  "catalog": "environments",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "added": "2026-12-21",
+  "checked": "2026-12-21",
+  "id": "light-society",
+  "name": "Light Society",
+  "kind": "social-simulation",
+  "type": "Swarm",
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "social simulation",
+    "surrogate model",
+    "Python"
+  ],
+  "behavior": "Simulates societies of up to one billion agents by resolving most agent decisions with a distilled surrogate model and a lookup table instead of live LLM calls.",
+  "setup": "Agents hold profiles from a 10,000-profile World Values Survey pool. An asynchronous event queue with batch operations runs the steps. A knowledge-distilled surrogate stands in for the LLM at large scale.",
+  "evidence": "The paper (v2 2026-06-28, checked 2026-12-21) reports opinion-diffusion simulation at one billion agents; Trust Game runs use smaller populations (size not stated in the text read). The 1,000,000-agent run used 50% live LLM calls and 50% surrogate. Surrogate fidelity was checked at 10,000 agents.",
+  "limitation": "The billion-agent run uses no live LLM calls, so it tests the surrogate, not an LLM. Fidelity of the surrogate was checked at 10,000 agents only.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2506.12078",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2506.12078"
+  },
+  "details": {
+    "interface": [
+      "python-api"
+    ],
+    "runtime": "unknown",
+    "scoring": "built-in-metrics",
+    "human_players": "no",
+    "scenarios": 2,
+    "languages": [
+      "Python"
+    ]
+  },
+  "swarm": {
+    "agents": {
+      "max": 1000000000,
+      "min": 2
+    },
+    "composition": "heterogeneous",
+    "objectives": "unknown"
+  },
+  "source": {
+    "authors": [
+      "Haoxiang Guan",
+      "Jiyan He",
+      "Liyang Fan",
+      "Zhenzhen Ren",
+      "Shaobin He",
+      "Xin Yu",
+      "Yuan Chen",
+      "Xueyin Xu",
+      "Shuxin Zheng",
+      "Yan Gao",
+      "Enhong Chen",
+      "Tie-Yan Liu",
+      "Zhen Liu"
+    ],
+    "organisation": "University of Science and Technology of China; Zhongguancun Academy",
+    "published": "2025-06-07",
+    "publication": "preprint",
+    "evaluator": "developer"
+  },
+  "execution": {
+    "values": [
+      "parallel"
+    ],
+    "source": "https://arxiv.org/abs/2506.12078",
+    "note": "Asynchronous event queue and batch operations"
+  },
+  "system_type": {
+    "values": [
+      "social-network"
+    ],
+    "source": "https://arxiv.org/abs/2506.12078",
+    "note": "Trust game and opinion diffusion"
+  },
+  "validated_on": {
+    "values": [
+      "human-population"
+    ],
+    "source": "https://arxiv.org/abs/2506.12078",
+    "note": "WVS survey profiles and human trust-game findings"
+  },
+  "max_system_size": {
+    "agents": 1000000000,
+    "llm_to_agent": "0:1",
+    "source": "https://arxiv.org/abs/2506.12078",
+    "note": "Quote: Direct LLM inference at billion-agent scale is infeasible, so the policy operation is resolved by a knowledge-distilled surrogate wrapped in a precomputed lookup table. 1M run: 50% live LLM, 50% surrogate."
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "villagerbench",
+  "name": "VillagerBench",
+  "kind": "miscoordination",
+  "type": "Benchmark",
+  "added": "2026-12-21",
+  "checked": "2026-12-21",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "collaboration",
+    "minecraft",
+    "planning"
+  ],
+  "behavior": "Tasks in Minecraft that test multi-agent collaboration under spatial, causal and temporal dependencies.",
+  "setup": "Tasks cover workload distribution, dynamic adaptation and synchronised execution, including an escape room and construction cooperation. The paper compares VillagerAgent with AgentVerse.",
+  "evidence": "The paper (arXiv 2406.05720v1) reports that VillagerAgent beats AgentVerse on the benchmark and that overall task completion stays low.",
+  "limitation": "The authors report low overall task completion. The task set needs many APIs, and agents differ in ability.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2406.05720",
+    "Code": "https://github.com/cnsdqd-dyb/VillagerAgent",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2406.05720"
+  },
+  "details": {
+    "access": "public",
+    "item_format": "multi-agent",
+    "modalities": [
+      "text"
+    ],
+    "scoring": "programmatic"
+  },
+  "source": {
+    "authors": [
+      "Yubo Dong",
+      "Xukun Zhu",
+      "Zhengzhe Pan",
+      "Linchao Zhu",
+      "Yi Yang"
+    ],
+    "organisation": "Zhejiang University",
+    "published": "2024-06-09",
+    "publication": "preprint"
+  },
+  "system_type": {
+    "values": [
+      "game"
+    ],
+    "source": "https://arxiv.org/abs/2406.05720",
+    "note": "Minecraft benchmark"
+  },
+  "validated_on": {
+    "values": [
+      "ai-population"
+    ],
+    "source": "https://arxiv.org/abs/2406.05720",
+    "note": "Experiments use LLM agents; no human players are reported"
+  }
+}

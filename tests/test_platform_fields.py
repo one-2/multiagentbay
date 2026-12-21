@@ -122,9 +122,9 @@ class Validator(unittest.TestCase):
 
 
 class Repository(unittest.TestCase):
-    def test_three_example_entries_carry_sourced_fields(self):
+    def test_entries_with_platform_fields_carry_sourced_fields(self):
         found = {e["id"]: e for e in entries()["environments"] if any(f in e for f in FIELDS)}
-        self.assertLessEqual({"concordia-island", "govsim", "oasis"}, set(found))
+        self.assertLessEqual({"concordia-island", "govsim", "oasis", "agentscope", "agentsociety", "orbit", "concordia"}, set(found))
         for entry in found.values():
             if "arxiv.org/abs/" in entry["links"].get("Paper", ""):
                 self.assertIn("AlphaXiv", entry["links"], entry["id"])

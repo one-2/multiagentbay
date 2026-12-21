@@ -1,0 +1,103 @@
+{
+  "version": "1.0",
+  "catalog": "environments",
+  "id": "agentflow",
+  "name": "AgentFlow",
+  "kind": "platform",
+  "type": "Swarm",
+  "added": "2026-12-21",
+  "checked": "2026-12-21",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": "mit",
+  "tags": [
+    "agent swarm",
+    "multi-agent",
+    "harness-synthesis",
+    "vulnerability-discovery",
+    "Python"
+  ],
+  "behavior": "Synthesises multi-agent harnesses for vulnerability discovery. A typed graph DSL fixes agent roles, tools, topology and feedback. An outer loop proposes, runs, diagnoses and revises harnesses.",
+  "setup": "Harnesses are graphs of LLM agents composed in sequence, in parallel, by fan-out and with retries. The loop scores each harness on runtime feedback. The paper tests it on TerminalBench-2 (Claude Opus 4.6) and a Google Chrome campaign (Kimi K2.5).",
+  "evidence": "The paper (arXiv 2604.20801v1, 2026-04-22, preprint) reports 84.3% on TerminalBench-2 (89 tasks). The Chrome campaign yields 10 accepted zero-days. Checked by AI models on 2026-12-21; no person reviewed.",
+  "limitation": "Evaluation targets source-available code. The Chrome run used 192 H100 GPUs for 7 days. The paper gives no USD cost.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2604.20801",
+    "Code": "https://github.com/berabuddies/agentflow",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2604.20801"
+  },
+  "details": {
+    "interface": [
+      "python-api",
+      "other"
+    ],
+    "runtime": "local",
+    "scoring": "unknown",
+    "human_players": "no",
+    "languages": [
+      "Python"
+    ]
+  },
+  "swarm": {
+    "agents": {
+      "min": 2,
+      "max": 192
+    },
+    "composition": "heterogeneous",
+    "objectives": "cooperative"
+  },
+  "source": {
+    "authors": [
+      "Hanzhi Liu",
+      "Chaofan Shou",
+      "Xiaonan Liu",
+      "Hongbo Wen",
+      "Yanju Chen",
+      "Ryan Jingyang Fang",
+      "Yu Feng"
+    ],
+    "organisation": "University of California, Santa Barbara",
+    "published": "2026-04-22",
+    "publication": "preprint",
+    "evaluator": "developer"
+  },
+  "built_on": [
+    {
+      "name": "Claude Opus 4.6 and Kimi K2.5 (fixed LLMs)",
+      "source": "https://arxiv.org/abs/2604.20801"
+    }
+  ],
+  "execution": {
+    "values": [
+      "serial",
+      "parallel"
+    ],
+    "source": "https://arxiv.org/html/2604.20801v1",
+    "note": "The graph language composes agents sequentially, in parallel and as a fan-out. The Chrome harness spreads explorers over 24 GPU nodes; the paper does not describe a distributed runtime."
+  },
+  "system_type": {
+    "values": [
+      "other"
+    ],
+    "source": "https://arxiv.org/html/2604.20801v1",
+    "note": "Harness-synthesis framework for vulnerability discovery agents."
+  },
+  "validated_on": {
+    "values": [
+      "none-reported"
+    ],
+    "source": "https://arxiv.org/html/2604.20801v1",
+    "note": "Evaluated on TerminalBench-2 and Chrome zero-days. The paper reports no human-population or agent-population comparison."
+  },
+  "max_system_size": {
+    "agents": 192,
+    "llm_to_agent": "1:1",
+    "source": "https://arxiv.org/abs/2604.20801",
+    "note": "Chrome harness: 18 agent roles with 192 parallel explorers across seven subsystems."
+  },
+  "cost": {
+    "text": "No USD figure. The Chrome campaign ran 7 days on 24 nodes with 192 H100 GPUs in total.",
+    "source": "https://arxiv.org/abs/2604.20801"
+  }
+}

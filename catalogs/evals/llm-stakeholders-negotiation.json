@@ -1,0 +1,68 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "llm-stakeholders-negotiation",
+  "name": "LLM-Stakeholders Interactive Negotiation",
+  "kind": "conflict",
+  "type": "Benchmark",
+  "added": "2026-12-21",
+  "checked": "2026-12-21",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "negotiation",
+    "cooperation",
+    "competition"
+  ],
+  "behavior": "Scores LLM agents in a 6-party, 5-issue negotiation game with secret scores and acceptance thresholds, including greedy and adversarial players.",
+  "setup": "Six parties negotiate five issues, each with 3 to 5 options. Each experiment ran 20 times. Models include GPT-4, GPT-3.5, Gemini Pro and Llama 2 and 3.",
+  "evidence": "The paper (arXiv 2309.17234v2, NeurIPS 2024 Datasets and Benchmarks) reports that GPT-3.5 and small models mostly fail, and GPT-4 and large models still underperform.",
+  "limitation": "All 4 games use 6 parties and 5 issues. Harder games come from changing scores and thresholds.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2309.17234",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2309.17234"
+  },
+  "details": {
+    "access": "unknown",
+    "item_format": "multi-agent",
+    "modalities": [
+      "text"
+    ],
+    "scoring": "programmatic"
+  },
+  "source": {
+    "authors": [
+      "Sahar Abdelnabi",
+      "Amr Gomaa",
+      "Sarath Sivaprasad",
+      "Lea Schönherr",
+      "Mario Fritz"
+    ],
+    "organisation": "Microsoft; German Research Center for Artificial Intelligence (DFKI); CISPA Helmholtz Center for Information Security",
+    "published": "2023-09-29",
+    "publication": "peer-reviewed"
+  },
+  "system_type": {
+    "values": [
+      "negotiation"
+    ],
+    "source": "https://arxiv.org/abs/2309.17234",
+    "note": "Scorable multi-party negotiation games"
+  },
+  "validated_on": {
+    "values": [
+      "ai-population"
+    ],
+    "source": "https://arxiv.org/abs/2309.17234",
+    "note": "All parties are LLM agents; no human players are reported"
+  },
+  "max_system_size": {
+    "agents": 6,
+    "llm_to_agent": "1:1",
+    "source": "https://arxiv.org/abs/2309.17234",
+    "note": "Each game has 6 parties."
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "version": "1.0",
+  "catalog": "environments",
+  "id": "concordia",
+  "name": "Concordia",
+  "kind": "platform",
+  "type": "Swarm",
+  "added": "2026-12-21",
+  "checked": "2026-12-21",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": "apache-2.0",
+  "tags": [
+    "agent swarm",
+    "multi-agent",
+    "social simulation",
+    "generative agents",
+    "Python"
+  ],
+  "behavior": "A library for generative agent-based simulation. Agents act in natural language. A Game Master agent, from tabletop role-playing games, simulates the environment and turns actions into outcomes.",
+  "setup": "Agents are built from components that mediate between LLM calls and associative memory. A Game Master agent simulates the environment where player agents interact. The paper describes two turn-taking modes and a concurrent-action option; the repository README mentions asynchronous engines. Game Masters can be nested.",
+  "evidence": "The paper (arXiv 2312.03664, 2023-12-06) and the repository (release v2.4.0, 2026-03-06) describe the library. The Concordia Island repository (a separate paper) logs runs with up to 100 agents; the library paper itself reports no run sizes. Checked by AI models on 2026-12-21; no person reviewed.",
+  "limitation": "The library paper reports no quantitative benchmark of simulation fidelity. The paper states that concurrent player actions can cause inconsistencies.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2312.03664",
+    "Code": "https://github.com/google-deepmind/concordia",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2312.03664"
+  },
+  "details": {
+    "interface": [
+      "python-api",
+      "text"
+    ],
+    "runtime": "local",
+    "scoring": "none",
+    "human_players": "optional",
+    "languages": [
+      "Python"
+    ]
+  },
+  "swarm": {
+    "agents": {
+      "min": 2,
+      "max": 100
+    },
+    "composition": "heterogeneous",
+    "objectives": "unknown",
+    "roles": [
+      "player",
+      "game master"
+    ]
+  },
+  "source": {
+    "authors": [
+      "Alexander Sasha Vezhnevets",
+      "John P. Agapiou",
+      "Avia Aharon",
+      "Ron Ziv",
+      "Jayd Matyas",
+      "Edgar A. Duéñez-Guzmán",
+      "William A. Cunningham",
+      "Simon Osindero",
+      "Danny Karmon",
+      "Joel Z. Leibo"
+    ],
+    "organisation": "Google DeepMind",
+    "published": "2023-12-06",
+    "publication": "preprint",
+    "evaluator": "developer"
+  },
+  "execution": {
+    "values": [
+      "serial",
+      "parallel"
+    ],
+    "source": "https://arxiv.org/abs/2312.03664",
+    "note": "Appendix A.3: two turn-taking modes plus a concurrent_action flag; A.5: concurrent component updates. README: asynchronous engines."
+  },
+  "system_type": {
+    "values": [
+      "other"
+    ],
+    "source": "https://arxiv.org/abs/2312.03664",
+    "note": "General library for physical, social or digital simulations; examples include election, business, dispute."
+  },
+  "max_system_size": {
+    "agents": 100,
+    "llm_to_agent": "1:1",
+    "source": "https://github.com/google-deepmind/concordia/tree/main/examples/concordia_island",
+    "note": "100 residents per run in the Concordia Island paper logs. The Island abstract says 'hundreds of agents'. The 2025 Concordia paper says it supports 'thousands' (claim, not a run)."
+  }
+}

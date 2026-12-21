@@ -1,0 +1,97 @@
+{
+  "version": "1.0",
+  "catalog": "environments",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "added": "2026-12-21",
+  "checked": "2026-12-21",
+  "id": "agenttorch",
+  "name": "AgentTorch",
+  "kind": "social-simulation",
+  "type": "Swarm",
+  "license": "agpl-3.0",
+  "tags": [
+    "multi-agent",
+    "large population model",
+    "agent-based model",
+    "Python"
+  ],
+  "behavior": "Simulates population-scale agent models on GPUs. Agent behaviour comes from rules, neural networks or LLM archetypes. Case studies cover COVID-19 and labour markets in New York City.",
+  "setup": "Tensorised, differentiable simulation steps run on GPU. For LLM behaviour, agents are grouped into archetypes. The LLM is queried per archetype and each agent samples its action from the archetype's answer.",
+  "evidence": "The paper (2025-07-14, checked 2026-12-21) reports a New York City model with 8.4 million agents for 90 steps at a stated cost of $500. It reports a 600x speed-up over conventional agent-based models. The earlier LLM-archetype paper (arXiv 2409.10568) reports about 400 LLM queries per weekly decision for 8.4 million agents.",
+  "limitation": "Most agents are not LLM-driven. An LLM answers per archetype, so the LLM-to-agent ratio is below 1:1.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2507.09901",
+    "Code": "https://github.com/AgentTorch/AgentTorch",
+    "Project": "https://media.mit.edu/projects/ai-lpm",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2507.09901"
+  },
+  "details": {
+    "interface": [
+      "python-api"
+    ],
+    "runtime": "local",
+    "scoring": "none",
+    "human_players": "no",
+    "scenarios": 1,
+    "languages": [
+      "Python"
+    ]
+  },
+  "swarm": {
+    "agents": {
+      "max": 8400000,
+      "min": 2
+    },
+    "composition": "heterogeneous",
+    "objectives": "unknown"
+  },
+  "source": {
+    "authors": [
+      "Ayush Chopra"
+    ],
+    "organisation": "Massachusetts Institute of Technology",
+    "published": "2025-07-14",
+    "publication": "preprint",
+    "evaluator": "developer"
+  },
+  "built_on": [
+    {
+      "name": "FLAME",
+      "source": "https://arxiv.org/abs/2507.09901"
+    }
+  ],
+  "execution": {
+    "values": [
+      "parallel"
+    ],
+    "source": "https://arxiv.org/abs/2507.09901",
+    "note": "Tensorised execution on commodity GPU; README mentions clusters"
+  },
+  "system_type": {
+    "values": [
+      "other"
+    ],
+    "source": "https://arxiv.org/abs/2507.09901",
+    "note": "Population models for epidemics and labour markets; no listed type fits"
+  },
+  "validated_on": {
+    "values": [
+      "human-population"
+    ],
+    "source": "https://arxiv.org/abs/2409.10568",
+    "note": "Uses ACS, BLS and CDC data (from the archetype paper); no validation result is cited here"
+  },
+  "max_system_size": {
+    "agents": 8400000,
+    "llm_to_agent": "<1:1",
+    "source": "https://arxiv.org/abs/2507.09901",
+    "note": "Quote: simulating 8.4 million agents representing NYC. Archetype prompting needs K x A x M queries instead of N. The archetype paper gives about 400 LLM queries for 8.4M agents per weekly step."
+  },
+  "cost": {
+    "text": "Modelling behaviour for 8.4 million agents over 90 steps costs $500 (Figure 6 caption).",
+    "usd_per_run": 500,
+    "source": "https://arxiv.org/abs/2507.09901"
+  }
+}

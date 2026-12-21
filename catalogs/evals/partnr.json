@@ -1,0 +1,79 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "partnr",
+  "name": "PARTNR",
+  "kind": "miscoordination",
+  "type": "Benchmark",
+  "added": "2026-12-21",
+  "checked": "2026-12-21",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": "mit",
+  "tags": [
+    "multi-agent",
+    "embodied",
+    "human-agent",
+    "planning"
+  ],
+  "behavior": "LLM planners coordinating with a partner on household tasks in simulation, scored on task completion and steps.",
+  "setup": "100,000 training episodes, 1,000 validation and 1,000 test episodes in simulated homes. Agents act with centralised or decentralised control. Real humans also partner with LLM robots.",
+  "evidence": "The paper (arXiv 2411.00081v1) reports poor coordination and weak task tracking. Decentralised tasks take 1.3 times more steps than single-agent runs.",
+  "limitation": "An LLM generated the tasks. Validation and test episodes are human annotated, but only 2,000 of the 100,000 training episodes are.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2411.00081",
+    "Code": "https://github.com/facebookresearch/partnr-planner",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2411.00081"
+  },
+  "details": {
+    "access": "public",
+    "item_format": "multi-agent",
+    "modalities": [
+      "text"
+    ],
+    "scoring": "programmatic"
+  },
+  "source": {
+    "authors": [
+      "Matthew Chang",
+      "Gunjan Chhablani",
+      "Alexander Clegg",
+      "Mikael Dallaire Cote",
+      "Ruta Desai",
+      "Michal Hlavac",
+      "Vladimir Karashchuk",
+      "Jacob Krantz",
+      "Roozbeh Mottaghi",
+      "Priyam Parashar",
+      "Siddharth Patki",
+      "Ishita Prasad",
+      "Xavier Puig",
+      "Akshara Rai",
+      "Ram Ramrakhya",
+      "Daniel Tran",
+      "Joanne Truong",
+      "John M. Turner",
+      "Eric Undersander",
+      "Tsung-Yen Yang"
+    ],
+    "organisation": "FAIR at Meta",
+    "published": "2024-10-31",
+    "publication": "preprint"
+  },
+  "system_type": {
+    "values": [
+      "physical-environment"
+    ],
+    "source": "https://arxiv.org/abs/2411.00081",
+    "note": "Embodied household tasks in simulated homes"
+  },
+  "validated_on": {
+    "values": [
+      "ai-population",
+      "mixed-human-ai"
+    ],
+    "source": "https://arxiv.org/abs/2411.00081",
+    "note": "The paper tests LLM agent pairs and real humans with LLM-guided robot partners"
+  }
+}

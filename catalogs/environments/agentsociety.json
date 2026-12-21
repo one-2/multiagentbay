@@ -73,5 +73,32 @@
     "publication": "preprint",
     "evaluator": "developer"
   },
-  "checked": "2026-12-16"
+  "checked": "2026-12-21",
+  "execution": {
+    "values": [
+      "parallel",
+      "distributed"
+    ],
+    "source": "https://arxiv.org/abs/2502.08691",
+    "note": "Ray actors and MQTT messaging."
+  },
+  "system_type": {
+    "values": [
+      "social-network"
+    ],
+    "source": "https://arxiv.org/abs/2502.08691",
+    "note": "Urban society simulation with social, mobility and economic layers."
+  },
+  "validated_on": {
+    "values": [
+      "human-population"
+    ],
+    "source": "https://arxiv.org/abs/2502.08691",
+    "note": "The paper reports outcomes that align with real-world experiments: polarisation, inflammatory message spread, universal basic income, hurricane shocks and urban sustainability."
+  },
+  "max_system_size": {
+    "agents": 10000,
+    "source": "https://arxiv.org/abs/2502.08691",
+    "note": "Quote: over 10k agents, simulating their 5 million interactions. The paper does not state a larger figure; 10,000 is the stated floor."
+  }
 }
