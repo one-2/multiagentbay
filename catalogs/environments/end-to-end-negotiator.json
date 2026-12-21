@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "environments",
   "id": "end-to-end-negotiator",
-  "name": "Deal or No Deal (negotiation dialogues)",
+  "name": "Deal or No Deal",
   "kind": "negotiation-market",
   "type": "Swarm",
   "added": "2026-12-17",
@@ -81,5 +81,9 @@
     "text": "Workers were paid $0.15 per dialogue, with a $0.05 bonus for maximal scores.",
     "source": "https://arxiv.org/html/1706.05125",
     "usd_per_run": 0.15
-  }
+  },
+  "aliases": [
+    "Deal or No Deal (negotiation dialogues)"
+  ],
+  "name_status": "confirmed"
 }

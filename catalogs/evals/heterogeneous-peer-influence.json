@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "evals",
   "id": "heterogeneous-peer-influence",
-  "name": "Peer Influence across Heterogeneous AI Models",
+  "name": "Peer Influence",
   "kind": "network-effects",
   "type": "Benchmark",
   "added": "2026-12-20",
@@ -46,5 +46,9 @@
     ],
     "published": "2026-10-02",
     "publication": "preprint"
-  }
+  },
+  "aliases": [
+    "Peer Influence across Heterogeneous AI Models"
+  ],
+  "name_status": "confirmed"
 }

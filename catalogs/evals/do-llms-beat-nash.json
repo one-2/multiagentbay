@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "evals",
   "id": "do-llms-beat-nash",
-  "name": "Do LLMs Beat Nash? Decentralised coordination in self-play",
+  "name": "Do LLMs Beat Nash",
   "kind": "miscoordination",
   "type": "Benchmark",
   "added": "2026-12-20",
@@ -42,5 +42,9 @@
     ],
     "published": "2026-08-12",
     "publication": "preprint"
-  }
+  },
+  "aliases": [
+    "Do LLMs Beat Nash? Decentralised coordination in self-play"
+  ],
+  "name_status": "confirmed"
 }

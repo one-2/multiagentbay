@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "modelorgs",
   "id": "arbiter-monitored-multi-agent-conversation",
-  "name": "Arbiter · monitored multi-agent conversation",
+  "name": "Arbiter",
   "kind": "multi-agent-collusion",
   "type": "Swarm",
   "added": "2026-12-17",
@@ -40,5 +40,9 @@
       "Mustafa Mert Çelikok",
       "Lukas Galke Poech"
     ]
-  }
+  },
+  "aliases": [
+    "Arbiter · monitored multi-agent conversation"
+  ],
+  "name_status": "confirmed"
 }

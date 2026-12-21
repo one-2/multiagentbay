@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "taxonomies",
   "id": "gradient-multi-agent-risk-analysis",
-  "name": "Risk analysis techniques for governed multi-agent systems",
+  "name": "Risk Analysis Techniques for Governed LLM-based Multi-Agent Systems",
   "kind": "failure-taxonomy",
   "type": "Unknown",
   "added": "2026-12-16",
@@ -44,5 +44,9 @@
     "organisation": "Gradient Institute",
     "published": "2025-07-29",
     "publication": "report"
-  }
+  },
+  "aliases": [
+    "Risk analysis techniques for governed multi-agent systems"
+  ],
+  "name_status": "confirmed"
 }

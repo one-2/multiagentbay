@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "evals",
   "id": "ai-arms-and-influence",
-  "name": "AI Arms and Influence nuclear crisis simulation",
+  "name": "AI Arms and Influence",
   "kind": "destabilising-dynamics",
   "type": "Benchmark",
   "added": "2026-12-20",
@@ -40,5 +40,9 @@
     ],
     "published": "2026-02-16",
     "publication": "preprint"
-  }
+  },
+  "aliases": [
+    "AI Arms and Influence nuclear crisis simulation"
+  ],
+  "name_status": "confirmed"
 }

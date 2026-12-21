@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "environments",
   "id": "generative-agents",
-  "name": "Generative Agents (Smallville)",
+  "name": "Generative Agents",
   "kind": "social-simulation",
   "type": "Swarm",
   "added": "2026-12-17",
@@ -77,5 +77,9 @@
     "source": "https://arxiv.org/abs/2304.03442",
     "llm_to_agent": "1:1",
     "note": "agents use ChatGPT"
-  }
+  },
+  "aliases": [
+    "Generative Agents (Smallville)"
+  ],
+  "name_status": "confirmed"
 }

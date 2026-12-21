@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "evals",
   "id": "sode-social-dynamics",
-  "name": "SODE (Social Dynamics Evaluation)",
+  "name": "SODE",
   "kind": "commitment-and-trust",
   "type": "Benchmark",
   "added": "2026-12-20",
@@ -43,5 +43,9 @@
     ],
     "published": "2026-05-06",
     "publication": "preprint"
-  }
+  },
+  "aliases": [
+    "SODE (Social Dynamics Evaluation)"
+  ],
+  "name_status": "confirmed"
 }

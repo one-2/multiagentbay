@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "modelorgs",
   "id": "gpt4-sabm-price-competition",
-  "name": "GPT-4 firms · price competition with communication",
+  "name": "Guinea Pig Trials Utilizing GPT",
   "kind": "multi-agent-collusion",
   "type": "Swarm",
   "added": "2026-12-17",
@@ -36,5 +36,9 @@
       "Zengqing Wu",
       "Chuan Xiao"
     ]
-  }
+  },
+  "aliases": [
+    "GPT-4 firms · price competition with communication"
+  ],
+  "name_status": "best_guess"
 }

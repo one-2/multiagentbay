@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "evals",
   "id": "among-us-deception-sandbox",
-  "name": "Among Us deception sandbox",
+  "name": "Among Us",
   "kind": "information-asymmetries",
   "type": "Benchmark",
   "added": "2026-12-20",
@@ -41,5 +41,9 @@
     ],
     "published": "2025-04-05",
     "publication": "peer-reviewed"
-  }
+  },
+  "aliases": [
+    "Among Us deception sandbox"
+  ],
+  "name_status": "confirmed"
 }

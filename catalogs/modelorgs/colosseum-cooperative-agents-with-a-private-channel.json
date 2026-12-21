@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "modelorgs",
   "id": "colosseum-cooperative-agents-with-a-private-channel",
-  "name": "Colosseum · cooperative agents with a private channel",
+  "name": "Colosseum",
   "kind": "multi-agent-collusion",
   "type": "Swarm",
   "added": "2026-12-17",
@@ -55,5 +55,9 @@
     ],
     "source": "https://arxiv.org/abs/2602.15198",
     "note": "LLM agents only: 19 models, 10 seeds each in the secret-channel sweep."
-  }
+  },
+  "aliases": [
+    "Colosseum · cooperative agents with a private channel"
+  ],
+  "name_status": "confirmed"
 }

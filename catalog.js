@@ -255,7 +255,7 @@ async function main() {
   const useRows = spec.filters.includes('rows') && all.some(e => e.details.rows);
 
   const matchesText = e => {
-    const text = [e.name, e.behavior, e.kind, ...e.tags].join(' ').toLowerCase();
+    const text = [e.name, ...(e.aliases || []), e.behavior, e.kind, ...e.tags].join(' ').toLowerCase();
     return state.q.toLowerCase().split(/\s+/).filter(Boolean).every(w => text.includes(w));
   };
   // Counts on each chip use the other active filters.

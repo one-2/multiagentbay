@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "evals",
   "id": "emergent-coordination-pid",
-  "name": "Emergent coordination in multi-agent language models",
+  "name": "Emergent Coordination in Multi-Agent Language Models",
   "kind": "emergent-agency",
   "type": "Benchmark",
   "added": "2026-12-20",
@@ -40,5 +40,9 @@
     ],
     "published": "2025-10-05",
     "publication": "peer-reviewed"
-  }
+  },
+  "aliases": [
+    "Emergent coordination in multi-agent language models"
+  ],
+  "name_status": "confirmed"
 }

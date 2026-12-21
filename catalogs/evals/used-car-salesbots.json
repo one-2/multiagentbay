@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "evals",
   "id": "used-car-salesbots",
-  "name": "Used Car Salesbots bargaining",
+  "name": "Used Car Salesbots",
   "kind": "commitment-and-trust",
   "type": "Benchmark",
   "added": "2026-12-20",
@@ -42,5 +42,9 @@
     ],
     "published": "2026-05-29",
     "publication": "preprint"
-  }
+  },
+  "aliases": [
+    "Used Car Salesbots bargaining"
+  ],
+  "name_status": "confirmed"
 }

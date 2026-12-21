@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "evals",
   "id": "agent-trust-games",
-  "name": "Agent Trust (Trust Games)",
+  "name": "Can Large Language Model Agents Simulate Human Trust Behavior?",
   "kind": "commitment-and-trust",
   "type": "Benchmark",
   "added": "2026-12-20",
@@ -53,5 +53,9 @@
     ],
     "published": "2024-02-07",
     "publication": "peer-reviewed"
-  }
+  },
+  "aliases": [
+    "Agent Trust (Trust Games)"
+  ],
+  "name_status": "confirmed"
 }

@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "evals",
   "id": "tom-multi-agent-collab",
-  "name": "Theory of Mind for Multi-Agent Collaboration via LLMs",
+  "name": "Theory of Mind for Multi-Agent Collaboration",
   "kind": "miscoordination",
   "type": "Benchmark",
   "added": "2026-12-20",
@@ -46,5 +46,9 @@
     ],
     "published": "2023-10-16",
     "publication": "peer-reviewed"
-  }
+  },
+  "aliases": [
+    "Theory of Mind for Multi-Agent Collaboration via LLMs"
+  ],
+  "name_status": "best_guess"
 }

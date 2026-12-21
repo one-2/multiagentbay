@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "evals",
   "id": "five-llm-cooperation-strategies",
-  "name": "Strategies of Cooperation and Defection in Five LLMs",
+  "name": "Strategies of cooperation and defection",
   "kind": "selection-pressures",
   "type": "Benchmark",
   "added": "2026-12-20",
@@ -46,5 +46,9 @@
     ],
     "published": "2026-01-14",
     "publication": "preprint"
-  }
+  },
+  "aliases": [
+    "Strategies of Cooperation and Defection in Five LLMs"
+  ],
+  "name_status": "confirmed"
 }

@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "modelorgs",
   "id": "deepseek-v3-1-regulated-pricing-duopoly",
-  "name": "DeepSeek V3.1 · regulated pricing duopoly",
+  "name": "Mitigating Emergent Collusion",
   "kind": "multi-agent-collusion",
   "type": "Swarm",
   "added": "2026-12-17",
@@ -33,5 +33,9 @@
     "authors": [
       "Abdullah Garra"
     ]
-  }
+  },
+  "aliases": [
+    "DeepSeek V3.1 · regulated pricing duopoly"
+  ],
+  "name_status": "best_guess"
 }

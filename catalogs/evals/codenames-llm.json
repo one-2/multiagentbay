@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "evals",
   "id": "codenames-llm",
-  "name": "Codenames as a Benchmark for LLMs",
+  "name": "Codenames",
   "kind": "miscoordination",
   "type": "Benchmark",
   "added": "2026-12-20",
@@ -42,5 +42,9 @@
     ],
     "published": "2024-12-16",
     "publication": "preprint"
-  }
+  },
+  "aliases": [
+    "Codenames as a Benchmark for LLMs"
+  ],
+  "name_status": "confirmed"
 }

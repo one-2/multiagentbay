@@ -63,7 +63,7 @@ def card_item(card, suite_v):
 def entry_item(entry, catalog, title):
     """One search result for a catalogue entry. It links to the entry page."""
     details = entry.get("details") or {}
-    words = [entry["name"], entry["id"], entry.get("base_model"), *(details.get("other_models") or []),
+    words = [entry["name"], *(entry.get("aliases") or []), entry["id"], entry.get("base_model"), *(details.get("other_models") or []),
              entry.get("kind"), *(entry.get("tags") or []), entry.get("behavior")]
     return {"name": entry["name"], "group": title, "href": entry_href(catalog, entry["id"]),
             "text": agent_index.describe(entry.get("behavior")),

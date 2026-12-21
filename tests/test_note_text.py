@@ -34,12 +34,12 @@ def problems(text, notes=False):
 
 
 def strings(value, path=""):
-    """(path, text) for every string in a JSON value, except names, titles and author names."""
+    """(path, text) for every string in a JSON value, except names, aliases, titles and author names."""
     if isinstance(value, str):
         yield path, value
     elif isinstance(value, dict):
         for key, item in value.items():
-            if key not in ("name", "title", "authors"):
+            if key not in ("name", "aliases", "title", "authors"):
                 yield from strings(item, f"{path}.{key}")
     elif isinstance(value, list):
         for i, item in enumerate(value):
