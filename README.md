@@ -75,7 +75,7 @@ Control and Training follow [GlassBay PR 348](https://github.com/one-2/glassbay/
 python3 scripts/local_server.py --port 8765
 ```
 
-The news page (`news.html`) is a copy of [Multi-Agent News](https://www.stelliott.online/multiagent-news/). `python3 scripts/news.py sync` updates it; see `scripts/news.py`.
+The news pages are a copy of the editions of [Multi-Agent News](https://www.stelliott.online/multiagent-news/): `news.html` is the latest edition and `news-<date>.html` is each earlier edition. `python3 scripts/news.py sync` updates them; see `scripts/news.py`.
 
 MCP client setup, run from the repository root after a build:
 
