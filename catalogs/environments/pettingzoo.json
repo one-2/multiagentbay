@@ -22,7 +22,8 @@
   "limitation": "The repository page gives no environment count and no agent count. The environments target reinforcement learning agents, not language models.",
   "links": {
     "Paper": "https://arxiv.org/abs/2009.14471",
-    "Code": "https://github.com/Farama-Foundation/PettingZoo"
+    "Code": "https://github.com/Farama-Foundation/PettingZoo",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2009.14471"
   },
   "details": {
     "interface": [
@@ -57,5 +58,30 @@
     "publication": "preprint",
     "evaluator": "developer"
   },
-  "checked": "2026-12-17"
+  "checked": "2026-12-17",
+  "built_on": [
+    {
+      "name": "Gym",
+      "source": "https://arxiv.org/abs/2009.14471"
+    }
+  ],
+  "execution": {
+    "values": [
+      "serial",
+      "parallel"
+    ],
+    "source": "https://github.com/Farama-Foundation/PettingZoo#readme"
+  },
+  "system_type": {
+    "values": [
+      "other"
+    ],
+    "source": "https://arxiv.org/html/2009.14471"
+  },
+  "validated_on": {
+    "values": [
+      "ai-population"
+    ],
+    "source": "https://arxiv.org/html/2009.14471"
+  }
 }

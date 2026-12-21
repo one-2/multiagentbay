@@ -20,7 +20,8 @@
   "limitation": "Simulated firms face a fixed market structure. Price convergence alone does not identify an agreement outside this experiment.",
   "links": {
     "Paper": "https://arxiv.org/abs/2308.10974",
-    "Source": "https://github.com/williamcodes/model-organism-zoo/blob/58e9cd108eef081436880d0dc816c2e83fbeaf31/cards/gpt4-sabm-price-competition.json"
+    "Source": "https://github.com/williamcodes/model-organism-zoo/blob/58e9cd108eef081436880d0dc816c2e83fbeaf31/cards/gpt4-sabm-price-competition.json",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2308.10974"
   },
   "details": {
     "topics": [
@@ -29,6 +30,11 @@
     ]
   },
   "source": {
-    "published": "2023-08"
+    "published": "2023-08",
+    "authors": [
+      "Xu Han",
+      "Zengqing Wu",
+      "Chuan Xiao"
+    ]
   }
 }

@@ -23,7 +23,8 @@
   "limitation": "The authors state that the simulation simplifies the world, with only eight nations and simplified histories.",
   "links": {
     "Code": "https://github.com/jprivera44/EscalAItion",
-    "Paper": "https://arxiv.org/abs/2401.03408"
+    "Paper": "https://arxiv.org/abs/2401.03408",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2401.03408"
   },
   "details": {
     "access": "public",

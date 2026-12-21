@@ -24,7 +24,8 @@
     "Paper": "https://arxiv.org/abs/2502.08691",
     "Code": "https://github.com/tsinghua-fib-lab/AgentSociety",
     "Project": "https://agentsociety2.fiblab.net",
-    "Source": "https://largeagentsystems.org/survey"
+    "Source": "https://largeagentsystems.org/survey",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2502.08691"
   },
   "details": {
     "interface": [

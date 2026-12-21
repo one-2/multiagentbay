@@ -23,7 +23,8 @@
   "limitation": "Agents keep no memory of earlier negotiations across scenarios.",
   "links": {
     "Code": "https://github.com/Avmb/llm-bargaining-agents",
-    "Paper": "https://arxiv.org/abs/2605.31445"
+    "Paper": "https://arxiv.org/abs/2605.31445",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2605.31445"
   },
   "details": {
     "access": "public",

@@ -22,7 +22,8 @@
   "limitation": "The repository page states no agent count, interface or scoring method. Agents are reinforcement learning agents, not language models.",
   "links": {
     "Paper": "https://arxiv.org/abs/2110.07594",
-    "Code": "https://github.com/NeuralMMO/environment"
+    "Code": "https://github.com/NeuralMMO/environment",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2110.07594"
   },
   "details": {
     "interface": [
@@ -49,5 +50,33 @@
     "publication": "preprint",
     "evaluator": "developer"
   },
-  "checked": "2026-12-17"
+  "checked": "2026-12-17",
+  "execution": {
+    "values": [
+      "parallel"
+    ],
+    "source": "https://arxiv.org/html/2110.07594"
+  },
+  "system_type": {
+    "values": [
+      "game"
+    ],
+    "source": "https://github.com/NeuralMMO/environment#readme"
+  },
+  "validated_on": {
+    "values": [
+      "ai-population"
+    ],
+    "source": "https://arxiv.org/abs/2110.07594"
+  },
+  "max_system_size": {
+    "agents": 1024,
+    "source": "https://arxiv.org/html/2110.07594",
+    "llm_to_agent": "unknown",
+    "note": "LargeMaps config caps population at 1024 agents; training run reported"
+  },
+  "cost": {
+    "text": "A single RTX 3080 and 32 CPU cores can train on 1 billion observations in just a few days",
+    "source": "https://arxiv.org/html/2110.07594"
+  }
 }

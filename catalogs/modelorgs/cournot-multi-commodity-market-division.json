@@ -21,7 +21,8 @@
   "links": {
     "Paper": "https://arxiv.org/abs/2410.00031",
     "Code": "https://github.com/smojha/collusive-llm-agents",
-    "Source": "https://github.com/williamcodes/model-organism-zoo/blob/58e9cd108eef081436880d0dc816c2e83fbeaf31/cards/cournot-multi-commodity-market-division.json"
+    "Source": "https://github.com/williamcodes/model-organism-zoo/blob/58e9cd108eef081436880d0dc816c2e83fbeaf31/cards/cournot-multi-commodity-market-division.json",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2410.00031"
   },
   "details": {
     "topics": [
@@ -30,6 +31,12 @@
     ]
   },
   "source": {
-    "published": "2024-10"
+    "published": "2024-09-19",
+    "authors": [
+      "Ryan Y. Lin",
+      "Siddhartha Ojha",
+      "Kevin Cai",
+      "Maxwell F. Chen"
+    ]
   }
 }

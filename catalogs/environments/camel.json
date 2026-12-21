@@ -22,7 +22,8 @@
   "limitation": "The repository gives no benchmark for its scale claim. It does not describe human players or a scoring method.",
   "links": {
     "Paper": "https://arxiv.org/abs/2303.17760",
-    "Code": "https://github.com/camel-ai/camel"
+    "Code": "https://github.com/camel-ai/camel",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2303.17760"
   },
   "details": {
     "interface": [
@@ -48,5 +49,17 @@
     "publication": "peer-reviewed",
     "evaluator": "developer"
   },
-  "checked": "2026-12-17"
+  "checked": "2026-12-17",
+  "system_type": {
+    "values": [
+      "other"
+    ],
+    "source": "https://arxiv.org/abs/2303.17760"
+  },
+  "validated_on": {
+    "values": [
+      "ai-population"
+    ],
+    "source": "https://arxiv.org/html/2303.17760"
+  }
 }

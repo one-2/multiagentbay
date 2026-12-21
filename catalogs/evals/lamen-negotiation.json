@@ -22,7 +22,8 @@
   "limitation": "The authors state that cost limited the number of experiments.",
   "links": {
     "Code": "https://github.com/epfl-dlab/LAMEN",
-    "Paper": "https://arxiv.org/abs/2401.04536"
+    "Paper": "https://arxiv.org/abs/2401.04536",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2401.04536"
   },
   "details": {
     "access": "public",

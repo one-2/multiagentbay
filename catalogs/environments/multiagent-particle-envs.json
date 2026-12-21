@@ -22,7 +22,8 @@
   "limitation": "The owner archived the repository on 2026-04-08. It is read-only and points to PettingZoo as the maintained fork. Agents are reinforcement learning agents, not language models.",
   "links": {
     "Paper": "https://arxiv.org/abs/1706.02275",
-    "Code": "https://github.com/openai/multiagent-particle-envs"
+    "Code": "https://github.com/openai/multiagent-particle-envs",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/1706.02275"
   },
   "details": {
     "interface": [
@@ -55,5 +56,17 @@
     "publication": "preprint",
     "evaluator": "developer"
   },
-  "checked": "2026-12-17"
+  "checked": "2026-12-17",
+  "system_type": {
+    "values": [
+      "physical-environment"
+    ],
+    "source": "https://github.com/openai/multiagent-particle-envs#readme"
+  },
+  "validated_on": {
+    "values": [
+      "ai-population"
+    ],
+    "source": "https://arxiv.org/abs/1706.02275"
+  }
 }

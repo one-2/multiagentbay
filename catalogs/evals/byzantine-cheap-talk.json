@@ -22,7 +22,8 @@
   "evidence": "The paper (arXiv 2606.07790v1, NETYS 2026) reports that a single Byzantine agent eliminates group cooperation entirely.",
   "limitation": "The study is limited to a 4-player Stag Hunt with 20 trials per condition.",
   "links": {
-    "Paper": "https://arxiv.org/abs/2606.07790"
+    "Paper": "https://arxiv.org/abs/2606.07790",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2606.07790"
   },
   "details": {
     "access": "unknown",

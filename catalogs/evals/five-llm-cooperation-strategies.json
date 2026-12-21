@@ -22,7 +22,8 @@
   "evidence": "The paper (arXiv 2601.09849v1, preprint) reports that all models do well on many tasks, but none is consistent over all of them.",
   "limitation": "Strategies are inferred from reactions to the last one or two rounds, so longer memory is outside this measure.",
   "links": {
-    "Paper": "https://arxiv.org/abs/2601.09849"
+    "Paper": "https://arxiv.org/abs/2601.09849",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2601.09849"
   },
   "details": {
     "access": "unknown",

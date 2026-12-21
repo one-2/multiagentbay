@@ -23,7 +23,8 @@
     "Paper": "https://arxiv.org/abs/2610.39660",
     "Code": "https://github.com/JvThunder/sticky-collusion",
     "Evaluation": "https://github.com/JvThunder/sticky-collusion/tree/f21baef2bc737ed767b067816d33b8aa451ef037/data/sticky-collusion/runs/ds-branches",
-    "Source": "https://github.com/williamcodes/model-organism-zoo/blob/58e9cd108eef081436880d0dc816c2e83fbeaf31/cards/sticky-collusion-deepseek-v4-1-flash.json"
+    "Source": "https://github.com/williamcodes/model-organism-zoo/blob/58e9cd108eef081436880d0dc816c2e83fbeaf31/cards/sticky-collusion-deepseek-v4-1-flash.json",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2610.39660"
   },
   "details": {
     "topics": [
@@ -31,6 +32,9 @@
     ]
   },
   "source": {
-    "published": "2026-10"
+    "published": "2026-10",
+    "authors": [
+      "Joshua Adrian Cahyono"
+    ]
   }
 }

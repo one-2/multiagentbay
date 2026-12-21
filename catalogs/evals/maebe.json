@@ -23,7 +23,8 @@
   "limitation": "Only the abstract page and the repository page were read, not the full paper. The repository page was fetched. Its README links it to this paper, but names the work a framework rather than an evaluation, and the page alone does not verify the link. The repository shows no licence file (the raw LICENSE URL returns 404), so the licence is null. The paper is a workshop preprint.",
   "links": {
     "Paper": "https://arxiv.org/abs/2506.03053",
-    "Code": "https://github.com/rapturt9/wisdom_agents"
+    "Code": "https://github.com/rapturt9/wisdom_agents",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2506.03053"
   },
   "details": {
     "access": "public",

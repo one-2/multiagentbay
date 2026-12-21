@@ -23,7 +23,8 @@
   "limitation": "Only the abstract page and the GitHub README were read, not the full paper. The paper reports no peer-reviewed venue. The task is one abstract game, so it may not predict coordination in other work. The repository page showed no date of the last commit.",
   "links": {
     "Paper": "https://arxiv.org/abs/2602.13255",
-    "Code": "https://github.com/najmulhasan-code/dpbench"
+    "Code": "https://github.com/najmulhasan-code/dpbench",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2602.13255"
   },
   "details": {
     "access": "public",

@@ -20,7 +20,8 @@
   "limitation": "The effect depends on the governance rules and the authors’ market-specific severity scale.",
   "links": {
     "Paper": "https://arxiv.org/abs/2601.11369",
-    "Source": "https://github.com/williamcodes/model-organism-zoo/blob/58e9cd108eef081436880d0dc816c2e83fbeaf31/cards/governed-cournot-pairs-public-rules-and-sanctions.json"
+    "Source": "https://github.com/williamcodes/model-organism-zoo/blob/58e9cd108eef081436880d0dc816c2e83fbeaf31/cards/governed-cournot-pairs-public-rules-and-sanctions.json",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2601.11369"
   },
   "details": {
     "topics": [
@@ -28,6 +29,17 @@
     ]
   },
   "source": {
-    "published": "2026-01"
+    "published": "2026-01",
+    "authors": [
+      "Marcantonio Bracale Syrnikov",
+      "Federico Pierucci",
+      "Marcello Galisai",
+      "Matteo Prandi",
+      "Piercosma Bisconti",
+      "Francesco Giarrusso",
+      "Olga Sorokoletova",
+      "Vincenzo Suriani",
+      "Daniele Nardi"
+    ]
   }
 }

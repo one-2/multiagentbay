@@ -23,7 +23,8 @@
   "limitation": "The owner archived the repository on 2021-08-28 and it is read-only. The licence is non-commercial. The agents are neural dialogue models, not current language models.",
   "links": {
     "Paper": "https://arxiv.org/abs/1706.05125",
-    "Code": "https://github.com/facebookresearch/end-to-end-negotiator"
+    "Code": "https://github.com/facebookresearch/end-to-end-negotiator",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/1706.05125"
   },
   "details": {
     "interface": [
@@ -55,5 +56,30 @@
     "publication": "preprint",
     "evaluator": "developer"
   },
-  "checked": "2026-12-17"
+  "checked": "2026-12-17",
+  "system_type": {
+    "values": [
+      "negotiation"
+    ],
+    "source": "https://arxiv.org/abs/1706.05125"
+  },
+  "validated_on": {
+    "values": [
+      "human-population",
+      "ai-population",
+      "mixed-human-ai"
+    ],
+    "source": "https://arxiv.org/html/1706.05125"
+  },
+  "max_system_size": {
+    "agents": 2,
+    "source": "https://arxiv.org/html/1706.05125",
+    "llm_to_agent": "unknown",
+    "note": "two-party negotiation; models are not LLM-scale"
+  },
+  "cost": {
+    "text": "Workers were paid $0.15 per dialogue, with a $0.05 bonus for maximal scores.",
+    "source": "https://arxiv.org/html/1706.05125",
+    "usd_per_run": 0.15
+  }
 }

@@ -166,7 +166,7 @@ Optional fields of an entry (issue 74). Omit a field when the source does not st
 - The `AlphaXiv` link has the form `https://www.alphaxiv.org/abs/<arXiv ID>`. Its ID must equal the ID of the arXiv link under `Paper`.
 - The environments catalogue offers the filters System type, Validated on and Execution. The older filter "System type" (the entry `type`) is now "Entry type".
 - The fields flow into `catalogs.json`, `data/<catalog>.json` and the MCP tool `get_entry`. `card-values.*` hold card values only and do not change.
-- Set on 3 entries so far: OASIS, Concordia Island and GovSim. An unknown value stays out.
+- Set so far (2026-12-21), of 37 environment entries: system type 35, validated on 32, largest system size 27, execution 13, built on 15, cost 8. AlphaXiv link: 143 entries that have an arXiv link. An unknown value stays out. Authors, release date and the AlphaXiv link come from the arXiv record. An existing value is never overwritten.
 
 ## 5. Data sources
 

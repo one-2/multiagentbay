@@ -22,7 +22,8 @@
   "limitation": "The repository README gives no scenario count and no human-play instructions. The paper is a preprint.",
   "links": {
     "Paper": "https://arxiv.org/abs/2310.11667",
-    "Code": "https://github.com/sotopia-lab/sotopia"
+    "Code": "https://github.com/sotopia-lab/sotopia",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2310.11667"
   },
   "details": {
     "interface": [
@@ -57,5 +58,25 @@
     "publication": "preprint",
     "evaluator": "developer"
   },
-  "checked": "2026-12-17"
+  "checked": "2026-12-17",
+  "system_type": {
+    "values": [
+      "other"
+    ],
+    "source": "https://arxiv.org/html/2310.11667"
+  },
+  "validated_on": {
+    "values": [
+      "human-population",
+      "ai-population",
+      "mixed-human-ai"
+    ],
+    "source": "https://arxiv.org/html/2310.11667"
+  },
+  "max_system_size": {
+    "agents": 2,
+    "source": "https://arxiv.org/html/2310.11667",
+    "llm_to_agent": "1:1",
+    "note": "paper tasks use two agents; more are said to be possible"
+  }
 }

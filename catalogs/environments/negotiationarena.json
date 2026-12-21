@@ -23,7 +23,8 @@
   "limitation": "The repository states no licence in the GitHub API (checked 2026-12-17). The paper says its prompts are slightly biased towards Claude and that Llama-2-70B was left out for weak instruction following. The tested models are from 2023. The paper text was read through alphaXiv. No result was re-run.",
   "links": {
     "Paper": "https://arxiv.org/abs/2402.05863",
-    "Code": "https://github.com/vinid/NegotiationArena"
+    "Code": "https://github.com/vinid/NegotiationArena",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2402.05863"
   },
   "details": {
     "interface": [
@@ -59,5 +60,23 @@
     "published": "2024-02-08",
     "publication": "preprint",
     "evaluator": "third-party"
+  },
+  "system_type": {
+    "values": [
+      "negotiation"
+    ],
+    "source": "https://arxiv.org/abs/2402.05863"
+  },
+  "validated_on": {
+    "values": [
+      "ai-population"
+    ],
+    "source": "https://arxiv.org/abs/2402.05863"
+  },
+  "max_system_size": {
+    "agents": 2,
+    "source": "https://arxiv.org/html/2402.05863",
+    "llm_to_agent": "1:1",
+    "note": "scenarios are between two agents"
   }
 }

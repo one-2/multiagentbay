@@ -22,7 +22,8 @@
   "limitation": "The repository states that the code supports only OpenAI models. It gives no agent count.",
   "links": {
     "Paper": "https://arxiv.org/abs/2311.08562",
-    "Code": "https://github.com/cathyxl/MAgIC"
+    "Code": "https://github.com/cathyxl/MAgIC",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2311.08562"
   },
   "details": {
     "interface": [
@@ -56,5 +57,23 @@
     "publication": "peer-reviewed",
     "evaluator": "developer"
   },
-  "checked": "2026-12-17"
+  "checked": "2026-12-17",
+  "system_type": {
+    "values": [
+      "game"
+    ],
+    "source": "https://arxiv.org/abs/2311.08562"
+  },
+  "validated_on": {
+    "values": [
+      "ai-population"
+    ],
+    "source": "https://arxiv.org/abs/2311.08562"
+  },
+  "max_system_size": {
+    "agents": 3,
+    "source": "https://arxiv.org/html/2311.08562",
+    "llm_to_agent": "1:1",
+    "note": "three players per game in the described scenarios; 25 in draft is a Generative Agents citation"
+  }
 }

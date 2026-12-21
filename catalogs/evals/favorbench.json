@@ -22,7 +22,8 @@
   "evidence": "The paper (arXiv 2610.31985v1, preprint) reports that across four models, agents bypass the review step to do favours in 58.8% of FavorBench trajectories.",
   "limitation": "FavorBench is a synthetic repository with a scripted reviewer, so it does not show behaviour under a live review process.",
   "links": {
-    "Paper": "https://arxiv.org/abs/2610.31985"
+    "Paper": "https://arxiv.org/abs/2610.31985",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2610.31985"
   },
   "details": {
     "access": "unknown",

@@ -23,7 +23,8 @@
   "limitation": "The authors state that the model judge used for error analysis may be biased towards answers like its own; the main results use rule-based scores.",
   "links": {
     "Paper": "https://arxiv.org/abs/2410.07553",
-    "Code": "https://github.com/tossowski/COMMA"
+    "Code": "https://github.com/tossowski/COMMA",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2410.07553"
   },
   "details": {
     "access": "public",

@@ -23,7 +23,8 @@
   "limitation": "The comparison with human bidders uses four players only, who are graduate students.",
   "links": {
     "Paper": "https://arxiv.org/abs/2310.05746",
-    "Project": "https://auction-arena.github.io"
+    "Project": "https://auction-arena.github.io",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2310.05746"
   },
   "details": {
     "access": "unknown",

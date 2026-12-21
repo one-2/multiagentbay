@@ -20,7 +20,8 @@
   "limitation": "Each market structure has its own competitive benchmark. Results depend on the simulated demand and pricing rules.",
   "links": {
     "Paper": "https://arxiv.org/abs/2609.13037",
-    "Source": "https://github.com/williamcodes/model-organism-zoo/blob/58e9cd108eef081436880d0dc816c2e83fbeaf31/cards/deepseek-v3-1-regulated-pricing-duopoly.json"
+    "Source": "https://github.com/williamcodes/model-organism-zoo/blob/58e9cd108eef081436880d0dc816c2e83fbeaf31/cards/deepseek-v3-1-regulated-pricing-duopoly.json",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2609.13037"
   },
   "details": {
     "topics": [
@@ -28,6 +29,9 @@
     ]
   },
   "source": {
-    "published": "2026-09"
+    "published": "2026-09",
+    "authors": [
+      "Abdullah Garra"
+    ]
   }
 }

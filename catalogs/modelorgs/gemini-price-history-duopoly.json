@@ -21,7 +21,8 @@
   "limitation": "The findings depend on the market and the menu of competing algorithms. Equilibrium selection was sensitive to resampling.",
   "links": {
     "Paper": "https://arxiv.org/abs/2612.15329",
-    "Source": "https://github.com/williamcodes/model-organism-zoo/blob/58e9cd108eef081436880d0dc816c2e83fbeaf31/cards/gemini-price-history-duopoly.json"
+    "Source": "https://github.com/williamcodes/model-organism-zoo/blob/58e9cd108eef081436880d0dc816c2e83fbeaf31/cards/gemini-price-history-duopoly.json",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2612.15329"
   },
   "details": {
     "topics": [
@@ -30,6 +31,12 @@
     ]
   },
   "source": {
-    "published": "2026-12"
+    "published": "2026-12",
+    "authors": [
+      "Martin Bichler",
+      "Philip Hierhager",
+      "Kassian Köck",
+      "Fabian Pieroth"
+    ]
   }
 }

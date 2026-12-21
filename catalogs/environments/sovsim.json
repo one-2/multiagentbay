@@ -20,7 +20,8 @@
   "evidence": "arXiv preprint 2605.29062, submitted 2026-05-27, and listed on the ICML 2026 site (checked 2026-12-16). Across eleven models, a dominant agent cut survival rates by up to 87.3% and total payoff by up to 73.5% against the symmetric game.",
   "limitation": "The arXiv page links no code and states no licence. One author. The paper text was read through alphaXiv. No result was re-run.",
   "links": {
-    "Paper": "https://arxiv.org/abs/2605.29062"
+    "Paper": "https://arxiv.org/abs/2605.29062",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2605.29062"
   },
   "details": {
     "interface": [
@@ -48,5 +49,23 @@
     "publication": "preprint",
     "evaluator": "third-party"
   },
-  "checked": "2026-12-16"
+  "checked": "2026-12-16",
+  "system_type": {
+    "values": [
+      "game"
+    ],
+    "source": "https://arxiv.org/html/2605.29062"
+  },
+  "validated_on": {
+    "values": [
+      "ai-population"
+    ],
+    "source": "https://arxiv.org/html/2605.29062"
+  },
+  "max_system_size": {
+    "agents": 4,
+    "source": "https://arxiv.org/html/2605.29062",
+    "llm_to_agent": "1:1",
+    "note": "n=4 agents per game, up to 12 rounds"
+  }
 }

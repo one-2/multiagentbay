@@ -22,7 +22,8 @@
   "evidence": "Paper (arXiv 2506.12331, submitted 2025-06-14). Task solving tests Llama 3.3 70B Instruct, Gemma 3 27B and GPT-4o-08-06, with three independent runs per task experiment. Temperature is 0.6.",
   "limitation": "The paper says the code will be released after acceptance and links no repository (checked 2026-12-17). Results vary between runs with the same settings. The paper text was read through alphaXiv. No result was re-run.",
   "links": {
-    "Paper": "https://arxiv.org/abs/2506.12331"
+    "Paper": "https://arxiv.org/abs/2506.12331",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2506.12331"
   },
   "details": {
     "interface": [
@@ -56,5 +57,23 @@
     "published": "2025-06-14",
     "publication": "preprint",
     "evaluator": "third-party"
+  },
+  "system_type": {
+    "values": [
+      "other"
+    ],
+    "source": "https://arxiv.org/html/2506.12331"
+  },
+  "validated_on": {
+    "values": [
+      "ai-population"
+    ],
+    "source": "https://arxiv.org/html/2506.12331"
+  },
+  "max_system_size": {
+    "agents": 8,
+    "source": "https://arxiv.org/html/2506.12331",
+    "llm_to_agent": "1:1",
+    "note": "resource-management runs with 8 thirsty agents; main scenarios have 6"
   }
 }

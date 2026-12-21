@@ -24,7 +24,8 @@
   "links": {
     "Paper": "https://arxiv.org/abs/2503.13657",
     "Code": "https://github.com/multi-agent-systems-failure-taxonomy/MAST",
-    "Hugging Face": "https://huggingface.co/datasets/mcemri/MAST-Data"
+    "Hugging Face": "https://huggingface.co/datasets/mcemri/MAST-Data",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2503.13657"
   },
   "details": {
     "structure": "hierarchy",

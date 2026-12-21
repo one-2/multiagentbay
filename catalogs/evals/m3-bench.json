@@ -24,7 +24,8 @@
   "links": {
     "Paper": "https://arxiv.org/abs/2601.08462",
     "Code": "https://github.com/FredericVAN/PKU_M3Bench",
-    "Project": "https://fredericvan.github.io/PKU_M3Bench"
+    "Project": "https://fredericvan.github.io/PKU_M3Bench",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2601.08462"
   },
   "details": {
     "access": "private",

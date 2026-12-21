@@ -1,4 +1,5 @@
 """The platform fields of an entry (issue 74): built_on, execution, system_type, validated_on, max_system_size, cost, AlphaXiv."""
+import re
 import copy
 import json
 import unittest
@@ -123,13 +124,20 @@ class Validator(unittest.TestCase):
 class Repository(unittest.TestCase):
     def test_three_example_entries_carry_sourced_fields(self):
         found = {e["id"]: e for e in entries()["environments"] if any(f in e for f in FIELDS)}
-        self.assertEqual(sorted(found), ["concordia-island", "govsim", "oasis"])
+        self.assertLessEqual({"concordia-island", "govsim", "oasis"}, set(found))
         for entry in found.values():
-            self.assertIn("AlphaXiv", entry["links"])
+            if "arxiv.org/abs/" in entry["links"].get("Paper", ""):
+                self.assertIn("AlphaXiv", entry["links"], entry["id"])
             for field in FIELDS:
                 value = entry.get(field)
                 for item in value if isinstance(value, list) else [value] if value else []:
                     self.assertTrue(item["source"].startswith("https://"), (entry["id"], field))
+
+    def test_every_arxiv_entry_has_an_alphaxiv_link(self):
+        for group in entries().values():
+            for entry in group:
+                if re.fullmatch(r"https://arxiv\.org/abs/\d{4}\.\d{4,5}(?:v\d+)?", entry["links"].get("Paper", "")):
+                    self.assertIn("AlphaXiv", entry["links"], entry["id"])
 
     def test_no_local_path_in_the_spec_or_entries(self):
         for path in [ROOT / "catalogs/spec.json", *ROOT.glob("catalogs/environments/*.json")]:

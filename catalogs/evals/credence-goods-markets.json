@@ -22,7 +22,8 @@
   "evidence": "The paper (arXiv 2603.08853v1, preprint) reports that one-shot markets mostly break down, and expert fraud stays in repeated markets unless the experts have preferences for others.",
   "limitation": "The study runs one model, GPT-5.1, so it does not show how other models behave.",
   "links": {
-    "Paper": "https://arxiv.org/abs/2603.08853"
+    "Paper": "https://arxiv.org/abs/2603.08853",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2603.08853"
   },
   "details": {
     "access": "unknown",

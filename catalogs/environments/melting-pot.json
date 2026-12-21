@@ -22,7 +22,8 @@
   "limitation": "The environment targets reinforcement learning agents, not language models. It runs on DeepMind Lab2D. The repository states it is not an officially supported Google product.",
   "links": {
     "Paper": "https://arxiv.org/abs/2211.13746",
-    "Code": "https://github.com/google-deepmind/meltingpot"
+    "Code": "https://github.com/google-deepmind/meltingpot",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2211.13746"
   },
   "details": {
     "interface": [
@@ -61,5 +62,35 @@
     "publication": "preprint",
     "evaluator": "developer"
   },
-  "checked": "2026-12-17"
+  "checked": "2026-12-17",
+  "built_on": [
+    {
+      "name": "DeepMind Lab2D",
+      "source": "https://github.com/google-deepmind/meltingpot#readme"
+    }
+  ],
+  "execution": {
+    "values": [
+      "distributed"
+    ],
+    "source": "https://arxiv.org/html/2211.13746"
+  },
+  "system_type": {
+    "values": [
+      "other"
+    ],
+    "source": "https://github.com/google-deepmind/meltingpot#readme"
+  },
+  "validated_on": {
+    "values": [
+      "ai-population"
+    ],
+    "source": "https://github.com/google-deepmind/meltingpot#readme"
+  },
+  "max_system_size": {
+    "agents": 16,
+    "source": "https://arxiv.org/html/2211.13746",
+    "llm_to_agent": "unknown",
+    "note": "Allelopathic Harvest has 16 players (8 red-preferring, 8 other); RL agents"
+  }
 }

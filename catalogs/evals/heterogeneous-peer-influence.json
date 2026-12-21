@@ -23,7 +23,8 @@
   "limitation": "The authors state that the design has one exchange only and uses binary classification tasks only.",
   "links": {
     "Paper": "https://arxiv.org/abs/2610.03095",
-    "Code": "https://github.com/fridanl/InfluenceDynamicsMAS"
+    "Code": "https://github.com/fridanl/InfluenceDynamicsMAS",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2610.03095"
   },
   "details": {
     "access": "public",

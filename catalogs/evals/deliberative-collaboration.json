@@ -23,7 +23,8 @@
   "limitation": "The authors state that results may depend on the agent design, prompts and tool interfaces, and they test one reference design.",
   "links": {
     "Code": "https://github.com/wcx21/deliberative-collaboration-agents",
-    "Paper": "https://arxiv.org/abs/2607.06157"
+    "Paper": "https://arxiv.org/abs/2607.06157",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2607.06157"
   },
   "details": {
     "access": "public",

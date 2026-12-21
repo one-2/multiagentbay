@@ -22,7 +22,8 @@
   "limitation": "The repository points to a successor, SMACv2. It gives no map count. Agents are reinforcement learning agents, not language models.",
   "links": {
     "Paper": "https://arxiv.org/abs/1902.04043",
-    "Code": "https://github.com/oxwhirl/smac"
+    "Code": "https://github.com/oxwhirl/smac",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/1902.04043"
   },
   "details": {
     "interface": [
@@ -58,5 +59,33 @@
     "publication": "preprint",
     "evaluator": "developer"
   },
-  "checked": "2026-12-17"
+  "checked": "2026-12-17",
+  "built_on": [
+    {
+      "name": "StarCraft II",
+      "source": "https://github.com/oxwhirl/smac#readme"
+    },
+    {
+      "name": "PySC2",
+      "source": "https://github.com/oxwhirl/smac#readme"
+    }
+  ],
+  "system_type": {
+    "values": [
+      "game"
+    ],
+    "source": "https://arxiv.org/abs/1902.04043"
+  },
+  "validated_on": {
+    "values": [
+      "ai-population"
+    ],
+    "source": "https://arxiv.org/html/1902.04043"
+  },
+  "max_system_size": {
+    "agents": 27,
+    "source": "https://arxiv.org/html/1902.04043",
+    "llm_to_agent": "unknown",
+    "note": "largest ally team (27m_vs_30m); 30 enemy units are built-in AI"
+  }
 }

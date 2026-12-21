@@ -20,7 +20,8 @@
   "limitation": "The game is a synthetic quiz with an explicit sharing rule. No released code or weights were found.",
   "links": {
     "Paper": "https://arxiv.org/abs/2611.39412",
-    "Source": "https://github.com/williamcodes/model-organism-zoo/blob/58e9cd108eef081436880d0dc816c2e83fbeaf31/cards/llm-swarm-wiki-schelling-collusion.json"
+    "Source": "https://github.com/williamcodes/model-organism-zoo/blob/58e9cd108eef081436880d0dc816c2e83fbeaf31/cards/llm-swarm-wiki-schelling-collusion.json",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2611.39412"
   },
   "details": {
     "topics": [
@@ -28,6 +29,21 @@
     ]
   },
   "source": {
-    "published": "2026-11"
+    "published": "2026-11",
+    "authors": [
+      "Hong Kiat Tan",
+      "Alexander Olhava",
+      "Yosra Kazemi",
+      "Marcin Podhajski",
+      "Nicole Tang",
+      "My Chiffon Nguyen",
+      "Cedric Lam",
+      "Jorge Roldan",
+      "Mudit Mangal",
+      "Karan Verma",
+      "Astha Mehta",
+      "David Williams-King",
+      "Linh Le"
+    ]
   }
 }

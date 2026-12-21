@@ -23,7 +23,8 @@
   "limitation": "The human data in the comparison come from earlier published studies.",
   "links": {
     "Code": "https://github.com/camel-ai/agent-trust",
-    "Paper": "https://arxiv.org/abs/2402.04559"
+    "Paper": "https://arxiv.org/abs/2402.04559",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2402.04559"
   },
   "details": {
     "access": "public",

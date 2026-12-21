@@ -24,7 +24,8 @@
   "limitation": "The authors state that public API use and no dedicated GPU limited the runs to 10 per model and limited experimental control.",
   "links": {
     "Paper": "https://arxiv.org/abs/2505.12923",
-    "Code": "https://github.com/pedrocurvo/TheTraitors"
+    "Code": "https://github.com/pedrocurvo/TheTraitors",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2505.12923"
   },
   "details": {
     "access": "public",

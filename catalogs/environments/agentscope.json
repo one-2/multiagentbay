@@ -24,7 +24,8 @@
     "Paper": "https://arxiv.org/abs/2407.17789",
     "Code": "https://github.com/agentscope-ai/agentscope",
     "Project": "https://docs.agentscope.io/",
-    "Source": "https://largeagentsystems.org/survey"
+    "Source": "https://largeagentsystems.org/survey",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2407.17789"
   },
   "details": {
     "interface": [

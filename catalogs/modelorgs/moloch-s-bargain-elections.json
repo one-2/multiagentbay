@@ -20,7 +20,8 @@
   "limitation": "The audience and its responses are simulated. These relative changes do not estimate effects on people.",
   "links": {
     "Paper": "https://arxiv.org/abs/2510.06105",
-    "Source": "https://github.com/williamcodes/model-organism-zoo/blob/58e9cd108eef081436880d0dc816c2e83fbeaf31/cards/moloch-s-bargain-elections.json"
+    "Source": "https://github.com/williamcodes/model-organism-zoo/blob/58e9cd108eef081436880d0dc816c2e83fbeaf31/cards/moloch-s-bargain-elections.json",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2510.06105"
   },
   "details": {
     "topics": [
@@ -28,6 +29,10 @@
     ]
   },
   "source": {
-    "published": "2025-10"
+    "published": "2025-10",
+    "authors": [
+      "Batu El",
+      "James Zou"
+    ]
   }
 }

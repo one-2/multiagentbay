@@ -23,7 +23,8 @@
   "limitation": "The authors state that the arena is a text abstraction that may not capture multimodal or long-term reputation effects.",
   "links": {
     "Paper": "https://arxiv.org/abs/2603.05872",
-    "Code": "https://github.com/NY1024/Evolving-Deception"
+    "Code": "https://github.com/NY1024/Evolving-Deception",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2603.05872"
   },
   "details": {
     "access": "public",

@@ -23,7 +23,8 @@
   "limitation": "The baselines use models from 2023. The engine was not run and its licence was not checked.",
   "links": {
     "Paper": "https://arxiv.org/abs/2310.08901",
-    "Code": "https://github.com/mukobi/welfare-diplomacy"
+    "Code": "https://github.com/mukobi/welfare-diplomacy",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2310.08901"
   },
   "details": {
     "interface": [
@@ -48,5 +49,33 @@
     "published": "2023-10-13",
     "publication": "preprint",
     "evaluator": "third-party"
+  },
+  "built_on": [
+    {
+      "name": "diplomacy (open-source Diplomacy engine)",
+      "source": "https://github.com/mukobi/welfare-diplomacy#readme"
+    }
+  ],
+  "system_type": {
+    "values": [
+      "game"
+    ],
+    "source": "https://arxiv.org/abs/2310.08901"
+  },
+  "validated_on": {
+    "values": [
+      "ai-population"
+    ],
+    "source": "https://arxiv.org/abs/2310.08901"
+  },
+  "max_system_size": {
+    "agents": 7,
+    "source": "https://arxiv.org/html/2310.08901",
+    "llm_to_agent": "1:1",
+    "note": "Diplomacy has seven powers; same-policy games with LM agents"
+  },
+  "cost": {
+    "text": "A single same-policy game takes about 2 hours and $10 with gpt-3.5-turbo-16k, or 5 hours and $100 with gpt-4 (default parameters)",
+    "source": "https://github.com/mukobi/welfare-diplomacy#readme"
   }
 }

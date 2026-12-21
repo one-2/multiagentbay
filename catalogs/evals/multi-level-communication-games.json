@@ -22,7 +22,8 @@
   "evidence": "The paper (arXiv 2611.40554v1, accepted to SoCalNLP 2026) reports that communication lets honest agents signal intent and repair reputations, and gives a deceptive agent a credible excuse for continued exploitation.",
   "limitation": "The authors use one model, Gemma-3-12B-it, for all experiments.",
   "links": {
-    "Paper": "https://arxiv.org/abs/2611.40554"
+    "Paper": "https://arxiv.org/abs/2611.40554",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2611.40554"
   },
   "details": {
     "access": "unknown",

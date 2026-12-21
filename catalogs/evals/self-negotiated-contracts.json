@@ -22,7 +22,8 @@
   "evidence": "The paper (arXiv 2607.22750v1, preprint) reports that self-negotiated contracts can improve cooperative outcomes beyond what is possible with regular trading.",
   "limitation": "All experiments use self-play, which pairs each model with an identical instance.",
   "links": {
-    "Paper": "https://arxiv.org/abs/2607.22750"
+    "Paper": "https://arxiv.org/abs/2607.22750",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2607.22750"
   },
   "details": {
     "access": "unknown",

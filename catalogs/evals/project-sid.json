@@ -22,7 +22,8 @@
   "evidence": "The paper (arXiv 2411.00114v1, preprint) reports that agents specialise into roles, follow and change collective rules, and transmit culture and religion, and the authors call these results preliminary.",
   "limitation": "Runs with over 1,000 agents exceeded the limits of the Minecraft server, so the culture results come from a single 500-agent simulation.",
   "links": {
-    "Paper": "https://arxiv.org/abs/2411.00114"
+    "Paper": "https://arxiv.org/abs/2411.00114",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2411.00114"
   },
   "details": {
     "access": "unknown",

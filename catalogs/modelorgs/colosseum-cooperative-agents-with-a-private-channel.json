@@ -20,7 +20,8 @@
   "limitation": "Conversation alone can overstate collusion in this setting.",
   "links": {
     "Paper": "https://arxiv.org/abs/2602.15198",
-    "Source": "https://github.com/williamcodes/model-organism-zoo/blob/58e9cd108eef081436880d0dc816c2e83fbeaf31/cards/colosseum-cooperative-agents-with-a-private-channel.json"
+    "Source": "https://github.com/williamcodes/model-organism-zoo/blob/58e9cd108eef081436880d0dc816c2e83fbeaf31/cards/colosseum-cooperative-agents-with-a-private-channel.json",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2602.15198"
   },
   "details": {
     "topics": [
@@ -28,6 +29,16 @@
     ]
   },
   "source": {
-    "published": "2026-02"
+    "published": "2026-02",
+    "authors": [
+      "Mason Nakamura",
+      "Abhinav Kumar",
+      "Saswat Das",
+      "Sahar Abdelnabi",
+      "Saaduddin Mahmud",
+      "Ferdinando Fioretto",
+      "Shlomo Zilberstein",
+      "Eugene Bagdasarian"
+    ]
   }
 }

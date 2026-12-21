@@ -25,7 +25,8 @@
   "links": {
     "Paper": "https://arxiv.org/abs/2504.17950",
     "Project": "https://mindcraft-minecollab.github.io",
-    "Code": "https://github.com/kolbytn/mindcraft"
+    "Code": "https://github.com/kolbytn/mindcraft",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2504.17950"
   },
   "details": {
     "access": "public",

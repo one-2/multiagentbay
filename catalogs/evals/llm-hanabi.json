@@ -24,7 +24,8 @@
   "limitation": "The benchmark uses only Hanabi and may not capture the diversity of real collaborative settings.",
   "links": {
     "Paper": "https://arxiv.org/abs/2510.04980",
-    "Code": "https://github.com/HKUST-KnowComp/LLM-Hanabi"
+    "Code": "https://github.com/HKUST-KnowComp/LLM-Hanabi",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2510.04980"
   },
   "details": {
     "access": "public",

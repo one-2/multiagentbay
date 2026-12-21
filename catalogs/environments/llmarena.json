@@ -22,7 +22,8 @@
   "evidence": "Paper (arXiv 2402.16499, submitted 2024-02-26). It reports normalised scores for 14 LLMs. All games except Undercover ran until the ratings converged, with over 50 games per environment per model. Undercover ran 100 games per LLM as the undercover agent against four GPT-3.5-turbo agents. GPT-4 leads other models by an average of 16.76 points. The paper reports the largest gaps in opponent modelling and team collaboration.",
   "limitation": "The paper says only 'The code and data will be available' and links no repository. No code link was found (checked 2026-12-17), so the interface and runtime are unknown. The paper states it did not study multimodal inputs or LLMs that use external tools. The paper text was read through alphaXiv. No result was re-run.",
   "links": {
-    "Paper": "https://arxiv.org/abs/2402.16499"
+    "Paper": "https://arxiv.org/abs/2402.16499",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2402.16499"
   },
   "details": {
     "interface": [
@@ -54,5 +55,31 @@
     "published": "2024-02-26",
     "publication": "preprint",
     "evaluator": "third-party"
+  },
+  "built_on": [
+    {
+      "name": "PettingZoo",
+      "source": "https://arxiv.org/html/2402.16499",
+      "entry_id": "environments/pettingzoo"
+    }
+  ],
+  "system_type": {
+    "values": [
+      "game"
+    ],
+    "source": "https://arxiv.org/abs/2402.16499"
+  },
+  "validated_on": {
+    "values": [
+      "ai-population",
+      "mixed-human-ai"
+    ],
+    "source": "https://arxiv.org/html/2402.16499"
+  },
+  "max_system_size": {
+    "agents": 5,
+    "source": "https://arxiv.org/html/2402.16499",
+    "llm_to_agent": "1:1",
+    "note": "Undercover: 5 LLM agents per game"
   }
 }

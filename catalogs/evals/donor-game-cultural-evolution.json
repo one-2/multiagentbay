@@ -22,7 +22,8 @@
   "evidence": "The paper (arXiv 2412.10270v1, preprint) reports that societies of Claude 3.5 Sonnet agents reach significantly higher average scores than Gemini 1.5 Flash and GPT-4o.",
   "limitation": "The authors state that the strict boundaries between generations are idealised.",
   "links": {
-    "Paper": "https://arxiv.org/abs/2412.10270"
+    "Paper": "https://arxiv.org/abs/2412.10270",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2412.10270"
   },
   "details": {
     "access": "unknown",

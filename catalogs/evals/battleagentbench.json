@@ -23,7 +23,8 @@
   "limitation": "All stages are in one game, and the first two test a single agent.",
   "links": {
     "Paper": "https://arxiv.org/abs/2408.15971",
-    "Code": "https://github.com/THUDM/BattleAgentBench"
+    "Code": "https://github.com/THUDM/BattleAgentBench",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2408.15971"
   },
   "details": {
     "access": "public",

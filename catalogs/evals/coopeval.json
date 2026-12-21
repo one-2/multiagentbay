@@ -23,7 +23,8 @@
   "limitation": "Only the abstract, the ICML summary and the contents list were read, not the results tables, so this entry gives no per-model values. The authors tested a fixed set of models and four dilemmas.",
   "links": {
     "Paper": "https://arxiv.org/abs/2604.15267",
-    "Code": "https://github.com/Xiao215/CoopEval"
+    "Code": "https://github.com/Xiao215/CoopEval",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2604.15267"
   },
   "details": {
     "access": "public",

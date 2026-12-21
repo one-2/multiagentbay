@@ -23,7 +23,8 @@
   "limitation": "The benchmark covers games with two players only.",
   "links": {
     "Paper": "https://arxiv.org/abs/2410.05254",
-    "Code": "https://github.com/eilamshapira/GLEE"
+    "Code": "https://github.com/eilamshapira/GLEE",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2410.05254"
   },
   "details": {
     "access": "public",

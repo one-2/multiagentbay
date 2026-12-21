@@ -22,7 +22,8 @@
   "evidence": "The paper (arXiv 2608.12547v1, preprint) reports that two hosted frontier models consistently exceed the Nash benchmark in two-player games, and performance drops in teams of four or more.",
   "limitation": "The open-weight models tested have 1 to 14 billion parameters, so the results do not cover larger open-weight models.",
   "links": {
-    "Paper": "https://arxiv.org/abs/2608.12547"
+    "Paper": "https://arxiv.org/abs/2608.12547",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2608.12547"
   },
   "details": {
     "access": "unknown",

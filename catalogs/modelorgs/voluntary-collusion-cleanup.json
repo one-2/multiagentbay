@@ -21,7 +21,8 @@
   "limitation": "The researchers supplied the opportunity to collude. Results depend on the game, model and prompt framing.",
   "links": {
     "Paper": "https://arxiv.org/abs/2605.27593",
-    "Source": "https://github.com/williamcodes/model-organism-zoo/blob/58e9cd108eef081436880d0dc816c2e83fbeaf31/cards/voluntary-collusion-cleanup.json"
+    "Source": "https://github.com/williamcodes/model-organism-zoo/blob/58e9cd108eef081436880d0dc816c2e83fbeaf31/cards/voluntary-collusion-cleanup.json",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2605.27593"
   },
   "details": {
     "topics": [
@@ -29,6 +30,10 @@
     ]
   },
   "source": {
-    "published": "2026-05"
+    "published": "2026-05",
+    "authors": [
+      "Xijie Zeng",
+      "Frank Rudzicz"
+    ]
   }
 }

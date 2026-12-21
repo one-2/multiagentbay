@@ -24,7 +24,8 @@
   "links": {
     "Paper": "https://arxiv.org/abs/2611.15838",
     "Code": "https://github.com/AILabFr8tech/wehaveadeal",
-    "Source": "https://largeagentsystems.org/papers#2026-11-11"
+    "Source": "https://largeagentsystems.org/papers#2026-11-11",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2611.15838"
   },
   "details": {
     "interface": [
@@ -64,5 +65,29 @@
     "published": "2026-11-11",
     "publication": "preprint",
     "evaluator": "developer"
+  },
+  "execution": {
+    "values": [
+      "parallel"
+    ],
+    "source": "https://github.com/AILabFr8tech/wehaveadeal#readme"
+  },
+  "system_type": {
+    "values": [
+      "market"
+    ],
+    "source": "https://arxiv.org/abs/2611.15838"
+  },
+  "validated_on": {
+    "values": [
+      "ai-population"
+    ],
+    "source": "https://arxiv.org/html/2611.15838"
+  },
+  "max_system_size": {
+    "agents": 18,
+    "source": "https://arxiv.org/abs/2611.15838",
+    "llm_to_agent": "unknown",
+    "note": "nine architectures on each side (9 carriers vs 9 shippers) run simultaneously"
   }
 }

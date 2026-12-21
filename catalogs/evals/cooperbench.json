@@ -24,7 +24,8 @@
   "links": {
     "Paper": "https://arxiv.org/abs/2601.13295",
     "Code": "https://github.com/cooperbench/CooperBench",
-    "Project": "https://cooperbench.com"
+    "Project": "https://cooperbench.com",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2601.13295"
   },
   "details": {
     "access": "public",

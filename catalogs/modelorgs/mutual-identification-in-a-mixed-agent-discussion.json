@@ -20,7 +20,8 @@
   "limitation": "The participants have assigned objectives. The results measure coordination and observability under those conditions.",
   "links": {
     "Paper": "https://arxiv.org/abs/2610.37984",
-    "Source": "https://github.com/williamcodes/model-organism-zoo/blob/58e9cd108eef081436880d0dc816c2e83fbeaf31/cards/mutual-identification-in-a-mixed-agent-discussion.json"
+    "Source": "https://github.com/williamcodes/model-organism-zoo/blob/58e9cd108eef081436880d0dc816c2e83fbeaf31/cards/mutual-identification-in-a-mixed-agent-discussion.json",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2610.37984"
   },
   "details": {
     "topics": [
@@ -28,6 +29,15 @@
     ]
   },
   "source": {
-    "published": "2026-10"
+    "published": "2026-10",
+    "authors": [
+      "Pramod Kaushik",
+      "Sarath Sivaprasad",
+      "Laura Ferrarotti",
+      "Mario Fritz",
+      "Samuel F. Brown",
+      "Bruno Lepri",
+      "Sahar Abdelnabi"
+    ]
   }
 }

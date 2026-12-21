@@ -23,7 +23,8 @@
   "limitation": "The author states that 21 games are not enough for robust statistical confidence.",
   "links": {
     "Paper": "https://arxiv.org/abs/2602.14740",
-    "Code": "https://github.com/kennethpayne01/project_kahn_public"
+    "Code": "https://github.com/kennethpayne01/project_kahn_public",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2602.14740"
   },
   "details": {
     "access": "public",

@@ -22,7 +22,8 @@
   "evidence": "The paper (arXiv 2608.10475v2, preprint) reports that under high uncertainty the tested agents often fail to agree on efficient contracts, and they often break contracts for extra profit.",
   "limitation": "The authors state that the suite does not cover renegotiation, open markets or contract arbitration.",
   "links": {
-    "Paper": "https://arxiv.org/abs/2608.10475"
+    "Paper": "https://arxiv.org/abs/2608.10475",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2608.10475"
   },
   "details": {
     "access": "unknown",

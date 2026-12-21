@@ -23,7 +23,8 @@
   "limitation": "In all conversations the same model powers both the trustor and the trustee.",
   "links": {
     "Paper": "https://arxiv.org/abs/2508.15858",
-    "Dataset": "https://huggingface.co/datasets/aida-ugent/trust-among-llms"
+    "Dataset": "https://huggingface.co/datasets/aida-ugent/trust-among-llms",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2508.15858"
   },
   "details": {
     "access": "public",

@@ -22,7 +22,8 @@
   "limitation": "The repository describes no scoring method beyond match counts and a stop rule for low completion rate. Custom LLM agents are listed as not yet ready.",
   "links": {
     "Paper": "https://arxiv.org/abs/2402.12348",
-    "Code": "https://github.com/jinhaoduan/GTBench"
+    "Code": "https://github.com/jinhaoduan/GTBench",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2402.12348"
   },
   "details": {
     "interface": [
@@ -57,5 +58,35 @@
     "publication": "preprint",
     "evaluator": "developer"
   },
-  "checked": "2026-12-17"
+  "checked": "2026-12-17",
+  "built_on": [
+    {
+      "name": "OpenSpiel",
+      "source": "https://arxiv.org/html/2402.12348"
+    }
+  ],
+  "execution": {
+    "values": [
+      "parallel"
+    ],
+    "source": "https://github.com/jinhaoduan/GTBench#readme"
+  },
+  "system_type": {
+    "values": [
+      "game"
+    ],
+    "source": "https://arxiv.org/abs/2402.12348"
+  },
+  "validated_on": {
+    "values": [
+      "ai-population"
+    ],
+    "source": "https://arxiv.org/abs/2402.12348"
+  },
+  "max_system_size": {
+    "agents": 2,
+    "source": "https://arxiv.org/html/2402.12348",
+    "llm_to_agent": "1:1",
+    "note": "two participants per game"
+  }
 }

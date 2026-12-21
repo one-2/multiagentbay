@@ -22,7 +22,8 @@
   "limitation": "The repository needs an OpenAI API key. The README describes no human participant role and states the code was tested on Python 3.9.12 only.",
   "links": {
     "Paper": "https://arxiv.org/abs/2304.03442",
-    "Code": "https://github.com/joonspk-research/generative_agents"
+    "Code": "https://github.com/joonspk-research/generative_agents",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2304.03442"
   },
   "details": {
     "interface": [
@@ -57,5 +58,24 @@
     "publication": "preprint",
     "evaluator": "developer"
   },
-  "checked": "2026-12-17"
+  "checked": "2026-12-17",
+  "system_type": {
+    "values": [
+      "other"
+    ],
+    "source": "https://arxiv.org/abs/2304.03442"
+  },
+  "validated_on": {
+    "values": [
+      "ai-population",
+      "mixed-human-ai"
+    ],
+    "source": "https://arxiv.org/abs/2304.03442"
+  },
+  "max_system_size": {
+    "agents": 25,
+    "source": "https://arxiv.org/abs/2304.03442",
+    "llm_to_agent": "1:1",
+    "note": "agents use ChatGPT"
+  }
 }

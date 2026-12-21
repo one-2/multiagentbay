@@ -21,7 +21,8 @@
   "evidence": "Abstract: the architecture guards against many security, privacy and safety issues of non-isolated systems without any loss of functionality. Overhead is under 30% for three quarters of tested queries. The abstract gives no n.",
   "limitation": "Only the abstract was read for this entry. It names no attack policy.",
   "links": {
-    "Paper": "https://arxiv.org/abs/2403.04960"
+    "Paper": "https://arxiv.org/abs/2403.04960",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2403.04960"
   },
   "details": {
     "threat": [

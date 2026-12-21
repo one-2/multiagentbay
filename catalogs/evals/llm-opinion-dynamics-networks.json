@@ -23,7 +23,8 @@
   "limitation": "The authors state that the bias of models towards accurate information limits the study of resistance to consensus views.",
   "links": {
     "Paper": "https://arxiv.org/abs/2311.09618",
-    "Code": "https://github.com/yunshiuan/llm-agent-opinion-dynamics"
+    "Code": "https://github.com/yunshiuan/llm-agent-opinion-dynamics",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2311.09618"
   },
   "details": {
     "access": "public",

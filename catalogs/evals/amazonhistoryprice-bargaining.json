@@ -23,7 +23,8 @@
   "limitation": "The authors state that all data is in English and in US dollars, which may bias agents.",
   "links": {
     "Code": "https://github.com/TianXiaSJTU/AmazonPriceHistory",
-    "Paper": "https://arxiv.org/abs/2402.15813"
+    "Paper": "https://arxiv.org/abs/2402.15813",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2402.15813"
   },
   "details": {
     "access": "public",

@@ -22,7 +22,8 @@
   "evidence": "The paper (arXiv 2608.09574v1, preprint) reports that groups of one model family keep the first elected manager, and leadership changes only in mixed groups.",
   "limitation": "The authors state that the results are for specific model snapshots and may change with new versions or prompt wording.",
   "links": {
-    "Paper": "https://arxiv.org/abs/2608.09574"
+    "Paper": "https://arxiv.org/abs/2608.09574",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2608.09574"
   },
   "details": {
     "access": "unknown",

@@ -22,7 +22,8 @@
   "evidence": "The paper (arXiv 2601.05606v1, preprint) reports that more connected distributed networks reach consensus faster but raise the risk that agents agree on a wrong answer with high confidence.",
   "limitation": "The authors state that the study covers binary misinformation detection only.",
   "links": {
-    "Paper": "https://arxiv.org/abs/2601.05606"
+    "Paper": "https://arxiv.org/abs/2601.05606",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2601.05606"
   },
   "details": {
     "access": "unknown",

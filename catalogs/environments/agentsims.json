@@ -22,7 +22,8 @@
   "limitation": "The repository gives no default agent count and does not say whether humans can take part. The paper is a preprint submitted to the EMNLP 2023 demo track.",
   "links": {
     "Paper": "https://arxiv.org/abs/2308.04026",
-    "Code": "https://github.com/py499372727/AgentSims"
+    "Code": "https://github.com/py499372727/AgentSims",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2308.04026"
   },
   "details": {
     "interface": [
@@ -53,5 +54,17 @@
     "publication": "preprint",
     "evaluator": "developer"
   },
-  "checked": "2026-12-17"
+  "checked": "2026-12-17",
+  "system_type": {
+    "values": [
+      "other"
+    ],
+    "source": "https://arxiv.org/html/2308.04026"
+  },
+  "validated_on": {
+    "values": [
+      "ai-population"
+    ],
+    "source": "https://arxiv.org/html/2308.04026"
+  }
 }
