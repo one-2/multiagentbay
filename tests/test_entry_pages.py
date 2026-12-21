@@ -43,13 +43,13 @@ class EntryPages(unittest.TestCase):
 
     def test_zero_results(self):
         page = (built(self, [fixture("evals")]) / entry_href("evals", ENTRY)).read_text()
-        self.assertIn("No per-model result for this entry.", page)
+        self.assertNotIn("Per-model results", page)  # an empty section does not show
         self.assertNotIn("<table", page)
 
     def test_result_shows_n_spread_mark_and_card_link(self):
         made = [row(), row(value=6, n=3, n_unit="runs", spread={"type": "ci95", "low": 4, "high": 8})]
         page = (built(self, [fixture("evals")], made) / entry_href("evals", ENTRY)).read_text()
-        for text in ("Per-model results: 2. Verified: 0. Unverified: 2.", "Both labellers were AI agents. No person checked the rows.",
+        for text in ("2 results, 0 verified, 2 unverified.", "Both labellers were AI agents. No person checked the rows.",
                      "not reported", "3 runs", "95% CI 4 to 8", "Table 1", "unverified", '<a href="card-testdata-model.html">Testdata model</a>'):
             self.assertIn(text, page)
 
