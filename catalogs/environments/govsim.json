@@ -23,7 +23,8 @@
   "links": {
     "Paper": "https://arxiv.org/abs/2404.16698",
     "Code": "https://github.com/giorgiopiatti/GovSim",
-    "Source": "https://largeagentsystems.org/survey"
+    "Source": "https://largeagentsystems.org/survey",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2404.16698"
   },
   "details": {
     "interface": [
@@ -56,6 +57,28 @@
     "published": "2024-04-25",
     "publication": "peer-reviewed",
     "evaluator": "developer"
+  },
+  "built_on": [
+    {
+      "name": "Generative Agents",
+      "entry_id": "environments/generative-agents",
+      "source": "https://arxiv.org/abs/2404.16698"
+    }
+  ],
+  "system_type": {
+    "values": [
+      "commons"
+    ],
+    "source": "https://arxiv.org/abs/2404.16698"
+  },
+  "max_system_size": {
+    "agents": 5,
+    "source": "https://arxiv.org/abs/2404.16698",
+    "note": "Five agents in each of three scenarios. The paper lists larger groups as future work."
+  },
+  "cost": {
+    "text": "USD 0.3 to 30 per 12-month run, by closed model (680k input and 124k output tokens). About USD 1,500 for all runs in the paper.",
+    "source": "https://arxiv.org/abs/2404.16698"
   },
   "checked": "2026-12-16"
 }

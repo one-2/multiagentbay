@@ -19,11 +19,12 @@
 
 - [Bulk JSON](catalogs.json): `entries.<catalog>`, with the spec of each catalogue under `spec`.
 - [Model card values, JSON](card-values.json) and [CSV](card-values.csv): one row for each sourced or run value, with `n`, `spread`, `source` and `status`. Results only.
+- Platform fields (optional, on some environment entries): `built_on`, `execution`, `system_type`, `validated_on`, `max_system_size`, `cost`. Each carries a `source` link. A missing field means not recorded. The `AlphaXiv` link gives the paper on alphaxiv.org.
 - Entry pages: `entry-<catalog>-<id>.html`, one page for each entry, with its fields, source links and per-model results.
 - [Per-model results](data/results.json): result rows of the catalogue entries, keyed by `<catalog>/<id>`, with `n`, `spread`, `source` and `locator`. `verified` is a date, or null for an unverified row. The verification was done by two AI agents; no person checked the rows. `spread_note` says when `low` and `high` are the value minus and plus half an interval.
 - [About](about.html): which data is sourced, verified or unchecked.
 
 ## MCP
 
-- Local MCP server, stdio, standard library only: `python3 scripts/build.py`, then `python3 scripts/mcp_server.py`. Tools: `search`, `get_entry`, `list_tags`, `validate_entry`. No tool writes anything.
+- Local MCP server, stdio, standard library only: `python3 scripts/build.py`, then `python3 scripts/mcp_server.py`. Tools: `search`, `get_entry` (returns the platform fields), `list_tags`, `validate_entry`. No tool writes anything.
 - Card value tools of the same server: `list_cards` (model ids and eval ids), `get_model_values` (argument `model`), `get_eval_values` (argument `eval`). Each value has `unit`, `direction`, `n`, `spread`, `status`, `source`, `date_read` and `note`. `n` or `spread` is "not reported" when the source gives none. A missing value is `null`, not zero, and `missing` gives the reason. Size sub-rows are in `sizes`.

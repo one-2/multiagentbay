@@ -55,6 +55,8 @@ The entries come from GlassBay `staging` at `3775ae3e` (`control/`: see below). 
 
 `tests/test_entries.py` checks each entry against this rule.
 
+MiroFish is out of scope. It is built on OASIS and has no experimental controls.
+
 64 eval entries come from GlassBay eval candidates, not from GlassBay entries. The source is the 130 candidates on `main` at `b1f20beb` that match this rule (issue 65). A local AI model screened all 130. An AI agent then compared each entry that the model accepted with its source. No person reviewed them.
 
 | Catalogue | Entries here | Entries in GlassBay |
@@ -86,7 +88,7 @@ MCP client setup, run from the repository root after a build:
 | MCP tool | Arguments | Returns |
 | --- | --- | --- |
 | `search` | `q`, `catalog`, `kind`, `tag`, `limit` (all optional) | Catalogue entries, best match first. |
-| `get_entry` | `catalog`, `id` | One entry. |
+| `get_entry` | `catalog`, `id` | One entry, with its optional platform fields. |
 | `list_tags` | `catalog` (optional) | Tags with counts. |
 | `validate_entry` | `catalog`, `entry` | Whether a draft entry is valid. |
 | `list_cards` | none | Models with a card, and the evals of the card. |

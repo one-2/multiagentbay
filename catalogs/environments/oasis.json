@@ -25,7 +25,8 @@
     "Code": "https://github.com/camel-ai/oasis",
     "Project": "https://docs.oasis.camel-ai.org/",
     "Dataset": "https://huggingface.co/datasets/echo-yiyiyi/oasis-dataset",
-    "Source": "https://largeagentsystems.org/survey"
+    "Source": "https://largeagentsystems.org/survey",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2411.11581"
   },
   "details": {
     "interface": [
@@ -78,6 +79,43 @@
     "published": "2024-11-18",
     "publication": "preprint",
     "evaluator": "developer"
+  },
+  "built_on": [
+    {
+      "name": "CAMEL",
+      "entry_id": "environments/camel",
+      "source": "https://arxiv.org/abs/2411.11581"
+    }
+  ],
+  "execution": {
+    "values": [
+      "parallel",
+      "distributed"
+    ],
+    "source": "https://arxiv.org/abs/2411.11581",
+    "note": "Section 2.6 describes an asynchronous, distributed system that balances agent requests across GPUs."
+  },
+  "system_type": {
+    "values": [
+      "social-network"
+    ],
+    "source": "https://arxiv.org/abs/2411.11581"
+  },
+  "validated_on": {
+    "values": [
+      "human-population"
+    ],
+    "source": "https://arxiv.org/abs/2411.11581",
+    "note": "Compared with real Twitter rumour data and a published Reddit herd-effect study."
+  },
+  "max_system_size": {
+    "agents": 1000000,
+    "source": "https://arxiv.org/abs/2411.11581",
+    "note": "196 core agents and 1 million regular agents in the largest run. The paper does not state the LLM-to-agent ratio."
+  },
+  "cost": {
+    "text": "24 A100 GPUs within a week for the million-agent run. The paper gives no USD figure.",
+    "source": "https://arxiv.org/abs/2411.11581"
   },
   "checked": "2026-12-16"
 }

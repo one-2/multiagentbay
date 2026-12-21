@@ -50,7 +50,7 @@ class Sidebar(unittest.TestCase):
 
     def test_option_with_zero_count_is_hidden(self):
         two = [entry(1, type="Benchmark", details={"measures": "propensity"}), entry(2, type="Dataset", details={"measures": "capability"})]
-        got = self.run_case(entries=two, pick=["System type", "type", "Benchmark"])
+        got = self.run_case(entries=two, pick=["Entry type", "type", "Benchmark"])
         self.assertEqual(sorted(got["first"]["panels"]["Measures"]), ["Any 2", "Capability 1", "Propensity 1"])
         self.assertEqual(got["picked"]["panels"]["Measures"], ["Any 1", "Propensity 1"])
         self.assertEqual((got["picked"]["count"], got["picked"]["url"]), ("1 of 2 entries", "?type=Benchmark"))
@@ -87,6 +87,19 @@ class Sidebar(unittest.TestCase):
         self.assertEqual(sorted(got["panels"]["Agents"]), ["2 to 5 1", "21 to 100 1", "Any 2"])
         self.assertEqual([icon for icon in got["icons"] if icon[:1].isdigit()], [])
         self.assertIn("Z", got["icons"])
+
+    def test_platform_facets_count_values_and_unstated(self):
+        src = "https://example.org/p"
+        two = [entry(1, system_type={"values": ["commons", "market"], "source": src}),
+               entry(2, system_type={"values": ["commons"], "source": src}), entry(3)]
+        got = self.run_case(entries=two, filters=["system_type"], search="?system_type=market")["first"]
+        self.assertEqual((got["count"], got["url"]), ("1 of 3 entries", "?system_type=market"))
+        plain = self.run_case(entries=two, filters=["system_type"])["first"]
+        self.assertEqual(sorted(plain["panels"]["System type"]), ["Any 3", "Commons 2", "Market 1", "Not stated 1"])
+        none = self.run_case(entries=[entry(4)], filters=["system_type"])["first"]
+        self.assertEqual(sorted(none["panels"]["System type"]), ["Any 1", "Not stated 1"])
+        junk = self.run_case(entries=two, filters=["system_type"], search="?system_type=%3Cb")["first"]
+        self.assertEqual(junk["results"], 3)  # a value that is no option is dropped, as for the other filters
 
     def test_each_catalogue_lists_the_glassbay_filters(self):
         for name, filters in GLASSBAY.items():

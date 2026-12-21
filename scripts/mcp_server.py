@@ -24,7 +24,7 @@ NOT_REPORTED = "not reported"
 NOT_DEFINED = "not defined"
 TOOLS = {
     "search": ("Search entries. Best match first.", {"q": {"type": "string"}, "catalog": CATALOG, "kind": {"type": "string"}, "tag": {"type": "string"}, "limit": {"type": "integer"}}, []),
-    "get_entry": ("Get one full entry.", {"catalog": CATALOG, "id": {"type": "string"}}, ["catalog", "id"]),
+    "get_entry": ("Get one full entry. A blank field means not recorded. Platform fields (built_on, execution, system_type, validated_on, max_system_size, cost) each carry a source link.", {"catalog": CATALOG, "id": {"type": "string"}}, ["catalog", "id"]),
     "list_tags": ("List tags with counts.", {"catalog": CATALOG}, []),
     "validate_entry": ("Check a draft entry. Needs a checkout of the repository.", {"catalog": CATALOG, "entry": DRAFT}, ["catalog", "entry"]),
     "list_cards": ("List the models that have a model card and the evals of the card.", {}, []),

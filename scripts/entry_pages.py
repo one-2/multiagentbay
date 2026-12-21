@@ -5,6 +5,7 @@ The entries are already validated by entries.py. All entry text is escaped. A fi
 except licence and check date. The results table holds every per-model result row of the entry.
 """
 from html import escape
+from urllib.parse import urlsplit
 
 import card_pages
 import results
@@ -16,7 +17,11 @@ ROWS_NAME = {"evals": "Prompts", "incidents": "Records"}
 CHECK_LINE = "The check date is the date an AI agent compared the entry with its source. No person reviewed the entry."
 # Before the CHECK_LINE of an entry with drafted_by local-model (issue 65).
 DRAFT_LINE = "A local AI model screened the source and wrote a first draft, which an AI agent edited."
-LABELS = {"hf_id": "Hugging Face ID", "hf_benchmark": "Hugging Face benchmark", "run_source": "Run details source"}
+LABELS = {"hf_id": "Hugging Face ID", "hf_benchmark": "Hugging Face benchmark", "run_source": "Run details source",
+          "organisation": "Institution", "published": "Release date"}
+# The platform fields of issue 74, in page order. Each row of the block carries its source link.
+PLATFORM = (("built_on", "Built on"), ("execution", "Execution"), ("system_type", "System type"),
+            ("validated_on", "Validated on"), ("max_system_size", "Largest system"), ("cost", "Cost"))
 
 
 def label(key):
@@ -40,11 +45,46 @@ def anchor(url, text):
     return f'<a href="{escape(url)}">{escape(text)}</a>'
 
 
+def source_link(url):
+    return anchor(url, urlsplit(url).hostname or url)
+
+
+def platform_value(key, value):
+    """One platform field as escaped HTML: the value, its note and its source link."""
+    if key == "built_on":
+        parts = []
+        for item in value:
+            ref = item.get("entry_id")
+            name = anchor(entry_href(*ref.split("/")), item["name"]) if ref else escape(item["name"])
+            parts.append(f'{name} ({source_link(item["source"])})')
+        return "; ".join(parts)
+    if key == "max_system_size":
+        main = f'{value["agents"]:,} agents'
+        if "llm_to_agent" in value:
+            main += f', LLM to agent ratio {value["llm_to_agent"]}'
+        main = escape(main)
+    elif key == "cost":
+        main = escape(value["text"])
+        if "usd_per_run" in value:
+            main += escape(f' (USD {value["usd_per_run"]:g} per run)')
+    else:
+        main = escape(", ".join(v.replace("-", " ") for v in value["values"]))
+    note = f' <span class="meta">{escape(value["note"])}</span>' if value.get("note") else ""
+    return f'{main}{note} ({source_link(value["source"])})'
+
+
+def platform_block(entry):
+    """The Platform facts block, or nothing when the entry sets none of the platform fields."""
+    rows = "".join(f"<div><dt>{name}</dt><dd>{platform_value(key, entry[key])}</dd></div>"
+                   for key, name in PLATFORM if key in entry)
+    return f'<h2>Platform facts</h2><dl class="fields">{rows}</dl>' if rows else ""
+
+
 def facts(entry):
     """[(name, HTML)] for every field of the entry that the page does not show elsewhere."""
     catalog, details = entry["catalog"], entry["details"]
     spec = SPEC["catalogs"][catalog]
-    out = [("System type", shown(entry["type"])), ("Type", escape(f'{entry["kind"]}: {spec["kinds"][entry["kind"]]}'))]
+    out = [("Entry type", shown(entry["type"])), ("Type", escape(f'{entry["kind"]}: {spec["kinds"][entry["kind"]]}'))]
     group = next((g for g in spec.get("kind_groups") or [] if entry["kind"] in g["kinds"]), None)
     if group:
         mit = f"MIT AI Risk Repository {group['mit']}, " if group.get("mit") else ""
@@ -134,7 +174,7 @@ def entry_body(entry, title, rows, cards):
     return (f'<article class="entry-page"><p><a href="{catalog}.html#{entry["id"]}">{escape(title)}</a></p>'
             f'<h1>{escape(entry["name"])}</h1><p class="meta">{tags}</p><p>{escape(entry["behavior"])}</p>'
             f'<p class="links">{links}</p>{text}{commands(entry["details"])}'
-            f'<h2>Fields</h2><dl class="fields">{fields}</dl>{check}'
+            f'{platform_block(entry)}<h2>Fields</h2><dl class="fields">{fields}</dl>{check}'
             f'{result_section(rows, cards)}'
             f'<p><a href="data/{catalog}.json">Catalogue as JSON</a></p></article>')
 

@@ -6,6 +6,39 @@
   "kind": "social-simulation",
   "type": "Swarm",
   "added": "2026-12-16",
+  "built_on": [
+    {
+      "name": "Concordia",
+      "source": "https://arxiv.org/abs/2612.16981"
+    }
+  ],
+  "execution": {
+    "values": [
+      "parallel",
+      "distributed"
+    ],
+    "source": "https://arxiv.org/abs/2612.16981",
+    "note": "Main runs use five parallel 20-agent shards. An optional distributed runtime puts all 100 agents in one shared world."
+  },
+  "system_type": {
+    "values": [
+      "physical-environment"
+    ],
+    "source": "https://arxiv.org/abs/2612.16981",
+    "note": "Simulated town. Optional marketplace and social media modules."
+  },
+  "validated_on": {
+    "values": [
+      "human-population"
+    ],
+    "source": "https://arxiv.org/abs/2612.16981",
+    "note": "Compared with published human findings and psychometric norms. The paper reports no new human participants."
+  },
+  "max_system_size": {
+    "agents": 100,
+    "source": "https://arxiv.org/abs/2612.16981",
+    "note": "The main experiments use 100 agents. The abstract says hundreds. The sections checked report no run above 100."
+  },
   "checked": "2026-12-16",
   "params": null,
   "base_model": null,
@@ -24,7 +57,8 @@
   "links": {
     "Paper": "https://arxiv.org/abs/2612.16981",
     "Code": "https://github.com/google-deepmind/concordia/tree/main/examples/concordia_island",
-    "Source": "https://largeagentsystems.org/papers#2026-12-10"
+    "Source": "https://largeagentsystems.org/papers#2026-12-10",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2612.16981"
   },
   "details": {
     "interface": [

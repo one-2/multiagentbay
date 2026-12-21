@@ -129,8 +129,9 @@ Export, About page and change log:
 ## 4a. Entry page
 
 One page per catalogue entry: `entry-<catalog>-<id>.html` (issue 20). Pattern: the full view of GlassBay `entry.html`.
-Content, in order: catalogue link, name, kind and tags, behaviour, source links, setup, evidence, limitation, Inspect commands, fields, per-model results.
-- Fields: every entry field that has a value. Licence and check date show also without a value.
+Content, in order: catalogue link, name, kind and tags, behaviour, source links, setup, evidence, limitation, Inspect commands, platform facts, fields, per-model results.
+- Fields: every entry field that has a value. Licence and check date show also without a value. The fields of `source` show as Authors, Institution (`organisation`) and Release date (`published`), when set. The label "Entry type" names the entry `type` (Model, Swarm, Benchmark).
+- Platform facts: a block of the optional platform fields (section 4c). The block shows only when the entry sets at least one of them. Each row ends with a link to its source.
 - An entry with a check date says that an AI agent did the check and that no person reviewed the entry (source: GlassBay `about.html` at `3775ae3e`). `about.html` says the same.
 - An entry with `drafted_by: local-model` also says that a local AI model screened the source and wrote a first draft, which an AI agent edited (issue 65). `about.html` counts these entries.
 - The eval field `access` can be `unknown`. Use it when the source does not establish who can download the items.
@@ -147,6 +148,25 @@ One page per eval row that has values at 2 or more sizes: `sizes-<row id>.html` 
 - A line joins measured sizes only. It breaks where a model has no value at a size of the axis, and between two values with a different `series`. The section states the sets. No interval or trend is drawn. A vertical bar shows the spread only where the card gives it as the lowest and highest run.
 - A table under each section holds the same numbers, with the source link of each value.
 - Pooled values are not drawn: they are not values at one size.
+
+## 4c. Platform fields
+
+Optional fields of an entry (issue 74). Omit a field when the source does not state it. Never guess. Each field carries `source`, an https link to the page that states the value. The validator requires it. The validator rejects an unknown key, a value outside the enum, a missing `source` and a link that is not https.
+
+| Field | Shape | Values |
+|---|---|---|
+| `built_on` | list of `{name, source, entry_id?}` | `entry_id` is `<catalogue>/<id>` and must name an entry of this repository |
+| `execution` | `{values, source, note?}` | serial, parallel, distributed |
+| `system_type` | `{values, source, note?}` | social-network, market, physical-environment, game, negotiation, organisation, commons, other |
+| `validated_on` | `{values, source, note?}` | human-population, ai-population, mixed-human-ai, none-reported (alone). The population that the platform's own experiments compare against. |
+| `max_system_size` | `{agents, source, llm_to_agent?, note?}` | `agents` is a positive integer. `llm_to_agent` is 1:1, <1:1, 0:1 or unknown. |
+| `cost` | `{text, source, usd_per_run?}` | `text` has up to 200 characters. Set `usd_per_run` only when the source states one figure. |
+
+- `values` has no repeated item. `note` has up to 300 characters.
+- The `AlphaXiv` link has the form `https://www.alphaxiv.org/abs/<arXiv ID>`. Its ID must equal the ID of the arXiv link under `Paper`.
+- The environments catalogue offers the filters System type, Validated on and Execution. The older filter "System type" (the entry `type`) is now "Entry type".
+- The fields flow into `catalogs.json`, `data/<catalog>.json` and the MCP tool `get_entry`. `card-values.*` hold card values only and do not change.
+- Set on 3 entries so far: OASIS, Concordia Island and GovSim. An unknown value stays out.
 
 ## 5. Data sources
 

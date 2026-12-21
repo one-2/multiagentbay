@@ -173,6 +173,81 @@ def check_source(source):
         raise ValueError("source.citation must be a BibTeX string or null")
 
 
+def https_url(value):
+    """A public HTTPS link, as for `links`."""
+    if not isinstance(value, str) or not 0 < len(value) <= 300 or any(c.isspace() for c in value):
+        return False
+    p = urlsplit(value)
+    return p.scheme == "https" and bool(p.hostname) and not p.username and not p.password
+
+
+def sourced(name, value, keys, required=()):
+    """Check the shape of one platform field: an object that carries a source link."""
+    if not isinstance(value, dict) or not {"source", *required} <= set(value) or set(value) - keys:
+        raise ValueError(f"{name} must be an object with {sorted({'source', *required})}, and may use only: {sorted(keys)}")
+    if not https_url(value["source"]):
+        raise ValueError(f"{name}.source must be an https link to the page that states the value")
+    if not maybe(value.get("note"), lambda v: text(v, 300)):
+        raise ValueError(f"{name}.note must be a short string")
+
+
+def check_built_on(items, entry):
+    if not isinstance(items, list) or not 1 <= len(items) <= 10:
+        raise ValueError("built_on must be a list of one to 10 objects")
+    for item in items:
+        sourced("built_on item", item, {"name", "entry_id", "source"}, ("name",))
+        if not text(item["name"], 100):
+            raise ValueError("built_on.name must be a short string")
+        ref = item.get("entry_id")
+        if ref is not None and not (isinstance(ref, str) and ref.count("/") == 1 and ref.split("/")[0] in SPEC["catalogs"]
+                                    and re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", ref.split("/")[1])):
+            raise ValueError("built_on.entry_id must be <catalogue>/<id>")
+        if ref == f"{entry.get('catalog')}/{entry.get('id')}":
+            raise ValueError("built_on.entry_id cannot name the entry itself")
+    if len({i["name"] for i in items}) != len(items):
+        raise ValueError("built_on names must differ")
+
+
+def check_platform_fields(entry):
+    """Check the platform fields: built_on, execution, system_type, validated_on, max_system_size and cost. A missing field is fine."""
+    if "built_on" in entry:
+        check_built_on(entry["built_on"], entry)
+    for name in ("execution", "system_type", "validated_on"):
+        if name not in entry:
+            continue
+        value = entry[name]
+        sourced(name, value, {"values", "source", "note"}, ("values",))
+        allowed = ENUMS[name]
+        values = value["values"]
+        if not isinstance(values, list) or not 1 <= len(values) <= len(allowed) or len(set(map(str, values))) != len(values) or not all(v in allowed for v in values):
+            raise ValueError(f"{name}.values must be a list of different values from {allowed}")
+        if name == "validated_on" and "none-reported" in values and len(values) > 1:
+            raise ValueError("validated_on none-reported cannot combine with other values")
+    if "max_system_size" in entry:
+        size = entry["max_system_size"]
+        sourced("max_system_size", size, {"agents", "llm_to_agent", "source", "note"}, ("agents",))
+        if type(size["agents"]) is not int or size["agents"] <= 0:
+            raise ValueError("max_system_size.agents must be a positive integer")
+        if size.get("llm_to_agent", "unknown") not in ENUMS["llm_to_agent"]:
+            raise ValueError(f"max_system_size.llm_to_agent must be one of {ENUMS['llm_to_agent']}")
+    if "cost" in entry:
+        cost = entry["cost"]
+        sourced("cost", cost, {"text", "usd_per_run", "source"}, ("text",))
+        if not text(cost["text"]):
+            raise ValueError("cost.text must be a string of up to 200 characters")
+        usd = cost.get("usd_per_run")
+        if "usd_per_run" in cost and (type(usd) not in (int, float) or not 0 < usd < 1e9):
+            raise ValueError("cost.usd_per_run must be a positive number")
+
+
+def check_alphaxiv(links):
+    """The AlphaXiv link has the form https://www.alphaxiv.org/abs/<arXiv ID> and matches the arXiv link under Paper."""
+    match = re.fullmatch(r"https://www\.alphaxiv\.org/abs/(\d{4}\.\d{4,5})(?:v\d+)?", links["AlphaXiv"])
+    paper = re.fullmatch(r"https://arxiv\.org/abs/(\d{4}\.\d{4,5})(?:v\d+)?", links.get("Paper", ""))
+    if not match or not paper or match.group(1) != paper.group(1):
+        raise ValueError("AlphaXiv must be https://www.alphaxiv.org/abs/<arXiv ID> and match the arXiv link under Paper")
+
+
 def check_optional(entry, catalog):
     """Check the optional fields that a 1.0 entry may carry. A missing field is fine."""
     if "subjects" in entry and entry["subjects"] is not None:
@@ -192,6 +267,7 @@ def check_optional(entry, catalog):
             raise ValueError(f"{key} is only for license other, as a short string")
     if not maybe(entry.get("new_version"), lambda v: re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", v) and v != entry["id"]):
         raise ValueError("new_version must be the ID of another entry, or null")
+    check_platform_fields(entry)
 
 
 def validate_entry(entry, catalog):
@@ -236,8 +312,12 @@ def validate_entry(entry, catalog):
         p = urlsplit(url)
         if label == "Hugging Face" and p.hostname != "huggingface.co":
             raise ValueError("Hugging Face must link to huggingface.co")
+        if label == "AlphaXiv" and p.hostname != "www.alphaxiv.org":
+            raise ValueError("AlphaXiv must link to www.alphaxiv.org")
         if p.scheme != "https" or not p.hostname or p.username or p.password or any(c.isspace() for c in url):
             raise ValueError("Expected public HTTPS links")
+    if "AlphaXiv" in links:
+        check_alphaxiv(links)
     details, rules = entry["details"], spec["fields"]
     if not isinstance(details, dict) or set(details) - set(rules):
         raise ValueError(f"details may only use: {sorted(rules)}")
@@ -291,4 +371,10 @@ def entries(root=ROOT):
             except (ValueError, KeyError, TypeError) as error:
                 raise ValueError(f"{path.relative_to(root)}: {error}") from None
             out[catalog].append(entry)
+    ids = {f"{c}/{e['id']}" for c, items in out.items() for e in items}
+    for catalog, items in out.items():
+        for entry in items:
+            for item in entry.get("built_on", ()):
+                if item.get("entry_id") and item["entry_id"] not in ids:
+                    raise ValueError(f"catalogs/{catalog}/{entry['id']}.json: built_on.entry_id {item['entry_id']} is not an entry")
     return out
