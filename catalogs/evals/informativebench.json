@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "evals",
   "id": "informativebench",
-  "name": "InformativeBench",
+  "name": "iAgents",
   "kind": "information-asymmetries",
   "type": "Benchmark",
   "added": "2026-12-21",
@@ -70,5 +70,8 @@
     "llm_to_agent": "1:1",
     "source": "https://arxiv.org/abs/2406.14928",
     "note": "A 140-person social network with 588 relationships, shown for iAgents."
-  }
+  },
+  "aliases": [
+    "InformativeBench"
+  ]
 }

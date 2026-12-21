@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "environments",
   "id": "hide-and-seek-environments",
-  "name": "Multi-Agent Emergence Environments",
+  "name": "Emergent Tool Use",
   "kind": "game-environment",
   "type": "Swarm",
   "added": "2026-12-17",
@@ -91,5 +91,8 @@
   "cost": {
     "text": "Default model needs 132.3 million episodes (31.7 billion frames) over 34 hours of training to reach stage 4",
     "source": "https://arxiv.org/html/1909.07528"
-  }
+  },
+  "aliases": [
+    "Multi-Agent Emergence Environments"
+  ]
 }

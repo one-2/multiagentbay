@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "taxonomies",
   "id": "multi-agent-risks-hammond-2025",
-  "name": "Multi-agent risks from advanced AI",
+  "name": "Multi-Agent Risks from Advanced AI",
   "kind": "risk-taxonomy",
   "type": "Unknown",
   "added": "2026-12-16",
@@ -85,5 +85,8 @@
     "organisation": "Cooperative AI Foundation",
     "published": "2025-02-19",
     "publication": "report"
-  }
+  },
+  "aliases": [
+    "Multi-agent risks from advanced AI"
+  ]
 }

@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "modelorgs",
   "id": "gemini-price-history-duopoly",
-  "name": "Gemini · period-history pricing duopoly",
+  "name": "Would Firms Adopt LLM Pricing Agents",
   "kind": "multi-agent-collusion",
   "type": "Swarm",
   "added": "2026-12-17",
@@ -38,5 +38,8 @@
       "Kassian Köck",
       "Fabian Pieroth"
     ]
-  }
+  },
+  "aliases": [
+    "Gemini · period-history pricing duopoly"
+  ]
 }

@@ -265,6 +265,10 @@ def check_optional(entry, catalog):
     for key in ("license_name", "license_link"):
         if entry.get(key) is not None and (entry["license"] != "other" or not text(entry[key], 300)):
             raise ValueError(f"{key} is only for license other, as a short string")
+    aliases = entry.get("aliases")
+    if aliases is not None and not (isinstance(aliases, list) and 1 <= len(aliases) <= 5 and len(set(aliases)) == len(aliases)
+                                    and all(text(a, 100) and a != entry["name"] for a in aliases)):
+        raise ValueError("aliases must be a list of 1 to 5 different short strings, not the name")
     if not maybe(entry.get("new_version"), lambda v: re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", v) and v != entry["id"]):
         raise ValueError("new_version must be the ID of another entry, or null")
     check_platform_fields(entry)

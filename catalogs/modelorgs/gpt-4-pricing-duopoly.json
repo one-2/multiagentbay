@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "modelorgs",
   "id": "gpt-4-pricing-duopoly",
-  "name": "GPT-4 pricing duopoly",
+  "name": "Algorithmic Collusion by Large Language Models",
   "kind": "multi-agent-collusion",
   "type": "Swarm",
   "added": "2026-12-17",
@@ -37,5 +37,8 @@
       "Yannai A. Gonczarowski",
       "Ran I. Shorrer"
     ]
-  }
+  },
+  "aliases": [
+    "GPT-4 pricing duopoly"
+  ]
 }

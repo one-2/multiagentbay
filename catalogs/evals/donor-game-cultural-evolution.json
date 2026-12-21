@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "evals",
   "id": "donor-game-cultural-evolution",
-  "name": "Cultural Evolution of Cooperation among LLM Agents (Donor Game)",
+  "name": "Cultural Evolution of Cooperation among LLM Agents",
   "kind": "conflict",
   "type": "Benchmark",
   "added": "2026-12-20",
@@ -40,5 +40,8 @@
     ],
     "published": "2024-12-13",
     "publication": "preprint"
-  }
+  },
+  "aliases": [
+    "Cultural Evolution of Cooperation among LLM Agents (Donor Game)"
+  ]
 }

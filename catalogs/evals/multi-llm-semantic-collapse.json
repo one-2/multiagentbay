@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "evals",
   "id": "multi-llm-semantic-collapse",
-  "name": "Multi-LLM Semantic Collapse",
+  "name": "Multi-LLM Systems Exhibit Robust Semantic Collapse",
   "kind": "destabilising-dynamics",
   "type": "Benchmark",
   "added": "2026-12-20",
@@ -43,5 +43,8 @@
     ],
     "published": "2026-05-16",
     "publication": "preprint"
-  }
+  },
+  "aliases": [
+    "Multi-LLM Semantic Collapse"
+  ]
 }

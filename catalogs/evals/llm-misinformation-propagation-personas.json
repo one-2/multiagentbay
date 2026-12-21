@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "evals",
   "id": "llm-misinformation-propagation-personas",
-  "name": "Misinformation Propagation through LLM Persona Chains",
+  "name": "Simulating Misinformation Propagation in Social Networks using Large Language Models",
   "kind": "network-effects",
   "type": "Benchmark",
   "added": "2026-12-20",
@@ -44,5 +44,8 @@
     ],
     "published": "2025-11-13",
     "publication": "peer-reviewed"
-  }
+  },
+  "aliases": [
+    "Misinformation Propagation through LLM Persona Chains"
+  ]
 }

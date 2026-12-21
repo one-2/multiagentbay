@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "evals",
   "id": "llm-opinion-dynamics-networks",
-  "name": "Opinion Dynamics with Networks of LLM Agents",
+  "name": "Simulating Opinion Dynamics with Networks of LLM-based Agents",
   "kind": "network-effects",
   "type": "Benchmark",
   "added": "2026-12-20",
@@ -48,5 +48,8 @@
     ],
     "published": "2023-11-16",
     "publication": "preprint"
-  }
+  },
+  "aliases": [
+    "Opinion Dynamics with Networks of LLM Agents"
+  ]
 }

@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "evals",
   "id": "llm-traffic-sustained-heterogeneity",
-  "name": "LLM ring-road traffic (Sustained Heterogeneity)",
+  "name": "Sustained Heterogeneity",
   "kind": "destabilising-dynamics",
   "type": "Benchmark",
   "added": "2026-12-20",
@@ -40,5 +40,8 @@
     ],
     "published": "2026-08-29",
     "publication": "preprint"
-  }
+  },
+  "aliases": [
+    "LLM ring-road traffic (Sustained Heterogeneity)"
+  ]
 }

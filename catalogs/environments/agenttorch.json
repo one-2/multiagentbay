@@ -7,7 +7,7 @@
   "added": "2026-12-21",
   "checked": "2026-12-21",
   "id": "agenttorch",
-  "name": "AgentTorch",
+  "name": "Large Population Models",
   "kind": "social-simulation",
   "type": "Swarm",
   "license": "agpl-3.0",
@@ -93,5 +93,8 @@
     "text": "Modelling behaviour for 8.4 million agents over 90 steps costs $500 (Figure 6 caption).",
     "usd_per_run": 500,
     "source": "https://arxiv.org/abs/2507.09901"
-  }
+  },
+  "aliases": [
+    "AgentTorch"
+  ]
 }

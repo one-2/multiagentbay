@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "evals",
   "id": "hierarchical-games-politician-liar",
-  "name": "The Politician, the Liar, and the Obedient Worker",
+  "name": "Hierarchical Game",
   "kind": "emergent-agency",
   "type": "Benchmark",
   "added": "2026-12-20",
@@ -42,5 +42,8 @@
     ],
     "published": "2026-08-10",
     "publication": "preprint"
-  }
+  },
+  "aliases": [
+    "The Politician, the Liar, and the Obedient Worker"
+  ]
 }

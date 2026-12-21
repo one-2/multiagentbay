@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "evals",
   "id": "rocobench",
-  "name": "RoCoBench",
+  "name": "RoCo",
   "kind": "miscoordination",
   "type": "Benchmark",
   "added": "2026-12-20",
@@ -42,5 +42,8 @@
     ],
     "published": "2023-07-10",
     "publication": "preprint"
-  }
+  },
+  "aliases": [
+    "RoCoBench"
+  ]
 }

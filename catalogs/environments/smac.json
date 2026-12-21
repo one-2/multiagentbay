@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "environments",
   "id": "smac",
-  "name": "StarCraft Multi-Agent Challenge (SMAC)",
+  "name": "SMAC",
   "kind": "game-environment",
   "type": "Swarm",
   "added": "2026-12-17",
@@ -87,5 +87,8 @@
     "source": "https://arxiv.org/html/1902.04043",
     "llm_to_agent": "unknown",
     "note": "largest ally team (27m_vs_30m); 30 enemy units are built-in AI"
-  }
+  },
+  "aliases": [
+    "StarCraft Multi-Agent Challenge (SMAC)"
+  ]
 }

@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "evals",
   "id": "punishment-cooperation-evolution",
-  "name": "Evolution of Cooperation under Punishment in LLM-Agent Societies",
+  "name": "Evolution of Cooperation in LLM-Agent Societies",
   "kind": "selection-pressures",
   "type": "Benchmark",
   "added": "2026-12-20",
@@ -45,5 +45,8 @@
     ],
     "published": "2025-04-28",
     "publication": "peer-reviewed"
-  }
+  },
+  "aliases": [
+    "Evolution of Cooperation under Punishment in LLM-Agent Societies"
+  ]
 }

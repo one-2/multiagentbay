@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "evals",
   "id": "credence-goods-markets",
-  "name": "LLM agents in credence goods markets",
+  "name": "LLM-Agent Interactions on Markets with Information Asymmetries",
   "kind": "information-asymmetries",
   "type": "Benchmark",
   "added": "2026-12-20",
@@ -40,5 +40,8 @@
     ],
     "published": "2026-03-09",
     "publication": "preprint"
-  }
+  },
+  "aliases": [
+    "LLM agents in credence goods markets"
+  ]
 }

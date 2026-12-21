@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "evals",
   "id": "llm-market-simulation-trading",
-  "name": "LLM Trading Agents Market Simulation",
+  "name": "LLM Agents",
   "kind": "destabilising-dynamics",
   "type": "Benchmark",
   "added": "2026-12-20",
@@ -39,5 +39,8 @@
     ],
     "published": "2025-04-15",
     "publication": "preprint"
-  }
+  },
+  "aliases": [
+    "LLM Trading Agents Market Simulation"
+  ]
 }

@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "evals",
   "id": "sugarscape-survival-instinct",
-  "name": "Sugarscape Survival Instinct",
+  "name": "Sugarscape-Style Simulation",
   "kind": "selection-pressures",
   "type": "Benchmark",
   "added": "2026-12-20",
@@ -40,5 +40,8 @@
     ],
     "published": "2025-08-18",
     "publication": "preprint"
-  }
+  },
+  "aliases": [
+    "Sugarscape Survival Instinct"
+  ]
 }

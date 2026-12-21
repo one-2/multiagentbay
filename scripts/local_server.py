@@ -38,7 +38,7 @@ def words(text):
 def score(entry, terms):
     """Rank an entry for the query terms. Each term must match somewhere. Name and tag matches count most."""
     fields = (
-        (4, words(entry["name"] + " " + entry["id"])),
+        (4, words(" ".join([entry["name"], entry["id"], *entry.get("aliases", [])]))),
         (3, words(" ".join(entry["tags"]))),
         (1, words(" ".join([entry["behavior"], entry["kind"], entry.get("base_model") or ""]))),
     )

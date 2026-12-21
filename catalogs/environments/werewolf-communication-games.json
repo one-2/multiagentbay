@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "environments",
   "id": "werewolf-communication-games",
-  "name": "Werewolf (communication games)",
+  "name": "Werewolf",
   "kind": "game-environment",
   "type": "Swarm",
   "added": "2026-12-17",
@@ -86,5 +86,8 @@
     "source": "https://arxiv.org/html/2309.04658",
     "llm_to_agent": "1:1",
     "note": "7 players, each acted by an LLM"
-  }
+  },
+  "aliases": [
+    "Werewolf (communication games)"
+  ]
 }

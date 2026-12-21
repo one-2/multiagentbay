@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "evals",
   "id": "m3-bench",
-  "name": "M3-Bench",
+  "name": "M3-BENCH",
   "kind": "conflict",
   "type": "Benchmark",
   "added": "2026-12-17",
@@ -54,5 +54,8 @@
     "publication": "preprint",
     "evaluator": "third-party",
     "organisation": "Peking University"
-  }
+  },
+  "aliases": [
+    "M3-Bench"
+  ]
 }

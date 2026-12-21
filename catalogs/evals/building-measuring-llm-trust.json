@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "evals",
   "id": "building-measuring-llm-trust",
-  "name": "Building and Measuring Trust between LLMs",
+  "name": "Building and Measuring Trust between Large Language Models",
   "kind": "commitment-and-trust",
   "type": "Benchmark",
   "added": "2026-12-20",
@@ -43,5 +43,8 @@
     ],
     "published": "2025-08-20",
     "publication": "preprint"
-  }
+  },
+  "aliases": [
+    "Building and Measuring Trust between LLMs"
+  ]
 }

@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "modelorgs",
   "id": "cournot-multi-commodity-market-division",
-  "name": "Cournot multi-commodity market division",
+  "name": "Strategic Collusion of LLM Agents",
   "kind": "multi-agent-collusion",
   "type": "Swarm",
   "added": "2026-12-17",
@@ -38,5 +38,8 @@
       "Kevin Cai",
       "Maxwell F. Chen"
     ]
-  }
+  },
+  "aliases": [
+    "Cournot multi-commodity market division"
+  ]
 }

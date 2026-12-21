@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "control",
   "id": "untrusted-monitoring",
-  "name": "Untrusted monitoring",
+  "name": "AI Control",
   "kind": "control-protocol",
   "type": "Tool",
   "added": "2026-12-16",
@@ -67,5 +67,8 @@
     "published": "2023-12-12",
     "publication": "preprint",
     "evaluator": "third-party"
-  }
+  },
+  "aliases": [
+    "Untrusted monitoring"
+  ]
 }

@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "evals",
   "id": "conformity-topology-mas",
-  "name": "Conformity Dynamics and Topology in LLM Multi-Agent Systems",
+  "name": "Conformity Dynamics in LLM Multi-Agent Systems",
   "kind": "network-effects",
   "type": "Benchmark",
   "added": "2026-12-20",
@@ -43,5 +43,8 @@
     ],
     "published": "2026-01-09",
     "publication": "preprint"
-  }
+  },
+  "aliases": [
+    "Conformity Dynamics and Topology in LLM Multi-Agent Systems"
+  ]
 }

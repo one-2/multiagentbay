@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "evals",
   "id": "llm-herding-runaway-cascades",
-  "name": "Herding and Runaway Cascades in LLM Multi-Agent Systems",
+  "name": "LLM Multi-Agent Systems",
   "kind": "network-effects",
   "type": "Benchmark",
   "added": "2026-12-20",
@@ -42,5 +42,8 @@
     ],
     "published": "2026-10-22",
     "publication": "preprint"
-  }
+  },
+  "aliases": [
+    "Herding and Runaway Cascades in LLM Multi-Agent Systems"
+  ]
 }

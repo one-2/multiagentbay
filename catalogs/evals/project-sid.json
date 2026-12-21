@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "evals",
   "id": "project-sid",
-  "name": "Project Sid: many-agent simulations toward AI civilisation",
+  "name": "Project Sid",
   "kind": "emergent-agency",
   "type": "Benchmark",
   "added": "2026-12-20",
@@ -52,5 +52,8 @@
     ],
     "published": "2024-10-31",
     "publication": "preprint"
-  }
+  },
+  "aliases": [
+    "Project Sid: many-agent simulations toward AI civilisation"
+  ]
 }

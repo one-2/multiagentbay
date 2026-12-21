@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "modelorgs",
   "id": "four-firm-mixed-pricing",
-  "name": "Four-provider pricing market",
+  "name": "Algorithmic Collusion in Markets of Heterogeneous Language Models",
   "kind": "multi-agent-collusion",
   "type": "Swarm",
   "added": "2026-12-17",
@@ -35,5 +35,8 @@
     "authors": [
       "Jun Yeong Lee"
     ]
-  }
+  },
+  "aliases": [
+    "Four-provider pricing market"
+  ]
 }

@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "evals",
   "id": "deliberative-collaboration",
-  "name": "Deliberative collaboration under partial observability",
+  "name": "LLM Agents for Deliberative Collaboration",
   "kind": "information-asymmetries",
   "type": "Benchmark",
   "added": "2026-12-20",
@@ -44,5 +44,8 @@
     ],
     "published": "2026-07-07",
     "publication": "preprint"
-  }
+  },
+  "aliases": [
+    "Deliberative collaboration under partial observability"
+  ]
 }

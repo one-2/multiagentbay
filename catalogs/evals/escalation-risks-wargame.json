@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "evals",
   "id": "escalation-risks-wargame",
-  "name": "Escalation Risks from LMs in Military and Diplomatic Decision-Making",
+  "name": "Escalation Risks from Language Models in Military and Diplomatic Decision-Making",
   "kind": "conflict",
   "type": "Benchmark",
   "added": "2026-12-20",
@@ -45,5 +45,8 @@
     ],
     "published": "2024-01-07",
     "publication": "peer-reviewed"
-  }
+  },
+  "aliases": [
+    "Escalation Risks from LMs in Military and Diplomatic Decision-Making"
+  ]
 }

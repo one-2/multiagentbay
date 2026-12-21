@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "evals",
   "id": "evolutionary-ipd-strategic-intelligence",
-  "name": "Strategic Intelligence in Evolutionary IPD Tournaments",
+  "name": "Strategic Intelligence in Large Language Models",
   "kind": "selection-pressures",
   "type": "Benchmark",
   "added": "2026-12-20",
@@ -41,5 +41,8 @@
     ],
     "published": "2025-07-03",
     "publication": "preprint"
-  }
+  },
+  "aliases": [
+    "Strategic Intelligence in Evolutionary IPD Tournaments"
+  ]
 }

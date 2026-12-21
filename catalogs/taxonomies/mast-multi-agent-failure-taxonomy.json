@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "taxonomies",
   "id": "mast-multi-agent-failure-taxonomy",
-  "name": "MAST: multi-agent system failure taxonomy",
+  "name": "MAST",
   "kind": "failure-taxonomy",
   "type": "Dataset",
   "added": "2026-12-16",
@@ -57,5 +57,8 @@
     ],
     "published": "2025-03-17",
     "publication": "preprint"
-  }
+  },
+  "aliases": [
+    "MAST: multi-agent system failure taxonomy"
+  ]
 }
