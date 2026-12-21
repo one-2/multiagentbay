@@ -17,10 +17,10 @@
     "malicious agents",
     "credit"
   ],
-  "behavior": "A decentralised detector in which each agent has a credit-based detector for malicious messages. The detectors train by contrastive learning on synthetic adversarial debate trajectories. Agents suppress neighbours with low credit.",
-  "setup": "Applies to multi-agent debate. Only the abstract page was read for this entry.",
-  "evidence": "Abstract: near-perfect detection of malicious agents, close to 100% within two debate rounds. It recovers 95% of system accuracy relative to compromised baselines.",
-  "limitation": "The abstract gives no n, spread or attack list. Training data is synthetic.",
+  "behavior": "A decentralised detector in which each agent has a credit-based detector for malicious messages. The detectors train by contrastive learning on synthetic adversarial debate trajectories. Agents eliminate or quarantine low-credit neighbours.",
+  "setup": "Multi-agent debate, 5 agents (4 benign and 1 adversarial, or 3 and 2), Qwen2.5-72B-128K; adversary Qwen3-235B-A22B. Detector: Qwen2.5-3B-Instruct with LoRA, trained on over 100,000 synthetic pairs. Six benchmarks. Attacks include Collaboration, Netsafe, Persuasive, AITM, PsySafe and AutoInject. Venue: WWW 2026.",
+  "evidence": "Authors' runs, n of debates not stated. Detection accuracy 85.9% (CSQA) to 92.1% (MedMCQA); false positives 8 to 13%. Baselines: G-Safeguard 68 to 73%, AgentSafe 74 to 79%. About 80% of accuracy recovered after one elimination round, about 95% after two. The abstract's 'close to 100%' does not match these figures. Overhead 4.59 to 5.03%.",
+  "limitation": "Trained on simulated attacks; generalisation unclear. Needs ground-truth labels in training. Overhead grows quadratically with agents. Adaptive attacks are argued, not tested. No code link.",
   "links": {
     "Paper": "https://arxiv.org/abs/2510.16219",
     "AlphaXiv": "https://www.alphaxiv.org/abs/2510.16219"
@@ -42,8 +42,8 @@
       "Xudong Pan"
     ],
     "published": "2025-10-17",
-    "publication": "preprint",
-    "evaluator": "unknown"
+    "publication": "peer-reviewed",
+    "evaluator": "developer"
   },
   "aliases": [
     "SentinelNet: Safeguarding Multi-Agent Collaboration Through Credit-Based Dynamic Threat Detection"

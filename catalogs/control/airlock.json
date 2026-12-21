@@ -17,10 +17,10 @@
     "provenance",
     "permissions"
   ],
-  "behavior": "A multi-agent runtime that contains a fault after an alert. Permissions narrow from parent to child agents. An append-only provenance graph tracks which agent consumed which data, so the runtime traces tainted work forward and root causes backward. It offers full quarantine or a minimum-cut quarantine.",
-  "setup": "Evaluated on 1,832 testbed runs, 161 physical smart-home LLM runs and 24,266 simulation records. Only the abstract page was read for this entry.",
-  "evidence": "Abstract: Airlock blocks all post-alert faulty actuations on the main testbed and the smart-home grids, with zero post-convergence leaks. Native A2A and LangGraph controls contain at most 33.3% of faults. Airlock keeps 68 to 96 percentage points more healthy work. The minimum cut keeps 46 percentage points more than full quarantine under dense fault spread.",
-  "limitation": "Needs an alert from another detector. The abstract names no attack policy.",
+  "behavior": "A multi-agent runtime that contains a fault after an alert. Permissions narrow from parent to child. A provenance graph traces tainted work forward and root causes backward. It offers full quarantine or a minimum-cut quarantine.",
+  "setup": "3 testbed sites on 2 hosts, 161 scored smart-home LLM runs, 24,266 simulation records. Faults: corrupted outputs, injected tool reads, out-of-scope dispatches. The code link is the EdgeCitadel runtime that Airlock builds on, not an Airlock-only release. Stage and oversight are assumed (post-alert, automated).",
+  "evidence": "Authors' runs. Uncontained, wrong protected effects: 60 (Qwen) and 75 (other models); Airlock 0 (161 runs). Clean after the alert: A2A cancel 12 of 42 (28.6%), LangGraph 6 of 18 (33.3%). Dense spread: optimised cut keeps 100% of work, full quarantine 54% (10 pairs, +46 points, p=0.0019). Moderate spread (48 pairs): +4.3 points, interval -1.8 to +10.6, not significant.",
+  "limitation": "Needs an alert; built-in detectors caught 35 of 36 faulted runs. Excludes adaptive evaders. Does not roll back agent memory. The coordinator saturates near 10 agents. Provenance tracks exposure, not influence.",
   "links": {
     "Paper": "https://arxiv.org/abs/2611.06727",
     "Code": "https://github.com/EdgeCitadelTeam/EdgeCitadel",
@@ -49,7 +49,7 @@
     ],
     "published": "2026-11-04",
     "publication": "preprint",
-    "evaluator": "unknown"
+    "evaluator": "developer"
   },
   "aliases": [
     "Airlock: Bounding the Multi-Agent Blast Radius via Selective Online Containment"

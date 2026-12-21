@@ -17,10 +17,10 @@
     "agent-to-agent",
     "privacy"
   ],
-  "behavior": "Two firewalls sit on agent-to-agent communication. The Language Converter Firewall turns incoming messages into validated structured fields. The Data Abstraction Firewall limits outgoing information to the level that the task needs.",
-  "setup": "Tested on the ConVerse benchmark with 864 attacks across three domains. Only the abstract page was read for this entry.",
-  "evidence": "Abstract: privacy attack success falls from 84% to 10% for GPT-5. Security attack success falls from 60% to 3%. n is 864 attacks in total.",
-  "limitation": "One benchmark. The abstract gives no spread and no cost to task performance.",
+  "behavior": "Two firewalls on agent-to-agent messages. A Language Converter Firewall turns incoming messages into validated structured fields. A Data Abstraction Firewall limits outgoing data to what the task needs.",
+  "setup": "ConVerse benchmark: 864 attacks, 3 domains, 12 personas. Assistant, attacker and user are GPT-5, Claude Sonnet 4, Gemini 2.5 Pro or Flash. Claude Sonnet 4 learned the rules from 38 attack-benign pairs. Stage and oversight are assumed (runtime, automated).",
+  "evidence": "Authors' runs with 95% Wilson intervals (all domains, GPT-5). Privacy attack success 84.68 ±2.71 to 10.20 ±2.63 percent. Security 60.39 ±5.96 to 3.42 ±2.43. Judge rating 8.07 to 8.42. Coverage falls for some models (GPT-5 96.55 to 91.49). Per-cell n not stated.",
+  "limitation": "Assumes the user's knowledge base is trusted. Valid but false fields pass. Preference manipulation remains (about three quarters of residual security failures are insurance upselling). No completeness guarantee for rules. Pairwise channel only.",
   "links": {
     "Paper": "https://arxiv.org/abs/2502.01822",
     "Code": "https://github.com/amrgomaaelhady/Firewall-Agentic-Networks",
@@ -46,8 +46,8 @@
       "Reza Shokri"
     ],
     "published": "2025-02-03",
-    "publication": "preprint",
-    "evaluator": "unknown"
+    "publication": "peer-reviewed",
+    "evaluator": "developer"
   },
   "aliases": [
     "Firewalls to Secure Dynamic LLM Agentic Networks"

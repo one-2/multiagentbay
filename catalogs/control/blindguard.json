@@ -17,10 +17,10 @@
     "graph anomaly detection",
     "unsupervised"
   ],
-  "behavior": "An unsupervised detector of malicious agents in LLM multi-agent systems. It learns from normal agent behaviour only. A hierarchical agent encoder models individual, neighbourhood and global interaction patterns. A corruption-guided detector uses directional noise injection and contrastive learning.",
-  "setup": "Tested on systems with different communication patterns. Only the abstract page was read for this entry.",
-  "evidence": "Abstract: it detects prompt injection, memory poisoning and tool attacks, and generalises better than supervised baselines. The abstract gives no numbers.",
-  "limitation": "The abstract gives no metric, n or spread.",
+  "behavior": "An unsupervised detector of malicious agents in LLM multi-agent systems. It learns from normal behaviour only. A hierarchical encoder models individual, neighbourhood and global patterns. A corruption-guided detector uses directional noise and contrastive learning. On a flag it prunes the agent's edges.",
+  "setup": "Chain, tree, star and random topologies; 3 compromised agents; backbones GPT-4o-mini, Qwen3-30B-A3B, DeepSeek-V3. Attacks: prompt injection (CSQA, MMLU, GSM8K), tool attack (InjecAgent), memory poisoning (PoisonRAG). Oversight assumed automated. No venue in the paper text.",
+  "evidence": "Authors' runs, GPT-4o-mini, Table 1, one run, no spread. Chain, CSQA: attack success after 3 rounds 42.33% undefended, 23.67% with BlindGuard (AUC 80.00); supervised G-Safeguard 19.33% (AUC 100.00). Random, PoisonRAG: 24.67% to 6.67%. Worst cell: Tree, GSM8K, AUC 59.55. The supervised baseline scores higher in most cells. The unseen-attack table was not read.",
+  "limitation": "Simulated environments only. It cannot stop intrusion; it limits spread afterwards. Flags a fixed top 3 agents (assumed from the setup).",
   "links": {
     "Paper": "https://arxiv.org/abs/2508.08127",
     "Code": "https://github.com/MR9812/BlindGuard",
@@ -50,7 +50,7 @@
     ],
     "published": "2025-08-11",
     "publication": "preprint",
-    "evaluator": "unknown"
+    "evaluator": "developer"
   },
   "aliases": [
     "BlindGuard: Safeguarding LLM-based Multi-Agent Systems under Unknown Attacks"

@@ -18,12 +18,13 @@
     "collusion",
     "safety case"
   ],
-  "behavior": "A safety case sketch for untrusted monitoring, where one untrusted model oversees another. It extends pre-deployment testing to more collusion strategies.",
-  "setup": "Gives a taxonomy of collusion strategies: passive self-recognition, causal collusion (hidden pre-shared signals), acausal collusion (signals hidden at Schelling points) and combined strategies. Only the abstract page was read for this entry.",
-  "evidence": "Abstract: the sketch states its assumptions and the unsolved challenges. It names conditions under which passive self-recognition could beat the collusion strategies that earlier work studied. The abstract gives no measured result.",
-  "limitation": "A sketch and a taxonomy. The abstract reports no experiment.",
+  "behavior": "A safety case sketch for untrusted monitoring, where one untrusted model oversees another. It also reports proxy experiments on collusion strategies: passive self-recognition, causal and acausal collusion.",
+  "setup": "APPS (5000 tasks) and BigCodeBench. Generator and monitor GPT-4.1; trusted monitor GPT-4o mini; honeypots from Gemini 2.5 Flash. Audit budget 2%. The monitor sees code only, optionally summarised. A flag leads to execution, replacement by the trusted model or human audit (assumed perfect recall).",
+  "evidence": "Authors' runs, 80% bootstrap intervals (1000 resamples). With a summariser and the trusted monitor, red-team win rate 9.8% (fine-tuned self-recognition) against 2.8% (causal For/While signal). Untrusted monitor alone on APPS, no summariser: safety 26.4% [13.9, 33.2] (fine-tuned self-recognition) to 50.9% (causal). BigCodeBench: safety at least 99% with both monitors.",
+  "limitation": "Proxy tasks only. Attack selection is not modelled. Acausal collusion cannot be bounded by fine-tuning. Monitor jailbreaks are not modelled. Full elicitation under summarisation is uncertain. Many safety-case pieces are missing.",
   "links": {
     "Paper": "https://arxiv.org/abs/2602.20628",
+    "Code": "https://github.com/NelsonG-C/lasr-labs-2025-control-project",
     "AlphaXiv": "https://www.alphaxiv.org/abs/2602.20628"
   },
   "details": {
@@ -31,9 +32,9 @@
       "collusion"
     ],
     "stage": "runtime",
-    "oversight": "automated",
+    "oversight": "hybrid",
     "setting": [
-      "other"
+      "agentic-coding"
     ]
   },
   "source": {
@@ -48,10 +49,10 @@
     ],
     "published": "2026-02-24",
     "publication": "preprint",
-    "evaluator": "unknown"
+    "evaluator": "developer"
   },
   "aliases": [
-    "When can we trust untrusted monitoring? A safety case sketch across collusion strategies"
+    "When can we trust untrusted monitoring? An AI control safety case sketch across collusion strategies"
   ],
   "name_status": "best_guess"
 }

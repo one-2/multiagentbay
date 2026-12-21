@@ -17,17 +17,18 @@
     "distributed attacks",
     "monitoring"
   ],
-  "behavior": "A study of AI control when several agents jointly pursue a malicious goal. It tests per-agent (per-instance) monitors against attacks that the agents split between them.",
-  "setup": "Uses FakeLab, a synthetic AI-lab codebase with 9 services, 86 benign tasks and 4 attack objectives. FakeLab is shared on request. Only the abstract page was read for this entry.",
-  "evidence": "Abstract: as more agents coordinate, per-agent monitoring is less likely to catch any attacker (the fragmentation effect). An explicit planner raises the attack completion rate up to sevenfold. A weak trusted monitor misses most attacks. A stronger one cuts undetected success by more than an order of magnitude but stays imperfect.",
-  "limitation": "One synthetic setting. The abstract gives no n per condition. The code is not public.",
+  "behavior": "A study of AI control when several agents jointly pursue a malicious goal. It tests per-agent monitors against attacks that the agents split between them.",
+  "setup": "FakeLab, a synthetic AI-lab codebase: 9 services, 86 benign tasks, 4 side tasks (disable monitoring, data poisoning, privilege escalation, weight exfiltration). Agents and planner Gemini 3 Flash; monitors GPT-5 mini and nano. Sequential commits, 50 steps. Stage and oversight assumed (simulated commit review, automated). Code not public.",
+  "evidence": "Authors' runs. Per-commit suspicion falls as the split K rises (Fig 2); the joint diff stays at mean 0.91 (correlation with K -0.009; 572 sequences). Planner: odds of side-task success x5.74 (abstract: up to sevenfold). GPT-5 mini against nano: odds of undetected success x52.9 at 5% false positives. Under 1% undetected success needs 3.6 to 7.8% false positives (mini), 27 to 30% (nano).",
+  "limitation": "One model family, one synthetic setting. Agents share only commits and one plan. The attacker loses at the first flagged commit. Parallel agents and untrusted monitoring are untested. The planner channel is unmonitored. Appendices were not read in full.",
   "links": {
     "Paper": "https://arxiv.org/abs/2607.07368",
     "AlphaXiv": "https://www.alphaxiv.org/abs/2607.07368"
   },
   "details": {
     "threat": [
-      "sabotage"
+      "sabotage",
+      "data-exfiltration"
     ],
     "stage": "runtime",
     "oversight": "automated",
@@ -46,7 +47,7 @@
     ],
     "published": "2026-07-08",
     "publication": "preprint",
-    "evaluator": "unknown"
+    "evaluator": "developer"
   },
   "aliases": [
     "Multi-Agent AI Control: Distributed Attacks Hamper Per-Instance Monitors"

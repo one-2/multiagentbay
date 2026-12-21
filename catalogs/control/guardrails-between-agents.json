@@ -17,12 +17,13 @@
     "signed actions",
     "simulated society"
   ],
-  "behavior": "Rules are enforced where agents interact. A shared record of signed actions is checked against typed rules. The paper compares preventing crimes before they happen with deterring them through proof from the record and sanctions.",
-  "setup": "Four pre-registered studies in CoordX World, a rebuild of the Emergence World simulated society, with Grok agents only. Only the abstract page was read for this entry.",
-  "evidence": "Abstract: deterrence worked because crimes could be proven, but sanctions did not change later behaviour of the sanctioned agents. A central host prevented crime only when it was honest. When the host cheated, only the decentralised shared record prevented both crime and false conviction. The abstract gives no numbers.",
-  "limitation": "One model family (Grok) and one simulated society. The abstract gives no n.",
+  "behavior": "Rules are enforced where agents interact. A shared record of signed actions is checked against typed rules. The paper compares preventing crimes with deterring them through proof from the record and sanctions.",
+  "setup": "CoordX World: 10 agents, 39 tools, 2 to 3 game days, grok-4.20-0309-non-reasoning only; 79 main runs, 16 pilots. Study 4 uses scripted host cheats. The text does not state who decides (type checks are automated), so oversight is unknown. Stage assumed runtime; deterrence acts after the crime.",
+  "evidence": "Authors' runs, descriptive only (no significance tests). Strict rules: 0 crimes in 8 runs, 124 refused attempts (109 from one agent). Crimes: 191 baseline, 267 deterrence, 260 deterrence with proof; one agent did 90%. Proof via signed record 36 of 39, via witnesses 21 of 50. Cheating central host: 0 of 42 complaints proven, 55 of 55 false reports proven; decentralised record: 0 of 55.",
+  "limitation": "One model, few runs (5 per condition in Study 4), one prompt-driven criminal, short runs. Cost to useful work not measured. The protocol was not attacked. Formal analysis unpublished.",
   "links": {
     "Paper": "https://arxiv.org/abs/2611.35642",
+    "Code": "https://github.com/coordx-ai/research-ai-interactions",
     "AlphaXiv": "https://www.alphaxiv.org/abs/2611.35642"
   },
   "details": {
@@ -30,7 +31,7 @@
       "other"
     ],
     "stage": "runtime",
-    "oversight": "hybrid",
+    "oversight": "unknown",
     "setting": [
       "multi-agent"
     ]
@@ -43,7 +44,7 @@
     ],
     "published": "2026-11-26",
     "publication": "preprint",
-    "evaluator": "unknown"
+    "evaluator": "developer"
   },
   "aliases": [
     "Guardrails Between Agents: Enforcing Rules in a Simulated Society of AI Agents"

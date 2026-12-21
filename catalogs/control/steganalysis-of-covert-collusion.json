@@ -17,10 +17,10 @@
     "steganalysis",
     "black-box"
   ],
-  "behavior": "A black-box detector of covert collusion among LLM agents that uses behavioural traces only. It combines several statistical signals into one score, calibrated to a false-positive budget.",
-  "setup": "Tested against an adversary that adapts its encoding over eight rounds. The paper also gives an information-theoretic limit below which colluders can evade trace-based tests. Only the abstract page was read for this entry.",
-  "evidence": "Abstract: AUC is 0.99 on fixed encodings. After eight adaptation rounds AUC is 0.69, against 0.58 for the strongest of four baselines. After two rounds, spreading the payload over five sessions lowers AUC from 0.86 to 0.64.",
-  "limitation": "Detection drops under an adaptive adversary. Single-session monitoring under-detects payloads that span sessions.",
+  "behavior": "A black-box detector of covert collusion among LLM agents that uses behavioural traces only. It combines mutual information, permutation, distribution-shift, timing and tool-call statistics into one score, calibrated to a false-positive budget.",
+  "setup": "Three tool-using environments (sealed-bid procurement, peer-review ring, code review); 8 agents, 20 rounds; Llama 3.1 8B, Qwen2.5 7B, Mistral 7B, a GPT-4o subset. At least 30 seeds, 400 control and 400 colluding test episodes per seed. A GPT-4o adversary adapts over 8 rounds; the detector is not refitted. Logs are read in batch. Code on request.",
+  "evidence": "Authors' runs. Fixed encodings: AUC 0.99, true positive rate 0.95 at 0.1% false positives; best baseline AUC 0.84. After 8 adaptation rounds: AUC 0.69, rate 0.29; strongest baseline 0.58 and 0.19. After 2 rounds, five-session spread: AUC 0.86 to 0.64. Unrestricted tools at 8 rounds: AUC 0.56.",
+  "limitation": "Instructed collusion may be easier to detect than emergent collusion. Semantic channels are hardest. No fix for cross-session evasion. Passive monitor; no response to a flag stated. Small open models; one frontier comparison. The page header names IEEE TDSC but no acceptance is stated.",
   "links": {
     "Paper": "https://arxiv.org/abs/2608.02698",
     "AlphaXiv": "https://www.alphaxiv.org/abs/2608.02698"
@@ -42,7 +42,7 @@
     ],
     "published": "2026-08-03",
     "publication": "preprint",
-    "evaluator": "unknown"
+    "evaluator": "developer"
   },
   "aliases": [
     "Steganalysis of Adaptive Covert Collusion in Tool-Using Agent Populations"

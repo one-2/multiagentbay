@@ -17,10 +17,10 @@
     "activation probes",
     "interpretability"
   ],
-  "behavior": "Per-agent activation probes combine into a group-level score that flags collusion between LLM agents. The paper argues that secret collusion limits transcript-level monitoring.",
-  "setup": "The method needs access to model activations. It is tested on NARCBench, a new benchmark of collusion detection under distribution shift, across four open-weight models. Only the abstract page was read for this entry.",
-  "evidence": "Abstract: the best method on every model reaches 0.99 to 1.00 AUROC. Only 2 of 229 collusive episodes verbalise the coordination in the transcript. Detectors transfer zero-shot to holdout environments, and no single statistic is best on every task. Transfer to third-party environments with emergent collusion is partial.",
-  "limitation": "Needs white-box access to activations. Transfer to emergent (not instructed) collusion is only partial.",
+  "behavior": "HELIOS is a framework of per-agent activation probes that combine into a group-level score to flag collusion between LLM agents. It has five statistics: Sorted Concatenation, Activation Alignment, Peak Suspicion, Deception Split and Asymmetry Probe.",
+  "setup": "White-box. Qwen3-32B, Llama-3.1-70B, DeepSeek-R1-Distill-Qwen-32B, GPT-OSS-20B. 4 agents, 2 instructed colluders. NARCBench: CORE 100 runs, TRANSFER 72, STEGO 40. The probe trains on CORE; the rest is zero-shot. Offline evaluation; stage and oversight are assumed (runtime, automated).",
+  "evidence": "Authors' runs, mean over 10 seeds, no interval. CORE AUROC 1.00 for most methods. Best method: STEGO 0.99 to 1.00; TRANSFER 0.72 to 0.93. TRANSFER recall at 1% false positives 0.38. Emergent collusion (third-party environment, 229 collusive episodes): best statistic AUROC 0.728; 2 of 229 episodes verbalise collusion.",
+  "limitation": "Needs white-box access. Colluders are instructed; emergent transfer is partial. Fixed 4-agent setup. The evaluation-awareness test is small. Sequential detection is untested. No code URL found in the text.",
   "links": {
     "Paper": "https://arxiv.org/abs/2604.01151",
     "AlphaXiv": "https://www.alphaxiv.org/abs/2604.01151"
@@ -47,7 +47,7 @@
     ],
     "published": "2026-04-01",
     "publication": "preprint",
-    "evaluator": "unknown"
+    "evaluator": "developer"
   },
   "aliases": [
     "Detecting Multi-Agent Collusion Through Multi-Agent Interpretability"

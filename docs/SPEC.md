@@ -204,7 +204,7 @@ Rules:
 - Added from sources that the owner vetted (issue 76, 2026-12-21): 11 eval entries and 8 environment entries, so 91 evals and 45 environments in total. Six existing entries got corrections and platform fields. Each new entry has a check date, so its page says that AI models checked it and no person reviewed it. The entries carry no `drafted_by`, because no local model drafted them.
 - Added from a lab review (issue 83, 2026-12-21): 1 environment entry (Terrarium), so 46 environments in total. The Colosseum model organism entry got an organisation, a `built_on` link to Terrarium and a `validated_on` field. The organisation is the affiliation printed on the paper.
 - Added from a second lab review (issue 83, 2026-12-21): 1 environment entry (CausalMP LLM social network environment), so 47 environments in total. The entry lists only the one of six CausalMP environments that uses LLM agents.
-- Added multi-agent and swarm control entries (issue 93, 2026-12-21): 18 control entries, so 20 in total. Each comes from a public arXiv paper whose abstract page was read. Each has `aliases` (the full title) and `name_status`.
+- Added multi-agent and swarm control entries (issue 93, 2026-12-21): 18 control entries, so 20 in total. Each comes from a public arXiv paper. Issue 96 re-read the full text of each paper, not the abstract; new entry data must come from the paper body. Each has `aliases` (the full title) and `name_status`.
 - glassriver: reuse of the gate and extract stages with a multi-agent gate prompt is optional and not part of this repo.
 - Agent setup: same orchestrator, worker, reviewer and checker roles as GlassBay (owner decision 2026-12-19). Same hard rules: no outreach, no Hugging Face writes.
 

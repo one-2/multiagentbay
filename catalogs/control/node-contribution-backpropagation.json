@@ -15,12 +15,12 @@
     "multi-agent",
     "malicious agents",
     "signed graph",
-    "defence"
+    "BPD"
   ],
-  "behavior": "A dynamic defence for LLM multi-agent systems. It models agent communication as a signed directed acyclic graph. Backward propagation from the final decision estimates each agent's contribution, which lets the method identify and isolate malicious agents.",
-  "setup": "Tested in complex, dynamic multi-agent environments. Only the abstract page was read for this entry.",
-  "evidence": "Abstract: it outperforms existing multi-agent defences. The abstract gives no numbers.",
-  "limitation": "The abstract gives no metric, n, spread or attack policy.",
+  "behavior": "A dynamic defence for LLM multi-agent systems. It models communication as a signed directed acyclic graph. Backward propagation from the final decision estimates each agent's contribution. It flags outlier agents and removes their outgoing messages.",
+  "setup": "The paper names the method BPD. GPT-4o and DeepSeek-V3 agents; MMLU, 100 questions per subdomain, 3 runs. Flat 5-agent and hierarchical [5,2,5] systems. Attacks: a collaboration attack (Amayuelas et al.) plus four others. A GPT-4o scorer rates edges. Oversight assumed automated.",
+  "evidence": "Authors' runs, 3 runs, mean ±1 SD (Tables 1, 2). Flat, GPT-4o: accuracy 76.3 ±0.6 attacked, 85.4 ±0.6 with BPD; G-Safeguard 83.7 ±1.0. Hierarchy: 78.6 to 87.5 ±0.6. Detection accuracy 90.7 and 93.3 against G-Safeguard 88.3 and 87.7. Adaptive attacks: accuracy 83 to 85%. Time overhead 9.0 to 10.6%.",
+  "limitation": "No limitations section. Attacks beyond the Byzantine threshold are out of scope. The threshold (1.5) was set in the authors' own study. 5 to 7 agents. The text gives gains of 3 to 7 points in one place and 10 and 8 in another.",
   "links": {
     "Paper": "https://arxiv.org/abs/2510.19420",
     "Code": "https://github.com/ChengcanWu/BPD",
@@ -45,8 +45,8 @@
       "Meng Sun"
     ],
     "published": "2025-10-22",
-    "publication": "preprint",
-    "evaluator": "unknown"
+    "publication": "peer-reviewed",
+    "evaluator": "developer"
   },
   "aliases": [
     "Securing Multi-Agent Systems Against Corruptions via Node Contribution Backpropagation"

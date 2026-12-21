@@ -17,10 +17,10 @@
     "message signing",
     "privilege scoping"
   ],
-  "behavior": "A defence architecture with four parts: message signing, sanitisation at agent boundaries, privilege-scoped tool access and anomaly detection over message flows. It targets prompt injection that spreads through inter-agent messages.",
-  "setup": "Enumerates 14 attack vectors in four categories and tests them on a 6-agent system. Accepted at the AIWILD Workshop, ICML 2026. Only the abstract page was read for this entry.",
-  "evidence": "Abstract: the four defences cut overall injection success from 31.2% to 4.2%. Message signing cuts inter-agent injection by 91%. Boundary sanitisation cuts indirect injection by 78%. Privilege-scoped tool access removes privilege escalation. Anomaly detection catches 84% of cascading attempts. Undefended, 67% of agents are vulnerable to at least one scope violation.",
-  "limitation": "One 6-agent system. The abstract gives no spread.",
+  "behavior": "Four defences against prompt injection that spreads through inter-agent messages: message signing, sanitisation at agent boundaries, privilege-scoped tool access and anomaly detection over message flows.",
+  "setup": "6 agents (financial document analysis), 14 attack vectors in four categories, 50 payloads each (n=700 attempts). Backends GPT-4o, Claude 3.5 Sonnet and Llama 3 70B; tables report the highest rate over backends. Baseline: system-prompt guardrails. The text names no venue beyond an ICML proceedings template line, so publication is unknown. Oversight assumed automated.",
+  "evidence": "Authors' runs, one run per cell, no spread. Overall success 31.2% to 4.2% (Table 2). Signing: 31% to 2.8%. Sanitisation: 43% to 9.5%, false positives 2.3%. Anomaly detection catches 84% of cascading attempts. Latency +225 ms on 4.8 s. Privilege scoping blocks escalation but cuts category 2 success only from 43% to 34%.",
+  "limitation": "Text only. Fixed payloads; adaptive attackers may do better. 6 agents. The classifier may not generalise to unseen formats. The authors wrote both the attacks and the defences.",
   "links": {
     "Paper": "https://arxiv.org/abs/2609.22949",
     "AlphaXiv": "https://www.alphaxiv.org/abs/2609.22949"
@@ -41,8 +41,8 @@
       "Sourav Nandy"
     ],
     "published": "2026-09-19",
-    "publication": "peer-reviewed",
-    "evaluator": "unknown"
+    "publication": "unknown",
+    "evaluator": "developer"
   },
   "aliases": [
     "A Threat Model and Defense Architecture for Prompt Injection in Multi-Agent Systems"
