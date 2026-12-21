@@ -155,6 +155,8 @@ One page per eval row that has values at 2 or more sizes: `sizes-<row id>.html` 
 - A table under each section holds the same numbers, with the source link of each value.
 - Pooled values are not drawn: they are not values at one size.
 
+`platforms-by-size.html` (issue 77) shows one horizontal bar for each environments entry with `max_system_size`, from the largest `agents` to the smallest, on a log axis that starts at 1 agent. The label on a bar is `llm_to_agent` (`unknown` when absent), with `?` only if the entry note says unconfirmed. A decade with no entry between the smallest and the largest size shows as a gap, "none found". Each bar links to its entry page. The page says the figures are the largest demonstrated, not limits. Eval entries are not drawn.
+
 ## 4c. Platform fields
 
 Optional fields of an entry (issue 74). Omit a field when the source does not state it. Never guess. Each field carries `source`, an https link to the page that states the value. The validator requires it. The validator rejects an unknown key, a value outside the enum, a missing `source` and a link that is not https.
