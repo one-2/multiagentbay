@@ -161,9 +161,9 @@ def validate(card, suite_v):
 
 
 def load(path=PATH, suite_v=None):
-    """Return the validated cards in the directory path, in file-name order. The file name must match the id."""
+    """Return the validated cards in the directory path, in id order. The file name must match the id."""
     suite_v = suite_v or suite.load()
-    files = sorted(Path(path).glob("*.json"))
+    files = sorted(Path(path).glob("*.json"), key=lambda file: file.stem)  # "a" before "a-1", whatever the suffix sorts as
     if not files:
         raise ValueError(f"No cards in {path}")
     cards = []
