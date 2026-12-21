@@ -60,5 +60,6 @@
   },
   "aliases": [
     "MAST: multi-agent system failure taxonomy"
-  ]
+  ],
+  "name_status": "confirmed"
 }

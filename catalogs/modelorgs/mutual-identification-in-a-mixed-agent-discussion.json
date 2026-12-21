@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "modelorgs",
   "id": "mutual-identification-in-a-mixed-agent-discussion",
-  "name": "Mutual identification in a mixed-agent discussion",
+  "name": "Who Else Is In?",
   "kind": "multi-agent-collusion",
   "type": "Swarm",
   "added": "2026-12-17",
@@ -39,5 +39,9 @@
       "Bruno Lepri",
       "Sahar Abdelnabi"
     ]
-  }
+  },
+  "aliases": [
+    "Mutual identification in a mixed-agent discussion"
+  ],
+  "name_status": "best_guess"
 }

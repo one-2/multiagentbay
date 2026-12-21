@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "evals",
   "id": "game-theory-strategy-recognition",
-  "name": "Understanding LLM Agent Behaviours via Game Theory (strategy recognition)",
+  "name": "Understanding LLM Agent Behaviours via Game Theory",
   "kind": "conflict",
   "type": "Benchmark",
   "added": "2026-12-20",
@@ -54,5 +54,9 @@
     ],
     "published": "2025-12-08",
     "publication": "preprint"
-  }
+  },
+  "aliases": [
+    "Understanding LLM Agent Behaviours via Game Theory (strategy recognition)"
+  ],
+  "name_status": "best_guess"
 }

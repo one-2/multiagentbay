@@ -46,5 +46,6 @@
   },
   "aliases": [
     "Multi-LLM Semantic Collapse"
-  ]
+  ],
+  "name_status": "confirmed"
 }
