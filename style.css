@@ -244,6 +244,10 @@ footer nav { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-4); }
   .stats dd { font-size: 1.6rem; }
 }
 
+/* Without script the controls that need it are hidden and the lists are build-time HTML (issue 95). */
+html:not(.js) .needs-js { display: none !important; }
+html:not(.js) .layout { grid-template-columns: minmax(0, 1fr); }
+
 /* Catalogue pages: sidebar filter panels, from GlassBay style.css (staging). */
 .layout {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--s-4);

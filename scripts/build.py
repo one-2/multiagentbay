@@ -11,6 +11,7 @@ from pathlib import Path
 import about
 import agent_index
 import brand
+import catalog_list
 import card_pages
 import cards
 import changes
@@ -20,6 +21,7 @@ import home
 import suite
 import news
 import results
+import site_files
 import platform_sizes
 import size_charts
 from entries import ROOT, SPEC, entries
@@ -41,7 +43,7 @@ def navigation(spec):
     """Header navigation: Model cards, the Catalogs menu (one link per catalogue, in spec order), News, About."""
     lists = "".join(f'<a href="{name}.html">{escape(s["title"])}</a>' for name, s in spec.items())
     menu = ('<div class="menu"><a href="catalogs.html">Catalogs</a>'
-            '<button type="button" class="menu-btn" aria-expanded="false" aria-label="Catalogs pages"></button>'
+            '<button type="button" class="menu-btn needs-js" aria-expanded="false" aria-label="Catalogs pages"></button>'
             f'<div class="menu-list" hidden>{lists}</div></div>')
     return card_pages.NAV + menu + '<a href="news.html">News</a><a href="about.html">About</a>'
 
@@ -88,7 +90,8 @@ def build(root=ROOT, out=None):
     footer = (ROOT / "footer.html").read_text()
     for name, s in spec.items():
         (out / f"{name}.html").write_text(page("catalog.html", HEADER=current(header, f"{name}.html"), FOOTER=footer,
-                                               CATALOG=name, TITLE=s["title"], DESCRIPTION=s["summary"]))
+                                               CATALOG=name, TITLE=s["title"], DESCRIPTION=s["summary"],
+                                               COUNT=catalog_list.count(groups[name]), LIST=catalog_list.items(groups[name])))
     items = "".join(f'<li><h2><a href="{name}.html">{escape(s["title"])}</a> <span class="count">{len(groups[name])}</span></h2><p>{escape(s["summary"])}</p></li>'
                     for name, s in spec.items())
     (out / "catalogs.html").write_text(page("catalogs.html", HEADER=current(header, "catalogs.html"), FOOTER=footer, LIST=items))
@@ -109,6 +112,7 @@ def build(root=ROOT, out=None):
     # Icons and the social card go in the head of every page, after all pages are written.
     for path in out.glob("*.html"):
         path.write_text(path.read_text().replace("</head>", brand.HEAD + "</head>", 1))
+    site_files.write(out, suite_v, model_cards)
     return {name: len(group) for name, group in groups.items()}
 
 

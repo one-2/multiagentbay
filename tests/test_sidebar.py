@@ -111,7 +111,7 @@ class Sidebar(unittest.TestCase):
         build(root)
         for name in GLASSBAY:
             page = (root / f"_site/{name}.html").read_text()
-            for mark in ('class="sidebar"', 'id="filters-toggle"', 'id="dynamic-filters"', 'id="params-slider"', 'id="rows-slider"',
+            for mark in ('class="sidebar needs-js"', 'id="filters-toggle"', 'id="dynamic-filters"', 'id="params-slider"', 'id="rows-slider"',
                          "data-reset", '<script defer src="params-slider.js">'):
                 self.assertIn(mark, page, (name, mark))
             self.assertIn("enums", json.loads((root / f"_site/data/{name}.json").read_text()))

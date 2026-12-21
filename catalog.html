@@ -13,7 +13,7 @@
 <body data-catalog="{{CATALOG}}">
 <!--HEADER-->
   <main id="main" class="layout catalogs">
-    <aside class="sidebar" aria-label="Filters">
+    <aside class="sidebar needs-js" aria-label="Filters">
       <button type="button" id="filters-toggle" class="filters-toggle" aria-expanded="false" aria-controls="catalog-filters">Filters</button>
       <form id="catalog-filters" role="search">
         <div id="dynamic-filters"></div>
@@ -25,10 +25,9 @@
     <div class="results-col">
       <h1>{{TITLE}}</h1>
       <p class="meta">{{DESCRIPTION}}</p>
-      <label class="namefilter"><span class="sr">Search by name, tag or description</span><input type="search" id="q" form="catalog-filters" placeholder="Search by name, tag or description"></label>
-      <p id="count" role="status" aria-live="polite">Loading</p>
-      <ul id="results" class="entries"></ul>
-      <noscript><p>This page needs JavaScript. Read <a href="catalogs.json">catalogs.json</a>.</p></noscript>
+      <label class="namefilter needs-js"><span class="sr">Search by name, tag or description</span><input type="search" id="q" form="catalog-filters" placeholder="Search by name, tag or description"></label>
+      <p id="count" role="status" aria-live="polite">{{COUNT}}</p>
+      <ul id="results" class="entries"><!--LIST--></ul>
     </div>
   </main>
 <!--FOOTER-->

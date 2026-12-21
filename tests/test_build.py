@@ -41,7 +41,9 @@ class Build(unittest.TestCase):
         self.assertEqual(json.loads((root / "_site/data/evals.json").read_text())["entries"][0]["name"], SPECIAL)
         rows = (root / "_site/index/evals.tsv").read_text().splitlines()
         self.assertEqual((len(rows), len(rows[1].split("\t"))), (2, 6))
-        self.assertNotIn("onerror", (root / "_site/evals.html").read_text())
+        page = (root / "_site/evals.html").read_text()
+        self.assertNotIn("<img", page)  # the list holds the text escaped (issue 95)
+        self.assertIn("&lt;img src=x onerror=alert(1)&gt;", page)
 
 
 if __name__ == "__main__":

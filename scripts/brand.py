@@ -20,7 +20,8 @@ SITE = "https://multiagentbay.org/"
 NIGHT, INK, MUTED, BLUE = "#0d1117", "#f0f6fc", "#9198a1", "#4493f8"  # the dark colours of style.css
 SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"  # used in style="..."
 
-HEAD = (f'  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">\n'
+HEAD = (f'  <script>document.documentElement.classList.add("js")</script>\n'
+        f'  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">\n'
         f'  <link rel="icon" href="favicon.svg" type="image/svg+xml">\n'
         f'  <link rel="apple-touch-icon" href="apple-touch-icon.png">\n'
         f'  <meta property="og:image" content="{SITE}social-card.png">\n'
