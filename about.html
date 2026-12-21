@@ -55,6 +55,9 @@
     <h2>Export</h2>
     <p>Card values with n, spread, source and status: <a href="card-values.csv" download>CSV</a> · <a href="card-values.json" download>JSON</a>.</p>
     <p>The export has no placeholders. An empty CSV cell or a JSON null in the n or spread column means that the card has no number for it. The spread_note column says when the source shows an interval but prints no numbers.</p>
+
+    <h2>Agents</h2>
+    <p>The <a href="llms.txt">llms.txt</a> file tells an agent how to search the site. The <a href="multiagentbay_mcp.py">MCP server</a> is one Python file with no dependency. It reads this site's JSON and has no write tool. Download it, then add this to the MCP config of your client: <code>{"mcpServers":{"multiagentbay":{"command":"python3","args":["multiagentbay_mcp.py"]}}}</code>. The pages show their content without JavaScript. The site has a <a href="sitemap.xml">sitemap</a> and a <a href="robots.txt">robots.txt</a>.</p>
   </main>
 <!--FOOTER-->
 </body>

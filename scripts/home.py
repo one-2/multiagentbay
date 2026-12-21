@@ -10,11 +10,10 @@ import card_pages
 from entries import entry_href
 
 SEARCH = '''    <section id="search" class="wrap">
-      <form class="tabsearch search-all" role="search">
+      <form class="tabsearch search-all needs-js" role="search">
         <label class="visually-hidden" for="search-all">Search model cards and all catalogues</label>
         <input type="search" id="search-all" name="q" placeholder="Search model cards and all catalogues" autocomplete="off">
       </form>
-      <noscript><p>Search needs JavaScript. Read <a href="catalogs.json">catalogs.json</a>.</p></noscript>
       <div id="search-results"></div>
     </section>'''
 
