@@ -30,6 +30,12 @@ class PaperNames(unittest.TestCase):
             if isinstance(entry, dict) and "aliases" in entry:
                 self.assertIn(entry.get("name_status"), ("confirmed", "best_guess"), path.name)
 
+    def test_best_guess_names_have_at_most_six_words(self):
+        for path in (ROOT / "catalogs").glob("*/*.json"):
+            entry = json.loads(path.read_text())
+            if isinstance(entry, dict) and entry.get("name_status") == "best_guess":
+                self.assertLessEqual(len(entry["name"].split()), 6, path.name)
+
     def test_check_rejects_invented_words(self):
         self.assertTrue(name_ok("AgenticPay", "From Chats to Markets: AgenticPay for Negotiation", "x"))
         self.assertTrue(name_ok("From Chats to", "From Chats to Markets: AgenticPay", "x"))

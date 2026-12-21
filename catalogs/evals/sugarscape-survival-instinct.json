@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "evals",
   "id": "sugarscape-survival-instinct",
-  "name": "Do LLM Agents Exhibit a Survival Instinct?",
+  "name": "Survival Instinct in LLM Agents",
   "kind": "selection-pressures",
   "type": "Benchmark",
   "added": "2026-12-20",
