@@ -90,6 +90,22 @@ class News(unittest.TestCase):
         self.assertLess(recent.index(dates[1]), recent.index(dates[2]))
         self.assertNotIn("news-2026-12-20", page)
 
+    def test_cut_text_is_left_out_and_the_snapshot_keeps_it(self):
+        d = digest("2026-12-20")
+        e = d["editions"][0]
+        e["lede"] = "Research in AI: how agents cooperate, compete, communicate and scale."
+        e["meta"] = ["1 stories", "Generated from public sources"]
+        page = news.render(d, e, "", "")
+        self.assertIn("<p>Research in AI.</p>", page)
+        self.assertIn('<strong>1 stories</strong>', page)
+        for gone in ("how agents", "Generated from", "THE EDITION", "Claims are attributed.", "intro"):
+            self.assertNotIn(gone, page)
+        self.assertIn("Copied from", page)
+        self.assertEqual((e["intro"], e["note"]), ("THE EDITION", "Claims are attributed."))
+        e["lede"] = "Plain lede"  # no phrase: unchanged; empty and odd input do not fail
+        self.assertEqual(news.lede(e["lede"]), "Plain lede")
+        self.assertEqual(news.lede("a: how agents cooperate, compete, communicate and scale. More"), "a: how agents cooperate, compete, communicate and scale. More")
+
     def test_empty_lists_are_not_shown(self):
         d = digest("2026-12-20")
         self.assertNotIn("Previous news", news.render(d, d["editions"][0], "", ""))
@@ -106,8 +122,12 @@ class News(unittest.TestCase):
         out, snapshot = root / "_site", news.load()
         for ed in snapshot["editions"]:
             page = (out / news.href(snapshot, ed)).read_text()
-            for label in (ed["edition"], ed["intro"], ed["note"], ed["disclaimer"], *ed["meta"]):
+            for label in (ed["edition"], ed["disclaimer"], ed["meta"][0]):
                 self.assertIn(news.escape(label), page)
+            for gone in (ed["intro"], ed["note"], "Generated from public sources", "how agents cooperate", 'class="intro"'):
+                self.assertNotIn(gone, page)
+            self.assertIn("<p>Research and developments in multi-agent AI.</p>", page)
+            self.assertIn("Copied from", page)
             self.assertNotIn("MULTI-AGENT RESEARCH", page)
             for story in ed["stories"]:
                 self.assertIn(f'href="{news.escape(story["url"])}"', page)

@@ -9,6 +9,7 @@ source commit. Do not edit it by hand. To update the MAB pages:
 Then review the diff, build, and open a PR. The build reads only the snapshot and makes no network calls.
 The latest edition is news.html. Each earlier edition is news-<date>.html. The page lists the earlier editions of the 7 days before the
 latest edition under "Previous news" and the rest under "Past news". The build never reads the clock.
+The pages leave out the intro block (intro, note), the meta item 'Generated from public sources' and the lede phrase after the colon. The snapshot keeps them.
 Text from the source is data. It is escaped on output. News is not part of catalogs.json, llms.txt or MCP.
 """
 import datetime
@@ -31,6 +32,9 @@ TEXT = ("date", "subject", "edition", "headline", "lede", "intro", "note", "disc
 STORY = ("num", "label", "title", "url", "body")
 VOID = {"br", "meta", "link", "img", "input", "hr"}
 MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
+# Source text the pages leave out (issue 71). The snapshot keeps it.
+LEDE_CUT = re.compile(r":\s*how agents cooperate, compete, communicate and scale\.$")
+META_CUT = {"Generated from public sources"}
 EDITION_LINK = re.compile(r"^\./editions/(\d{4}-\d\d-\d\d)\.html$")
 
 
@@ -210,6 +214,11 @@ def listing(digest, title, editions):
     return f'<section class="editions"><h2>{title}</h2><ul>{items}</ul></section>' if editions else ""
 
 
+def lede(text):
+    """The lede without the cut phrase: 'Research ... AI: how ... scale.' becomes 'Research ... AI.'"""
+    return LEDE_CUT.sub(".", text)
+
+
 def render(digest, edition, header, footer):
     e = escape
     commit = digest["source_commit"]
@@ -220,9 +229,8 @@ def render(digest, edition, header, footer):
         for s in edition["stories"]) or "<li><p>No stories in this edition.</p></li>"
     recent, past = groups(digest, edition)
     body = (
-        f'<p class="meta">{e(edition["edition"])}</p><h1>{e(edition["headline"])}</h1><p>{e(edition["lede"])}</p>'
-        f'<p class="meta"><strong>{" | ".join(e(m) for m in edition["meta"])}</strong></p>'
-        f'<div class="intro"><p class="meta">{e(edition["intro"])}</p><p>{e(edition["note"])}</p></div>'
+        f'<p class="meta">{e(edition["edition"])}</p><h1>{e(edition["headline"])}</h1><p>{e(lede(edition["lede"]))}</p>'
+        f'<p class="meta"><strong>{" | ".join(e(m) for m in edition["meta"] if m not in META_CUT)}</strong></p>'
         f'<ul class="entries">{stories}</ul>'
         + listing(digest, "Previous news", recent) + listing(digest, "Past news", past)
         + f'<p class="meta">{e(edition["disclaimer"])}</p>'
