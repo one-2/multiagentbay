@@ -17,10 +17,10 @@
     "graph monitoring",
     "honeypot"
   ],
-  "behavior": "A training-free defence against groups of colluding LLM agents. It monitors the interaction graph, lures agents with a honeypot, and prunes the structure to isolate the colluders.",
-  "setup": "Combines continuous graph-based monitoring, active honeypot inducement and structural pruning. Tested on five datasets and four communication topologies. Only the abstract page was read for this entry.",
-  "evidence": "Abstract: group collusive attacks raise the attack success rate by up to 15% over individual attacks. GroupGuard reaches detection accuracy of up to 88% and restores collaborative performance.",
-  "limitation": "The abstract names no trusted model and gives no n. The attack is a sociological-strategy simulation of colluders, not a trained adversary.",
+  "behavior": "A training-free defence against groups of colluding LLM agents. It monitors the interaction graph, lures agents with a honeypot, and prunes the outgoing edges of confirmed colluders.",
+  "setup": "5 agents, 2 colluders, up to 3 rounds, on GPTSwarm; Qwen3-32B, Qwen3-235B-A22B, DeepSeek-V3.1. 5 datasets (MMLU, GSM8K, MultiArith, HumanEval, SVAMP), 4 topologies, n=100 questions per cell, one run. Three prompted attack strategies. Auditor model not stated. Stage and oversight are assumed (runtime, automated).",
+  "evidence": "Authors' runs, no spread. DeepSeek, false consensus: group attack success 46.4% against 31.6% for one attacker (about 7 points on Qwen3-235B). Detection accuracy up to 88.0% in one cell. False-consensus detection 63.4% by monitoring, 83.2% with the honeypot. G-Safeguard scores 82.44% and 72.12% (DeepSeek, Qwen3-235B) against 83.2% and 71.2%.",
+  "limitation": "Prompted attackers only. No adaptive camouflage or evolving strategies. The text does not define detection accuracy. No code link in the text.",
   "links": {
     "Paper": "https://arxiv.org/abs/2603.13940",
     "AlphaXiv": "https://www.alphaxiv.org/abs/2603.13940"
@@ -46,7 +46,7 @@
     ],
     "published": "2026-03-14",
     "publication": "preprint",
-    "evaluator": "unknown"
+    "evaluator": "developer"
   },
   "aliases": [
     "GroupGuard: A Framework for Modeling and Defending Collusive Attacks in Multi-Agent Systems"

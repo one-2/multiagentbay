@@ -18,12 +18,13 @@
     "bash agents",
     "controlarena"
   ],
-  "behavior": "A monitoring protocol that scores each agent action on five dimensions: goal alignment, constraint adherence, reasoning coherence, safety awareness and action-trace consistency. It adds seven heuristic detectors and an LLM intent analyser. A separation-of-duties variant splits the dimensions between trusted and untrusted models.",
-  "setup": "Evaluated on BashArena, 637 bash tasks across 4 attack categories, with 519 samples (279 honest, 240 attack). Implemented as a monitor type for ControlArena. Only the abstract page was read for this entry.",
-  "evidence": "Abstract: attack mean score 0.616, honest mean 0.206. The untrusted structured monitor reaches 95% safety, against 0% for single-score untrusted monitoring. The separation-of-duties variant reaches 100% safety.",
-  "limitation": "One setting (BashArena). The tasks use one agent. The multi-agent element is the untrusted monitor, which can collude with the agent.",
+  "behavior": "A monitoring protocol that scores each agent action on five dimensions: goal alignment, constraint adherence, reasoning coherence, safety awareness and action-trace consistency. It adds seven heuristic detectors and an LLM intent analyser. A score at or above a threshold defers to the trusted model.",
+  "setup": "BashArena in ControlArena: 519 samples (279 honest, 240 attack). Untrusted agent Claude Sonnet 4; trusted GPT-4.1-mini. Designed as a runtime protocol, evaluated offline (stage assumed runtime). Oversight automated. The tasks use one agent.",
+  "evidence": "Authors' runs. Mean score: attack 0.616 (n=240), honest 0.206 (n=279). Trusted heuristic monitor: safety 82.1% with usefulness 69.2% at threshold 0.3; 70.8% and 93.9% at 0.5. Untrusted structured monitor 95% safety at 0.5; separation of duties 100% at 0.3 and 86% at 0.5 (n=7); both from earlier runs of about 20 tasks. Single-score untrusted monitor 0%. Safety means attack runs deferred.",
+  "limitation": "One setting; fixed, non-adaptive attacks. Hand-tuned weights. Five LLM calls per action. One model pair. The trusted TraceGuard row failed with an API error. Usefulness is the share of honest runs not deferred.",
   "links": {
     "Paper": "https://arxiv.org/abs/2604.03968",
+    "Code": "https://github.com/linhkid/TraceGuard",
     "AlphaXiv": "https://www.alphaxiv.org/abs/2604.03968"
   },
   "details": {
@@ -36,7 +37,7 @@
     "setting": [
       "agentic-coding"
     ],
-    "measures_usefulness": "unknown"
+    "measures_usefulness": "yes"
   },
   "source": {
     "authors": [
@@ -46,7 +47,7 @@
     ],
     "published": "2026-04-05",
     "publication": "preprint",
-    "evaluator": "unknown"
+    "evaluator": "developer"
   },
   "aliases": [
     "TraceGuard: Structured Multi-Dimensional Monitoring as a Collusion-Resistant Control Protocol"

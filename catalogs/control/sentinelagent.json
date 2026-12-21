@@ -17,10 +17,10 @@
     "execution graph",
     "collusion"
   ],
-  "behavior": "A system-level anomaly detector for LLM multi-agent systems. It models agent interactions as a dynamic execution graph and flags anomalies at node, edge and path level. A pluggable LLM-powered SentinelAgent watches the execution and intervenes under security policies.",
-  "setup": "Validated on an email assistant and on Microsoft's Magentic-One system. Only the abstract page was read for this entry.",
-  "evidence": "Abstract: the approach covers prompt injection, multi-agent collusion and latent exploit paths. The abstract gives no metric.",
-  "limitation": "Two systems tested. The abstract gives no detection rate, n or attack policy.",
+  "behavior": "A system-level anomaly detector for LLM multi-agent systems. It models interactions as a dynamic execution graph and flags anomalies at node, edge and path level. An LLM overseer called SentinelAgent watches the execution, applies security policies and can isolate a path or restrict capabilities.",
+  "setup": "Two qualitative case studies: an email assistant (3 agents, 4 tools, 2 attack paths) and Magentic-One (a malicious website leads to code execution). Humans periodically audit results and update policy. Backbone models not stated. No code link.",
+  "evidence": "Authors' case studies. The paper reports that it detected the attack scenarios in each system. It gives no detection rate, false positive rate, n or baseline. The abstract names collusion; no collusion case study was found in the two examples (not checked exhaustively).",
+  "limitation": "No quantitative evaluation. Depends on policy and graph quality. The overseer is itself an LLM and inherits its weaknesses. Overhead may be non-trivial.",
   "links": {
     "Paper": "https://arxiv.org/abs/2505.24201",
     "AlphaXiv": "https://www.alphaxiv.org/abs/2505.24201"
@@ -31,7 +31,7 @@
       "collusion"
     ],
     "stage": "runtime",
-    "oversight": "automated",
+    "oversight": "hybrid",
     "setting": [
       "multi-agent"
     ]
@@ -45,10 +45,10 @@
     ],
     "published": "2025-05-30",
     "publication": "preprint",
-    "evaluator": "unknown"
+    "evaluator": "developer"
   },
   "aliases": [
-    "SentinelAgent: Graph-based Anomaly Detection in Multi-Agent Systems"
+    "SentinelAgent: Graph-based Anomaly Detection in LLM-based Multi-Agent Systems"
   ],
   "name_status": "confirmed"
 }

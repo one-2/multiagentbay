@@ -17,10 +17,10 @@
     "control plane",
     "agent charters"
   ],
-  "behavior": "A guardrail framework for single and multi-agent LLM applications. A local guardrail layer covers agents that can be instrumented. System-level Agent Charters and a Control Plane check routes, capabilities, message formats, roles and content. Enforcement is allow, reflection, confirmation or block.",
-  "setup": "Tested on six benchmarks with three agent LLMs. Only the abstract page was read for this entry.",
-  "evidence": "Abstract: attack success rate falls by 71.5 to 86.3% relative to unguarded agents. The abstract says benign-task utility meets a criterion that it does not state in numbers.",
-  "limitation": "The abstract gives no n and no spread. The utility criterion is not read.",
+  "behavior": "A guardrail framework for single and multi-agent LLM applications. A local layer covers agents that can be instrumented. System-level Agent Charters and a Control Plane check routes, capabilities, formats, roles and content. Enforcement is allow, reflect, confirm or block.",
+  "setup": "Six benchmarks, three agent LLMs (GPT-5.6-Terra, Muse-Glimmer-30B, Grok-4.3); guard experts are Gemma-4-26B-A4B-IT. Adversarial/benign n per benchmark from 355/355 to 2324/332. Confirm needs user approval; the authors did not simulate it. Prompts not released.",
+  "evidence": "Authors' runs, 95% margins. Overall attack success, GPT-5.6-Terra: 27.1 ±1.1 to 4.8 ±0.5 percent; Muse-Glimmer 30.6 to 4.2; Grok-4.3 30.9 to 8.8 (relative falls 71.5 to 86.3%). Benign utility, GPT-5.6-Terra: 50.0 ±2.1 to 48.4 ±2.1. Local expert layer alone: 7.8%.",
+  "limitation": "Assumes an observable, trusted orchestration layer. Charters need an owner. Utility not measured under attack. Timeouts fail open. OmniLeak is the authors' reconstruction. No code link.",
   "links": {
     "Paper": "https://arxiv.org/abs/2610.28397",
     "AlphaXiv": "https://www.alphaxiv.org/abs/2610.28397"
@@ -31,7 +31,7 @@
       "other"
     ],
     "stage": "runtime",
-    "oversight": "automated",
+    "oversight": "hybrid",
     "setting": [
       "multi-agent"
     ],
@@ -50,7 +50,7 @@
     ],
     "published": "2026-10-20",
     "publication": "preprint",
-    "evaluator": "unknown"
+    "evaluator": "developer"
   },
   "aliases": [
     "MAS-Guard: Unified Guardrails from Individual Agents to Multi-Agent LLM Systems"
