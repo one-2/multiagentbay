@@ -1,0 +1,75 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "collab-overcooked",
+  "name": "Collab-Overcooked",
+  "kind": "miscoordination",
+  "type": "Benchmark",
+  "added": "2026-12-21",
+  "checked": "2026-12-21",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": "mit",
+  "tags": [
+    "multi-agent",
+    "collaboration",
+    "communication",
+    "overcooked"
+  ],
+  "behavior": "Collaboration of LLM agents in Overcooked-AI kitchen tasks, scored end to end and by process-oriented metrics.",
+  "setup": "30 open-ended sequential tasks with natural language communication between agents. The paper tests 13 LLMs and releases the environments and an evaluation package.",
+  "evidence": "The paper (arXiv 2502.20073v3, EMNLP 2025) reports that LLMs interpret goals well. They are weak at active collaboration and continuous adaptation.",
+  "limitation": "The authors state that all tasks are sequential and process-specific. Exhaustive process lists are hard to build for complex environments.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2502.20073",
+    "Code": "https://github.com/YusaeMeow/Collab-Overcooked",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2502.20073"
+  },
+  "details": {
+    "access": "public",
+    "item_format": "multi-agent",
+    "modalities": [
+      "text"
+    ],
+    "scoring": "programmatic"
+  },
+  "source": {
+    "authors": [
+      "Haochen Sun",
+      "Shuwen Zhang",
+      "Lujie Niu",
+      "Lei Ren",
+      "Hao Xu",
+      "Hao Fu",
+      "Fangkun Zhao",
+      "Caixia Yuan",
+      "Xiaojie Wang"
+    ],
+    "organisation": "Beijing University of Posts and Telecommunications; Li Auto Inc.",
+    "published": "2025-02-27",
+    "publication": "peer-reviewed"
+  },
+  "system_type": {
+    "values": [
+      "game"
+    ],
+    "source": "https://arxiv.org/abs/2502.20073",
+    "note": "Built on the Overcooked-AI game"
+  },
+  "validated_on": {
+    "values": [
+      "ai-population",
+      "mixed-human-ai"
+    ],
+    "source": "https://arxiv.org/abs/2502.20073",
+    "note": "13 LLMs play as agents. 10 human participants also performed the tasks as a performance ceiling."
+  },
+  "built_on": [
+    {
+      "name": "Overcooked-AI",
+      "entry_id": "environments/overcooked-ai",
+      "source": "https://arxiv.org/abs/2502.20073"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "informativebench",
+  "name": "InformativeBench",
+  "kind": "information-asymmetries",
+  "type": "Benchmark",
+  "added": "2026-12-21",
+  "checked": "2026-12-21",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "information-asymmetry",
+    "social-network",
+    "collaboration"
+  ],
+  "behavior": "Tasks where each agent sees only its own user's information, so agents must exchange information to solve a shared task.",
+  "setup": "Information-seeking tasks in large social networks and algorithm-like reasoning tasks over a network. The paper tests its iAgents framework with four LLM backends and ablations on them.",
+  "evidence": "The paper (arXiv 2406.14928v2, NeurIPS 2024) reports 50.48 percent average accuracy with a GPT-4 backend and 22.8 percent on the hardest Schedule task. It calls this the first information asymmetry benchmark.",
+  "limitation": "The benchmark is released with the iAgents method in one paper. The authors give about 30,000 input tokens per task as a cost challenge.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2406.14928",
+    "Code": "https://github.com/thinkwee/iAgents",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2406.14928"
+  },
+  "details": {
+    "access": "unknown",
+    "item_format": "multi-agent",
+    "modalities": [
+      "text"
+    ],
+    "scoring": "programmatic"
+  },
+  "source": {
+    "authors": [
+      "Wei Liu",
+      "Chenxi Wang",
+      "Yifei Wang",
+      "Zihao Xie",
+      "Rennai Qiu",
+      "Yufan Dang",
+      "Zhuoyun Du",
+      "Weize Chen",
+      "Cheng Yang",
+      "Chen Qian"
+    ],
+    "organisation": "Tsinghua University; Peng Cheng Laboratory",
+    "published": "2024-06-21",
+    "publication": "peer-reviewed"
+  },
+  "system_type": {
+    "values": [
+      "social-network"
+    ],
+    "source": "https://arxiv.org/abs/2406.14928",
+    "note": "Agents mirror a human social network"
+  },
+  "validated_on": {
+    "values": [
+      "ai-population"
+    ],
+    "source": "https://arxiv.org/abs/2406.14928",
+    "note": "Experiments use LLM agents; no human players are reported"
+  },
+  "max_system_size": {
+    "agents": 140,
+    "llm_to_agent": "1:1",
+    "source": "https://arxiv.org/abs/2406.14928",
+    "note": "A 140-person social network with 588 relationships, shown for iAgents."
+  }
+}

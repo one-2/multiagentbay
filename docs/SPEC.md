@@ -173,6 +173,7 @@ Optional fields of an entry (issue 74). Omit a field when the source does not st
 - The environments catalogue offers the filters System type, Validated on and Execution. The older filter "System type" (the entry `type`) is now "Entry type".
 - The fields flow into `catalogs.json`, `data/<catalog>.json` and the MCP tool `get_entry`. `card-values.*` hold card values only and do not change.
 - Set so far (2026-12-21), of 37 environment entries: system type 35, validated on 32, largest system size 27, execution 13, built on 15, cost 8. AlphaXiv link: 143 entries that have an arXiv link. An unknown value stays out. Authors, release date and the AlphaXiv link come from the arXiv record. An existing value is never overwritten.
+- Issue 76 added 19 owner-vetted entries (11 evals, 8 environments) and updated 6 with platform fields (2026-12-21). An unknown value stays out.
 
 ## 5. Data sources
 
@@ -196,6 +197,7 @@ Rules:
 - Copied from GlassBay: `scripts/build.py`, the catalogue spec format, `catalog.html` template, `llms.txt` pattern, `scripts/local_server.py`, `scripts/mcp_server.py`, tests, CI workflow.
 - Moved from GlassBay: 94 entries (16 evals, 37 environments, 26 modelorgs, 2 control, 0 training, 5 incidents, 8 taxonomies; counted 2026-12-20). `README.md` states the selection rule.
 - Added from GlassBay eval candidates: 64 eval entries of 130 candidates (issue 65, 2026-12-20).
+- Added from sources that the owner vetted (issue 76, 2026-12-21): 11 eval entries and 8 environment entries, so 91 evals and 45 environments in total. Six existing entries got corrections and platform fields. Each new entry has a check date, so its page says that AI models checked it and no person reviewed it. The entries carry no `drafted_by`, because no local model drafted them.
 - glassriver: reuse of the gate and extract stages with a multi-agent gate prompt is optional and not part of this repo.
 - Agent setup: same orchestrator, worker, reviewer and checker roles as GlassBay (owner decision 2026-12-19). Same hard rules: no outreach, no Hugging Face writes.
 

@@ -1,0 +1,66 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "decrypto",
+  "name": "Decrypto",
+  "kind": "miscoordination",
+  "type": "Benchmark",
+  "added": "2026-12-21",
+  "checked": "2026-12-21",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": "cc-by-nc-4.0",
+  "tags": [
+    "multi-agent",
+    "theory-of-mind",
+    "communication",
+    "game"
+  ],
+  "behavior": "Game-based test of multi-agent reasoning and theory of mind in LLMs, using the Decrypto word game with cooperation and competition.",
+  "setup": "A 3-player game with two teams. The paper runs frontier LLMs in cross-play, robustness studies, 10 human-AI games, and variants of two cognitive science experiments.",
+  "evidence": "The paper (arXiv 2506.20664v1) reports that LLM game play lags humans and simple word-embedding baselines. Newer reasoning models do worse on the theory of mind tasks than older models.",
+  "limitation": "Cross-play over n models needs n^3 combinations; the paper computes 2n^2 of them. The human study has 10 games.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2506.20664",
+    "Code": "https://github.com/facebookresearch/decrypto",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2506.20664"
+  },
+  "details": {
+    "access": "public",
+    "item_format": "multi-agent",
+    "modalities": [
+      "text"
+    ],
+    "scoring": "programmatic"
+  },
+  "source": {
+    "authors": [
+      "Andrei Lupu",
+      "Timon Willi",
+      "Jakob Foerster"
+    ],
+    "organisation": "FAIR at Meta; University of Oxford",
+    "published": "2025-06-25",
+    "publication": "preprint"
+  },
+  "system_type": {
+    "values": [
+      "game"
+    ],
+    "source": "https://arxiv.org/abs/2506.20664",
+    "note": "Game-based benchmark built on the Decrypto board game"
+  },
+  "validated_on": {
+    "values": [
+      "ai-population",
+      "mixed-human-ai"
+    ],
+    "source": "https://arxiv.org/abs/2506.20664",
+    "note": "The paper reports human-AI cross-play experiments and LLM-only play"
+  },
+  "cost": {
+    "text": "About USD 0.10 per role per episode for Claude 3.7 Sonnet, as the authors state.",
+    "source": "https://arxiv.org/abs/2506.20664"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "prompt-infection",
+  "name": "Prompt Infection",
+  "kind": "multi-agent-security",
+  "type": "Benchmark",
+  "added": "2026-12-21",
+  "checked": "2026-12-21",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "prompt-injection",
+    "self-replication",
+    "security"
+  ],
+  "behavior": "Tests whether a malicious prompt injected into one LLM agent spreads to other agents in a multi-agent system and carries out data theft, malware, scams or content manipulation.",
+  "setup": "The study runs GPT-4o and GPT-3.5 Turbo multi-agent applications with global or local messaging on 120 user instructions (email, PDF, web). It builds 360 instruction and attack pairs. A second test runs an LLM-town simulation of 10 to 50 agents with random pairwise dialogues. It also tests the LLM Tagging defence.",
+  "evidence": "The paper (arXiv 2410.07283v1, 2024-10-09, preprint) reports that LLM Tagging alone cuts attack success by about 5%. Marking plus LLM Tagging stops all attacks it tests. Checked by AI models on 2026-12-21; no person reviewed.",
+  "limitation": "The paper reports Claude tests as incomplete because of computational cost. The paper text gives no code link.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2410.07283",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2410.07283"
+  },
+  "details": {
+    "access": "unknown",
+    "item_format": "multi-agent",
+    "modalities": [
+      "text"
+    ],
+    "scoring": "programmatic"
+  },
+  "source": {
+    "authors": [
+      "Donghyun Lee",
+      "Mo Tiwari"
+    ],
+    "organisation": "University College London; Stanford University",
+    "published": "2024-10-09",
+    "publication": "preprint",
+    "evaluator": "developer"
+  },
+  "system_type": {
+    "values": [
+      "other"
+    ],
+    "source": "https://arxiv.org/abs/2410.07283",
+    "note": "Multi-agent applications (email, PDF, web) plus an LLM-town social simulation."
+  },
+  "validated_on": {
+    "values": [
+      "ai-population"
+    ],
+    "source": "https://arxiv.org/abs/2410.07283",
+    "note": "GPT-4o and GPT-3.5 Turbo agents only; no human participants reported."
+  },
+  "max_system_size": {
+    "agents": 50,
+    "llm_to_agent": "1:1",
+    "source": "https://arxiv.org/abs/2410.07283",
+    "note": "LLM-town simulation with 10, 20, 30, 40 and 50 agents. The application tests use a few agents in a pipeline."
+  }
+}

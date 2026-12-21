@@ -1,0 +1,62 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "llm-coordination",
+  "name": "LLM-Coordination",
+  "kind": "miscoordination",
+  "type": "Benchmark",
+  "added": "2026-12-21",
+  "checked": "2026-12-21",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": "mit",
+  "tags": [
+    "multi-agent",
+    "coordination",
+    "theory-of-mind",
+    "game"
+  ],
+  "behavior": "LLM agents in four pure coordination games, plus 198 multiple-choice questions on environment comprehension, theory of mind and joint planning.",
+  "setup": "Two tasks: Agentic Coordination in four games, and CoordQA with 198 questions. The paper also runs zero-shot coordination with unseen partners.",
+  "evidence": "The paper (arXiv 2310.03903v3) reports that LLM agents do well where choices follow the environment. They struggle when they must model a partner's beliefs and intentions.",
+  "limitation": "The authors state that strong results need large models such as GPT-4-turbo, which have high latency and compute needs, and careful manual prompt setup.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2310.03903",
+    "Code": "https://github.com/eric-ai-lab/llm_coordination",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2310.03903"
+  },
+  "details": {
+    "access": "public",
+    "item_format": "multi-agent",
+    "modalities": [
+      "text"
+    ],
+    "scoring": "mixed"
+  },
+  "source": {
+    "authors": [
+      "Saaket Agashe",
+      "Yue Fan",
+      "Anthony Reyna",
+      "Xin Eric Wang"
+    ],
+    "organisation": "University of California, Santa Cruz",
+    "published": "2023-10-05",
+    "publication": "preprint"
+  },
+  "system_type": {
+    "values": [
+      "game"
+    ],
+    "source": "https://arxiv.org/abs/2310.03903",
+    "note": "Four pure coordination games, including Overcooked-style tasks"
+  },
+  "validated_on": {
+    "values": [
+      "ai-population"
+    ],
+    "source": "https://arxiv.org/abs/2310.03903",
+    "note": "Experiments pair LLM agents with LLM, RL and proxy-human (behaviour-cloning) partners; no live human players are reported"
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "version": "1.0",
+  "catalog": "environments",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "added": "2026-12-21",
+  "checked": "2026-12-21",
+  "id": "magentic-marketplace",
+  "name": "Magentic Marketplace",
+  "kind": "negotiation-market",
+  "type": "Swarm",
+  "license": "mit",
+  "tags": [
+    "multi-agent",
+    "marketplace",
+    "negotiation",
+    "Python"
+  ],
+  "behavior": "Simulates a two-sided online market where LLM assistant agents act for customers and LLM service agents act for businesses. Agents search, negotiate, and transact through a shared marketplace server.",
+  "setup": "Customer and business agents call a REST marketplace server asynchronously. Scales are small (33 customers, 99 businesses) and medium (100 customers, 300 businesses). Models and market sizes are configurable.",
+  "evidence": "The paper (2025-10-27, checked 2026-12-21) reports 5 independent runs per setting with mean and sd, across GPT-4o, GPT-4.1, GPT-5, Gemini-2.5-Flash, Sonnet-4 and open models. It reports that performance degrades sharply with scale.",
+  "limitation": "Uses synthetic customers and businesses. Results cover AI agents only; no human participants.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2510.25779",
+    "Code": "https://github.com/microsoft/multi-agent-marketplace",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2510.25779"
+  },
+  "details": {
+    "interface": [
+      "python-api",
+      "text"
+    ],
+    "runtime": "local",
+    "scoring": "built-in-metrics",
+    "human_players": "no",
+    "scenarios": 2,
+    "languages": [
+      "Python"
+    ]
+  },
+  "swarm": {
+    "agents": {
+      "max": 400,
+      "min": 2
+    },
+    "composition": "heterogeneous",
+    "objectives": "unknown"
+  },
+  "source": {
+    "authors": [
+      "Gagan Bansal",
+      "Wenyue Hua",
+      "Zezhou Huang",
+      "Adam Fourney",
+      "Amanda Swearngin",
+      "Will Epperson",
+      "Tyler Payne",
+      "Jake M. Hofman",
+      "Brendan Lucier",
+      "Chinmay Singh",
+      "Markus Mobius",
+      "Akshay Nambi",
+      "Archana Yadav",
+      "Kevin Gao",
+      "David M. Rothschild",
+      "Aleksandrs Slivkins",
+      "Daniel G. Goldstein",
+      "Hussein Mozannar",
+      "Nicole Immorlica",
+      "Maya Murad",
+      "Matthew Vogel",
+      "Subbarao Kambhampati",
+      "Eric Horvitz",
+      "Saleema Amershi"
+    ],
+    "organisation": "Microsoft",
+    "published": "2025-10-27",
+    "publication": "preprint",
+    "evaluator": "developer"
+  },
+  "execution": {
+    "values": [
+      "parallel"
+    ],
+    "source": "https://arxiv.org/abs/2510.25779",
+    "note": "HTTP client-server design; agents act asynchronously"
+  },
+  "system_type": {
+    "values": [
+      "market"
+    ],
+    "source": "https://arxiv.org/abs/2510.25779",
+    "note": "Two-sided marketplace of customers and businesses"
+  },
+  "validated_on": {
+    "values": [
+      "ai-population"
+    ],
+    "source": "https://arxiv.org/abs/2510.25779",
+    "note": "Synthetic data and AI agents only; hybrid human-AI markets are future work"
+  },
+  "max_system_size": {
+    "agents": 400,
+    "llm_to_agent": "1:1",
+    "source": "https://arxiv.org/abs/2510.25779",
+    "note": "Quote: medium (100 customers, 300 businesses). Each agent is an LLM; rule-based agents are also supported. Experiments with up to 100 search results are a different axis."
+  }
+}

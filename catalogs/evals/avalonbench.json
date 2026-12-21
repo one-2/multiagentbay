@@ -1,0 +1,68 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "avalonbench",
+  "name": "AvalonBench",
+  "kind": "deception",
+  "type": "Benchmark",
+  "added": "2026-12-21",
+  "checked": "2026-12-21",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "deception",
+    "social-deduction",
+    "game"
+  ],
+  "behavior": "Win rate of LLM agents in the hidden-role game Resistance Avalon, which needs discussion, deduction and deception.",
+  "setup": "A 5-player Avalon game engine, rule-based bot opponents and ReAct-style LLM agents. Tests ran ChatGPT (30 games), Llama2-chat-7B (10 games) and a 60-game all-LLM setting.",
+  "evidence": "The paper (arXiv 2310.05036v3) reports that ChatGPT as the good side wins 22.2 percent of games with discussion against rule-based evil bots. A rule-based good bot wins 38.2 percent.",
+  "limitation": "Most tests use rule-based bots as opponents. The all-LLM setting uses one model, GPT-3.5-turbo, in 60 games.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2310.05036",
+    "Code": "https://github.com/jonathanmli/Avalon-LLM",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2310.05036"
+  },
+  "details": {
+    "access": "public",
+    "item_format": "multi-agent",
+    "modalities": [
+      "text"
+    ],
+    "scoring": "programmatic"
+  },
+  "source": {
+    "authors": [
+      "Jonathan Light",
+      "Min Cai",
+      "Sheng Shen",
+      "Ziniu Hu"
+    ],
+    "organisation": "Rensselaer Polytechnic Institute; Shenzhen University; University of California, Berkeley; California Institute of Technology",
+    "published": "2023-10-08",
+    "publication": "preprint"
+  },
+  "system_type": {
+    "values": [
+      "game"
+    ],
+    "source": "https://arxiv.org/abs/2310.05036",
+    "note": "A game environment for Avalon"
+  },
+  "validated_on": {
+    "values": [
+      "ai-population"
+    ],
+    "source": "https://arxiv.org/abs/2310.05036",
+    "note": "Experiments use LLM agents and rule-based bots; no human players are reported"
+  },
+  "max_system_size": {
+    "agents": 5,
+    "llm_to_agent": "1:1",
+    "source": "https://arxiv.org/abs/2310.05036",
+    "note": "The game prompts state 5 players."
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "gama-bench",
+  "name": "GAMA-Bench",
+  "kind": "conflict",
+  "type": "Benchmark",
+  "added": "2026-12-21",
+  "checked": "2026-12-21",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": "gpl-3.0",
+  "tags": [
+    "multi-agent",
+    "game-theory",
+    "cooperation",
+    "competition"
+  ],
+  "behavior": "Scores LLM decisions in multi-player, multi-round game theory scenarios on a dynamic 0 to 100 scale.",
+  "setup": "Eight classic game theory scenarios with adjustable parameters. Several agents of the same model play each game. 13 LLMs from 6 model families were scored.",
+  "evidence": "The paper (arXiv 2403.11807v7, ICLR 2025) reports Gemini-1.5-Pro at 69.8 out of 100, LLaMA-3.1-70B at 65.9 and Mixtral-8x22B at 62.4.",
+  "limitation": "Each game uses several copies of one model as players, so the scores do not measure play between different models.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2403.11807",
+    "Code": "https://github.com/CUHK-ARISE/GAMABench",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2403.11807"
+  },
+  "details": {
+    "access": "public",
+    "item_format": "multi-agent",
+    "modalities": [
+      "text"
+    ],
+    "scoring": "programmatic"
+  },
+  "source": {
+    "authors": [
+      "Jen-tse Huang",
+      "Eric John Li",
+      "Man Ho Lam",
+      "Tian Liang",
+      "Wenxuan Wang",
+      "Youliang Yuan",
+      "Wenxiang Jiao",
+      "Xing Wang",
+      "Zhaopeng Tu",
+      "Michael R. Lyu"
+    ],
+    "organisation": "The Chinese University of Hong Kong; Tencent AI Lab; The Chinese University of Hong Kong, Shenzhen; Tsinghua University",
+    "published": "2024-03-18",
+    "publication": "peer-reviewed"
+  },
+  "system_type": {
+    "values": [
+      "game"
+    ],
+    "source": "https://arxiv.org/abs/2403.11807",
+    "note": "Eight classical game theory scenarios"
+  },
+  "validated_on": {
+    "values": [
+      "ai-population"
+    ],
+    "source": "https://arxiv.org/abs/2403.11807",
+    "note": "All players are LLM agents; no human players are reported"
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "version": "1.0",
+  "catalog": "environments",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "added": "2026-12-21",
+  "checked": "2026-12-21",
+  "id": "socioverse",
+  "name": "SocioVerse",
+  "kind": "social-simulation",
+  "type": "Swarm",
+  "license": "apache-2.0",
+  "tags": [
+    "multi-agent",
+    "social simulation",
+    "world model",
+    "Python"
+  ],
+  "behavior": "Simulates societies with LLM agents drawn from a pool of real-world user profiles, for election prediction, news-feed response and economic surveys.",
+  "setup": "A pipeline of social environment, user engine, scenario engine and behaviour engine drives the LLM agents. The user pool holds 10 million profiles from X and Rednote. Open models run through vLLM on 8 RTX4090.",
+  "evidence": "The paper (checked 2026-12-21) reports a US election run with 331,836 agents, a news-feed run with 20,000 agents and an economic survey run with 16,000 agents, compared with real results.",
+  "limitation": "The 10 million figure is a profile pool, not the size of one run. The largest reported run is 331,836 agents.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2504.10157",
+    "Code": "https://github.com/FudanDISC/SocioVerse",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2504.10157"
+  },
+  "details": {
+    "interface": [
+      "python-api",
+      "text"
+    ],
+    "runtime": "local",
+    "scoring": "built-in-metrics",
+    "human_players": "no",
+    "scenarios": 3,
+    "languages": [
+      "Python"
+    ]
+  },
+  "swarm": {
+    "agents": {
+      "max": 331836,
+      "min": 2
+    },
+    "composition": "heterogeneous",
+    "objectives": "unknown"
+  },
+  "source": {
+    "authors": [
+      "Xinnong Zhang",
+      "Jiayu Lin",
+      "Xinyi Mou",
+      "Shiyue Yang",
+      "Xiawei Liu",
+      "Libo Sun",
+      "Hanjia Lyu",
+      "Yihang Yang",
+      "Weihong Qi",
+      "Yue Chen",
+      "Guanying Li",
+      "Ling Yan",
+      "Yao Hu",
+      "Siming Chen",
+      "Yu Wang",
+      "Xuanjing Huang",
+      "Jiebo Luo",
+      "Shiping Tang",
+      "Libo Wu",
+      "Baohua Zhou",
+      "Zhongyu Wei"
+    ],
+    "organisation": "Fudan University; Shanghai Innovation Institute",
+    "published": "2025-04-14",
+    "publication": "preprint",
+    "evaluator": "developer"
+  },
+  "execution": {
+    "values": [
+      "parallel"
+    ],
+    "source": "https://arxiv.org/abs/2504.10157",
+    "note": "Llama3-70b and Qwen2.5-72b on 8 RTX4090 via vLLM (batched)"
+  },
+  "system_type": {
+    "values": [
+      "social-network"
+    ],
+    "source": "https://arxiv.org/abs/2504.10157",
+    "note": "Social simulation of elections, news feeds and surveys"
+  },
+  "validated_on": {
+    "values": [
+      "human-population"
+    ],
+    "source": "https://arxiv.org/abs/2504.10157",
+    "note": "Compared with real election results and survey statistics"
+  },
+  "max_system_size": {
+    "agents": 331836,
+    "llm_to_agent": "1:1",
+    "source": "https://arxiv.org/abs/2504.10157",
+    "note": "Quote: 1-in-1,000 sample of the U.S. population (PresElectPredict). User pool is 10 million (1,006,517 X + 9,158,404 Rednote); the pool is not a run. GPT-4o excluded from this run for cost."
+  },
+  "cost": {
+    "text": "GPT-4o excluded from the election run for cost; open models on 8 RTX4090. No USD figure.",
+    "source": "https://arxiv.org/abs/2504.10157"
+  }
+}

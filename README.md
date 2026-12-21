@@ -57,12 +57,14 @@ The entries come from GlassBay `staging` at `3775ae3e` (`control/`: see below). 
 
 MiroFish is out of scope. It is built on OASIS and has no experimental controls.
 
+11 eval entries and 8 environment entries come from sources that the owner vetted (issue 76): a survey of multi-agent LLM evaluations, research platforms and a table of size frameworks. Claude read each paper and compared each entry with it. A local AI model also screened the survey list (9 of 18 verdicts agreed with Claude; its output was not used). No person reviewed the entries.
+
 64 eval entries come from GlassBay eval candidates, not from GlassBay entries. The source is the 130 candidates on `main` at `b1f20beb` that match this rule (issue 65). A local AI model screened all 130. An AI agent then compared each entry that the model accepted with its source. No person reviewed them.
 
 | Catalogue | Entries here | Entries in GlassBay |
 | --- | --- | --- |
-| evals | 80 (16 moved, 64 from candidates) | 126 |
-| environments | 37 | 40 |
+| evals | 91 (16 moved, 64 from candidates, 11 from vetted sources) | 126 |
+| environments | 45 (37 moved, 8 from vetted sources) | 40 |
 | modelorgs | 26 | 2475 |
 | control | 2 | 95 (50 guardrails, 45 mitigations) |
 | training | 0 | (part of the 45 mitigations) |

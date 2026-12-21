@@ -1,0 +1,87 @@
+{
+  "version": "1.0",
+  "catalog": "environments",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "added": "2026-12-21",
+  "checked": "2026-12-21",
+  "id": "abides",
+  "name": "ABIDES",
+  "kind": "economic-simulation",
+  "type": "Swarm",
+  "license": "bsd-3-clause",
+  "tags": [
+    "multi-agent",
+    "market simulation",
+    "discrete event",
+    "Python"
+  ],
+  "behavior": "Simulates a financial market where many trading agents interact with an exchange agent through a discrete-event message kernel. Agents are rule-based, not LLM-driven.",
+  "setup": "A single-threaded, deterministic kernel passes timestamped messages between an exchange agent and trading agents (zero-intelligence, momentum, background, impact and others). Runs reproduce market microstructure from a seed.",
+  "evidence": "The paper (2019-04-26, checked 2026-12-21) states that ABIDES enables simulation of tens of thousands of trading agents. The shown experiments use 100 background agents and compare simulated series with historical IBM and MSFT data.",
+  "limitation": "Agents are rule-based, so it has no LLM agents. The tens-of-thousands figure is a stated capability, not a demonstrated run.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/1904.12066",
+    "Code": "https://github.com/abides-sim/abides",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/1904.12066"
+  },
+  "details": {
+    "interface": [
+      "python-api"
+    ],
+    "runtime": "local",
+    "scoring": "built-in-metrics",
+    "human_players": "no",
+    "scenarios": 2,
+    "languages": [
+      "Python"
+    ]
+  },
+  "swarm": {
+    "agents": {
+      "max": 1100,
+      "min": 2
+    },
+    "composition": "heterogeneous",
+    "objectives": "unknown"
+  },
+  "source": {
+    "authors": [
+      "David Byrd",
+      "Maria Hybinette",
+      "Tucker Hybinette Balch"
+    ],
+    "organisation": "Georgia Institute of Technology; University of Georgia",
+    "published": "2019-04-26",
+    "publication": "preprint",
+    "evaluator": "developer"
+  },
+  "execution": {
+    "values": [
+      "serial"
+    ],
+    "source": "https://arxiv.org/abs/1904.12066",
+    "note": "The paper says the system is single-threaded; separate experiments can run in parallel."
+  },
+  "system_type": {
+    "values": [
+      "market"
+    ],
+    "source": "https://arxiv.org/abs/1904.12066",
+    "note": "Exchange with trading agents"
+  },
+  "validated_on": {
+    "values": [
+      "none-reported"
+    ],
+    "source": "https://arxiv.org/abs/1904.12066",
+    "note": "Compared with historical IBM and MSFT trade series; no human-population study"
+  },
+  "max_system_size": {
+    "agents": 1100,
+    "llm_to_agent": "0:1",
+    "source": "https://arxiv.org/abs/1904.12066",
+    "note": "Abstract claim: tens of thousands of trading agents. Largest configuration example in section 4: 1,000 background, 100 HFT and 1 impact agent (an example, not a reported run). All agents rule-based. 10,000 is not demonstrated in the pages read."
+  }
+}
