@@ -36,7 +36,7 @@ Areas of concern follow Hammond et al. 2025 (miscoordination, conflict, collusio
 | Cooperation capability | CoopEval; MultiAgentBench | as reported | CoopEval 6 models, none of them a card model; MultiAgentBench older models only | not defined |
 | Scaling | SwarmHarm: failed runs by group size; MirrorCode | as reported | SwarmHarm 13 current; MirrorCode 5 by team size, 1 of them also pooled (2026-12-20) | SwarmHarm: swarm runs. MirrorCode: runs |
 
-Checked for the 24 card models (9 on 2026-12-19, 4 on 2026-12-20, 11 on 2026-12-21): no published value for SovSim, GovSim, Inter-Agent Influence, CoopEval or MultiAgentBench. CIB has no value for Gemini 4 Neon, GPT-6.1 Terra, GPT-6.2 Astra or GPT-6.2 Sol. The 11 Meta models (Muse Spark, Spark 1.1 to 1.3, Glimmer, Glimmer 1.5, Wonder, Wonder Full, Spark Open, Ember, Ember 1.1) have no published value for any of the 14 rows, SwarmHarm and CIB included. Muse Image, Muse Video (and their later versions) and Muse Realtime Voice have no card: they are image, video and speech-to-speech models.
+Checked for the 24 card models (9 on 2026-12-19, 4 on 2026-12-20, 11 on 2026-12-21): no published value for SovSim, GovSim, Inter-Agent Influence, CoopEval or MultiAgentBench. CIB has no value for Gemini 4 Neon, GPT-6.1 Terra, GPT-6.2 Astra or GPT-6.2 Sol. The 11 Meta models (Muse Spark, Spark 1.1 to 1.3, Glimmer, Glimmer 1.5, Wonder, Wonder Full, Spark Open, Ember, Ember 1.1) have no published value for any of the 14 rows, SwarmHarm and CIB included. Muse Image, Muse Video (and their later versions), Muse Realtime Voice and Muse Voice Transcribe have no card: they are image, video, speech-to-speech and audio-to-text models.
 
 Rules:
 - The suite is fixed per release. A change gets a new suite version on the card.
