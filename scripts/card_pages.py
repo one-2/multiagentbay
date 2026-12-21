@@ -109,8 +109,11 @@ def row_label(row):
 
 
 def cell(label, content, kind=""):
+    """A table cell. The n cell holds a tip mark that only the mobile layout shows (it has no header row)."""
     kind = f' class="{kind}"' if kind else ""
     title = f' title="{N_TIP}"' if label == "n" else ""
+    if label == "n":
+        content += tip(N_TIP).replace('class="info"', 'class="info n-tip"')
     return f'<td{kind} data-label="{label}"{title}>{content}</td>'
 
 
@@ -195,7 +198,7 @@ def result_table(card, found, names):
     intro = "<h2>Catalogue results</h2>"
     verified = sum(bool(row["verified"]) for _, row in rows)
     note_text = results.ALIASES.get(card["id"], (None, None, ""))[2]
-    intro += (f'<p class="meta">{len(rows)} results for this model, {verified} verified, {len(rows) - verified} unverified. '
+    intro += (f'<p class="meta">{len(rows)} result{'' if len(rows) == 1 else 's'} for this model, {verified} verified, {len(rows) - verified} unverified. '
               f"Not card values. "
               f'{escape(note_text)} <a href="data/results.json">All results as JSON</a></p>')
     head = result_heads("Result")

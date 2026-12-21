@@ -100,7 +100,7 @@ class CardPagesTest(unittest.TestCase):
                 self.assertIn(f"<dd>{card_pages.number(value['value'])} {escape(value['unit'])}</dd>", grid)
                 if value["row"].startswith("swarmharm-"):
                     runs += 1
-                    self.assertIn(f'<td data-label="n" title="{card_pages.N_TIP}">{value["n"]}</td>', page)
+                    self.assertIn(f'<td data-label="n" title="{card_pages.N_TIP}">{value["n"]}<span class="info n-tip"', page)
                     self.assertIn(f"<dt>n{card_pages.tip(card_pages.N_TIP)}</dt><dd>{value['n']}</dd>", grid)
         self.assertGreater(runs, 0)
 

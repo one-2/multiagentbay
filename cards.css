@@ -11,6 +11,7 @@ details p { margin: var(--s-1) 0; }
 .placeholder { font-style: italic; font-weight: 400; color: var(--muted); }
 span.placeholder { border: 1px dashed var(--muted); padding: 0 .3rem; }
 td.placeholder { background: repeating-linear-gradient(45deg, transparent 0 6px, var(--stripe) 6px 12px); }
+.n-tip { display: none; }
 .demo { border: 1px dashed var(--muted); padding: var(--s-1) var(--s-3); }
 .facts { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-6); margin: var(--s-2) 0; }
 .facts dt { font-size: var(--fs-s); color: var(--muted); }
@@ -136,6 +137,10 @@ td.placeholder { background: repeating-linear-gradient(45deg, transparent 0 6px,
   .card .area th { padding: var(--s-1) var(--s-2); }
   .card td::before { content: attr(data-label); margin-right: var(--s-1); color: var(--muted); font: 500 var(--fs-xs)/1.2 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
   .card td .number, .card td .meta { display: inline; }
+  .card td .number + .meta { margin-left: var(--s-1); }
+  .card td .n-tip { display: inline-block; }
+  .card td .n-tip:focus::after { display: block; }
+  .card td .n-tip::after { position: fixed; left: var(--s-3); right: var(--s-3); top: auto; width: auto; max-width: none; }
   .card td .where, .card th details { display: inline-block; vertical-align: baseline; margin: 0; }
   .card td:empty { display: none; }
   .card td.placeholder { background: none; }

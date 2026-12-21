@@ -1,5 +1,6 @@
 """Issue 87: the skin. Colours live in the tokens block of style.css. Density and theme switches exist."""
 import re
+import sys
 import unittest
 
 from common import ROOT
@@ -41,3 +42,16 @@ class SkinTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class MobileNTipTest(unittest.TestCase):
+    def test_n_cell_has_a_tip_and_counts_are_singular(self):
+        import card_pages
+        self.assertIn('class="info n-tip"', card_pages.cell("n", "12"))
+        self.assertIn(card_pages.N_TIP, card_pages.cell("n", "12"))
+        self.assertNotIn("n-tip", card_pages.cell("Spread", "1"))
+        self.assertIn(".n-tip { display: none; }", (ROOT / "cards.css").read_text())
+
+    def test_n_tip_survives_special_text(self):
+        import card_pages
+        self.assertEqual(card_pages.cell("n", "<b>&</b>").count("n-tip"), 1)

@@ -65,7 +65,7 @@ class ResultsTest(unittest.TestCase):
         found = load(root_with(self, rows=[row()]))
         self.assertEqual([r["verified"] for r in found[ENTRY]], [None])
         html = card_pages.result_table({"id": "testdata-model", "model": "Testdata model"}, found, {})
-        self.assertIn("1 results for this model, 0 verified, 1 unverified.", html)
+        self.assertIn("1 result for this model, 0 verified, 1 unverified.", html)
         self.assertIn('<span class="number">0</span>', html)
         self.assertEqual(html.count("not reported"), 2)  # n and spread
         # An interval of width 0 is a half of 0, and it is reported.

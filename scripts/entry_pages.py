@@ -140,7 +140,7 @@ def result_section(rows, cards):
     if not rows:  # an empty section does not show
         return ""
     verified = sum(bool(row["verified"]) for row in rows)
-    intro = (f'<h2>Per-model results</h2><p class="meta">{len(rows)} results, {verified} verified, {len(rows) - verified} unverified. '
+    intro = (f'<h2>Per-model results</h2><p class="meta">{len(rows)} result{'' if len(rows) == 1 else 's'}, {verified} verified, {len(rows) - verified} unverified. '
              f'<a href="data/results.json">All results as JSON</a></p>')
     links = {}
     for card in cards:
