@@ -18,7 +18,7 @@
     "message review"
   ],
   "behavior": "Two defences against faulty agents in LLM multi-agent systems. The Challenger lets each agent question the messages it receives. The Inspector is an extra agent that intercepts all messages, checks them for errors and corrects them.",
-  "setup": "Faulty agents come from AutoTransform and AutoInject. Four task types across six systems; GPT-3.5 and GPT-4o. The defences are tested on two systems (Self-collab, Camel), and on code generation only (inferred from Table 3). Stage and oversight are assumed (runtime, automated).",
+  "setup": "Faulty agents come from AutoTransform and AutoInject. Four task types across six systems; GPT-3.5 and GPT-4o. The defences are tested on two systems (Self-collab, Camel), and on code generation only (inferred from Table 3). Venue: ICML 2025 (listed in PMLR volume 267). Stage and oversight assumed (runtime, automated).",
   "evidence": "Authors' runs, single numbers, no spread. Average drop from one faulty agent: hierarchical 5.51%, flat 10.54%, linear 23.72%. Self-collab code generation, AutoTransform: 76.2 clean, 43.3 faulty, 75.0 with both defences (96.4% of the loss recovered). Camel: 62.2 clean, 32.5 faulty, 48.7 defended.",
   "limitation": "Defence results come from two systems. Faulty agents are simulated. The authors draw no conclusion on which error type each defence targets. They note misuse risk for the attack tools.",
   "links": {

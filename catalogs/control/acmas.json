@@ -34,7 +34,7 @@
     "setting": [
       "multi-agent"
     ],
-    "attack_policy": "Stealthy attacks. The abstract does not name them."
+    "attack_policy": "Stealthy prompt injection, tool manipulation and memory poisoning; 0 to 40% of agents attack (Table 1, Section 4)."
   },
   "source": {
     "authors": [
