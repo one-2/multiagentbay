@@ -405,7 +405,8 @@ def grid_line(row, category, values, cards, number_pop, entries=(), chart=None):
         blank = '<span class="meta">No published value for any model here.</span>'
     if chart:
         blank += f'<a class="meta" href="{escape(chart)}">Chart by size</a>'
-    out = [f'<tr data-cat="{category[0]}">{eval_label(row, found, category[1], number_pop(), blank, entries)}'
+    name = escape(row["eval"])
+    out = [f'<tr data-cat="{category[0]}" data-name="{name}">{eval_label(row, found, category[1], number_pop(), blank, entries)}'
            f'{cells(found, row["direction"])}</tr>']
     by_model = [{(sub["group"], sub["size"]): sub for sub in value["sizes"]} for value in found]
     groups = list(dict.fromkeys(group for by_key in by_model for group, _ in by_key))
@@ -416,14 +417,56 @@ def grid_line(row, category, values, cards, number_pop, entries=(), chart=None):
         # A sub-row with a measure that the suite does not name has no stated direction, so it has no shade.
         direction = sub_direction(row, shared_unit(subs), unit)
         size = f' · {sub["size"]} {escape(sub["size_unit"])} · {escape(sub["group"])}'
-        out.append(f'<tr class="size" data-cat="{category[0]}">{size_head(row, sub, subs, unit)}'
+        out.append(f'<tr class="size" data-cat="{category[0]}" data-name="{name}">{size_head(row, sub, subs, unit)}'
                    f'{cells(subs, direction, size)}</tr>')
     return "".join(out)
 
 
-TOOLS = ('<div class="tools" hidden><label>Category <select><option value="">All categories</option>{}</select></label>'
-         '<button type="button" data-act="flip" aria-pressed="false">Transpose</button>'
-         '<button type="button" data-act="full">Full screen</button></div>')
+def has_value(field):
+    """True when the card has a sourced or run value for the eval, or for a team size or swarm size of it."""
+    return field["status"] in RESULTS or any(sub["status"] in RESULTS for sub in field["sizes"])
+
+
+COUNT_RULE = ("An eval counts when the card has a sourced or run value for it, or for one of its team sizes or swarm sizes. "
+              "A placeholder does not count. The count is not a score.")
+
+
+def tally_cell(card, area, have, lack, pop):
+    """One model in one category: how many evals of the category have a value. No average, no composite."""
+    total = len(have) + len(lack)
+    items = [(f"Evals with a value ({len(have)})", escape("; ".join(have)) or "none"),
+             (f"Evals without ({len(lack)})", escape("; ".join(lack)) or "none"), ("Counted", COUNT_RULE)]
+    page = f'<a href="card-{escape(card["id"])}.html">Card page</a>'
+    shown = f'<span class="tally">{len(have)} of {total}</span><span class="meta">evals with a value</span>'
+    return f'<td>{opener(pop, shown, "val")}{popup(pop, escape(card["model"]), escape(area), items, page)}</td>'
+
+
+def category_rows(groups, cards, values, number_pop):
+    """One row for each category: the count of its evals that have a value, for each model. Hidden until the reader
+    presses Categories, so a page without JavaScript shows the evals only."""
+    out = []
+    for key, (area, rows) in enumerate(groups):
+        cells = ""
+        for card, by_row in zip(cards, values):
+            have = [row["eval"] for row in rows if has_value(by_row[row["id"]])]
+            lack = [row["eval"] for row in rows if not has_value(by_row[row["id"]])]
+            cells += tally_cell(card, area, have, lack, number_pop())
+        out.append(f'<tr class="catrow" data-cat="{key}" data-name="{escape(area)}" hidden>'
+                   f'<th scope="row"><span class="cat">{escape(area)}</span><span class="meta">{len(rows)} eval{"" if len(rows) == 1 else "s"}</span></th>{cells}</tr>')
+    return "".join(out)
+
+
+# Each control has a tip (data-tip). grid.js shows it on hover and focus, and changes the tip of a control that has two states.
+TOOLS = ('<div class="tools" hidden>'
+         '<label>Search <input type="search" data-act="search" placeholder="Name" autocomplete="off" spellcheck="false" '
+         'data-tip="Show only the evals whose name has these words"></label>'
+         '<label>Category <select data-act="category" data-tip="Show the evals of one category"><option value="">All categories</option>{}</select></label>'
+         '<label>Model <select data-act="pick" data-tip="Choose the model to show when the models are collapsed, and to mark when they are all shown">{}</select></label>'
+         '<button type="button" data-act="cats" aria-pressed="false" data-tip="Show one row for each category in place of the evals" '
+         'data-tip-on="Show the evals again">Categories</button>'
+         '<button type="button" data-act="flip" aria-pressed="false" data-tip="Swap the rows and the columns">Transpose</button>'
+         '<button type="button" data-act="full" data-tip="Fill the window with the table" data-tip-on="Back to the page (Esc)">Full screen</button>'
+         '<span class="found" role="status"></span></div>')
 KEY = ("Shade compares the models on one eval, or on one size of an eval: a stronger shade is better, "
        "and the best value is in bold. No shade: the direction is not stated, or the values are all the same.")
 
@@ -438,7 +481,9 @@ def grid_body(cards, suite_v, entries=(), charts=None):
     rows = "".join(grid_line(row, (key, area), values, cards, lambda: f"pop-{next(pops)}", entries,
                              (charts or {}).get(row["id"]))
                    for key, (area, found) in enumerate(groups) for row in found)
+    rows += category_rows(groups, cards, values, lambda: f"pop-{next(pops)}")
     options = "".join(f'<option value="{key}">{escape(area)}</option>' for key, (area, _) in enumerate(groups))
+    models = "".join(f'<option value="{i}">{escape(c["model"])}</option>' for i, c in enumerate(cards))
     cover = "".join(f"<td>{' / '.join(map(str, coverage(c, suite_v)))}</td>" for c in cards)
     demo = f'<p class="demo">{DEMO_LINE}</p>' if any(map(has_placeholder, cards)) else ""
     return (f"<h1>Model cards</h1>{demo}"
@@ -447,7 +492,7 @@ def grid_body(cards, suite_v, entries=(), charts=None):
             f"and a model name for its card. {N_LINE}</p>"
             f'<p>Export of sourced and run values: <a href="card-values.csv" download>CSV</a> · '
             f'<a href="card-values.json" download>JSON</a></p>'
-            f'<div class="frame">{TOOLS.format(options)}<p class="meta">{KEY}</p>'
+            f'<div class="frame">{TOOLS.format(options, models)}<p class="meta">{KEY}</p>'
             f'<div class="scroll" tabindex="0" role="region" aria-label="Model grid"><table class="grid">'
             f'<thead><tr><th scope="col"><span class="corner">Eval</span></th>{head}</tr></thead><tbody>{rows}</tbody>'
             f'<tfoot><tr><th scope="row">Areas: sourced / placeholder / no data</th>{cover}</tr></tfoot></table></div></div>')

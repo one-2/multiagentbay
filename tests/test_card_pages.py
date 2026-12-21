@@ -279,7 +279,8 @@ class CardPagesTest(unittest.TestCase):
         got = self.node({"tools": True})
         closed = [["A", "A1", "A2"], ["B", "B1", "B2"]]
         opened = [closed[0], ["a", "a1", "a2"], closed[1]]
-        self.assertEqual(got["start"], {"head": ["Eval", "m1", "m2"], "body": closed, "foot": ["cover", "c1", "c2"]})
+        self.assertEqual({key: got["start"][key] for key in ("head", "body", "foot")},
+                         {"head": ["Eval", "m1", "m2"], "body": closed, "foot": ["cover", "c1", "c2"]})
         self.assertEqual(got["button"], ["Sizes (1)", "false", "true"])
         self.assertEqual(got["sizes"]["body"], opened)
         self.assertEqual(got["flip"], {"head": ["Model", "A", "a", "B", "cover"],
@@ -292,6 +293,133 @@ class CardPagesTest(unittest.TestCase):
         self.assertEqual(got["full"], [True, "Exit full screen", True])
         self.assertEqual(got["escape_with_popup"], [True, "Exit full screen", True])
         self.assertEqual(got["escape"], [False, "Full screen", False])
+
+    @unittest.skipUnless(shutil.which("node"), "node is not installed")
+    def test_grid_controls_keep_every_value_and_each_other(self):
+        """The test DOM has 3 eval rows (one is a size) and 2 models: 6 values. [6, n] is: 6 in the page, n shown."""
+        got = self.node({"tools": True})
+        eval_rows = [["A", "A1", "A2"], ["a", "a1", "a2"], ["B", "B1", "B2"]]
+        states = {name: got[name] for name in got if isinstance(got[name], dict) and "values" in got[name]}
+        self.assertEqual(len(states), 17)
+        # No state removes a value from the page.
+        self.assertEqual({tuple(state["values"][:1]) for state in states.values()}, {(6,)})
+        shown = {name: state["values"][1] for name, state in states.items()}
+        self.assertEqual(shown, {
+            "start": 4, "search": 4, "search_none": 0, "search_case": 4, "search_short": 0,  # sizes closed; no match
+            "cats": 0, "cats_search": 0, "cats_category": 0, "cats_off": 6,  # the category rows hold no value
+            "collapsed": 3, "pick_second": 3, "expanded_pick": 6,
+            "combined": 0, "combined_search_off": 0, "combined_cats_off": 3, "combined_flip_off": 3, "combined_group_off": 6})
+        self.assertEqual(got["search"]["body"], eval_rows[:2])  # a size row shows with its eval
+        self.assertEqual(got["search"]["found"], "1 of 2 evals")
+        self.assertEqual(got["search_none"]["found"], "0 of 2 evals")  # every word must match
+        self.assertEqual(got["search_case"]["body"], got["search"]["body"])  # case does not matter
+        self.assertEqual(got["search_short"]["body"], [])  # under 4 characters must start a word
+        self.assertEqual(got["cats"]["head"], ["Category", "m1", "m2"])
+        self.assertEqual(got["cats"]["body"], [["C0", "1 of 1", "0 of 1"], ["C1", "1 of 1", "1 of 1"]])
+        self.assertEqual((got["cats"]["cats"], got["cats"]["tip"]), ("true", "Evals tip"))
+        self.assertEqual((got["cats_off"]["cats"], got["cats_off"]["tip"]), ("false", "Categories tip"))
+        self.assertEqual(got["cats_search"]["body"], [["C0", "1 of 1", "0 of 1"]])  # search finds categories too
+        self.assertEqual(got["cats_search"]["found"], "1 of 2 categories")
+        self.assertEqual(got["cats_category"]["body"], [["C1", "1 of 1", "1 of 1"]])  # the filter keeps its state
+        # The group toggle: collapsed shows the selected model only; the picker changes it; expanded marks it.
+        self.assertEqual(got["start"]["group"], ["true", "show less", "Collapse to show the selected model only"])
+        self.assertEqual(got["collapsed"]["group"], ["false", "+1 more", "Expand to show all models"])
+        self.assertEqual(got["collapsed"]["head"], ["Eval", "m1"])
+        self.assertEqual(got["collapsed"]["foot"], ["cover", "c1"])
+        self.assertEqual(got["pick_second"]["head"], ["Eval", "m2"])
+        self.assertEqual(got["pick_second"]["marks"], {"heads": [False, False], "cells": []})
+        self.assertEqual(got["expanded_pick"]["head"], ["Eval", "m1", "m2"])
+        self.assertEqual(got["expanded_pick"]["marks"]["heads"], [False, True])
+        self.assertEqual(got["start"]["marks"]["heads"], [True, False])
+        # Transpose + search + Categories + collapsed models + Full screen, then each off in turn.
+        self.assertEqual(got["combined"]["screen"], [True, "Exit full screen", True])
+        self.assertEqual((got["combined"]["head"], got["combined"]["body"]), (["Model", "cover"], [["m2", "c2"]]))
+        self.assertEqual(got["combined_search_off"]["body"], [["m2", "0 of 1", "1 of 1", "c2"]])
+        self.assertEqual(got["combined_cats_off"]["body"], [["m2", "A2", "a2", "B2", "c2"]])
+        self.assertEqual(got["combined_flip_off"]["body"], [["A", "A2"], ["a", "a2"], ["B", "B2"]])
+        self.assertEqual(got["combined_group_off"]["head"], ["Eval", "m1", "m2"])
+        self.assertEqual(got["combined_screen_off"], [False, "Full screen", False])  # Escape in an empty search box
+        # A tip shows on focus at the control, inside the window, and goes on Escape.
+        self.assertEqual(got["tip"], [False, "Categories tip", "46px", "892px", "grid-tip"])
+        self.assertEqual(got["tip_gone"], [True, None])
+        self.assertTrue(got["tip_none"])
+
+    def test_category_counts_are_counts_of_evals_with_a_value(self):
+        grid = card_pages.grid_body(CARDS, SUITE)
+        rows = re.findall(r'<tr class="catrow" data-cat="(\d+)" data-name="([^"]*)" hidden>(.*?)</tr>', grid)
+        groups = card_pages.areas(SUITE)
+        self.assertEqual([(int(key), name) for key, name, _ in rows], [(i, escape(area)) for i, (area, _) in enumerate(groups)])
+        for (_, _, html), (area, suite_rows) in zip(rows, groups):
+            self.assertEqual(len(re.findall(r'<td>', html)), len(CARDS))
+            tallies = re.findall(r'<span class="tally">(\d+) of (\d+)</span>', html)
+            for card, (have, total) in zip(CARDS, tallies):
+                with self.subTest(card=card["id"], area=area):
+                    by_row = {value["row"]: value for value in card["values"]}
+                    want = 0
+                    for row in suite_rows:
+                        value = by_row[row["id"]]
+                        want += value["status"] in ("sourced", "run") or any(sub["status"] in ("sourced", "run") for sub in value["sizes"])
+                    self.assertEqual((int(have), int(total)), (want, len(suite_rows)))
+        # No average, score or composite in the category rows.
+        for _, _, html in rows:
+            text = html.lower().replace("the count is not a score.", "")  # the one place that says what the count is not
+            self.assertNotRegex(text, r"average|mean|score|composite|rank")
+
+    def test_category_count_of_an_empty_card(self):
+        for status, want in (("none", 0), ("placeholder", 0)):
+            grid = card_pages.grid_body([card_with(status)], SUITE)
+            counts = re.findall(r'<span class="tally">(\d+) of (\d+)</span>', grid)
+            self.assertEqual({int(have) for have, _ in counts}, {want})
+            self.assertEqual(len(counts), AREAS)
+        sized = next(c for c in CARDS if any(v["status"] == "none" and v["sizes"] for v in c["values"]))
+        self.assertIn("none", card_pages.grid_body([sized], SUITE))  # a row of no value is counted as without
+
+    def test_the_new_controls_need_script(self):
+        grid = card_pages.grid_body(CARDS, SUITE)
+        tools = re.search(r'<div class="tools" hidden>.*?</div>', grid, re.S)[0]
+        for act in ("search", "category", "pick", "cats", "flip", "full"):
+            self.assertRegex(tools, rf'<(?:input|select|button) [^>]*data-act="{act}"')
+            self.assertRegex(tools, rf'data-act="{act}"[^>]*data-tip="[^"]+"')  # a tip on each control
+        self.assertEqual(tools.count("<option"), AREAS + 1 + len(CARDS))
+        self.assertEqual(tools.count('aria-pressed="false"'), 2)
+        self.assertNotIn('class="group"', grid)  # the group toggle is made by grid.js
+        self.assertEqual(grid.count('class="catrow"'), AREAS)
+        self.assertEqual(len(re.findall(r'<tr class="catrow"[^>]* hidden>', grid)), AREAS)  # the evals show without script
+        # Each eval row and size row names its eval, for the search.
+        self.assertEqual(len(re.findall(r'<tr (?:class="size" )?data-cat="\d+" data-name="[^"]+">', grid)),
+                         grid.count('<tr data-cat=') + sized_rows(grid))
+
+    def test_the_new_controls_escape_special_text(self):
+        suite_v = copy.deepcopy(SUITE)
+        for row in suite_v["rows"]:
+            row["area"] = SPECIAL + " area"
+        suite_v["rows"][0]["eval"] = SPECIAL
+        cards_v = copy.deepcopy(CARDS[:2])
+        cards_v[0]["model"] = SPECIAL
+        grid = card_pages.grid_body(cards_v, suite_v)
+        for raw in ("<|im_end|>", "</script>", "<img", "<!--HEADER-->", 'onerror=alert(1)>'):
+            self.assertNotIn(raw, grid)
+        self.assertIn(escape(SPECIAL), grid)
+        self.assertEqual(grid.count('class="catrow"'), 1)  # one area, as every row now has the same one
+        self.assertIn(f'data-name="{escape(SPECIAL)}"', grid)
+        self.assertIn(f'<option value="0">{escape(SPECIAL)}</option>', grid)  # picker names the model
+        self.assertEqual(grid.count("<option"), 1 + 1 + 2)  # all categories, one area, two models
+
+    def test_the_new_controls_with_no_cards_or_one_card(self):
+        self.assertNotIn("data-act", card_pages.grid_body([], SUITE))  # nothing to search or pick
+        one = card_pages.grid_body(CARDS[:1], SUITE)
+        self.assertEqual(one.count('<option value="0">'), 1 + 1)  # the first area and the first model
+        self.assertEqual(len(re.findall(r'<span class="tally">', one)), AREAS)
+
+    @unittest.skipUnless(os.environ.get("GRID_BROWSER") == "1" and shutil.which("node"),
+                         "set GRID_BROWSER=1 and NODE_PATH to a folder with Playwright to run the browser check")
+    def test_grid_controls_in_a_browser(self):
+        """Every control state at 390 and 1280 px, light and dark, in Chromium. About 10 seconds. Not run in CI."""
+        out = make_root(self) / "_site"  # a temporary folder, removed when the test ends
+        build.build(ROOT, out)  # the real cards: the check needs 4 models and 2 categories
+        done = subprocess.run(["node", str(ROOT / "tests/grid_browser_check.js"), str(out)], capture_output=True, text=True, timeout=240)
+        self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+        self.assertEqual(json.loads(done.stdout)["failures"], [])
 
     @unittest.skipUnless(shutil.which("node"), "node is not installed")
     def test_grid_pager(self):
