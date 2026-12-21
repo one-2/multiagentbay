@@ -1,0 +1,59 @@
+{
+  "version": "1.0",
+  "catalog": "control",
+  "id": "blindguard",
+  "name": "BlindGuard",
+  "kind": "monitor",
+  "type": "Tool",
+  "added": "2026-12-21",
+  "checked": "2026-12-21",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "malicious agents",
+    "graph anomaly detection",
+    "unsupervised"
+  ],
+  "behavior": "An unsupervised detector of malicious agents in LLM multi-agent systems. It learns from normal agent behaviour only. A hierarchical agent encoder models individual, neighbourhood and global interaction patterns. A corruption-guided detector uses directional noise injection and contrastive learning.",
+  "setup": "Tested on systems with different communication patterns. Only the abstract page was read for this entry.",
+  "evidence": "Abstract: it detects prompt injection, memory poisoning and tool attacks, and generalises better than supervised baselines. The abstract gives no numbers.",
+  "limitation": "The abstract gives no metric, n or spread.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2508.08127",
+    "Code": "https://github.com/MR9812/BlindGuard",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2508.08127"
+  },
+  "details": {
+    "threat": [
+      "prompt-injection",
+      "other"
+    ],
+    "stage": "runtime",
+    "oversight": "automated",
+    "setting": [
+      "multi-agent"
+    ]
+  },
+  "source": {
+    "authors": [
+      "Rui Miao",
+      "Yixin Liu",
+      "Yili Wang",
+      "Xu Shen",
+      "Yue Tan",
+      "Yiwei Dai",
+      "Shirui Pan",
+      "Xin Wang"
+    ],
+    "published": "2025-08-11",
+    "publication": "preprint",
+    "evaluator": "unknown"
+  },
+  "aliases": [
+    "BlindGuard: Safeguarding LLM-based Multi-Agent Systems under Unknown Attacks"
+  ],
+  "name_status": "confirmed"
+}

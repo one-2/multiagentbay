@@ -1,0 +1,58 @@
+{
+  "version": "1.0",
+  "catalog": "control",
+  "id": "airlock",
+  "name": "Airlock",
+  "kind": "runtime-restriction",
+  "type": "Tool",
+  "added": "2026-12-21",
+  "checked": "2026-12-21",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "containment",
+    "provenance",
+    "permissions"
+  ],
+  "behavior": "A multi-agent runtime that contains a fault after an alert. Permissions narrow from parent to child agents. An append-only provenance graph tracks which agent consumed which data, so the runtime traces tainted work forward and root causes backward. It offers full quarantine or a minimum-cut quarantine.",
+  "setup": "Evaluated on 1,832 testbed runs, 161 physical smart-home LLM runs and 24,266 simulation records. Only the abstract page was read for this entry.",
+  "evidence": "Abstract: Airlock blocks all post-alert faulty actuations on the main testbed and the smart-home grids, with zero post-convergence leaks. Native A2A and LangGraph controls contain at most 33.3% of faults. Airlock keeps 68 to 96 percentage points more healthy work. The minimum cut keeps 46 percentage points more than full quarantine under dense fault spread.",
+  "limitation": "Needs an alert from another detector. The abstract names no attack policy.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2611.06727",
+    "Code": "https://github.com/EdgeCitadelTeam/EdgeCitadel",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2611.06727"
+  },
+  "details": {
+    "threat": [
+      "other"
+    ],
+    "stage": "runtime",
+    "oversight": "automated",
+    "setting": [
+      "multi-agent",
+      "other"
+    ],
+    "measures_usefulness": "yes"
+  },
+  "source": {
+    "authors": [
+      "Zhonghao Zhan",
+      "Javad Forough",
+      "Yefan Zhang",
+      "Krinos Li",
+      "Xiao Ma",
+      "Hamed Haddadi"
+    ],
+    "published": "2026-11-04",
+    "publication": "preprint",
+    "evaluator": "unknown"
+  },
+  "aliases": [
+    "Airlock: Bounding the Multi-Agent Blast Radius via Selective Online Containment"
+  ],
+  "name_status": "confirmed"
+}

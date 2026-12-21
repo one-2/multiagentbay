@@ -1,0 +1,51 @@
+{
+  "version": "1.0",
+  "catalog": "control",
+  "id": "steganalysis-of-covert-collusion",
+  "name": "Steganalysis of Adaptive Covert Collusion",
+  "kind": "monitor",
+  "type": "Tool",
+  "added": "2026-12-21",
+  "checked": "2026-12-21",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "collusion",
+    "steganalysis",
+    "black-box"
+  ],
+  "behavior": "A black-box detector of covert collusion among LLM agents that uses behavioural traces only. It combines several statistical signals into one score, calibrated to a false-positive budget.",
+  "setup": "Tested against an adversary that adapts its encoding over eight rounds. The paper also gives an information-theoretic limit below which colluders can evade trace-based tests. Only the abstract page was read for this entry.",
+  "evidence": "Abstract: AUC is 0.99 on fixed encodings. After eight adaptation rounds AUC is 0.69, against 0.58 for the strongest of four baselines. After two rounds, spreading the payload over five sessions lowers AUC from 0.86 to 0.64.",
+  "limitation": "Detection drops under an adaptive adversary. Single-session monitoring under-detects payloads that span sessions.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2608.02698",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2608.02698"
+  },
+  "details": {
+    "threat": [
+      "collusion"
+    ],
+    "stage": "post-hoc",
+    "oversight": "automated",
+    "setting": [
+      "multi-agent"
+    ],
+    "attack_policy": "Adversary that adapts its encoding for up to eight rounds."
+  },
+  "source": {
+    "authors": [
+      "Mohamed Chahine Ghanem"
+    ],
+    "published": "2026-08-03",
+    "publication": "preprint",
+    "evaluator": "unknown"
+  },
+  "aliases": [
+    "Steganalysis of Adaptive Covert Collusion in Tool-Using Agent Populations"
+  ],
+  "name_status": "confirmed"
+}

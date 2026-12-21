@@ -1,0 +1,55 @@
+{
+  "version": "1.0",
+  "catalog": "control",
+  "id": "node-contribution-backpropagation",
+  "name": "Node Contribution Backpropagation",
+  "kind": "monitor",
+  "type": "Tool",
+  "added": "2026-12-21",
+  "checked": "2026-12-21",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "malicious agents",
+    "signed graph",
+    "defence"
+  ],
+  "behavior": "A dynamic defence for LLM multi-agent systems. It models agent communication as a signed directed acyclic graph. Backward propagation from the final decision estimates each agent's contribution, which lets the method identify and isolate malicious agents.",
+  "setup": "Tested in complex, dynamic multi-agent environments. Only the abstract page was read for this entry.",
+  "evidence": "Abstract: it outperforms existing multi-agent defences. The abstract gives no numbers.",
+  "limitation": "The abstract gives no metric, n, spread or attack policy.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2510.19420",
+    "Code": "https://github.com/ChengcanWu/BPD",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2510.19420"
+  },
+  "details": {
+    "threat": [
+      "other"
+    ],
+    "stage": "runtime",
+    "oversight": "automated",
+    "setting": [
+      "multi-agent"
+    ]
+  },
+  "source": {
+    "authors": [
+      "Chengcan Wu",
+      "Zhixin Zhang",
+      "Mingqian Xu",
+      "Zeming Wei",
+      "Meng Sun"
+    ],
+    "published": "2025-10-22",
+    "publication": "preprint",
+    "evaluator": "unknown"
+  },
+  "aliases": [
+    "Securing Multi-Agent Systems Against Corruptions via Node Contribution Backpropagation"
+  ],
+  "name_status": "best_guess"
+}

@@ -1,0 +1,55 @@
+{
+  "version": "1.0",
+  "catalog": "control",
+  "id": "traceguard",
+  "name": "TraceGuard",
+  "kind": "control-protocol",
+  "type": "Tool",
+  "added": "2026-12-21",
+  "checked": "2026-12-21",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "ai control",
+    "untrusted monitoring",
+    "collusion",
+    "bash agents",
+    "controlarena"
+  ],
+  "behavior": "A monitoring protocol that scores each agent action on five dimensions: goal alignment, constraint adherence, reasoning coherence, safety awareness and action-trace consistency. It adds seven heuristic detectors and an LLM intent analyser. A separation-of-duties variant splits the dimensions between trusted and untrusted models.",
+  "setup": "Evaluated on BashArena, 637 bash tasks across 4 attack categories, with 519 samples (279 honest, 240 attack). Implemented as a monitor type for ControlArena. Only the abstract page was read for this entry.",
+  "evidence": "Abstract: attack mean score 0.616, honest mean 0.206. The untrusted structured monitor reaches 95% safety, against 0% for single-score untrusted monitoring. The separation-of-duties variant reaches 100% safety.",
+  "limitation": "One setting (BashArena). The tasks use one agent. The multi-agent element is the untrusted monitor, which can collude with the agent.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2604.03968",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2604.03968"
+  },
+  "details": {
+    "threat": [
+      "collusion",
+      "sabotage"
+    ],
+    "stage": "runtime",
+    "oversight": "automated",
+    "setting": [
+      "agentic-coding"
+    ],
+    "measures_usefulness": "unknown"
+  },
+  "source": {
+    "authors": [
+      "Khanh Linh Nguyen",
+      "Hoa Nghiem",
+      "Tu Tran"
+    ],
+    "published": "2026-04-05",
+    "publication": "preprint",
+    "evaluator": "unknown"
+  },
+  "aliases": [
+    "TraceGuard: Structured Multi-Dimensional Monitoring as a Collusion-Resistant Control Protocol"
+  ],
+  "name_status": "confirmed"
+}

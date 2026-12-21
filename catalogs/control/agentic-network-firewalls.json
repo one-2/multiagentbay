@@ -1,0 +1,56 @@
+{
+  "version": "1.0",
+  "catalog": "control",
+  "id": "agentic-network-firewalls",
+  "name": "Firewalls to Secure Agentic Networks",
+  "kind": "runtime-restriction",
+  "type": "Tool",
+  "added": "2026-12-21",
+  "checked": "2026-12-21",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "firewall",
+    "agent-to-agent",
+    "privacy"
+  ],
+  "behavior": "Two firewalls sit on agent-to-agent communication. The Language Converter Firewall turns incoming messages into validated structured fields. The Data Abstraction Firewall limits outgoing information to the level that the task needs.",
+  "setup": "Tested on the ConVerse benchmark with 864 attacks across three domains. Only the abstract page was read for this entry.",
+  "evidence": "Abstract: privacy attack success falls from 84% to 10% for GPT-5. Security attack success falls from 60% to 3%. n is 864 attacks in total.",
+  "limitation": "One benchmark. The abstract gives no spread and no cost to task performance.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2502.01822",
+    "Code": "https://github.com/amrgomaaelhady/Firewall-Agentic-Networks",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2502.01822"
+  },
+  "details": {
+    "threat": [
+      "prompt-injection",
+      "data-exfiltration"
+    ],
+    "stage": "runtime",
+    "oversight": "automated",
+    "setting": [
+      "multi-agent"
+    ]
+  },
+  "source": {
+    "authors": [
+      "Sahar Abdelnabi",
+      "Amr Gomaa",
+      "Eugene Bagdasarian",
+      "Per Ola Kristensson",
+      "Reza Shokri"
+    ],
+    "published": "2025-02-03",
+    "publication": "preprint",
+    "evaluator": "unknown"
+  },
+  "aliases": [
+    "Firewalls to Secure Dynamic LLM Agentic Networks"
+  ],
+  "name_status": "best_guess"
+}

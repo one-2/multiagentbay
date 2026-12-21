@@ -1,0 +1,59 @@
+{
+  "version": "1.0",
+  "catalog": "control",
+  "id": "mas-guard",
+  "name": "MAS-Guard",
+  "kind": "runtime-restriction",
+  "type": "Tool",
+  "added": "2026-12-21",
+  "checked": "2026-12-21",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "guardrails",
+    "control plane",
+    "agent charters"
+  ],
+  "behavior": "A guardrail framework for single and multi-agent LLM applications. A local guardrail layer covers agents that can be instrumented. System-level Agent Charters and a Control Plane check routes, capabilities, message formats, roles and content. Enforcement is allow, reflection, confirmation or block.",
+  "setup": "Tested on six benchmarks with three agent LLMs. Only the abstract page was read for this entry.",
+  "evidence": "Abstract: attack success rate falls by 71.5 to 86.3% relative to unguarded agents. The abstract says benign-task utility meets a criterion that it does not state in numbers.",
+  "limitation": "The abstract gives no n and no spread. The utility criterion is not read.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2610.28397",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2610.28397"
+  },
+  "details": {
+    "threat": [
+      "prompt-injection",
+      "other"
+    ],
+    "stage": "runtime",
+    "oversight": "automated",
+    "setting": [
+      "multi-agent"
+    ],
+    "measures_usefulness": "yes"
+  },
+  "source": {
+    "authors": [
+      "Mohammad Kachuee",
+      "Phu Mon Htut",
+      "Sheng Li",
+      "Nikolaos Pappas",
+      "Miguel Ballesteros",
+      "Yassine Benajiba",
+      "Sujith Ravi",
+      "Dan Roth"
+    ],
+    "published": "2026-10-20",
+    "publication": "preprint",
+    "evaluator": "unknown"
+  },
+  "aliases": [
+    "MAS-Guard: Unified Guardrails from Individual Agents to Multi-Agent LLM Systems"
+  ],
+  "name_status": "confirmed"
+}

@@ -1,0 +1,52 @@
+{
+  "version": "1.0",
+  "catalog": "control",
+  "id": "sentinelnet",
+  "name": "SentinelNet",
+  "kind": "monitor",
+  "type": "Tool",
+  "added": "2026-12-21",
+  "checked": "2026-12-21",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "multi-agent debate",
+    "malicious agents",
+    "credit"
+  ],
+  "behavior": "A decentralised detector in which each agent has a credit-based detector for malicious messages. The detectors train by contrastive learning on synthetic adversarial debate trajectories. Agents suppress neighbours with low credit.",
+  "setup": "Applies to multi-agent debate. Only the abstract page was read for this entry.",
+  "evidence": "Abstract: near-perfect detection of malicious agents, close to 100% within two debate rounds. It recovers 95% of system accuracy relative to compromised baselines.",
+  "limitation": "The abstract gives no n, spread or attack list. Training data is synthetic.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2510.16219",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2510.16219"
+  },
+  "details": {
+    "threat": [
+      "deception",
+      "other"
+    ],
+    "stage": "runtime",
+    "oversight": "automated",
+    "setting": [
+      "multi-agent"
+    ]
+  },
+  "source": {
+    "authors": [
+      "Yang Feng",
+      "Xudong Pan"
+    ],
+    "published": "2025-10-17",
+    "publication": "preprint",
+    "evaluator": "unknown"
+  },
+  "aliases": [
+    "SentinelNet: Safeguarding Multi-Agent Collaboration Through Credit-Based Dynamic Threat Detection"
+  ],
+  "name_status": "confirmed"
+}

@@ -1,0 +1,52 @@
+{
+  "version": "1.0",
+  "catalog": "control",
+  "id": "guardrails-between-agents",
+  "name": "Guardrails Between Agents",
+  "kind": "runtime-restriction",
+  "type": "Tool",
+  "added": "2026-12-21",
+  "checked": "2026-12-21",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "guardrails",
+    "signed actions",
+    "simulated society"
+  ],
+  "behavior": "Rules are enforced where agents interact. A shared record of signed actions is checked against typed rules. The paper compares preventing crimes before they happen with deterring them through proof from the record and sanctions.",
+  "setup": "Four pre-registered studies in CoordX World, a rebuild of the Emergence World simulated society, with Grok agents only. Only the abstract page was read for this entry.",
+  "evidence": "Abstract: deterrence worked because crimes could be proven, but sanctions did not change later behaviour of the sanctioned agents. A central host prevented crime only when it was honest. When the host cheated, only the decentralised shared record prevented both crime and false conviction. The abstract gives no numbers.",
+  "limitation": "One model family (Grok) and one simulated society. The abstract gives no n.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2611.35642",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2611.35642"
+  },
+  "details": {
+    "threat": [
+      "other"
+    ],
+    "stage": "runtime",
+    "oversight": "hybrid",
+    "setting": [
+      "multi-agent"
+    ]
+  },
+  "source": {
+    "authors": [
+      "David Hyland-Wood",
+      "Peter Robinson",
+      "Rob Ewin"
+    ],
+    "published": "2026-11-26",
+    "publication": "preprint",
+    "evaluator": "unknown"
+  },
+  "aliases": [
+    "Guardrails Between Agents: Enforcing Rules in a Simulated Society of AI Agents"
+  ],
+  "name_status": "confirmed"
+}

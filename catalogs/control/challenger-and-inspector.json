@@ -1,0 +1,61 @@
+{
+  "version": "1.0",
+  "catalog": "control",
+  "id": "challenger-and-inspector",
+  "name": "Challenger and Inspector",
+  "kind": "monitor",
+  "type": "Tool",
+  "added": "2026-12-21",
+  "checked": "2026-12-21",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "faulty agents",
+    "resilience",
+    "message review"
+  ],
+  "behavior": "Two defences against faulty agents in LLM multi-agent systems. A Challenger lets each agent question the outputs of others. An Inspector is an extra agent that reviews and corrects messages.",
+  "setup": "Faulty agents are simulated with AutoTransform and AutoInject. Tested on four downstream tasks and six systems. Only the abstract page was read for this entry.",
+  "evidence": "Abstract: the hierarchical structure A to (B and C) drops 5.5% in performance, against 10.5% and 23.7% for the other two structures. Challenger and Inspector together recover up to 96.4% of the errors that the faulty agents make.",
+  "limitation": "Faulty agents are simulated by two methods. The abstract gives no spread.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2408.00989",
+    "Code": "https://github.com/CUHK-ARISE/MAS-Resilience",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2408.00989"
+  },
+  "details": {
+    "threat": [
+      "sabotage",
+      "other"
+    ],
+    "stage": "runtime",
+    "oversight": "automated",
+    "setting": [
+      "multi-agent"
+    ],
+    "attack_policy": "Faulty agents made with AutoTransform and AutoInject."
+  },
+  "source": {
+    "authors": [
+      "Jen-tse Huang",
+      "Jiaxu Zhou",
+      "Tailin Jin",
+      "Xuhui Zhou",
+      "Zixi Chen",
+      "Wenxuan Wang",
+      "Youliang Yuan",
+      "Michael R. Lyu",
+      "Maarten Sap"
+    ],
+    "published": "2024-08-02",
+    "publication": "preprint",
+    "evaluator": "unknown"
+  },
+  "aliases": [
+    "On the Resilience of LLM-Based Multi-Agent Collaboration with Faulty Agents"
+  ],
+  "name_status": "best_guess"
+}
