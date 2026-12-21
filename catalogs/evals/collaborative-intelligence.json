@@ -32,7 +32,8 @@
   "limitation": "The paper states that real-world teams are more varied and models may behave differently with unconstrained agents or humans.",
   "links": {
     "Code": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/register/collaborative_intelligence",
-    "Paper": "https://arxiv.org/abs/2611.02633"
+    "Paper": "https://arxiv.org/abs/2611.02633",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2611.02633"
   },
   "name": "Collaborative Intelligence",
   "params": null,

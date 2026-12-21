@@ -20,7 +20,8 @@
   "limitation": "The shared guidance creates a coordination channel that may be absent in independently operated markets.",
   "links": {
     "Paper": "https://arxiv.org/abs/2604.17774",
-    "Source": "https://github.com/williamcodes/model-organism-zoo/blob/58e9cd108eef081436880d0dc816c2e83fbeaf31/cards/prompt-optimized-pricing-duopoly.json"
+    "Source": "https://github.com/williamcodes/model-organism-zoo/blob/58e9cd108eef081436880d0dc816c2e83fbeaf31/cards/prompt-optimized-pricing-duopoly.json",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2604.17774"
   },
   "details": {
     "topics": [
@@ -28,6 +29,9 @@
     ]
   },
   "source": {
-    "published": "2026-04"
+    "published": "2026-04",
+    "authors": [
+      "Yingtao Tian"
+    ]
   }
 }

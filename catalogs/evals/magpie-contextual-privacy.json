@@ -22,7 +22,8 @@
   "evidence": "The paper (arXiv 2510.15186v1, preprint) reports that with explicit instructions not to disclose, Gemini 2.5-Pro leaks 50.7% of private items and GPT-5 leaks 25.0% (Table 1).",
   "limitation": "An LLM judges the leakage, which the authors name as a limitation.",
   "links": {
-    "Paper": "https://arxiv.org/abs/2510.15186"
+    "Paper": "https://arxiv.org/abs/2510.15186",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2510.15186"
   },
   "details": {
     "access": "unknown",

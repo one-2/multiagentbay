@@ -22,7 +22,8 @@
   "limitation": "The owner archived the repository on 2026-08-19 and it is read-only. The repository gives no scenario count. Agents are reinforcement learning agents, not language models.",
   "links": {
     "Paper": "https://arxiv.org/abs/1907.11180",
-    "Code": "https://github.com/google-research/football"
+    "Code": "https://github.com/google-research/football",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/1907.11180"
   },
   "details": {
     "interface": [
@@ -60,5 +61,30 @@
     "publication": "preprint",
     "evaluator": "developer"
   },
-  "checked": "2026-12-17"
+  "checked": "2026-12-17",
+  "built_on": [
+    {
+      "name": "Gameplay Football",
+      "source": "https://github.com/google-research/football#readme"
+    }
+  ],
+  "execution": {
+    "values": [
+      "parallel",
+      "distributed"
+    ],
+    "source": "https://arxiv.org/html/1907.11180"
+  },
+  "system_type": {
+    "values": [
+      "game"
+    ],
+    "source": "https://arxiv.org/abs/1907.11180"
+  },
+  "validated_on": {
+    "values": [
+      "ai-population"
+    ],
+    "source": "https://arxiv.org/abs/1907.11180"
+  }
 }

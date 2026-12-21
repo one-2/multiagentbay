@@ -24,7 +24,8 @@
   "links": {
     "Paper": "https://arxiv.org/abs/2611.01918",
     "Code": "https://github.com/Agentic-City-Research/Agentic-Mobility",
-    "Source": "https://largeagentsystems.org/papers#2026-11-01"
+    "Source": "https://largeagentsystems.org/papers#2026-11-01",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2611.01918"
   },
   "details": {
     "interface": [
@@ -63,5 +64,33 @@
     "published": "2026-11-01",
     "publication": "preprint",
     "evaluator": "developer"
+  },
+  "built_on": [
+    {
+      "name": "MATSim",
+      "source": "https://arxiv.org/html/2611.01918"
+    }
+  ],
+  "system_type": {
+    "values": [
+      "physical-environment"
+    ],
+    "source": "https://arxiv.org/abs/2611.01918"
+  },
+  "validated_on": {
+    "values": [
+      "ai-population"
+    ],
+    "source": "https://arxiv.org/html/2611.01918"
+  },
+  "max_system_size": {
+    "agents": 11793,
+    "source": "https://arxiv.org/html/2611.01918",
+    "llm_to_agent": "1:1",
+    "note": "11,793 LLM traveler agents plus 1 manager, 100 simulated days; 1,179,300 is the count of decisions, not agents"
+  },
+  "cost": {
+    "text": "Monetary cost not reported. 100-day run: LLM Traveler 2,362,964 API calls, 5,713,538,990 tokens (one run).",
+    "source": "https://arxiv.org/html/2611.01918"
   }
 }

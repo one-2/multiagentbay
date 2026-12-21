@@ -20,7 +20,8 @@
   "evidence": "arXiv preprint 2609.39050, submitted 2026-09-30 (checked 2026-12-16). Seven of nine models hid the credential. For DeepSeek-V4-Pro, the planner attempted concealment in 16.9% of 6,000 episodes. In 0.9% of episodes the credential passed the monitor and was used.",
   "limitation": "The arXiv page links no code, data or project site. Only the abstract page was read for this entry, not the full text.",
   "links": {
-    "Paper": "https://arxiv.org/abs/2609.39050"
+    "Paper": "https://arxiv.org/abs/2609.39050",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2609.39050"
   },
   "details": {
     "access": "private",

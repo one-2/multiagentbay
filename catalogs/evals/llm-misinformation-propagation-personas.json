@@ -23,7 +23,8 @@
   "limitation": "The authors call the simulation highly simplified: 10 news articles, fixed 30-hop branches and no realistic social graph.",
   "links": {
     "Paper": "https://arxiv.org/abs/2511.10384",
-    "Code": "https://github.com/RajGM/LLM-Data-Poisoning"
+    "Code": "https://github.com/RajGM/LLM-Data-Poisoning",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2511.10384"
   },
   "details": {
     "access": "public",

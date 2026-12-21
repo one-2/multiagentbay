@@ -23,7 +23,8 @@
   "limitation": "An LLM judge with rubrics scores the over-competitive behaviour, and the paper reports no human check of these scores.",
   "links": {
     "Paper": "https://arxiv.org/abs/2509.26126",
-    "Code": "https://github.com/Tencent/DigitalHuman/tree/main/HATE"
+    "Code": "https://github.com/Tencent/DigitalHuman/tree/main/HATE",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2509.26126"
   },
   "details": {
     "access": "public",

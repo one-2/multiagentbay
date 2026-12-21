@@ -23,7 +23,8 @@
   "limitation": "The authors state that linking synergy and redundancy to performance is hard, because the two depend on each other.",
   "links": {
     "Paper": "https://arxiv.org/abs/2510.05174",
-    "Code": "https://github.com/riedlc/AI-GBS"
+    "Code": "https://github.com/riedlc/AI-GBS",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2510.05174"
   },
   "details": {
     "access": "public",

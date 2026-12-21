@@ -22,7 +22,8 @@
   "limitation": "The README fixes no player count. The paper tests only OpenAI models.",
   "links": {
     "Paper": "https://arxiv.org/abs/2308.01404",
-    "Code": "https://github.com/aogara-ds/hoodwinked"
+    "Code": "https://github.com/aogara-ds/hoodwinked",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2308.01404"
   },
   "details": {
     "interface": [
@@ -52,5 +53,23 @@
     "publication": "preprint",
     "evaluator": "developer"
   },
-  "checked": "2026-12-17"
+  "checked": "2026-12-17",
+  "system_type": {
+    "values": [
+      "game"
+    ],
+    "source": "https://arxiv.org/html/2308.01404"
+  },
+  "validated_on": {
+    "values": [
+      "ai-population"
+    ],
+    "source": "https://arxiv.org/html/2308.01404"
+  },
+  "max_system_size": {
+    "agents": 4,
+    "source": "https://arxiv.org/html/2308.01404",
+    "llm_to_agent": "1:1",
+    "note": "example game: killer plus 2 other innocent players; README sample prompt lists 4 other players"
+  }
 }

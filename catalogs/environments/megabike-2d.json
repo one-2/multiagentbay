@@ -24,7 +24,8 @@
   "links": {
     "Paper": "https://arxiv.org/abs/2610.36989",
     "Code": "https://github.com/CBerger1997/MegaBike-2D",
-    "Source": "https://largeagentsystems.org/papers#2026-10-27"
+    "Source": "https://largeagentsystems.org/papers#2026-10-27",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2610.36989"
   },
   "details": {
     "interface": [
@@ -59,5 +60,23 @@
     "published": "2026-10-27",
     "publication": "preprint",
     "evaluator": "developer"
+  },
+  "system_type": {
+    "values": [
+      "game"
+    ],
+    "source": "https://arxiv.org/abs/2610.36989"
+  },
+  "validated_on": {
+    "values": [
+      "ai-population"
+    ],
+    "source": "https://arxiv.org/html/2610.36989"
+  },
+  "max_system_size": {
+    "agents": 10,
+    "source": "https://arxiv.org/html/2610.36989",
+    "llm_to_agent": "1:1",
+    "note": "ten LLM agents ride two bikes, five per bike"
   }
 }

@@ -23,7 +23,8 @@
   "limitation": "The main results use one language model, GPT-4.",
   "links": {
     "Paper": "https://arxiv.org/abs/2307.04738",
-    "Project": "https://project-roco.github.io"
+    "Project": "https://project-roco.github.io",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2307.04738"
   },
   "details": {
     "access": "unknown",

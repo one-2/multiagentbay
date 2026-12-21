@@ -23,7 +23,8 @@
   "limitation": "The authors state that some game rules are left out because they are hard to define objectively.",
   "links": {
     "Paper": "https://arxiv.org/abs/2412.11373",
-    "Code": "https://github.com/stepmat/Codenames_GPT"
+    "Code": "https://github.com/stepmat/Codenames_GPT",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2412.11373"
   },
   "details": {
     "access": "public",

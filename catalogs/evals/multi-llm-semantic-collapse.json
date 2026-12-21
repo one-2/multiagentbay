@@ -23,7 +23,8 @@
   "limitation": "The base condition has no topic, roles or rewards. The authors state that the results do not establish that such systems are incapable of transformational innovation.",
   "links": {
     "Paper": "https://arxiv.org/abs/2605.17193",
-    "Code": "https://github.com/TeerryKkkk/semantic-collapse-replication"
+    "Code": "https://github.com/TeerryKkkk/semantic-collapse-replication",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2605.17193"
   },
   "details": {
     "access": "public",

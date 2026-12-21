@@ -25,7 +25,8 @@
     "Paper": "https://arxiv.org/abs/2612.06715",
     "Code": "https://github.com/discovery-net/discovery_net",
     "Project": "https://discoverynet.org",
-    "Source": "https://largeagentsystems.org/papers#2026-12-04"
+    "Source": "https://largeagentsystems.org/papers#2026-12-04",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2612.06715"
   },
   "details": {
     "interface": [
@@ -60,5 +61,35 @@
     "published": "2026-12-04",
     "publication": "preprint",
     "evaluator": "developer"
+  },
+  "built_on": [
+    {
+      "name": "CometBFT",
+      "source": "https://arxiv.org/html/2612.06715"
+    }
+  ],
+  "execution": {
+    "values": [
+      "distributed"
+    ],
+    "source": "https://arxiv.org/html/2612.06715"
+  },
+  "system_type": {
+    "values": [
+      "other"
+    ],
+    "source": "https://arxiv.org/html/2612.06715"
+  },
+  "validated_on": {
+    "values": [
+      "ai-population"
+    ],
+    "source": "https://arxiv.org/html/2612.06715"
+  },
+  "max_system_size": {
+    "agents": 45,
+    "source": "https://arxiv.org/html/2612.06715",
+    "llm_to_agent": "unknown",
+    "note": "45 signing keys through height 4,362 = distinct agent workers and sessions, all run by the author team"
   }
 }

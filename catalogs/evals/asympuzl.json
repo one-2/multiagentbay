@@ -22,7 +22,8 @@
   "evidence": "The paper (arXiv 2512.03466v1, NeurIPS 2025 MTI-LLM workshop) reports that GPT-5 and Claude-4.0 solve all size-5 puzzles with every type of feedback.",
   "limitation": "The authors state that the environment gives the state to the agents again on each turn, so it does not test persistent agent memory.",
   "links": {
-    "Paper": "https://arxiv.org/abs/2512.03466"
+    "Paper": "https://arxiv.org/abs/2512.03466",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2512.03466"
   },
   "details": {
     "access": "unknown",

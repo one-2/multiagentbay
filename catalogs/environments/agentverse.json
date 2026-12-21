@@ -22,7 +22,8 @@
   "limitation": "The repository gives no total scenario count and does not describe human players. The paper lists its status as under review.",
   "links": {
     "Paper": "https://arxiv.org/abs/2308.10848",
-    "Code": "https://github.com/OpenBMB/AgentVerse"
+    "Code": "https://github.com/OpenBMB/AgentVerse",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2308.10848"
   },
   "details": {
     "interface": [
@@ -57,5 +58,23 @@
     "publication": "preprint",
     "evaluator": "developer"
   },
-  "checked": "2026-12-17"
+  "checked": "2026-12-17",
+  "execution": {
+    "values": [
+      "parallel"
+    ],
+    "source": "https://arxiv.org/html/2308.10848"
+  },
+  "system_type": {
+    "values": [
+      "other"
+    ],
+    "source": "https://arxiv.org/html/2308.10848"
+  },
+  "validated_on": {
+    "values": [
+      "ai-population"
+    ],
+    "source": "https://arxiv.org/html/2308.10848"
+  }
 }

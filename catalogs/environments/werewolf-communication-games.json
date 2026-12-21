@@ -22,7 +22,8 @@
   "limitation": "The README gives no player count or role list. It does not describe human players.",
   "links": {
     "Paper": "https://arxiv.org/abs/2309.04658",
-    "Code": "https://github.com/xuyuzhuang11/Werewolf"
+    "Code": "https://github.com/xuyuzhuang11/Werewolf",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2309.04658"
   },
   "details": {
     "interface": [
@@ -54,5 +55,36 @@
     "publication": "preprint",
     "evaluator": "developer"
   },
-  "checked": "2026-12-17"
+  "checked": "2026-12-17",
+  "built_on": [
+    {
+      "name": "ChatArena",
+      "source": "https://github.com/xuyuzhuang11/Werewolf#readme",
+      "entry_id": "environments/chatarena"
+    }
+  ],
+  "execution": {
+    "values": [
+      "parallel"
+    ],
+    "source": "https://github.com/xuyuzhuang11/Werewolf#readme"
+  },
+  "system_type": {
+    "values": [
+      "game"
+    ],
+    "source": "https://arxiv.org/abs/2309.04658"
+  },
+  "validated_on": {
+    "values": [
+      "ai-population"
+    ],
+    "source": "https://arxiv.org/abs/2309.04658"
+  },
+  "max_system_size": {
+    "agents": 7,
+    "source": "https://arxiv.org/html/2309.04658",
+    "llm_to_agent": "1:1",
+    "note": "7 players, each acted by an LLM"
+  }
 }

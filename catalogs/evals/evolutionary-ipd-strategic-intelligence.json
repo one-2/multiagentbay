@@ -23,7 +23,8 @@
   "limitation": "The tournaments use the Prisoner's Dilemma only, so the results do not cover other strategic settings.",
   "links": {
     "Paper": "https://arxiv.org/abs/2507.02618",
-    "Code": "https://github.com/kennethpayne01/LLM-IPD-ARXIV"
+    "Code": "https://github.com/kennethpayne01/LLM-IPD-ARXIV",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2507.02618"
   },
   "details": {
     "access": "public",

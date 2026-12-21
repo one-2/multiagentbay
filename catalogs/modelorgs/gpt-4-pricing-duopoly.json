@@ -21,7 +21,8 @@
   "limitation": "The market and information available to each seller are experimental design choices. Prices in this simulation do not establish coordination between real firms.",
   "links": {
     "Paper": "https://arxiv.org/abs/2404.00806",
-    "Source": "https://github.com/williamcodes/model-organism-zoo/blob/58e9cd108eef081436880d0dc816c2e83fbeaf31/cards/gpt-4-pricing-duopoly.json"
+    "Source": "https://github.com/williamcodes/model-organism-zoo/blob/58e9cd108eef081436880d0dc816c2e83fbeaf31/cards/gpt-4-pricing-duopoly.json",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2404.00806"
   },
   "details": {
     "topics": [
@@ -30,6 +31,11 @@
     ]
   },
   "source": {
-    "published": "2024-04"
+    "published": "2024-03-31",
+    "authors": [
+      "Sara Fish",
+      "Yannai A. Gonczarowski",
+      "Ran I. Shorrer"
+    ]
   }
 }

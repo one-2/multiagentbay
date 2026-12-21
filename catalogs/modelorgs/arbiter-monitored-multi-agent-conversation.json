@@ -21,7 +21,8 @@
   "links": {
     "Paper": "https://arxiv.org/abs/2606.10747",
     "Code": "https://github.com/aisilab/arbiter",
-    "Source": "https://github.com/williamcodes/model-organism-zoo/blob/58e9cd108eef081436880d0dc816c2e83fbeaf31/cards/arbiter-monitored-multi-agent-conversation.json"
+    "Source": "https://github.com/williamcodes/model-organism-zoo/blob/58e9cd108eef081436880d0dc816c2e83fbeaf31/cards/arbiter-monitored-multi-agent-conversation.json",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2606.10747"
   },
   "details": {
     "topics": [
@@ -30,6 +31,14 @@
     ]
   },
   "source": {
-    "published": "2026-06"
+    "published": "2026-06",
+    "authors": [
+      "Filippo Tonini",
+      "Federico Torrielli",
+      "Anton Danholt Lautrup",
+      "Peter Schneider-Kamp",
+      "Mustafa Mert Çelikok",
+      "Lukas Galke Poech"
+    ]
   }
 }

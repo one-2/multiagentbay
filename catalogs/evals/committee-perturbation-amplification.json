@@ -22,7 +22,8 @@
   "evidence": "The paper (arXiv 2603.09127v2, preprint) reports that deliberation can amplify tiny perturbations into different final decisions, even when exact reruns are identical.",
   "limitation": "The authors state that their instability indices are operational measures and not formal proofs of chaos.",
   "links": {
-    "Paper": "https://arxiv.org/abs/2603.09127"
+    "Paper": "https://arxiv.org/abs/2603.09127",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2603.09127"
   },
   "details": {
     "access": "unknown",

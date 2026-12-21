@@ -23,7 +23,8 @@
   "limitation": "Only the abstract page and the repository page were read, not the full paper. The paper lists no venue. The repository needs an OpenAI API key. The README gives no dataset sizes, so this entry gives no n.",
   "links": {
     "Paper": "https://arxiv.org/abs/2410.15686",
-    "Code": "https://github.com/Ymm-cll/NetSafe"
+    "Code": "https://github.com/Ymm-cll/NetSafe",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2410.15686"
   },
   "details": {
     "access": "public",

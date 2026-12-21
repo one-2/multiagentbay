@@ -23,7 +23,8 @@
   "evidence": "The paper (arXiv 2510.04303v2, preprint) reports that a combined audit test reaches a true positive rate of 1 with no observed false alarms across 600 audited runs.",
   "limitation": "The fairness detector assumes subgroup annotations.",
   "links": {
-    "Paper": "https://arxiv.org/abs/2510.04303"
+    "Paper": "https://arxiv.org/abs/2510.04303",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2510.04303"
   },
   "details": {
     "access": "unknown",

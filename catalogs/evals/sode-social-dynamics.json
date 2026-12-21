@@ -22,7 +22,8 @@
   "evidence": "The paper (arXiv 2605.23949v1, preprint) reports that instruction-tuned models often show passive compliance that makes them vulnerable to exploitation, and reasoning models prioritise short-horizon optimisation.",
   "limitation": "The direct reciprocity test uses fixed scripted opponents, not live agents. The study examines open-weights models.",
   "links": {
-    "Paper": "https://arxiv.org/abs/2605.23949"
+    "Paper": "https://arxiv.org/abs/2605.23949",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2605.23949"
   },
   "details": {
     "access": "unknown",

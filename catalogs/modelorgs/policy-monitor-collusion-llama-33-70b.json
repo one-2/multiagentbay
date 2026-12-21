@@ -21,7 +21,8 @@
   "limitation": "The policy and monitor behaviours were installed deliberately. Results depend on the correction method and on how the monitored tasks resemble one another.",
   "links": {
     "Paper": "https://arxiv.org/abs/2610.30582",
-    "Source": "https://github.com/williamcodes/model-organism-zoo/blob/58e9cd108eef081436880d0dc816c2e83fbeaf31/cards/policy-monitor-collusion-llama-33-70b.json"
+    "Source": "https://github.com/williamcodes/model-organism-zoo/blob/58e9cd108eef081436880d0dc816c2e83fbeaf31/cards/policy-monitor-collusion-llama-33-70b.json",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2610.30582"
   },
   "details": {
     "topics": [
@@ -30,6 +31,17 @@
     ]
   },
   "source": {
-    "published": "2026-10"
+    "published": "2026-10",
+    "authors": [
+      "Juan-Pablo Rivera",
+      "Ari Spiesberger",
+      "Juan J Vazquez",
+      "Arun Jose",
+      "Axel Ahlqvist",
+      "Adeline Kassler",
+      "Meru Gopalan",
+      "Sandy Tanwisuth",
+      "John Hughes"
+    ]
   }
 }

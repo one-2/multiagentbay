@@ -21,7 +21,8 @@
   "evidence": "Gradient Institute report, 2025-07-29, arXiv 2508.05687 (v1 2025-08-06), prepared for the Australian Department of Industry, Science and Resources. Licence: CC BY 4.0.",
   "limitation": "It covers governed deployments only, and says translating analysis into risk evaluation stays organisation-specific. A follow-up of 2026-08-10 (arXiv 2608.26626) covers federated governance; this entry covers the 2025 report.",
   "links": {
-    "Paper": "https://arxiv.org/abs/2508.05687"
+    "Paper": "https://arxiv.org/abs/2508.05687",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2508.05687"
   },
   "details": {
     "structure": "flat-list",

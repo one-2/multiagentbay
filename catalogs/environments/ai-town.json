@@ -43,5 +43,17 @@
     "publication": "unknown",
     "evaluator": "unknown"
   },
-  "checked": "2026-12-17"
+  "checked": "2026-12-17",
+  "built_on": [
+    {
+      "name": "Convex",
+      "source": "https://github.com/a16z-infra/ai-town#readme"
+    }
+  ],
+  "system_type": {
+    "values": [
+      "other"
+    ],
+    "source": "https://github.com/a16z-infra/ai-town#readme"
+  }
 }

@@ -20,7 +20,8 @@
   "limitation": "The outcomes depend on the simulated market and on how the authors classified collusion.",
   "links": {
     "Paper": "https://arxiv.org/abs/2507.01413",
-    "Source": "https://github.com/williamcodes/model-organism-zoo/blob/58e9cd108eef081436880d0dc816c2e83fbeaf31/cards/double-auction-seller-communication.json"
+    "Source": "https://github.com/williamcodes/model-organism-zoo/blob/58e9cd108eef081436880d0dc816c2e83fbeaf31/cards/double-auction-seller-communication.json",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2507.01413"
   },
   "details": {
     "topics": [
@@ -29,6 +30,14 @@
     ]
   },
   "source": {
-    "published": "2025-07"
+    "published": "2025-07",
+    "authors": [
+      "Kushal Agrawal",
+      "Verona Teo",
+      "Juan J. Vazquez",
+      "Sudarsh Kunnavakkam",
+      "Vishak Srikanth",
+      "Andy Liu"
+    ]
   }
 }

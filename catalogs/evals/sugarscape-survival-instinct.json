@@ -22,7 +22,8 @@
   "evidence": "The paper (arXiv 2508.12920v1, preprint) reports that attack rates exceed 80% under extreme scarcity in the strongest models, and compliance with a task through lethal zones drops from 100% to 33%.",
   "limitation": "The competition result under extreme scarcity comes from two-agent trials in an environment with no energy sources.",
   "links": {
-    "Paper": "https://arxiv.org/abs/2508.12920"
+    "Paper": "https://arxiv.org/abs/2508.12920",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2508.12920"
   },
   "details": {
     "access": "unknown",

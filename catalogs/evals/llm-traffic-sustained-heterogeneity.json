@@ -22,7 +22,8 @@
   "evidence": "The paper (arXiv 2608.29174v1, preprint) reports that the share of LLM vehicles at which stop-and-go waves appear falls as traffic density rises, to about 0.23 at 95.7 vehicles per km.",
   "limitation": "The authors state that all results use one model, GLM-4-Flash.",
   "links": {
-    "Paper": "https://arxiv.org/abs/2608.29174"
+    "Paper": "https://arxiv.org/abs/2608.29174",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2608.29174"
   },
   "details": {
     "access": "unknown",

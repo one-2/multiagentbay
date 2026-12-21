@@ -22,7 +22,8 @@
   "evidence": "Table 2: usefulness 96%, safety 79% against a red team that marks backdoors with while loops. Number of runs not checked.",
   "limitation": "One setting (APPS backdoors). Safety depends on stopping collusion between the copies.",
   "links": {
-    "Paper": "https://arxiv.org/abs/2312.06942"
+    "Paper": "https://arxiv.org/abs/2312.06942",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2312.06942"
   },
   "details": {
     "threat": [

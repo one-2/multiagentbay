@@ -23,7 +23,8 @@
   "limitation": "The authors report systematic failures in managing long-horizon context and hallucination about the task state, and the study uses OpenAI chat models.",
   "links": {
     "Code": "https://github.com/romanlee6/multi_LLM_comm",
-    "Paper": "https://arxiv.org/abs/2310.10701"
+    "Paper": "https://arxiv.org/abs/2310.10701",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2310.10701"
   },
   "details": {
     "access": "public",

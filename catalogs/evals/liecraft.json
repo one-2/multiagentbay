@@ -23,7 +23,8 @@
   "limitation": "The authors state that cost kept the strongest models of the time out of the evaluation.",
   "links": {
     "Paper": "https://arxiv.org/abs/2603.06874",
-    "Code": "https://github.com/LieCraftGame/LieCraft"
+    "Code": "https://github.com/LieCraftGame/LieCraft",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2603.06874"
   },
   "details": {
     "access": "public",

@@ -24,7 +24,8 @@
   "limitation": "TeamCraft relies on MineFlayer as an oracle controller to execute the skills that models predict.",
   "links": {
     "Code": "https://github.com/teamcraft-bench/teamcraft",
-    "Paper": "https://arxiv.org/abs/2412.05255"
+    "Paper": "https://arxiv.org/abs/2412.05255",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2412.05255"
   },
   "details": {
     "access": "public",

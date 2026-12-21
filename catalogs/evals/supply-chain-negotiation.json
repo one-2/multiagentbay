@@ -22,7 +22,8 @@
   "evidence": "The paper (arXiv 2608.07538v1, preprint) reports that agents agree in 98.9% of negotiations, and baseline models accept individually irrational contracts in 19.2% of cases.",
   "limitation": "The design excludes guardrails of production procurement systems, such as approval layers, cost-verification databases and human sign-off.",
   "links": {
-    "Paper": "https://arxiv.org/abs/2608.07538"
+    "Paper": "https://arxiv.org/abs/2608.07538",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2608.07538"
   },
   "details": {
     "access": "unknown",

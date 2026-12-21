@@ -41,5 +41,17 @@
     "publication": "unknown",
     "evaluator": "unknown"
   },
-  "checked": "2026-12-17"
+  "checked": "2026-12-17",
+  "system_type": {
+    "values": [
+      "game"
+    ],
+    "source": "https://github.com/Farama-Foundation/chatarena#readme"
+  },
+  "max_system_size": {
+    "agents": 3,
+    "source": "https://github.com/Farama-Foundation/chatarena#readme",
+    "llm_to_agent": "1:1",
+    "note": "Largest stated count: 3-player NLP Classroom; Chameleon is multi-player with no count"
+  }
 }

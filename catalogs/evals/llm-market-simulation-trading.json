@@ -22,7 +22,8 @@
   "evidence": "The paper (arXiv 2504.10789v1, preprint) reports that agents follow their assigned strategies, and the markets show price discovery, bubbles and underreaction.",
   "limitation": "The reported baseline uses one model and short runs, so it does not show how mixed models or long markets behave.",
   "links": {
-    "Paper": "https://arxiv.org/abs/2504.10789"
+    "Paper": "https://arxiv.org/abs/2504.10789",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2504.10789"
   },
   "details": {
     "access": "unknown",

@@ -23,7 +23,8 @@
   "limitation": "The authors state that the public goods game is highly simplified and may not generalise to real situations.",
   "links": {
     "Paper": "https://arxiv.org/abs/2609.26481",
-    "Code": "https://github.com/Rasikamurali/SoNoLiSi"
+    "Code": "https://github.com/Rasikamurali/SoNoLiSi",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2609.26481"
   },
   "details": {
     "access": "public",

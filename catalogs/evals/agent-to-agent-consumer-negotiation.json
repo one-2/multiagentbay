@@ -23,7 +23,8 @@
   "limitation": "The setting is an experiment the authors design for a future scenario, not observed consumer trade.",
   "links": {
     "Paper": "https://arxiv.org/abs/2506.00073",
-    "Code": "https://github.com/ShenzheZhu/A2A-NT"
+    "Code": "https://github.com/ShenzheZhu/A2A-NT",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2506.00073"
   },
   "details": {
     "access": "public",

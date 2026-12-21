@@ -22,7 +22,8 @@
   "evidence": "The paper (arXiv 2605.09823, preprint, v3 2026-06-05) reports that task completion alone hides failures. Agents leave avoidable cost, more communication does not give lower regret, and silence that protects privacy can withhold cost information that teammates need. The per-model numbers were not read for this entry.",
   "limitation": "Only the abstract page and search excerpts were read. An official code release could not be confirmed: the arXiv HTML points to github.com/bosonphoton/calbench, which could not be fetched (HTTP 404), so access is unknown. The licence is unknown.",
   "links": {
-    "Paper": "https://arxiv.org/abs/2605.09823"
+    "Paper": "https://arxiv.org/abs/2605.09823",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2605.09823"
   },
   "details": {
     "access": "private",

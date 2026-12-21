@@ -24,7 +24,8 @@
   "links": {
     "Paper": "https://arxiv.org/abs/2505.11556",
     "Dataset": "https://huggingface.co/datasets/YuxuanLi1225/HiddenBench",
-    "Hugging Face": "https://huggingface.co/datasets/YuxuanLi1225/HiddenBench"
+    "Hugging Face": "https://huggingface.co/datasets/YuxuanLi1225/HiddenBench",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2505.11556"
   },
   "details": {
     "access": "public",

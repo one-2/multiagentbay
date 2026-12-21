@@ -22,7 +22,8 @@
   "limitation": "The owner archived the repository on 2026-04-08 and it is read-only. The README states testing only on Mac OS X and Ubuntu 16.04 with Python 3.6. Agents are reinforcement learning agents, not language models.",
   "links": {
     "Paper": "https://arxiv.org/abs/1909.07528",
-    "Code": "https://github.com/openai/multi-agent-emergence-environments"
+    "Code": "https://github.com/openai/multi-agent-emergence-environments",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/1909.07528"
   },
   "details": {
     "interface": [
@@ -56,5 +57,39 @@
     "publication": "preprint",
     "evaluator": "developer"
   },
-  "checked": "2026-12-17"
+  "checked": "2026-12-17",
+  "built_on": [
+    {
+      "name": "mujoco-worldgen",
+      "source": "https://github.com/openai/multi-agent-emergence-environments#readme"
+    }
+  ],
+  "execution": {
+    "values": [
+      "distributed"
+    ],
+    "source": "https://arxiv.org/html/1909.07528"
+  },
+  "system_type": {
+    "values": [
+      "game"
+    ],
+    "source": "https://arxiv.org/html/1909.07528"
+  },
+  "validated_on": {
+    "values": [
+      "ai-population"
+    ],
+    "source": "https://arxiv.org/html/1909.07528"
+  },
+  "max_system_size": {
+    "agents": 6,
+    "source": "https://arxiv.org/html/1909.07528",
+    "llm_to_agent": "unknown",
+    "note": "1 to 3 hiders plus 1 to 3 seekers; RL agents, not LLMs"
+  },
+  "cost": {
+    "text": "Default model needs 132.3 million episodes (31.7 billion frames) over 34 hours of training to reach stage 4",
+    "source": "https://arxiv.org/html/1909.07528"
+  }
 }

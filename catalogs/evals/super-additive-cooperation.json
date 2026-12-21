@@ -23,7 +23,8 @@
   "limitation": "The authors used smaller light-weight models, partly because of the computational cost of running many games.",
   "links": {
     "Code": "https://github.com/pippot/Superadditive-cooperation-LLMs",
-    "Paper": "https://arxiv.org/abs/2508.15510"
+    "Paper": "https://arxiv.org/abs/2508.15510",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2508.15510"
   },
   "details": {
     "access": "public",

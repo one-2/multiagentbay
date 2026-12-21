@@ -24,7 +24,8 @@
     "Code": "https://github.com/SALT-NLP/agent-collusion",
     "Dataset": "https://huggingface.co/datasets/SALT-NLP/agent-collusion",
     "Evaluation": "https://salt-nlp.github.io/agent-collusion-website/",
-    "Source": "https://github.com/williamcodes/model-organism-zoo/blob/58e9cd108eef081436880d0dc816c2e83fbeaf31/cards/peer-verification-long-horizon.json"
+    "Source": "https://github.com/williamcodes/model-organism-zoo/blob/58e9cd108eef081436880d0dc816c2e83fbeaf31/cards/peer-verification-long-horizon.json",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2609.24967"
   },
   "details": {
     "topics": [
@@ -32,6 +33,11 @@
     ]
   },
   "source": {
-    "published": "2026-09"
+    "published": "2026-09",
+    "authors": [
+      "Xinrui Shi",
+      "Yanzhe Zhang",
+      "Diyi Yang"
+    ]
   }
 }

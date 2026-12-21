@@ -23,7 +23,8 @@
   "limitation": "Only the abstract page and the repository page were read, not the full paper or the data files. The repository gives its code the MIT licence and its data the CDLA-Permissive-2.0. The arXiv page lists CC BY-SA 4.0 for the paper. This entry gives the data licence. The scenario and attack names are not on the pages read for this entry.",
   "links": {
     "Paper": "https://arxiv.org/abs/2511.05269",
-    "Code": "https://github.com/microsoft/TAMAS"
+    "Code": "https://github.com/microsoft/TAMAS",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2511.05269"
   },
   "details": {
     "access": "public",

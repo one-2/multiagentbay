@@ -22,7 +22,8 @@
   "limitation": "The owner archived the repository on 2024-04-18 and it is read-only. The repository page does not describe scoring or human players. The install needs a C++ compiler.",
   "links": {
     "Paper": "https://arxiv.org/abs/1902.00506",
-    "Code": "https://github.com/google-deepmind/hanabi-learning-environment"
+    "Code": "https://github.com/google-deepmind/hanabi-learning-environment",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/1902.00506"
   },
   "details": {
     "interface": [
@@ -64,5 +65,33 @@
     "publication": "peer-reviewed",
     "evaluator": "developer"
   },
-  "checked": "2026-12-17"
+  "checked": "2026-12-17",
+  "execution": {
+    "values": [
+      "parallel"
+    ],
+    "source": "https://arxiv.org/html/1902.00506"
+  },
+  "system_type": {
+    "values": [
+      "game"
+    ],
+    "source": "https://arxiv.org/abs/1902.00506"
+  },
+  "validated_on": {
+    "values": [
+      "ai-population"
+    ],
+    "source": "https://arxiv.org/html/1902.00506"
+  },
+  "max_system_size": {
+    "agents": 5,
+    "source": "https://arxiv.org/html/1902.00506",
+    "llm_to_agent": "unknown",
+    "note": "RL agents; ACHA and Rainbow results for 2 to 5 players"
+  },
+  "cost": {
+    "text": "Training a Rainbow agent for 100 million steps took approximately seven days using an NVIDIA V100 GPU.",
+    "source": "https://arxiv.org/html/1902.00506"
+  }
 }

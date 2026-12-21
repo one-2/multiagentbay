@@ -23,7 +23,8 @@
   "limitation": "Tested models are earlier versions than the current generation. E4 effects are outcome scores, not approval probabilities. The intervals are not corrected for multiple tests. The code link was not opened and the venue was not checked.",
   "links": {
     "Paper": "https://arxiv.org/abs/2611.04556",
-    "Code": "https://github.com/Cooperative-AI-Foundation/inter-agent-influence"
+    "Code": "https://github.com/Cooperative-AI-Foundation/inter-agent-influence",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2611.04556"
   },
   "details": {
     "access": "public",

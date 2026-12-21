@@ -23,7 +23,8 @@
   "limitation": "The results rest on 11 task pairings and an attacker that rewrites finished trajectories, so they do not show that monitors hold against stronger adversaries. A public split is released; other instances are available on request.",
   "links": {
     "Paper": "https://arxiv.org/abs/2605.29178",
-    "Code": "https://github.com/nradev/scheme"
+    "Code": "https://github.com/nradev/scheme",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2605.29178"
   },
   "details": {
     "access": "public",

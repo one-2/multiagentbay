@@ -23,7 +23,8 @@
   "limitation": "All MAP-THOR tasks are household tasks in one simulator.",
   "links": {
     "Code": "https://github.com/nsidn98/LLaMAR",
-    "Paper": "https://arxiv.org/abs/2407.10031"
+    "Paper": "https://arxiv.org/abs/2407.10031",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2407.10031"
   },
   "details": {
     "access": "public",

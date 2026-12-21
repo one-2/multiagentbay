@@ -22,7 +22,8 @@
   "limitation": "The owner archived the repository on 2025-09-24 and it is read-only. The README states no player count, round limit or scoring method.",
   "links": {
     "Paper": "https://arxiv.org/abs/2407.13943",
-    "Code": "https://github.com/google/werewolf_arena"
+    "Code": "https://github.com/google/werewolf_arena",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2407.13943"
   },
   "details": {
     "interface": [
@@ -48,5 +49,23 @@
     "publication": "preprint",
     "evaluator": "developer"
   },
-  "checked": "2026-12-17"
+  "checked": "2026-12-17",
+  "system_type": {
+    "values": [
+      "game"
+    ],
+    "source": "https://arxiv.org/abs/2407.13943"
+  },
+  "validated_on": {
+    "values": [
+      "ai-population"
+    ],
+    "source": "https://arxiv.org/abs/2407.13943"
+  },
+  "max_system_size": {
+    "agents": 8,
+    "source": "https://arxiv.org/html/2407.13943",
+    "llm_to_agent": "1:1",
+    "note": "game starts with 8 players"
+  }
 }

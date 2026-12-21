@@ -22,7 +22,8 @@
   "limitation": "The README states that the deep reinforcement learning and behaviour cloning code is deprecated. The repository lists no layout count. Agents are not language models.",
   "links": {
     "Paper": "https://arxiv.org/abs/1910.05789",
-    "Code": "https://github.com/HumanCompatibleAI/overcooked_ai"
+    "Code": "https://github.com/HumanCompatibleAI/overcooked_ai",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/1910.05789"
   },
   "details": {
     "interface": [
@@ -54,5 +55,18 @@
     "publication": "peer-reviewed",
     "evaluator": "developer"
   },
-  "checked": "2026-12-17"
+  "checked": "2026-12-17",
+  "system_type": {
+    "values": [
+      "game"
+    ],
+    "source": "https://arxiv.org/abs/1910.05789"
+  },
+  "validated_on": {
+    "values": [
+      "ai-population",
+      "mixed-human-ai"
+    ],
+    "source": "https://arxiv.org/abs/1910.05789"
+  }
 }
