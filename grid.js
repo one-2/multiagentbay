@@ -6,7 +6,8 @@
   if (all.length < 2) return;
   // The columns change: the tools swap models and evals, and hide columns.
   const columns = () => [...box.querySelectorAll('thead th')].slice(1).filter(head => !head.hidden);
-  const noun = () => box.classList.contains('flipped') ? 'eval' : 'model';
+  // The columns are models, or (transposed) evals, or (transposed, with Categories) categories: [singular, plural].
+  const nouns = () => box.classList.contains('flipped') ? (box.classList.contains('cats') ? ['category', 'categories'] : ['eval', 'evals']) : ['model', 'models'];
 
   const make = (tag, attrs, text) => {
     const node = document.createElement(tag);
@@ -31,15 +32,15 @@
   }
 
   function update() {
-    const heads = columns(), name = noun();
-    buttons[0].setAttribute('aria-label', `Previous ${name}s`);
-    buttons[1].setAttribute('aria-label', `Next ${name}s`);
+    const heads = columns(), [one, many] = nouns();
+    buttons[0].setAttribute('aria-label', `Previous ${many}`);
+    buttons[1].setAttribute('aria-label', `Next ${many}`);
     const end = box.scrollWidth - box.clientWidth;
     pager.hidden = end <= 1;
     if (pager.hidden) return;
     const [first, last] = shown(heads);
-    const Name = name === 'eval' ? 'Eval' : 'Model';
-    const text = (first === last ? `${Name} ${first}` : `${Name}s ${first}–${last}`) + ` of ${heads.length}`;
+    const word = first === last ? one : many;
+    const text = `${word[0].toUpperCase()}${word.slice(1)} ${first === last ? first : `${first}–${last}`} of ${heads.length}`;
     if (status.textContent !== text) status.textContent = text;
     // Not the disabled attribute: it drops keyboard focus to the body. A click at an end does not scroll.
     buttons[0].setAttribute('aria-disabled', box.scrollLeft <= 1);
@@ -74,21 +75,25 @@
   update();
 })();
 
-// The tools of the grid: category filter, transpose, full screen, and the team sizes of an eval.
-// Without this script the tools stay hidden and the grid shows all rows.
+// The tools of the grid: search, category filter, model picker, Categories, Transpose, Full screen, the group toggle of the
+// models, and the team sizes of an eval. Each control has its state in one object, and apply() shows the grid from it, so a
+// control keeps its state when another control changes. Without this script the tools stay hidden and the grid shows all rows.
 (() => {
   const frame = document.querySelector('.frame');
   if (!frame) return;
   const box = frame.querySelector('.scroll'), table = frame.querySelector('table'), tools = frame.querySelector('.tools');
-  const category = tools.querySelector('select');
-  const flip = tools.querySelector('[data-act=flip]'), full = tools.querySelector('[data-act=full]');
+  const control = name => tools.querySelector(`[data-act=${name}]`);
+  const [search, category, pick, cats, flip, full] = ['search', 'category', 'pick', 'cats', 'flip', 'full'].map(control);
+  const found = tools.querySelector('.found');
   const head = table.tHead.rows[0], body = table.tBodies[0], foot = table.tFoot.rows[0];
   const [corner, ...models] = head.cells;
   const [coverHead, ...cover] = foot.cells;
+  const state = { query: '', cats: false, expanded: true, pick: 0 };
   const lines = [];
   for (const row of body.rows) {
     const [label, ...cells] = row.cells;
-    const line = { row, label, cells, cat: row.dataset.cat, parent: null, subs: [], open: false };
+    const line = { row, label, cells, cat: row.dataset.cat, name: row.dataset.name || '', kind: row.classList.contains('catrow'),
+                   parent: null, subs: [], open: false, shown: true };
     if (row.classList.contains('size')) {
       line.parent = lines.filter(other => !other.parent).pop();
       line.parent.subs.push(line);
@@ -97,15 +102,76 @@
     lines.push(line);
   }
   const modelRows = models.map(() => document.createElement('tr'));
+  // Says "selected" to a screen reader, for the model that the picker marks.
+  const flags = models.map(model => {
+    const flag = document.createElement('span');
+    flag.className = 'visually-hidden';
+    flag.textContent = ' (selected)';
+    model.append(flag);
+    return flag;
+  });
   const flipped = () => box.classList.contains('flipped');
+  const modelOn = i => state.expanded || i === state.pick;
 
-  // Hides the rows (transposed: the columns) of other categories and of closed team sizes.
+  // Lower case, no accents, words of letters and digits.
+  const plain = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+  // Every word of the query must be in the name. A word of fewer than 4 characters must start a word of the name.
+  const matches = (name, words) => {
+    const text = plain(name);
+    return words.every(word => word.length >= 4 ? text.includes(word) : (' ' + text).includes(' ' + word));
+  };
+
+  // The tip of a control: its own text, or the text of its other state.
+  const setTip = (node, on) => { node.dataset.tip = on && node.dataset.tipOn ? node.dataset.tipOn : node.dataset.tipOff; };
+  for (const node of [cats, full]) node.dataset.tipOff = node.dataset.tip;
+
+  // The toggle of the model group, in the corner: it expands to all models or collapses to the selected one.
+  const group = document.createElement('button');
+  group.type = 'button';
+  group.className = 'group';
+  const groupName = document.createElement('span'), more = document.createElement('span'), chevron = document.createElement('span');
+  groupName.className = 'gname';
+  groupName.textContent = 'Models';
+  more.className = 'gmore';
+  chevron.className = 'chev';
+  group.append(groupName, more, chevron);
+  corner.append(group);
+
+  // Shows the rows, columns and marks of the state. Hidden cells stay in the table, so no value is lost.
   function apply() {
+    const words = plain(state.query).split(' ').filter(Boolean);
+    let match = 0, total = 0;
     for (const line of lines) {
-      const shown = (!category.value || line.cat === category.value) && (!line.parent || line.parent.open);
-      line.row.hidden = !flipped() && !shown;
-      for (const cell of [line.label, ...line.cells]) cell.hidden = flipped() && !shown;
+      const inCategory = !category.value || line.cat === category.value;
+      const ofKind = line.kind === state.cats;
+      const named = matches(line.name, words);
+      line.shown = ofKind && inCategory && named && (!line.parent || line.parent.open);
+      if (ofKind && inCategory && !line.parent) { total++; if (named) match++; }
     }
+    models.forEach((model, i) => {
+      const mark = state.expanded && i === state.pick;
+      model.hidden = !flipped() && !modelOn(i);
+      modelRows[i].hidden = flipped() && !modelOn(i);
+      cover[i].hidden = !modelOn(i);
+      model.classList.toggle('picked', mark);
+      flags[i].hidden = !mark;
+      for (const line of lines) {
+        line.cells[i].hidden = flipped() ? !line.shown : !modelOn(i);
+        line.cells[i].classList.toggle('picked', mark);
+      }
+    });
+    for (const line of lines) {
+      line.row.hidden = !flipped() && !line.shown;
+      line.label.hidden = flipped() && !line.shown;
+    }
+    box.classList.toggle('cats', state.cats);
+    corner.querySelector('.corner').textContent = flipped() ? 'Model' : state.cats ? 'Category' : 'Eval';
+    cats.setAttribute('aria-pressed', state.cats);
+    setTip(cats, state.cats);
+    group.setAttribute('aria-expanded', state.expanded);
+    group.dataset.tip = state.expanded ? 'Collapse to show the selected model only' : 'Expand to show all models';
+    more.textContent = state.expanded ? 'show less' : `+${models.length - 1} more`;
+    found.textContent = words.length ? `${match} of ${total} ${state.cats ? 'categories' : 'evals'}` : '';
     box.dispatchEvent(new Event('gridchange'));
   }
 
@@ -113,7 +179,6 @@
   function transpose(on) {
     box.classList.toggle('flipped', on);
     flip.setAttribute('aria-pressed', on);
-    corner.querySelector('.corner').textContent = on ? 'Model' : 'Eval';
     for (const model of models) model.scope = on ? 'row' : 'col';
     for (const line of lines) line.label.scope = on ? 'col' : 'row';
     if (on) {
@@ -133,6 +198,7 @@
     frame.classList.toggle('full', on);
     document.documentElement.classList.toggle('full-open', on);
     full.textContent = on ? 'Exit full screen' : 'Full screen';
+    setTip(full, on);
     // The page behind the layer takes no focus and no clicks.
     for (let node = frame; node !== document.body; node = node.parentElement) {
       for (const other of node.parentElement.children) if (other !== node) other.inert = on;
@@ -141,13 +207,47 @@
   }
 
   const start = () => { box.scrollLeft = 0; box.scrollTop = 0; apply(); };
+  search.addEventListener('input', () => { state.query = search.value; start(); });
   category.addEventListener('change', start);
+  pick.addEventListener('change', () => { state.pick = Number(pick.value); start(); });
+  cats.addEventListener('click', () => { state.cats = !state.cats; start(); });
+  group.addEventListener('click', () => { state.expanded = !state.expanded; start(); });
   flip.addEventListener('click', () => { transpose(!flipped()); start(); });
   full.addEventListener('click', () => fill(!frame.classList.contains('full')));
+  // The tip of a control shows on hover and on keyboard focus, and goes on a press, a key or a scroll.
+  const tip = document.createElement('div');
+  tip.className = 'tip';
+  tip.id = 'grid-tip';
+  tip.setAttribute('role', 'tooltip');
+  tip.hidden = true;
+  frame.append(tip);
+  let tipFor = null;
+  const hideTip = () => {
+    if (tipFor) tipFor.removeAttribute('aria-describedby');
+    tipFor = null;
+    tip.hidden = true;
+  };
+  const showTip = event => {
+    const target = event.target.closest && event.target.closest('[data-tip]');
+    if (!target || !target.dataset.tip || target === tipFor) return;
+    hideTip();
+    tipFor = target;
+    tip.textContent = target.dataset.tip;
+    tip.hidden = false;
+    const at = target.getBoundingClientRect();
+    tip.style.top = `${at.bottom + 6}px`;
+    tip.style.left = `${Math.max(8, Math.min(at.left, innerWidth - tip.offsetWidth - 8))}px`;
+    target.setAttribute('aria-describedby', tip.id);
+  };
+  for (const type of ['mouseover', 'focusin']) frame.addEventListener(type, showTip);
+  for (const type of ['mouseout', 'focusout', 'click', 'wheel']) frame.addEventListener(type, hideTip);
   document.addEventListener('keydown', event => {
-    // With an open popover, Escape closes the popover only.
-    if (event.key === 'Escape' && frame.classList.contains('full') && !document.querySelector(':popover-open')) fill(false);
+    if (event.key !== 'Escape') return;
+    hideTip();
+    // With an open popover, Escape closes the popover only. In the search box with text it clears the box only.
+    if (frame.classList.contains('full') && !document.querySelector(':popover-open') && !(event.target === search && search.value)) fill(false);
   });
+  box.addEventListener('scroll', hideTip, { passive: true });
 
   for (const line of lines.filter(line => line.subs.length)) {
     const button = document.createElement('button');
