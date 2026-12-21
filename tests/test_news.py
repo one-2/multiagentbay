@@ -1,62 +1,120 @@
+import datetime
 import unittest
 
 from common import make_root
 import news
 from build import build
 
-SPECIAL = "&lt;|im_end|&gt; &lt;img src=x onerror=alert(1)&gt; &lt;!--FOOTER--&gt; {{TITLE}}"
+SPECIAL = "&lt;|im_end|&gt; &lt;img src=x onerror=alert(1)&gt; &lt;!--FOOTER--&gt; {{TITLE}} &lt;!--TITLE--&gt;"
 
 
 def source(stories=1, count=None, text="Body", url="https://example.org/a"):
-    article = (f'<article class="story"><div class="num">01</div><div><p class="label">PAPER <span> / </span> PREPRINT</p>'
-               f'<h2><a href="{url}">Title</a></h2><p class="body">{text}</p><a class="source" href="{url}">Read</a></div></article>')
-    return ('<!doctype html><html><head><meta charset="utf-8"><title>T</title></head><body><main><section class="hero">'
+    article = (f'<article class="story"><div class="num">01</div><div><p class="label">Preprint <span> \u00b7 </span> arXiv</p>'
+               f'<h2><a href="{url}">Title</a></h2><p class="body">{text}</p><a class="source" href="{url}">Read the source</a></div></article>')
+    return ('<!doctype html><html><head><meta charset="utf-8"><title>T</title></head><body><div class="wrap"><main><section class="hero">'
             '<div class="eyebrow">Demo edition</div><h1>What<br>next?</h1><p class="lede">Lede</p>'
-            f'<div class="meta"><span><strong>{stories if count is None else count} stories</strong></span><span>Generated draft · not sent</span></div>'
-            f'</section>{article * stories}</main><footer><p>Preprints, not verified.</p><p><a href="x">Project</a></p></footer></body></html>')
+            f'<div class="meta"><span><strong>{stories if count is None else count} stories</strong></span><span>Generated draft</span></div>'
+            f'</section><div class="intro"><p>THE EDITION</p><p>Claims are attributed.</p></div>{article * stories}</main>'
+            '<footer><p>Summaries may be wrong.</p><p><a href="x">Project</a></p></footer></div></body></html>')
+
+
+def edition(date, subject="Digest: A", **kw):
+    return news.parse(source(**kw), date, subject)
+
+
+def digest(*dates):
+    return {"source_commit": "abc1234", "editions": [edition(d, f"Digest {d}") for d in dates]}
 
 
 class News(unittest.TestCase):
     def test_parts_are_read(self):
-        digest = news.parse(source(), "abc")
-        self.assertEqual(digest["headline"], "What next?")
-        self.assertEqual(digest["meta"], ["1 stories", "Generated draft · not sent"])
-        self.assertEqual(digest["note"], "Preprints, not verified.")
-        self.assertEqual(digest["stories"], [{"label": "PAPER / PREPRINT", "url": "https://example.org/a", "title": "Title", "body": "Body"}])
+        e = edition("2026-12-20")
+        self.assertEqual(e["headline"], "What next?")
+        self.assertEqual(e["meta"], ["1 stories", "Generated draft"])
+        self.assertEqual((e["intro"], e["note"], e["disclaimer"]), ("THE EDITION", "Claims are attributed.", "Summaries may be wrong."))
+        self.assertEqual(e["stories"], [{"num": "01", "label": "Preprint \u00b7 arXiv", "url": "https://example.org/a", "title": "Title", "body": "Body"}])
+
+    def test_index_lists_editions_newest_first(self):
+        html = ('<ul><li><a href="./editions/2026-12-19.html">2026-12-19 \u2014 Digest: A</a></li>'
+                '<li><a href="./editions/2026-12-20.html">2026-12-20 \u2014 Digest: B \u2014 C</a></li><li><a href="x">other</a></li></ul>')
+        self.assertEqual(news.parse_index(html), [("2026-12-20", "Digest: B \u2014 C"), ("2026-12-19", "Digest: A")])
+        self.assertEqual(news.parse_index(""), [])
+        with self.assertRaises(ValueError):
+            news.parse_index('<a href="./editions/2026-12-19.html">2026-12-19</a>')
 
     def test_empty_input(self):
         with self.assertRaises(ValueError):
-            news.parse("", "abc")
+            news.parse("", "2026-12-20", "S")
 
     def test_zero_stories(self):
-        page = news.render(news.parse(source(0), "abc"), "", "")
-        self.assertIn("No stories in this edition.", page)
+        d = {"source_commit": "abc", "editions": [edition("2026-12-20", stories=0)]}
+        self.assertIn("No stories in this edition.", news.render(d, d["editions"][0], "", ""))
 
     def test_malformed_unclosed_missing_and_unsafe_input(self):
         for bad in (source()[:-40], source().replace("</h1>", "</p>"), source(1, count=2),
-                    source().replace('class="body"', 'class="text"'), source(url="javascript:alert(1)")):
+                    source().replace('class="body"', 'class="text"'), source().replace('class="num"', 'class="x"'),
+                    source().replace('class="intro"', 'class="x"'), source(url="javascript:alert(1)")):
             with self.assertRaises(ValueError):
-                news.parse(bad, "abc")
+                news.parse(bad, "2026-12-20", "S")
+        for date in ("", "2026-13-01", "20 Dec"):
+            with self.assertRaises(ValueError):
+                news.parse(source(), date, "S")
+
+    def test_snapshot_needs_editions_newest_first(self):
+        for bad in ({}, {"source_commit": "a", "editions": []}, {"source_commit": "", "editions": digest("2026-12-20")["editions"]},
+                    {"source_commit": "a", "editions": digest("2026-12-19", "2026-12-20")["editions"]},
+                    {"source_commit": "a", "editions": digest("2026-12-20", "2026-12-20")["editions"]}):
+            with self.assertRaises(ValueError):
+                news.check(bad)
+        news.check(digest("2026-12-20", "2026-12-19"))
 
     def test_special_tokens_stay_text(self):
-        page = news.render(news.parse(source(text=SPECIAL), "abc"), "<header></header>", "<footer></footer>")
+        d = {"source_commit": "abc", "editions": [edition("2026-12-20", text=SPECIAL)]}
+        page = news.render(d, d["editions"][0], "<header></header>", "<footer></footer>")
         self.assertNotIn("<img", page)
         self.assertEqual(page.count("<footer></footer>"), 1)
         self.assertIn("&lt;|im_end|&gt;", page)
         self.assertIn("{{TITLE}}", page)
+        self.assertIn("&lt;!--TITLE--&gt;", page)
 
-    def test_built_page_keeps_labels_and_links_and_stays_out_of_agent_outputs(self):
+    def test_previous_news_is_the_last_7_days_and_the_rest_is_past_news(self):
+        latest = datetime.date(2026, 12, 20)
+        dates = [(latest - datetime.timedelta(days=n)).isoformat() for n in (0, 1, 7, 8, 30)]
+        d = digest(*dates)
+        page = news.render(d, d["editions"][0], "", "")
+        recent, past = page.split("Previous news")[1].split("Past news")
+        for date in dates[1:3]:
+            self.assertIn(f'<a href="news-{date}.html">{date}</a>', recent)
+        for date in dates[3:]:
+            self.assertIn(f'<a href="news-{date}.html">{date}</a>', past)
+        self.assertLess(recent.index(dates[1]), recent.index(dates[2]))
+        self.assertNotIn("news-2026-12-20", page)
+
+    def test_empty_lists_are_not_shown(self):
+        d = digest("2026-12-20")
+        self.assertNotIn("Previous news", news.render(d, d["editions"][0], "", ""))
+        d = digest("2026-12-20", "2026-12-19")
+        page = news.render(d, d["editions"][0], "", "")
+        self.assertIn("Previous news", page)
+        self.assertNotIn("Past news", page)
+        old = news.render(d, d["editions"][1], "", "")
+        self.assertIn('<a href="news.html">2026-12-20</a>', old)
+
+    def test_built_pages_keep_parts_and_links_and_stay_out_of_agent_outputs(self):
         root = make_root(self)
         build(root)
-        out, digest = root / "_site", news.load()
-        page = (out / "news.html").read_text()
-        for label in (digest["edition"], *digest["meta"], digest["note"]):
-            self.assertIn(news.escape(label), page)
-        for story in digest["stories"]:
-            self.assertIn(f'href="{news.escape(story["url"])}"', page)
+        out, snapshot = root / "_site", news.load()
+        for ed in snapshot["editions"]:
+            page = (out / news.href(snapshot, ed)).read_text()
+            for label in (ed["edition"], ed["intro"], ed["note"], ed["disclaimer"], *ed["meta"]):
+                self.assertIn(news.escape(label), page)
+            self.assertNotIn("MULTI-AGENT RESEARCH", page)
+            for story in ed["stories"]:
+                self.assertIn(f'href="{news.escape(story["url"])}"', page)
+                self.assertIn(news.escape(story["label"]), page)
         self.assertIn('href="news.html"', (out / "index.html").read_text())
         for name in ("catalogs.json", "llms.txt"):
-            self.assertNotIn(digest["stories"][0]["url"], (out / name).read_text())
+            self.assertNotIn(snapshot["editions"][0]["stories"][0]["url"], (out / name).read_text())
 
 
 if __name__ == "__main__":
