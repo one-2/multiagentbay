@@ -34,7 +34,7 @@ class CardsTest(unittest.TestCase):
             cards.validate(card, SUITE)
 
     def test_committed_cards(self):
-        self.assertEqual(len(CARDS), 13)
+        self.assertEqual(len(CARDS), 24)
         for card in CARDS:
             self.assertEqual([v["row"] for v in card["values"]], [r["id"] for r in SUITE["rows"]])
 
@@ -47,6 +47,16 @@ class CardsTest(unittest.TestCase):
             write(directory, "claude-haiku-5-5.json", "")
             with self.assertRaises(ValueError):
                 cards.load(directory)
+
+    def test_cards_load_in_id_order(self):
+        # "muse-ember" comes before "muse-ember-1-1": the file name "muse-ember-1-1.json" sorts first as a string.
+        self.assertEqual([c["id"] for c in CARDS], sorted(c["id"] for c in CARDS))
+        with tempfile.TemporaryDirectory() as directory:
+            for card_id in ("claude-haiku-5-5-1", "claude-haiku-5-5"):
+                card = example()
+                card["id"] = card_id
+                write(directory, f"{card_id}.json", json.dumps(card))
+            self.assertEqual([c["id"] for c in cards.load(directory)], ["claude-haiku-5-5", "claude-haiku-5-5-1"])
 
     def test_zero_count(self):
         card = example()
