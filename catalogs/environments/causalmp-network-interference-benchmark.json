@@ -1,0 +1,79 @@
+{
+  "version": "1.0",
+  "catalog": "environments",
+  "id": "causalmp-network-interference-benchmark",
+  "name": "CausalMP benchmark: LLM social network environment",
+  "kind": "social-simulation",
+  "type": "Swarm",
+  "added": "2026-12-21",
+  "checked": "2026-12-21",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": "mit",
+  "tags": [
+    "agent swarm",
+    "multi-agent",
+    "social network",
+    "causal inference",
+    "network interference",
+    "feed ranking"
+  ],
+  "behavior": "A simulated social media platform. 1,000 LLM agents have census-based personas and follow each other on a preferential-attachment network. The treatment is the feed ranking: random order (control) or friend-engagement weighting. The outcome is likes plus replies per user. The simulation gives known ground truth for causal-effect estimation under network interference.",
+  "setup": "N = 1,000 GPT-3.5 agents, T = 31 periods, staggered rollout in three stages of 10 periods (treatment probability 0.2, 0.5, 0.8). The paper runs 10 distinct runs. Each run needs about 100,000 GPT-3.5 API calls. This entry lists only this environment. The other 5 CausalMP environments use no LLM agents.",
+  "evidence": "The paper (arXiv 2502.01106v2, preprint) compares four estimators against ground truth in Figures 19 to 25: CMP, bCMP, DM and HT. This entry does not extract numeric results from the figures. Checked by AI models on 2026-12-21; no person reviewed.",
+  "limitation": "The authors built it to test causal estimators, not to study agent behaviour. It has 10 runs, set by OpenAI API limits. The paper does not report how well the agents match real user behaviour.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2502.01106",
+    "Code": "https://github.com/CausalMP/CausalMP.git",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2502.01106"
+  },
+  "details": {
+    "interface": [
+      "python-api"
+    ],
+    "runtime": "local",
+    "scoring": "built-in-metrics",
+    "human_players": "no",
+    "languages": [
+      "Python"
+    ]
+  },
+  "source": {
+    "authors": [
+      "Sadegh Shirani",
+      "Yuwei Luo",
+      "William Overman",
+      "Ruoxuan Xiong",
+      "Mohsen Bayati"
+    ],
+    "organisation": "Stanford University; Emory University",
+    "published": "2025-02-03",
+    "publication": "preprint",
+    "evaluator": "developer"
+  },
+  "system_type": {
+    "values": [
+      "social-network"
+    ],
+    "source": "https://arxiv.org/abs/2502.01106",
+    "note": "Section 6.1: LLM-based social network, a social media platform with AI agents as users."
+  },
+  "validated_on": {
+    "values": [
+      "ai-population"
+    ],
+    "source": "https://arxiv.org/abs/2502.01106",
+    "note": "LLM agents with census-based personas. Ground truth comes from the simulation. The paper reports no human data for this environment."
+  },
+  "max_system_size": {
+    "agents": 1000,
+    "llm_to_agent": "1:1",
+    "source": "https://arxiv.org/abs/2502.01106",
+    "note": "N = 1,000 LLM agents. The 1:1 ratio is assumed: the paper states about 100,000 API calls per run, which is about 3 calls per agent per period (1,000 x 31 = 31,000 agent-periods)."
+  },
+  "cost": {
+    "text": "About 100,000 GPT-3.5 API calls per run (N = 1,000, T = 31). No USD figure.",
+    "source": "https://arxiv.org/abs/2502.01106"
+  }
+}
