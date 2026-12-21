@@ -12,6 +12,7 @@ import shutil
 from html import escape
 
 import card_pages
+import platform_sizes
 from card_pages import NOT_REPORTED, number
 from entries import ROOT
 
@@ -218,6 +219,7 @@ def body(row, found, row_unit, pages):
     others = "".join(
         f'<li><a href="{escape(href(other))}"{" aria-current=\"page\"" if other is row else ""}>'
         f'{escape(other["eval"])}</a></li>' for other, _ in pages)
+    others += f'<li><a href="{platform_sizes.HREF}">Platforms by system size</a></li>'
     source = row["source"]
     link = f' Eval: <a href="{escape(source["url"])}">{escape(source["name"])}</a>.' if source else ""
     sections = "".join(section(row, chart, row_unit, f"experiment-{i}") for i, chart in enumerate(found))

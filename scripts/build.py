@@ -20,6 +20,7 @@ import home
 import suite
 import news
 import results
+import platform_sizes
 import size_charts
 from entries import ROOT, SPEC, entries
 
@@ -93,6 +94,8 @@ def build(root=ROOT, out=None):
     (out / "catalogs.html").write_text(page("catalogs.html", HEADER=current(header, "catalogs.html"), FOOTER=footer, LIST=items))
     news.write(out, current(header, "news.html"), footer)
     charts = size_charts.write(out, current(header, "grid.html", "true"), footer, suite_v, model_cards)
+    platform_sizes.write(out, current(header, "catalogs.html", "true"), footer, groups,
+                         [(charts[row["id"]], row["eval"]) for row in suite_v["rows"] if row["id"] in charts])
     card_pages.write(out, current(header, "grid.html", "true"), footer, suite_v, model_cards, found,
                      {f"{catalog}/{e['id']}": e["name"] for catalog, group in groups.items() for e in group}, charts)
     entry_pages.write(out, lambda name: current(header, f"{name}.html", "true"), footer, groups, found, model_cards)

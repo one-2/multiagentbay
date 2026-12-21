@@ -21,3 +21,19 @@
 /* The model names stay on screen while the sizes scroll. */
 .numbers tr > :first-child { position: sticky; left: 0; background: var(--paper); min-width: 8rem; max-width: 10rem; }
 @media (forced-colors: active) { .panels .model, .panels .range { stroke: CanvasText; } .panels .point { fill: CanvasText; } }
+
+/* Platforms by system size (platforms-by-size.html). */
+.platforms { margin: .75rem 0; }
+.platforms svg { display: block; width: 100%; max-width: 36rem; height: auto; font-family: var(--mono); font-size: 11px; }
+.platforms .grid-line { stroke: var(--line); stroke-width: 1; }
+.platforms .tick, .platforms .gap { fill: var(--muted); }
+.platforms .name { fill: var(--ink); font-weight: 600; }
+.platforms .resolution { fill: var(--muted); }
+.platforms .bar { fill: var(--accent); }
+.platforms .value { fill: var(--ink); font-weight: 600; }
+.platforms .value.in { fill: var(--paper); }
+.platforms .hit { fill: transparent; }
+.platforms a:hover .name, .platforms a:focus .name { text-decoration: underline; }
+.platforms a:focus { outline: 2px solid var(--accent); }
+@media (forced-colors: active) { .platforms .bar { fill: CanvasText; } .platforms .value.in { fill: Canvas; } }
+.numbers td.note { min-width: 20rem; }
