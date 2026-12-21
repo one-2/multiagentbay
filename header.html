@@ -4,6 +4,7 @@
     <a class="brand" href="./"><!--MARK-->MultiAgentBay</a>
     <nav aria-label="Main"><!--NAV--></nav>
     <button type="button" id="theme-toggle" class="theme-btn" aria-label="Dark mode" aria-pressed="false" title="Switch theme"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path class="moon" fill="currentColor" d="M6.2 1.8a6.5 6.5 0 1 0 8 8 5.3 5.3 0 0 1-8-8Z"/><g class="sun" fill="currentColor"><circle cx="8" cy="8" r="3.2"/><circle cx="8" cy="8" r="5.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-dasharray=".1 4.3"/></g></svg></button>
+    <button type="button" id="density-toggle" class="theme-btn" aria-label="Comfortable spacing" aria-pressed="false" title="Switch to comfortable spacing"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M2.5 4h11M2.5 8h11M2.5 12h11"/></svg></button>
     <script>
       // Theme toggle and menus, from GlassBay header.html. Escape, an outside click or focus loss closes a menu.
       document.querySelectorAll('header .menu').forEach(menu => {
@@ -23,6 +24,15 @@
         s();
         b.onclick = () => { const n = d() ? 'light' : 'dark'; r.dataset.theme = n; try { localStorage.setItem('theme', n); } catch {} s(); };
         q.onchange = () => !r.dataset.theme && s();
+      })();
+      // Density switch: compact (default) or comfortable. The choice sits in data-density on <html> and in localStorage.
+      (() => {
+        const r = document.documentElement, b = document.getElementById('density-toggle');
+        if (!b) return;
+        const s = () => { const c = r.dataset.density === 'comfortable'; b.ariaPressed = c; b.title = c ? 'Switch to compact spacing' : 'Switch to comfortable spacing'; b.ariaLabel = c ? 'Compact spacing' : 'Comfortable spacing'; };
+        try { const d = localStorage.getItem('density'); if (d === 'compact' || d === 'comfortable') r.dataset.density = d; } catch {}
+        s();
+        b.onclick = () => { const n = r.dataset.density === 'comfortable' ? 'compact' : 'comfortable'; r.dataset.density = n; try { localStorage.setItem('density', n); } catch {} s(); };
       })();
     </script>
   </header>

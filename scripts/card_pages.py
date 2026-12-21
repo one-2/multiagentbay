@@ -22,7 +22,19 @@ NOT_REPORTED = "not reported"
 NO_VALUE = "no published value"
 BY_SIZE = "no single value: see sizes"
 NO_SIZE = "not reported at this size"
-N_LINE = "n is the number of measurements behind a value. Each eval says what its n counts. A sub-row gives one swarm size or team size."
+# The definition of n (docs/SPEC.md section 4). It shows as a tip on the n header and on the n label of a popover, not as a paragraph.
+N_TIP = "n is the number of measurements behind a value. Each eval says what its n counts. A sub-row gives one swarm size or team size."
+
+
+def tip(text):
+    """A small mark with a tip. It opens on hover, on keyboard focus and on touch (style.css .info). text is plain text."""
+    return f'<span class="info" tabindex="0" role="note" aria-label="{escape(text)}" data-tip="{escape(text)}">?</span>'
+
+
+def heads(names, tips=None):
+    """The column header cells of a card table. tips maps a column name to the tip of that column."""
+    tips = tips or {}
+    return "".join(f"<th scope='col'>{name}{tip(tips[name]) if name in tips else ''}</th>" for name in names)
 
 
 def number(value):
@@ -98,7 +110,8 @@ def row_label(row):
 
 def cell(label, content, kind=""):
     kind = f' class="{kind}"' if kind else ""
-    return f'<td{kind} data-label="{label}">{content}</td>'
+    title = f' title="{N_TIP}"' if label == "n" else ""
+    return f'<td{kind} data-label="{label}"{title}>{content}</td>'
 
 
 def size_label(sub):
@@ -117,7 +130,8 @@ def result_cells(value):
     shown = f'<span class="number">{number(value["value"])}</span><span class="meta">{escape(value["unit"])}</span>'
     n = NOT_REPORTED if value["n"] is None else str(value["n"])
     spread = shown_spread(value)
-    source = f'{link(value)}<span class="meta">{escape(value["location"])}. Read {escape(value["date_read"])}.</span>'
+    source = (f'{link(value)}<details class="where"><summary>Location</summary>'
+              f'<p>{escape(value["location"])}. Read {escape(value["date_read"])}.</p></details>')
     state = value["status"]
     if value["checked"] == "dataset":
         state += '<span class="meta">copied from the report card, not checked at the source</span>'
@@ -161,25 +175,30 @@ def result_row(row, lead=None):
         kind = "95% CI" if spread["type"] == "ci95" else spread["type"]
         spread = f"{kind} {number(spread['low'])} to {number(spread['high'])}"
     source = (f'<a href="{escape(row["source"]["url"])}">source</a>'
-              f'<span class="meta">{escape(row["locator"])}</span>')
+              f'<details class="where"><summary>Locator</summary><p>{escape(row["locator"])}</p></details>')
     status = f"verified {escape(row['verified'])}" if row["verified"] else "unverified"
     cells = [cell("Value", f'<span class="number">{number(row["value"])}</span><span class="meta">{escape(row["unit"])}</span>'),
              cell("n", escape(n)), cell("Spread", escape(spread or NOT_REPORTED)), cell("Source", source), cell("Status", status)]
     return f'<tr><th scope="row">{head}</th>{"".join(cells)}</tr>'
 
 
+def result_heads(first):
+    """The header of a table of catalogue results. The Status tip says what verified means."""
+    return heads((first, "Value", "n", "Spread", "Source", "Status"), {"n": N_TIP, "Status": VERIFIED_LINE})
+
+
 def result_table(card, found, names):
     """The per-model results of the catalogue entries for one card, grouped by entry. names is {entry: name}."""
     rows = results.for_card(card, found)
+    if not rows:  # an empty section does not show
+        return ""
     intro = "<h2>Catalogue results</h2>"
-    if not rows:
-        return intro + "<p>No per-model result in the catalogue entries names this model.</p>"
     verified = sum(bool(row["verified"]) for _, row in rows)
     note_text = results.ALIASES.get(card["id"], (None, None, ""))[2]
-    intro += (f"<p>Per-model results for this model: {len(rows)}. Verified: {verified}. Unverified: {len(rows) - verified}. "
-              f"{VERIFIED_LINE} These rows are not card values. "
+    intro += (f'<p class="meta">{len(rows)} results for this model, {verified} verified, {len(rows) - verified} unverified. '
+              f"Not card values. "
               f'{escape(note_text)} <a href="data/results.json">All results as JSON</a></p>')
-    head = "".join(f"<th scope='col'>{name}</th>" for name in ("Result", "Value", "n", "Spread", "Source", "Status"))
+    head = result_heads("Result")
     groups = "".join(
         f'<tbody><tr class="area"><th colspan="6" scope="colgroup">'
         f'<a href="{escape(entry_href(*entry.split("/")))}">{escape(names.get(entry, entry))}</a></th></tr>'
@@ -195,7 +214,7 @@ def card_body(card, suite_v, found=None, names=None):
     facts = [("Developer", escape(card["developer"])), ("Release date", fact(card["release_date"])),
              ("Weights", fact(card["weights"])),
              ("Suite", f'{escape(card["suite"]["version"])}, {escape(card["suite"]["date"])}')]
-    head = "".join(f"<th scope='col'>{name}</th>" for name in ("Eval", "Value", "n", "Spread", "Source", "Status"))
+    head = heads(("Eval", "Value", "n", "Spread", "Source", "Status"), {"n": N_TIP})
     groups = "".join(
         f'<tbody><tr class="area"><th colspan="6" scope="colgroup">{escape(area)}</th></tr>'
         + "".join(card_row(row, values[row["id"]]) for row in rows) + "</tbody>"
@@ -203,7 +222,7 @@ def card_body(card, suite_v, found=None, names=None):
     demo = f'<p class="demo">{DEMO_LINE}</p>' if has_placeholder(card) else ""
     return (f'<h1>{escape(card["model"])}</h1>{demo}'
             f'<dl class="facts">{"".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in facts)}</dl>'
-            f"<p>{coverage_line(card, suite_v)}</p><p>{N_LINE}</p>"
+            f'<p class="meta">{coverage_line(card, suite_v)}</p>'
             f'<table class="card"><thead><tr>{head}</tr></thead>{groups}</table>{extra}'
             f'<p><a href="grid.html">All models</a> · <a href="cards/{escape(card["id"])}.json">Card as JSON</a></p>')
 
@@ -337,7 +356,7 @@ def grid_cell(value, card=None, pop="pop", title="", context="", n_counts="", di
         if best:
             under += '<span class="visually-hidden">best value</span>'
     items = [("Value", f'{number(value["value"])} {escape(value["unit"])}'),
-             ("n", NOT_REPORTED if value["n"] is None else str(value["n"])),
+             (f"n{tip(N_TIP)}", NOT_REPORTED if value["n"] is None else str(value["n"])),
              *([("n counts", escape(n_counts))] if n_counts else []),
              ("Spread", escape(shown_spread(value))),
              ("Source", link(value)), ("Location", escape(value["location"])), ("Read", escape(value["date_read"])),
@@ -467,8 +486,7 @@ TOOLS = ('<div class="tools" hidden>'
          '<button type="button" data-act="flip" aria-pressed="false" data-tip="Swap the rows and the columns">Transpose</button>'
          '<button type="button" data-act="full" data-tip="Fill the window with the table" data-tip-on="Back to the page (Esc)">Full screen</button>'
          '<span class="found" role="status"></span></div>')
-KEY = ("Shade compares the models on one eval, or on one size of an eval: a stronger shade is better, "
-       "and the best value is in bold. No shade: the direction is not stated, or the values are all the same.")
+KEY = ("Stronger shade is better within a row; bold is best. No shade: direction not stated, or all values equal.")
 
 
 def grid_body(cards, suite_v, entries=(), charts=None):
@@ -487,11 +505,8 @@ def grid_body(cards, suite_v, entries=(), charts=None):
     cover = "".join(f"<td>{' / '.join(map(str, coverage(c, suite_v)))}</td>" for c in cards)
     demo = f'<p class="demo">{DEMO_LINE}</p>' if any(map(has_placeholder, cards)) else ""
     return (f"<h1>Model cards</h1>{demo}"
-            f'<p>Suite {escape(suite_v["version"])}, {escape(suite_v["date"])}. {len(cards)} models. '
-            f"Select a value for its spread, n, unit, source and note. Select an eval name for what it measures "
-            f"and a model name for its card. {N_LINE}</p>"
-            f'<p>Export of sourced and run values: <a href="card-values.csv" download>CSV</a> · '
-            f'<a href="card-values.json" download>JSON</a></p>'
+            f'<p class="meta">Suite {escape(suite_v["version"])}, {escape(suite_v["date"])} · {len(cards)} models · '
+            f'Export: <a href="card-values.csv" download>CSV</a> · <a href="card-values.json" download>JSON</a></p>'
             f'<div class="frame">{TOOLS.format(options, models)}<p class="meta">{KEY}</p>'
             f'<div class="scroll" tabindex="0" role="region" aria-label="Model grid"><table class="grid">'
             f'<thead><tr><th scope="col"><span class="corner">Eval</span></th>{head}</tr></thead><tbody>{rows}</tbody>'

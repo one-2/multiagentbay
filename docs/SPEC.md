@@ -53,12 +53,12 @@ Rules:
 One page per model. Content, in order:
 1. Model name, developer, release date, open or closed weights.
 2. Suite version and date.
-3. One line that defines n.
+3. The n column header defines n as a tooltip (the popover n label does the same).
 4. One row per eval, grouped by area of concern: what n counts, value, n, spread, source link, status. Size sub-rows below the row.
 5. Coverage line: n areas with a sourced value, n placeholder, n no data. An area with a size sub-row counts as sourced.
 6. Catalogue results: the per-model result rows of the catalogue entries that name the model, with value, n, spread, locator, source link and verified mark.
 
-The grid page shows the n line, what n counts and the size sub-rows.
+The grid page shows the n tooltip, what n counts and the size sub-rows.
 
 Grid page (issue 53). The layout follows the table of another public leaderboard. No code, text or colour comes from it.
 - One row per eval. The row label holds the eval name, the sentence that says what the eval does, n, the unit, the direction, what the spread is, the area of concern and a link to the entry page. A row without an entry page has no link. When models and evals are swapped, the sentence shows only in the popover (issue 54).

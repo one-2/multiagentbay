@@ -100,8 +100,8 @@ class CardPagesTest(unittest.TestCase):
                 self.assertIn(f"<dd>{card_pages.number(value['value'])} {escape(value['unit'])}</dd>", grid)
                 if value["row"].startswith("swarmharm-"):
                     runs += 1
-                    self.assertIn(f'<td data-label="n">{value["n"]}</td>', page)
-                    self.assertIn(f"<dt>n</dt><dd>{value['n']}</dd>", grid)
+                    self.assertIn(f'<td data-label="n" title="{card_pages.N_TIP}">{value["n"]}</td>', page)
+                    self.assertIn(f"<dt>n{card_pages.tip(card_pages.N_TIP)}</dt><dd>{value['n']}</dd>", grid)
         self.assertGreater(runs, 0)
 
     def test_each_size_is_a_sub_row(self):
@@ -118,8 +118,12 @@ class CardPagesTest(unittest.TestCase):
             self.assertEqual(len(re.findall(r"<td[ >]", row)), len(CARDS))
 
     def test_pages_define_n(self):
-        for html in (card_pages.card_body(CARDS[0], SUITE), card_pages.grid_body(CARDS, SUITE)):
-            self.assertIn(card_pages.N_LINE, html)
+        # The definition is a tip on the n header (card) and on the n label of a popover (grid), not a paragraph.
+        card = card_pages.card_body(CARDS[0], SUITE)
+        self.assertIn(f'data-tip="{card_pages.N_TIP}"', card)
+        self.assertNotIn(f"<p>{card_pages.N_TIP}</p>", card)
+        self.assertIn(f'data-tip="{card_pages.N_TIP}"', card_pages.grid_body(CARDS, SUITE))
+        for html in (card, card_pages.grid_body(CARDS, SUITE)):
             for row in SUITE["rows"]:
                 self.assertIn(f"n counts: {escape(row['n_counts'])}", html)
 
@@ -205,7 +209,7 @@ class CardPagesTest(unittest.TestCase):
                         spread = absent if field["spread"] is None else field["spread"]
                         n = card_pages.NOT_REPORTED if field["n"] is None else field["n"]
                         parts = [f"<dd>{card_pages.number(field['value'])} {escape(field['unit'])}</dd>",
-                                 f"<dt>n</dt><dd>{n}</dd>", f"<dt>Spread</dt><dd>{escape(spread)}</dd>",
+                                 f"<dt>n{card_pages.tip(card_pages.N_TIP)}</dt><dd>{n}</dd>", f"<dt>Spread</dt><dd>{escape(spread)}</dd>",
                                  card_pages.link(field), f"<dd>{escape(field['location'])}</dd>",
                                  f"<dd>{field['date_read']}</dd>", *note]
                         checked += 1

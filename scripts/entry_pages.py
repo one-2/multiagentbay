@@ -137,12 +137,11 @@ def commands(details):
 
 def result_section(rows, cards):
     """The result rows of one entry, grouped by metric. A model that has a card links to it."""
-    intro = "<h2>Per-model results</h2>"
-    if not rows:
-        return intro + "<p>No per-model result for this entry.</p>"
+    if not rows:  # an empty section does not show
+        return ""
     verified = sum(bool(row["verified"]) for row in rows)
-    intro += (f"<p>Per-model results: {len(rows)}. Verified: {verified}. Unverified: {len(rows) - verified}. "
-              f'{card_pages.VERIFIED_LINE} <a href="data/results.json">All results as JSON</a></p>')
+    intro = (f'<h2>Per-model results</h2><p class="meta">{len(rows)} results, {verified} verified, {len(rows) - verified} unverified. '
+             f'<a href="data/results.json">All results as JSON</a></p>')
     links = {}
     for card in cards:
         for _, row in results.for_card(card, {"": rows}):
@@ -154,7 +153,7 @@ def result_section(rows, cards):
         linked = f'<a href="card-{escape(card)}.html">{escape(name)}</a>' if card else escape(name)
         return f'<span class="eval">{linked}</span>' + (f'<span class="meta">{escape(note_text)}</span>' if note_text else "")
 
-    head = "".join(f"<th scope='col'>{name}</th>" for name in ("Model", "Value", "n", "Spread", "Source", "Status"))
+    head = card_pages.result_heads("Model")
     groups = "".join(
         f'<tbody><tr class="area"><th colspan="6" scope="colgroup">{escape(metric)}</th></tr>'
         + "".join(card_pages.result_row(row, model(row)) for row in rows if row["metric"] == metric) + "</tbody>"
