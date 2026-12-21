@@ -1,0 +1,56 @@
+{
+  "version": "1.0",
+  "catalog": "control",
+  "id": "helios-collusion-probes",
+  "name": "HELIOS",
+  "kind": "monitor",
+  "type": "Tool",
+  "added": "2026-12-21",
+  "checked": "2026-12-21",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "collusion",
+    "activation probes",
+    "interpretability"
+  ],
+  "behavior": "Per-agent activation probes combine into a group-level score that flags collusion between LLM agents. The paper argues that secret collusion limits transcript-level monitoring.",
+  "setup": "The method needs access to model activations. It is tested on NARCBench, a new benchmark of collusion detection under distribution shift, across four open-weight models. Only the abstract page was read for this entry.",
+  "evidence": "Abstract: the best method on every model reaches 0.99 to 1.00 AUROC. Only 2 of 229 collusive episodes verbalise the coordination in the transcript. Detectors transfer zero-shot to holdout environments, and no single statistic is best on every task. Transfer to third-party environments with emergent collusion is partial.",
+  "limitation": "Needs white-box access to activations. Transfer to emergent (not instructed) collusion is only partial.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2604.01151",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2604.01151"
+  },
+  "details": {
+    "threat": [
+      "collusion"
+    ],
+    "stage": "runtime",
+    "oversight": "automated",
+    "setting": [
+      "multi-agent"
+    ],
+    "attack_policy": "Agents that collude in NARCBench settings, including steganographic coordination."
+  },
+  "source": {
+    "authors": [
+      "Aaron Rose",
+      "Carissa Cullen",
+      "Sahar Abdelnabi",
+      "Philip Torr",
+      "Brandon Gary Kaplowitz",
+      "Christian Schroeder de Witt"
+    ],
+    "published": "2026-04-01",
+    "publication": "preprint",
+    "evaluator": "unknown"
+  },
+  "aliases": [
+    "Detecting Multi-Agent Collusion Through Multi-Agent Interpretability"
+  ],
+  "name_status": "confirmed"
+}

@@ -1,0 +1,57 @@
+{
+  "version": "1.0",
+  "catalog": "control",
+  "id": "untrusted-monitoring-safety-case",
+  "name": "Untrusted Monitoring Safety Case",
+  "kind": "control-protocol",
+  "type": "Tool",
+  "added": "2026-12-21",
+  "checked": "2026-12-21",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "ai control",
+    "untrusted monitoring",
+    "collusion",
+    "safety case"
+  ],
+  "behavior": "A safety case sketch for untrusted monitoring, where one untrusted model oversees another. It extends pre-deployment testing to more collusion strategies.",
+  "setup": "Gives a taxonomy of collusion strategies: passive self-recognition, causal collusion (hidden pre-shared signals), acausal collusion (signals hidden at Schelling points) and combined strategies. Only the abstract page was read for this entry.",
+  "evidence": "Abstract: the sketch states its assumptions and the unsolved challenges. It names conditions under which passive self-recognition could beat the collusion strategies that earlier work studied. The abstract gives no measured result.",
+  "limitation": "A sketch and a taxonomy. The abstract reports no experiment.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2602.20628",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2602.20628"
+  },
+  "details": {
+    "threat": [
+      "collusion"
+    ],
+    "stage": "runtime",
+    "oversight": "automated",
+    "setting": [
+      "other"
+    ]
+  },
+  "source": {
+    "authors": [
+      "Nelson Gardner-Challis",
+      "Jonathan Bostock",
+      "Georgiy Kozhevnikov",
+      "Morgan Sinclaire",
+      "Joan Velja",
+      "Alessandro Abate",
+      "Charlie Griffin"
+    ],
+    "published": "2026-02-24",
+    "publication": "preprint",
+    "evaluator": "unknown"
+  },
+  "aliases": [
+    "When can we trust untrusted monitoring? A safety case sketch across collusion strategies"
+  ],
+  "name_status": "best_guess"
+}

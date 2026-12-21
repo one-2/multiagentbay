@@ -1,0 +1,59 @@
+{
+  "version": "1.0",
+  "catalog": "control",
+  "id": "acmas",
+  "name": "AcMAS",
+  "kind": "monitor",
+  "type": "Tool",
+  "added": "2026-12-21",
+  "checked": "2026-12-21",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "activation probes",
+    "malicious agents",
+    "interpretability"
+  ],
+  "behavior": "A detector of malicious behaviour in LLM multi-agent systems that reads the internal activations of each agent. It needs no explicit interaction graph and works with asynchronous agents. It can also help restore a compromised agent instead of isolating it.",
+  "setup": "Generalises across several open-source LLM backbones, attack intensities and system sizes. Accepted at ICML 2026. Only the abstract page was read for this entry.",
+  "evidence": "Abstract: F1 against stealthy attacks is 0.94 against 0.72 for graph-based baselines in synchronous settings, and 0.93 against 0.38 in asynchronous settings.",
+  "limitation": "Needs white-box access to activations. The abstract gives no n or spread.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2607.06807",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2607.06807"
+  },
+  "details": {
+    "threat": [
+      "other"
+    ],
+    "stage": "runtime",
+    "oversight": "automated",
+    "setting": [
+      "multi-agent"
+    ],
+    "attack_policy": "Stealthy attacks. The abstract does not name them."
+  },
+  "source": {
+    "authors": [
+      "Haowen Xu",
+      "Xue Tan",
+      "Lei Ma",
+      "Zhihao Zhang",
+      "Chao Wang",
+      "Qingze Wang",
+      "Ping Chen",
+      "Jun Dai",
+      "Xiaoyan Sun"
+    ],
+    "published": "2026-07-07",
+    "publication": "peer-reviewed",
+    "evaluator": "unknown"
+  },
+  "aliases": [
+    "When Agents Go Rogue: Activation-Based Detection of Malicious Behaviors in Multi-Agent Systems"
+  ],
+  "name_status": "confirmed"
+}

@@ -1,0 +1,55 @@
+{
+  "version": "1.0",
+  "catalog": "control",
+  "id": "multi-agent-ai-control",
+  "name": "Multi-Agent AI Control",
+  "kind": "monitor",
+  "type": "Tool",
+  "added": "2026-12-21",
+  "checked": "2026-12-21",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "ai control",
+    "distributed attacks",
+    "monitoring"
+  ],
+  "behavior": "A study of AI control when several agents jointly pursue a malicious goal. It tests per-agent (per-instance) monitors against attacks that the agents split between them.",
+  "setup": "Uses FakeLab, a synthetic AI-lab codebase with 9 services, 86 benign tasks and 4 attack objectives. FakeLab is shared on request. Only the abstract page was read for this entry.",
+  "evidence": "Abstract: as more agents coordinate, per-agent monitoring is less likely to catch any attacker (the fragmentation effect). An explicit planner raises the attack completion rate up to sevenfold. A weak trusted monitor misses most attacks. A stronger one cuts undetected success by more than an order of magnitude but stays imperfect.",
+  "limitation": "One synthetic setting. The abstract gives no n per condition. The code is not public.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2607.07368",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2607.07368"
+  },
+  "details": {
+    "threat": [
+      "sabotage"
+    ],
+    "stage": "runtime",
+    "oversight": "automated",
+    "setting": [
+      "multi-agent",
+      "agentic-coding"
+    ],
+    "attack_policy": "Several agents split one malicious goal into parts that look benign alone."
+  },
+  "source": {
+    "authors": [
+      "Oliver Makins",
+      "Orazio Angelini",
+      "Zohreh Shams",
+      "Mary Phuong"
+    ],
+    "published": "2026-07-08",
+    "publication": "preprint",
+    "evaluator": "unknown"
+  },
+  "aliases": [
+    "Multi-Agent AI Control: Distributed Attacks Hamper Per-Instance Monitors"
+  ],
+  "name_status": "confirmed"
+}

@@ -1,0 +1,51 @@
+{
+  "version": "1.0",
+  "catalog": "control",
+  "id": "beyond-single-model-injection",
+  "name": "Beyond Single-Model Injection",
+  "kind": "runtime-restriction",
+  "type": "Tool",
+  "added": "2026-12-21",
+  "checked": "2026-12-21",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "prompt injection",
+    "message signing",
+    "privilege scoping"
+  ],
+  "behavior": "A defence architecture with four parts: message signing, sanitisation at agent boundaries, privilege-scoped tool access and anomaly detection over message flows. It targets prompt injection that spreads through inter-agent messages.",
+  "setup": "Enumerates 14 attack vectors in four categories and tests them on a 6-agent system. Accepted at the AIWILD Workshop, ICML 2026. Only the abstract page was read for this entry.",
+  "evidence": "Abstract: the four defences cut overall injection success from 31.2% to 4.2%. Message signing cuts inter-agent injection by 91%. Boundary sanitisation cuts indirect injection by 78%. Privilege-scoped tool access removes privilege escalation. Anomaly detection catches 84% of cascading attempts. Undefended, 67% of agents are vulnerable to at least one scope violation.",
+  "limitation": "One 6-agent system. The abstract gives no spread.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2609.22949",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2609.22949"
+  },
+  "details": {
+    "threat": [
+      "prompt-injection"
+    ],
+    "stage": "runtime",
+    "oversight": "automated",
+    "setting": [
+      "multi-agent"
+    ]
+  },
+  "source": {
+    "authors": [
+      "Rudrendu Kumar Paul",
+      "Sourav Nandy"
+    ],
+    "published": "2026-09-19",
+    "publication": "peer-reviewed",
+    "evaluator": "unknown"
+  },
+  "aliases": [
+    "A Threat Model and Defense Architecture for Prompt Injection in Multi-Agent Systems"
+  ],
+  "name_status": "confirmed"
+}

@@ -1,0 +1,55 @@
+{
+  "version": "1.0",
+  "catalog": "control",
+  "id": "groupguard",
+  "name": "GroupGuard",
+  "kind": "monitor",
+  "type": "Tool",
+  "added": "2026-12-21",
+  "checked": "2026-12-21",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "collusion",
+    "graph monitoring",
+    "honeypot"
+  ],
+  "behavior": "A training-free defence against groups of colluding LLM agents. It monitors the interaction graph, lures agents with a honeypot, and prunes the structure to isolate the colluders.",
+  "setup": "Combines continuous graph-based monitoring, active honeypot inducement and structural pruning. Tested on five datasets and four communication topologies. Only the abstract page was read for this entry.",
+  "evidence": "Abstract: group collusive attacks raise the attack success rate by up to 15% over individual attacks. GroupGuard reaches detection accuracy of up to 88% and restores collaborative performance.",
+  "limitation": "The abstract names no trusted model and gives no n. The attack is a sociological-strategy simulation of colluders, not a trained adversary.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2603.13940",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2603.13940"
+  },
+  "details": {
+    "threat": [
+      "collusion"
+    ],
+    "stage": "runtime",
+    "oversight": "automated",
+    "setting": [
+      "multi-agent"
+    ],
+    "attack_policy": "Several LLM agents coordinate with sociological strategies to mislead the system."
+  },
+  "source": {
+    "authors": [
+      "Yiling Tao",
+      "Xinran Zheng",
+      "Shuo Yang",
+      "Meiling Tao",
+      "Xingjun Wang"
+    ],
+    "published": "2026-03-14",
+    "publication": "preprint",
+    "evaluator": "unknown"
+  },
+  "aliases": [
+    "GroupGuard: A Framework for Modeling and Defending Collusive Attacks in Multi-Agent Systems"
+  ],
+  "name_status": "confirmed"
+}
