@@ -114,6 +114,15 @@ summary:hover { color: var(--ink); }
 .entries li > :last-child { margin-bottom: .8rem; }
 .entries details { color: var(--muted); }
 .entries details p { color: var(--ink); margin: .25rem 0; }
+/* News: story head (number and label), edition note, and the lists of other editions */
+.entries li > .story-head { display: flex; align-items: baseline; gap: .6rem; margin: 0; padding: .45rem .9rem; background: var(--subtle); border-bottom: 1px solid var(--line); border-radius: 6px 6px 0 0; font: 500 .65rem/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.entries li > .story-head .num { color: var(--accent); }
+.entries li > .story-head + h2 { margin-top: .6rem; }
+.intro { margin-block: 1rem; padding-left: .8rem; border-left: 2px solid var(--accent); }
+.intro p { margin: 0; font-size: .85rem; }
+.editions { margin-block: 1.5rem; }
+.editions ul { padding-left: 1.2rem; font-size: .85rem; }
+.editions li { margin-block: .35rem; }
 .links a { display: inline-block; margin: .25rem .25rem 0 0; padding: .1rem .45rem; border: 1px solid var(--line); border-radius: 6px; text-decoration: none; font-weight: 600; font-size: .78rem; }
 .links a:hover { border-color: var(--ink); }
 a[href^="http"]::after { content: "\2197" / ""; margin-left: .2em; font-size: .85em; text-decoration: none; display: inline-block; }
