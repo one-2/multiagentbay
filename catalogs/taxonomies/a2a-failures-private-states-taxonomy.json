@@ -1,0 +1,67 @@
+{
+  "version": "1.0",
+  "catalog": "taxonomies",
+  "id": "a2a-failures-private-states-taxonomy",
+  "name": "A²-Failures: agent-to-agent failure taxonomy",
+  "kind": "failure-taxonomy",
+  "type": "Unknown",
+  "added": "2026-12-22",
+  "checked": "2026-12-22",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "agent-to-agent",
+    "failure taxonomy",
+    "private state"
+  ],
+  "behavior": "Classifies failures that arise when agents act for separate principals with private state, authority and interests, covering delegation, record grounding, verification, and conduct.",
+  "setup": "The authors derive 20 failure modes from more than 2,500 recorded agent-to-agent runs across 488 scenarios and eight scenario families. The modes are grouped into Discovery and Delegation, Grounding and Consistency, Verification, and Conduct and Fidelity.",
+  "evidence": "The paper defines the taxonomy relative to each agent's principal mandate and distinguishes failures stemming from agent separation from generic model flaws. Its comparison with MAST identifies failure modes that are native to private state, separate principals or physical isolation.",
+  "limitation": "The taxonomy is derived from the authors' evaluated corpus and the paper says it is not exhaustive. Its scope depends on agent-to-agent systems with distinct principals and private state, so it does not cover all multi-agent architectures.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2610.19342",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2610.19342",
+    "Dataset": "https://huggingface.co/datasets/a2a-salesforce/a2-failures"
+  },
+  "details": {
+    "structure": "hierarchy",
+    "scope": [
+      "multi-agent",
+      "accident",
+      "misuse"
+    ],
+    "top_level_categories": 4,
+    "levels": 2,
+    "derivation": "empirical",
+    "machine_readable": "no",
+    "format": "paper"
+  },
+  "source": {
+    "authors": [
+      "Sarath Shekkizhar",
+      "Prathyusha Jwalapuram",
+      "Zixuan Ke",
+      "Vaidehi Patil",
+      "Jiayu Wang",
+      "Srijan Bansal",
+      "Trong Huy Nguyen",
+      "Dingfeng Jiang",
+      "Dongqi Liu",
+      "Ruochen Zhao",
+      "Wei Lu",
+      "Giuseppe Carenini",
+      "Mohit Bansal",
+      "Silvio Savarese",
+      "Shafiq Joty"
+    ],
+    "published": "2026-10-14",
+    "publication": "preprint"
+  },
+  "aliases": [
+    "A2A failure taxonomy"
+  ],
+  "name_status": "confirmed"
+}

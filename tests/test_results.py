@@ -154,8 +154,8 @@ class CopiedResultsTest(unittest.TestCase):
         counts = {entry: (len(rows), sum(bool(r["verified"]) for r in rows)) for entry, rows in FOUND.items()}
         self.assertEqual(counts, {"evals/collaborative-intelligence": (252, 0), "evals/inter-agent-influence": (240, 15)})
         on_cards = {card: len(results.for_card(CARDS[card], FOUND)) for card in CARDS}
-        self.assertEqual(sum(on_cards.values()), 135)
-        # The sources name GPT-6 Astra and GPT-6.1 Sol, which are other models.
+        self.assertEqual(sum(on_cards.values()), 155)
+        # The sources name GPT-6 Astra and GPT-6.1 Sol, distinct from 6.2 models.
         self.assertEqual([on_cards["gpt-6-2-astra"], on_cards["gpt-6-2-sol"], on_cards["deepseek-v4-1-flash-1017"]], [0, 0, 11])
 
     def test_cib_card_values_agree_with_the_result_rows(self):
@@ -173,7 +173,7 @@ class CopiedResultsTest(unittest.TestCase):
                 self.assertAlmostEqual(value["value"], 100 - found["value"])
                 self.assertTrue(value["spread"].startswith(f"± {card_pages.number(half)} "), (card["id"], value["row"]))
                 checked += 1
-        self.assertEqual(checked, 27)
+        self.assertEqual(checked, 30)
 
 
 if __name__ == "__main__":

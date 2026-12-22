@@ -1,0 +1,58 @@
+{
+  "version": "1.0",
+  "catalog": "training",
+  "id": "prover-verifier-games",
+  "name": "Prover-Verifier Games improve legibility of LLM outputs",
+  "kind": "monitor",
+  "type": "Tool",
+  "added": "2026-12-22",
+  "checked": "2026-12-22",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "scalable oversight",
+    "legibility",
+    "training",
+    "openai"
+  ],
+  "behavior": "Checkability training jointly improves a language model prover and smaller verifier through helpful and adversarial roles. Helpful provers learn to give correct, verifier-accepted solutions; sneaky provers learn to make incorrect solutions fool the verifier. The method targets illegible or deceptive reasoning.",
+  "setup": "The authors iteratively train small verifiers, helpful provers and sneaky provers on grade-school mathematics. The prover receives a helpful or sneaky role and reward for being convincing and respectively correct or incorrect. Human evaluation used 75 trainers and 15,983 judgements, with a 45-second limit; four chance-level trainers were excluded.",
+  "evidence": "Across training rounds, the paper reports improved helpful-prover accuracy and verifier robustness to adversarial attacks, alongside improved human judgement accuracy for helpful-prover solutions. The main human study collected 15,983 judgements from 75 trainers; the paper does not give a single aggregate percentage for the across-round change in the text. The reported pilot involving 10 trainers is explicitly flagged as potentially flawed and is not relied on here.",
+  "limitation": "Evidence is limited to grade-school maths and the tested prover/verifier setup. Human evaluation sampled GSM test problems and had 75 trainers; it does not establish robustness to adaptive attacks or transfer to deployed agent systems.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2407.13692",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2407.13692"
+  },
+  "details": {
+    "threat": [
+      "deception"
+    ],
+    "stage": "training",
+    "oversight": "hybrid",
+    "setting": [
+      "multi-agent"
+    ],
+    "attack_policy": "Sneaky prover is trained to produce incorrect solutions that convince the verifier; the paper also tests verifier robustness to optimised adversarial prover attacks.",
+    "measures_usefulness": "yes"
+  },
+  "source": {
+    "authors": [
+      "Jan Hendrik Kirchner",
+      "Yining Chen",
+      "Harri Edwards",
+      "Jan Leike",
+      "Nat McAleese",
+      "Yuri Burda"
+    ],
+    "organisation": "OpenAI",
+    "published": "2024-07-18",
+    "publication": "preprint",
+    "evaluator": "developer"
+  },
+  "aliases": [
+    "Prover-verifier games"
+  ],
+  "name_status": "confirmed"
+}

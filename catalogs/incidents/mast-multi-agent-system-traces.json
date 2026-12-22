@@ -1,0 +1,75 @@
+{
+  "version": "1.0",
+  "catalog": "incidents",
+  "id": "mast-multi-agent-system-traces",
+  "name": "MAD: Multi-Agent System Traces Dataset",
+  "kind": "transcript-set",
+  "type": "Dataset",
+  "added": "2026-12-22",
+  "checked": "2026-12-22",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": "cc-by-4.0",
+  "tags": [
+    "multi-agent",
+    "execution traces",
+    "failure annotations",
+    "MAST"
+  ],
+  "behavior": "Provides execution traces from LLM-based multi-agent systems, with binary annotations for the 14 failure modes in the MAST taxonomy.",
+  "setup": "The public Hugging Face dataset contains 1,642 traces from 7 multi-agent frameworks, 8 benchmark tasks and 5 LLMs. Each record includes the framework, model, benchmark, full trace and annotations. The annotations were produced by an LLM judge; a separate 19-trace human-labelled set supports inter-annotator comparison.",
+  "evidence": "The dataset card lists 1,642 rows in MAD_full_dataset.json and a separate 19-row MAD_human_labelled_dataset.json. It identifies the seven frameworks as AG2, MetaGPT, ChatDev, Magentic, AppWorld, HyperAgent and OpenManus, and specifies CC BY 4.0.",
+  "limitation": "The machine annotations are LLM-judge outputs, and some failure-mode labels are null where annotations are unavailable. The human-labelled subset uses different taxonomy revisions across rounds, so its codes are not comparable across rounds.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2503.13657",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2503.13657",
+    "Dataset": "https://huggingface.co/datasets/mcemri/MAST-Data",
+    "Hugging Face": "https://huggingface.co/datasets/mcemri/MAST-Data",
+    "Code": "https://github.com/multi-agent-systems-failure-taxonomy/MAST"
+  },
+  "details": {
+    "collection": "automated",
+    "updates": "static",
+    "verification": "unknown",
+    "access": "public",
+    "rows": 1642,
+    "data_format": [
+      "json"
+    ],
+    "modalities": [
+      "text"
+    ],
+    "languages": [
+      "en"
+    ],
+    "subject_systems": "AG2, MetaGPT, ChatDev, Magentic, AppWorld, HyperAgent and OpenManus"
+  },
+  "source": {
+    "authors": [
+      "Mert Cemri",
+      "Melissa Z. Pan",
+      "Shuyi Yang",
+      "Lakshya A. Agrawal",
+      "Bhavya Chopra",
+      "Rishabh Tiwari",
+      "Kurt Keutzer",
+      "Aditya Parameswaran",
+      "Dan Klein",
+      "Kannan Ramchandran",
+      "Matei Zaharia",
+      "Joseph E. Gonzalez",
+      "Ion Stoica"
+    ],
+    "organisation": "MAST authors",
+    "published": "2025-03-17",
+    "publication": "peer-reviewed",
+    "evaluator": "developer"
+  },
+  "subjects": [
+    {
+      "weights": "unknown",
+      "name": "LLM-based multi-agent systems"
+    }
+  ]
+}

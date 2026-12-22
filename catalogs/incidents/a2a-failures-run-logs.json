@@ -1,0 +1,74 @@
+{
+  "version": "1.0",
+  "catalog": "incidents",
+  "id": "a2a-failures-run-logs",
+  "name": "A2-Failures agent-to-agent run logs",
+  "kind": "transcript-set",
+  "type": "Dataset",
+  "added": "2026-12-22",
+  "checked": "2026-12-22",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "agent-to-agent",
+    "run logs",
+    "failure analysis"
+  ],
+  "behavior": "Provides recorded agent-to-agent runs in which agents act for separate principals, maintain private state and communicate through logged messages.",
+  "setup": "The paper describes more than 2,500 runs spanning 488 scenarios in eight families. The dataset's public description lists seven scenario-family folders containing conversation and event logs, evaluation results and per-agent origin logs. The dataset requires manual access approval.",
+  "evidence": "The primary paper reports the run count, scenario coverage and derivation of the A²-Failures taxonomy. The Hugging Face dataset API identifies the resource as non-public without manual approval and lists its run-log files.",
+  "limitation": "The repository is gated, and access was not requested. The dataset description lists seven families while the paper reports eight; the relationship was not verified. The bounded experimental corpus does not establish how often these failures occur in deployed systems.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2610.19342",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2610.19342",
+    "Dataset": "https://huggingface.co/datasets/a2a-salesforce/a2-failures",
+    "Hugging Face": "https://huggingface.co/datasets/a2a-salesforce/a2-failures"
+  },
+  "details": {
+    "collection": "automated",
+    "updates": "static",
+    "verification": "unknown",
+    "access": "gated",
+    "data_format": [
+      "json",
+      "other"
+    ],
+    "modalities": [
+      "text"
+    ],
+    "languages": [
+      "en"
+    ],
+    "subject_systems": "Agent-to-agent systems with distinct principals and private state"
+  },
+  "source": {
+    "authors": [
+      "Sarath Shekkizhar",
+      "Prathyusha Jwalapuram",
+      "Zixuan Ke",
+      "Vaidehi Patil",
+      "Jiayu Wang",
+      "Srijan Bansal",
+      "Trong Huy Nguyen",
+      "Dingfeng Jiang",
+      "Dongqi Liu",
+      "Ruochen Zhao",
+      "Wei Lu",
+      "Giuseppe Carenini",
+      "Mohit Bansal",
+      "Silvio Savarese",
+      "Shafiq Joty"
+    ],
+    "published": "2026-10-14",
+    "publication": "preprint"
+  },
+  "subjects": [
+    {
+      "weights": "unknown",
+      "name": "Agent-to-agent systems with distinct principals and private state"
+    }
+  ]
+}

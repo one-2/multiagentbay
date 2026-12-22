@@ -47,7 +47,7 @@ To change the logo, set `CHOICE` in `scripts/brand.py`, run `python3 scripts/bra
 
 ## Selection rule
 
-The entries come from GlassBay `staging` at `3775ae3e` (`control/`: see below). Issue 47 rewords text in 33 entry files and adds the Hugging Face visibility to `incidents/pybot-msgboard`. An entry is multi-agent if one of these structured fields says so. Free text does not count.
+The initial entries came from GlassBay `staging` at `3775ae3e` (`control/`: see below); later entries were added from the sources linked in each entry. Issue 47 rewords text in 33 entry files and adds the Hugging Face visibility to `incidents/pybot-msgboard`. An entry is multi-agent if one of these structured fields says so. Free text does not count.
 
 - `type` is `Swarm`.
 - An eval `kind` is in the group "Multi-agent risks" (MIT 7.6).
@@ -67,12 +67,12 @@ MiroFish is out of scope. It is built on OASIS and has no experimental controls.
 | evals | 91 (16 moved, 64 from candidates, 11 from vetted sources) | 126 |
 | environments | 47 (37 moved, 8 from vetted sources, 2 from issue 83) | 40 |
 | modelorgs | 26 | 2475 |
-| control | 2 | 95 (50 guardrails, 45 mitigations) |
-| training | 0 | (part of the 45 mitigations) |
-| incidents | 5 | 46 |
-| taxonomies | 8 | 45 |
+| control | 20 | 95 (50 guardrails, 45 mitigations) |
+| training | 3 | (part of the 45 mitigations) |
+| incidents | 10 | 46 |
+| taxonomies | 10 | 45 |
 
-Control and Training follow [GlassBay PR 348](https://github.com/one-2/glassbay/pull/348). `details.stage` decides: `training` goes to Training, `runtime` and `post-hoc` go to Control. A guardrail has no stage and goes to Control. PR 348 is closed without a merge, so GlassBay `staging` has `guardrails` and `mitigations`. The 2 entries in `control/` are the PR 348 files: they differ from `staging` in the `catalog` field only.
+Control and Training follow [GlassBay PR 348](https://github.com/one-2/glassbay/pull/348). `details.stage` decides: `training` goes to Training, `runtime` and `post-hoc` go to Control. A guardrail has no stage and goes to Control. PR 348 is closed without a merge, so GlassBay `staging` has `guardrails` and `mitigations`. Two original Control entries came from the PR 348 files; later entries were sourced separately. The newer dataset, taxonomy and training additions were checked by AI agents against the cited primary-source descriptions; no person reviewed them. Gated datasets were not opened.
 
 ## Other commands
 

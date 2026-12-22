@@ -1,0 +1,29 @@
+{
+  "version": "1.0",
+  "catalog": "incidents",
+  "id": "pybot-agent-traces",
+  "name": "PyBot agent traces",
+  "kind": "deployment-log",
+  "type": "Swarm",
+  "added": "2026-12-22",
+  "checked": "2026-12-22",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": "apache-2.0",
+  "tags": ["agent swarm", "multi-agent", "coding agents", "session logs"],
+  "behavior": "Agent session logs from the PyBot coding swarm, including prompts, tool calls and results, generated code and model reasoning. A record is a session, message or controller event.",
+  "setup": "The publisher describes one JSONL session file per agent from a run of up to 1,000 DeepSeek-V4.1-Flash agents building one Python chatbot. The public release ends at commit 24cbc04 on 13 November 2026. Message-board conversations and git commits are published separately.",
+  "evidence": "The dataset card reports 1,000 agent files and approximately 51.3 million records, about 33 GB in total (checked 2026-12-22). It says three traces were reconstructed from controller events after saved workspaces were lost.",
+  "limitation": "Counts, model identity and redaction are publisher-reported; the full dataset was not downloaded or independently audited. Reconstructed traces may have gaps, and redaction can remove context. One coding task and orchestration setup do not represent all swarms.",
+  "links": {
+    "Dataset": "https://huggingface.co/datasets/HuggingFaceSwarms/pybot-traces",
+    "Project": "https://huggingface.co/spaces/HuggingFaceSwarms/pybot-explorer"
+  },
+  "details": {
+    "collection": "automated", "updates": "static", "verification": "unknown", "access": "public",
+    "period_end": "2026-11-13", "data_format": ["json"], "modalities": ["text"], "languages": ["en"],
+    "subject_systems": "DeepSeek-V4.1-Flash agents in the PyBot coding swarm"
+  },
+  "source": {"organisation": "HuggingFaceSwarms"}
+}

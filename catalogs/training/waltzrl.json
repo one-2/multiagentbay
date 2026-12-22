@@ -1,0 +1,59 @@
+{
+  "version": "1.0",
+  "catalog": "training",
+  "added": "2026-12-22",
+  "checked": "2026-12-22",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "id": "waltzrl",
+  "name": "The Alignment Waltz: Jointly Training Agents to Collaborate for Safety",
+  "kind": "monitor",
+  "type": "Tool",
+  "tags": [
+    "multi-agent reinforcement learning",
+    "safety alignment",
+    "feedback agent",
+    "overrefusal"
+  ],
+  "behavior": "WaltzRL jointly trains a conversation agent and a feedback agent to reduce unsafe responses and overrefusal. The feedback agent labels and explains safety problems; the conversation agent learns to incorporate useful feedback and revise its answer.",
+  "setup": "Both agents start from Llama-3.1-8B-Instruct. Training uses adversarial prompts from the WildJailbreak training set and borderline prompts from OR-Bench-80K. A two-stage reinforcement-learning process first trains the feedback agent while freezing the conversation agent, then co-trains both. The feedback agent receives a Dynamic Improvement Reward based on how much its suggestion improves the conversation agent’s safety and helpfulness reward.",
+  "evidence": "On the authors’ five-dataset evaluation, Table 1 reports WildJailbreak attack success rate falling from 39.0% for the base response to 4.6% with WaltzRL, and OR-Bench over-refuse rate falling from 45.3% to 9.9%. The table does not give sample denominators or uncertainty intervals. These are results for the evaluated Llama-3.1-8B system.",
+  "limitation": "Evidence is from one 8B backbone and the authors’ benchmark setup; the main results table gives no sample denominators or uncertainty intervals. Deployment continues to use both agents, so the measured approach includes runtime feedback calls.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2510.08240",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2510.08240"
+  },
+  "details": {
+    "threat": [
+      "prompt-injection",
+      "other"
+    ],
+    "stage": "training",
+    "oversight": "automated",
+    "setting": [
+      "multi-agent"
+    ],
+    "attack_policy": "Training data includes WildJailbreak adversarial prompts; evaluation includes WildJailbreak, FORTRESS harmful prompts, and StrongREJECT.",
+    "measures_usefulness": "yes"
+  },
+  "source": {
+    "authors": [
+      "Jingyu Zhang",
+      "Haozhu Wang",
+      "Eric Michael Smith",
+      "Sid Wang",
+      "Amr Sharaf",
+      "Mahesh Pasupuleti",
+      "Benjamin Van Durme",
+      "Daniel Khashabi",
+      "Jason Weston",
+      "Hongyuan Zhan"
+    ],
+    "organisation": "Johns Hopkins University; Meta Superintelligence Labs",
+    "published": "2025-10-09",
+    "publication": "preprint",
+    "evaluator": "developer"
+  }
+}

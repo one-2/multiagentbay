@@ -328,6 +328,11 @@ def grid_cell(value, card=None, pop="pop", title="", context="", n_counts="", di
     if value is None:
         return empty_cell(NO_SIZE)
     if value["status"] == "placeholder":
+        if card and value["note"]:
+            anchor = f"#row-{escape(row)}" if row else ""
+            page = f'<a href="card-{escape(card)}.html{anchor}">Card page</a>'
+            return (f'<td class="placeholder">{opener(pop, "placeholder", "val")}'
+                    f'{popup(pop, title, context, [("Note", escape(value["note"]))], page)}</td>')
         return '<td class="placeholder">placeholder</td>'
     anchor = f"#row-{escape(row)}" if row else ""
     page = f'<a href="card-{escape(card)}.html{anchor}">Card page</a>' if card else ""

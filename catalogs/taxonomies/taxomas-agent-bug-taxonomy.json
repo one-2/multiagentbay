@@ -1,0 +1,53 @@
+{
+  "version": "1.0",
+  "catalog": "taxonomies",
+  "id": "taxomas-agent-bug-taxonomy",
+  "name": "Agent-specific bugs in LLM multi-agent systems",
+  "kind": "failure-taxonomy",
+  "type": "Unknown",
+  "added": "2026-12-22",
+  "checked": "2026-12-22",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "agent bugs",
+    "failure taxonomy",
+    "software reliability"
+  ],
+  "behavior": "Classifies failures in LLM agent frameworks by root cause, lifecycle origin and manifestation, including multi-agent coordination failures such as faulty handoffs and lost shared context.",
+  "setup": "The authors labelled 303 fixed bugs from six agent frameworks along three dimensions. Two annotators independently labelled each bug; disagreements were resolved by discussion. Reported Cohen's kappa ranged from 0.73 to 0.83 across the dimensions.",
+  "evidence": "The paper reports 303 bugs selected from 860 candidate issues across Gemini CLI, Dify, Mastra, Microsoft Agent Framework, AutoGen and Semantic Kernel. Its taxonomy tables distinguish root-cause, lifecycle-stage and manifestation categories.",
+  "limitation": "The taxonomy was derived from fixed, maintainer-labelled issues in six frameworks, so it may miss bugs that were never reported or fixed and may fit those frameworks better than other agent systems. The paper's linked dataset repository returned 404 when checked, so the data are not listed as accessible here.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2612.32710",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2612.32710"
+  },
+  "details": {
+    "structure": "matrix",
+    "scope": [
+      "multi-agent",
+      "accident"
+    ],
+    "top_level_categories": 3,
+    "derivation": "empirical",
+    "machine_readable": "no",
+    "format": "paper"
+  },
+  "source": {
+    "authors": [
+      "Daniel Liu",
+      "Krishna Upadhyay",
+      "A. B. Siddique",
+      "Umar Farooq"
+    ],
+    "published": "2026-12-20",
+    "publication": "preprint"
+  },
+  "aliases": [
+    "TaxoMAS"
+  ],
+  "name_status": "best_guess"
+}

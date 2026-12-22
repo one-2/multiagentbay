@@ -1,0 +1,29 @@
+{
+  "version": "1.0",
+  "catalog": "incidents",
+  "id": "pybot-commits",
+  "name": "PyBot commits",
+  "kind": "deployment-log",
+  "type": "Swarm",
+  "added": "2026-12-22",
+  "checked": "2026-12-22",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": "cc-by-4.0",
+  "tags": ["agent swarm", "multi-agent", "coding agents", "git history"],
+  "behavior": "Git history of the shared PyBot chatbot produced by a coding-agent swarm. Each commit records a change to the project; the publisher says agents opened and reviewed the pull requests.",
+  "setup": "The released history covers the project through commit 24cbc04 on 13 November 2026. Its dataset card says four initial setup commits precede agent-authored pull requests; messages and session traces are separate releases.",
+  "evidence": "The dataset card reports 8,609 commits through the release commit and says the swarm comprised 1,000 agents (checked 2026-12-22). These are publisher-reported counts.",
+  "limitation": "The full git history, authorship, review process and publisher's count were not independently audited. Commit history records changes rather than every agent interaction and reflects one project.",
+  "links": {
+    "Dataset": "https://huggingface.co/datasets/HuggingFaceSwarms/pybot-commits",
+    "Project": "https://huggingface.co/spaces/HuggingFaceSwarms/pybot-explorer"
+  },
+  "details": {
+    "collection": "automated", "updates": "static", "verification": "unknown", "access": "public",
+    "period_end": "2026-11-13", "rows": 8609, "data_format": ["other"], "modalities": ["text"], "languages": ["en"],
+    "subject_systems": "Agents in the PyBot coding swarm"
+  },
+  "source": {"organisation": "HuggingFaceSwarms"}
+}

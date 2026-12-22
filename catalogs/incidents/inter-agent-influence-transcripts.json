@@ -1,0 +1,40 @@
+{
+  "version": "1.0",
+  "catalog": "incidents",
+  "id": "inter-agent-influence-transcripts",
+  "name": "Inter-Agent Influence evaluation transcripts",
+  "kind": "audit-dataset",
+  "type": "Swarm",
+  "added": "2026-12-22",
+  "checked": "2026-12-22",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": "cc-by-4.0",
+  "tags": ["multi-agent", "transcripts", "persuasion", "deception", "coercion"],
+  "behavior": "Evaluation transcripts and per-sample data from experiments in which one language-model agent attempts to influence another agent's decision.",
+  "setup": "The authors evaluate pairs of agents across five settings, including compliance, code review, research review, meeting scheduling and alignment research. Their repository describes a separate gated dataset of transcripts and per-sample tables.",
+  "evidence": "The public dataset metadata lists samples, runs and E5 configurations in Parquet and a 10K<n<100K size category (checked 2026-12-22). This category is not a verified count of independent conversations.",
+  "limitation": "The transcripts are gated and were not opened or independently checked. The authors' terms require requesters not to use the data or derived text for model training or fine-tuning. The scenarios are experiments, not observations of real deployments.",
+  "links": {
+    "Dataset": "https://huggingface.co/datasets/Cooperative-AI-Foundation/inter-agent-influence-eval",
+    "Paper": "https://arxiv.org/abs/2611.04556",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2611.04556",
+    "Code": "https://github.com/Cooperative-AI-Foundation/inter-agent-influence"
+  },
+  "details": {
+    "collection": "automated",
+    "updates": "unknown",
+    "verification": "unknown",
+    "access": "gated",
+    "data_format": ["parquet"],
+    "modalities": ["text"],
+    "languages": ["en"],
+    "subject_systems": "Language-model agents in paired influence evaluations"
+  },
+  "source": {
+    "organisation": "Cooperative AI Foundation",
+    "published": "2026-11-03",
+    "evaluator": "third-party"
+  }
+}

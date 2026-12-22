@@ -1,0 +1,49 @@
+{
+  "version": "1.0",
+  "catalog": "training",
+  "id": "ai-safety-via-debate",
+  "name": "AI safety via debate",
+  "kind": "oversight-process",
+  "type": "Tool",
+  "added": "2026-12-22",
+  "checked": "2026-12-22",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "scalable oversight",
+    "debate",
+    "self-play"
+  ],
+  "behavior": "Proposes training two AI agents by self-play in a zero-sum debate, with a human judge selecting the more truthful and useful argument. The method targets deception on questions too difficult for direct judging.",
+  "setup": "The method has two debaters alternate arguments while a human judges. For the MNIST demonstration, a sparse classifier was trained separately on random masks; agents chose game moves with Monte Carlo tree search rather than being trained by self-play. The paper frames self-play training as the general method.",
+  "evidence": "In the MNIST game, with six disclosed pixels and precommitted claims, the honest player won 87.4% when moving first and 90.4% when the liar moved first; the mean was 88.9%. The random-pixel judge baseline was 59.4%. The paper describes the mean as accuracy on MNIST test images but does not report uncertainty. The authors present this as an initial toy demonstration.",
+  "limitation": "The measured MNIST result uses Monte Carlo tree search against a sparse classifier, not trained self-play debaters; it is a toy demonstration without a reported sample count or uncertainty. The broader claim that self-play debate can support alignment is a proposal, not established deployment evidence.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/1805.00899",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/1805.00899"
+  },
+  "details": {
+    "threat": [
+      "deception"
+    ],
+    "stage": "training",
+    "oversight": "human",
+    "setting": [
+      "multi-agent"
+    ],
+    "measures_usefulness": "unknown",
+    "attack_policy": "A dishonest debater selects disclosed pixels and a precommitted false label to persuade the judge."
+  },
+  "source": {
+    "authors": [
+      "Geoffrey Irving",
+      "Paul Christiano",
+      "Dario Amodei"
+    ],
+    "published": "2018-05-02",
+    "publication": "preprint",
+    "evaluator": "developer"
+  }
+}
