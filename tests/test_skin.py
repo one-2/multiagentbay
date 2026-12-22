@@ -35,6 +35,14 @@ class SkinTest(unittest.TestCase):
         for text in ('id="theme-toggle"', 'id="density-toggle"', "dataset.density", "localStorage.setItem('density'"):
             self.assertIn(text, header)
 
+    def test_explicit_themes_override_system_palette(self):
+        css = (ROOT / "style.css").read_text()
+        self.assertNotIn("light-dark(", without_tokens(css))
+        self.assertRegex(css, r"--paper-light: #ffffff; --paper-dark: #0d1117; --paper: var\(--paper-light\)")
+        self.assertRegex(css, r'@media \(prefers-color-scheme: dark\) \{ :root:not\(\[data-theme\]\) \{[^}]*--paper: var\(--paper-dark\)')
+        self.assertRegex(css, r':root\[data-theme="dark"\] \{[^}]*--paper: var\(--paper-dark\)')
+        self.assertIn("b.setAttribute('aria-pressed', String(k))", (ROOT / "header.html").read_text())
+
     def test_empty_input_and_unclosed_css(self):
         self.assertEqual(RAW_COLOUR.findall(""), [])
         self.assertEqual(RAW_COLOUR.findall("color: var(--ink); content: '#';"), [])

@@ -243,7 +243,7 @@ class CardPagesTest(unittest.TestCase):
         for theme in (0, 1):
             colour = {}
             for name in ("go", "paper", "ink"):
-                found = re.search(rf"--{name}: light-dark\(#(\w{{6}}), #(\w{{6}})\)", style)[theme + 1]
+                found = re.search(rf"--{name}-{("light", "dark")[theme]}: #(\w{{6}})", style)[1]
                 colour[name] = [int(found[i:i + 2], 16) for i in (0, 2, 4)]
             for share in (low / 100, (low + gain) / 100):
                 self.assertGreaterEqual(contrast(colour["ink"], mix(colour["go"], colour["paper"], share)), 4.5)

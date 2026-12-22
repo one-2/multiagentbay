@@ -19,7 +19,7 @@
         const r = document.documentElement, b = document.getElementById('theme-toggle'), q = matchMedia('(prefers-color-scheme:dark)');
         if (!b) return;
         const d = () => (r.dataset.theme || (q.matches ? 'dark' : 'light')) === 'dark';
-        const s = () => { const k = d(); b.ariaPressed = k; b.title = k ? 'Switch to light mode' : 'Switch to dark mode'; };
+        const s = () => { const k = d(); const label = k ? 'Switch to light mode' : 'Switch to dark mode'; b.setAttribute('aria-pressed', String(k)); b.setAttribute('aria-label', label); b.title = label; };
         try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') r.dataset.theme = t; } catch {}
         s();
         b.onclick = () => { const n = d() ? 'light' : 'dark'; r.dataset.theme = n; try { localStorage.setItem('theme', n); } catch {} s(); };

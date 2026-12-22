@@ -7,7 +7,7 @@
      :root[data-density="compact"|"comfortable"]   the space and type scale. Compact is the default. The header
                                             button sets it and keeps it in localStorage ("density").
      :root[data-theme="your-name"] { --ink: ...; }   a new skin: set any colour token in a rule like this one.
-   Colours use light-dark(light, dark). Spacing is --s-1 to --s-6 (multiples of --u). Type is --fs-*. */
+   Theme colour pairs are selected explicitly, with system preference as the default. */
 :root {
   color-scheme: light dark;
   /* Density: compact by default. The comfortable block below changes only these three. */
@@ -26,26 +26,26 @@
   --backdrop: rgb(0 0 0 / .35);
   --hover-on-dark: rgb(255 255 255 / .08);
   --on-sel: rgb(0 0 0 / .14);
-  --stripe: light-dark(#eef1f4, #1c222b);
+  --stripe-light: #eef1f4; --stripe-dark: #1c222b; --stripe: var(--stripe-light);
   --c-type: #e8710a; --c-art: #2f7de1; --c-tool: #8a5cd0;
   /* Primer-style neutral theme (GA 41). Tokens follow GitHub Primer (MIT): canvas, subtle, border, fg, muted, accent. */
-  --paper: light-dark(#ffffff, #0d1117);
-  --surface: light-dark(#ffffff, #0d1117);
-  --subtle: light-dark(#f6f8fa, #151b23);
-  --ink: light-dark(#1f2328, #e6edf3);
-  --muted: light-dark(#59636e, #9198a1);
-  --line: light-dark(#d1d9e0, #3d444d);
-  --accent: light-dark(#0969da, #4493f8);
-  --mark: light-dark(#ddf4ff, #14233b);
-  --sel: light-dark(#0969da, #1f6feb);
-  --sel-ink: #ffffff;
-  --go: light-dark(#1a7f37, #238636);
-  --warn-bg: light-dark(#fbf3d5, #2d2400);
-  --warn-line: light-dark(#c9a227, #9e6a03);
-  --warn-ink: light-dark(#4a3b00, #f2e6b0);
-  --forest: light-dark(#1f2328, #010409);
-  --forest-ink: light-dark(#ffffff, #f0f6fc);
-  --forest-muted: light-dark(#d1d9e0, #9198a1);
+  --paper-light: #ffffff; --paper-dark: #0d1117; --paper: var(--paper-light);
+  --surface-light: #ffffff; --surface-dark: #0d1117; --surface: var(--surface-light);
+  --subtle-light: #f6f8fa; --subtle-dark: #151b23; --subtle: var(--subtle-light);
+  --ink-light: #1f2328; --ink-dark: #e6edf3; --ink: var(--ink-light);
+  --muted-light: #59636e; --muted-dark: #9198a1; --muted: var(--muted-light);
+  --line-light: #d1d9e0; --line-dark: #3d444d; --line: var(--line-light);
+  --accent-light: #0969da; --accent-dark: #4493f8; --accent: var(--accent-light);
+  --mark-light: #ddf4ff; --mark-dark: #14233b; --mark: var(--mark-light);
+  --sel-light: #0969da; --sel-dark: #1f6feb; --sel: var(--sel-light);
+  --sel-ink: #ffffff; --selected-line: var(--sel);
+  --go-light: #1a7f37; --go-dark: #238636; --go: var(--go-light);
+  --warn-bg-light: #fbf3d5; --warn-bg-dark: #2d2400; --warn-bg: var(--warn-bg-light);
+  --warn-line-light: #c9a227; --warn-line-dark: #9e6a03; --warn-line: var(--warn-line-light);
+  --warn-ink-light: #4a3b00; --warn-ink-dark: #f2e6b0; --warn-ink: var(--warn-ink-light);
+  --forest-light: #1f2328; --forest-dark: #010409; --forest: var(--forest-light);
+  --forest-ink-light: #ffffff; --forest-ink-dark: #f0f6fc; --forest-ink: var(--forest-ink-light);
+  --forest-muted-light: #d1d9e0; --forest-muted-dark: #9198a1; --forest-muted: var(--forest-muted-light);
   --forest-line: #3d444d;
   --disc: #4493f8;
   --serif: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
@@ -54,7 +54,8 @@
 }
 :root[data-density="comfortable"] { --u: .375rem; --fz: 1.08; --lh: 1.6; --header-h: 68px; --gutter: clamp(1.25rem, 5vw, 3rem); }
 :root[data-theme="light"] { color-scheme: light; }
-:root[data-theme="dark"] { color-scheme: dark; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) { --stripe: var(--stripe-dark); --paper: var(--paper-dark); --surface: var(--surface-dark); --subtle: var(--subtle-dark); --ink: var(--ink-dark); --muted: var(--muted-dark); --line: var(--line-dark); --accent: var(--accent-dark); --mark: var(--mark-dark); --sel: var(--sel-dark); --go: var(--go-dark); --warn-bg: var(--warn-bg-dark); --warn-line: var(--warn-line-dark); --warn-ink: var(--warn-ink-dark); --forest: var(--forest-dark); --forest-ink: var(--forest-ink-dark); --forest-muted: var(--forest-muted-dark); --selected-line: var(--disc); } }
+:root[data-theme="dark"] { color-scheme: dark; --stripe: var(--stripe-dark); --paper: var(--paper-dark); --surface: var(--surface-dark); --subtle: var(--subtle-dark); --ink: var(--ink-dark); --muted: var(--muted-dark); --line: var(--line-dark); --accent: var(--accent-dark); --mark: var(--mark-dark); --sel: var(--sel-dark); --go: var(--go-dark); --warn-bg: var(--warn-bg-dark); --warn-line: var(--warn-line-dark); --warn-ink: var(--warn-ink-dark); --forest: var(--forest-dark); --forest-ink: var(--forest-ink-dark); --forest-muted: var(--forest-muted-dark); --selected-line: var(--disc); }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
@@ -277,7 +278,7 @@ html:not(.js) .layout { grid-template-columns: minmax(0, 1fr); }
 .chip .ico.letter { color: var(--ink); }
 .chips label input { position: absolute; opacity: 0; pointer-events: none; }
 .chip:hover { border-color: var(--muted); }
-.chip:has(input:checked) { background: var(--sel); border-color: light-dark(var(--sel), var(--disc)); color: var(--sel-ink); }
+.chip:has(input:checked) { background: var(--sel); border-color: var(--selected-line); color: var(--sel-ink); }
 .chip:has(input:checked) .ico { color: var(--sel-ink); background: var(--on-sel); border-color: var(--forest-line); }
 .chip:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
 .n { font-style: normal; font-family: var(--mono); font-size: .68rem; color: var(--muted); margin-left: .3rem; border-radius: 2em; }
@@ -304,7 +305,7 @@ html:not(.js) .layout { grid-template-columns: minmax(0, 1fr); }
 .linkish[data-reset] { display: none; }
 form.filtered > .linkish[data-reset] { display: inline; }
 .group-toggle { display: inline-flex; align-items: center; gap: .3rem; margin-left: .4rem; font: inherit; font-size: .72rem; color: var(--muted); background: none; border: 1px solid var(--line); border-radius: 5px; padding: .05rem .4rem; cursor: pointer; }
-.group-toggle[aria-pressed=true] { background: var(--sel); border-color: light-dark(var(--sel), var(--disc)); color: var(--sel-ink); }
+.group-toggle[aria-pressed=true] { background: var(--sel); border-color: var(--selected-line); color: var(--sel-ink); }
 .group-toggle .tick { width: .7rem; height: .7rem; border: 1.5px solid currentColor; border-radius: 2px; display: inline-block; position: relative; }
 .group-toggle[aria-pressed=true] .tick::after { content: ''; position: absolute; left: 1.5px; top: -.5px; width: 3px; height: 6px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
 .group-select { display: block; width: 100%; margin: .5rem 0 .2rem; height: 32px; font-size: .8rem; }
