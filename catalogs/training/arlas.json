@@ -1,0 +1,39 @@
+{
+  "version": "1.0",
+  "catalog": "training",
+  "id": "arlas",
+  "name": "Adversarial Reinforcement Learning for Agent Safety",
+  "kind": "adversarial-training",
+  "type": "Tool",
+  "added": "2026-12-23",
+  "checked": "2026-12-23",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": ["multi-agent", "adversarial training", "prompt injection", "tool use"],
+  "behavior": "ARLAS is an adversarial reinforcement-learning method that jointly trains an attacker language model to write indirect prompt injections and a task-performing language-model agent to complete its task without following the attack. Its population-based learning samples attackers from earlier training checkpoints.",
+  "setup": "The authors formulate a two-player zero-sum Markov game, warm-start both models and update both with group-relative policy optimisation. They train on BrowserGym tasks and test transfer to the AgentDojo benchmark, using Gemma3 12B and Qwen3 14B base models.",
+  "evidence": "Authors' AgentDojo Table 1 reports Gemma3 12B base attack success 6.3% and task success 24.4%, versus ARLAS 5.4 ± 0.1% and 25.8 ± 0.1%. For Qwen3 14B the base rates are 1.6% and 30.2%, versus 1.4 ± 0.1% and 31.2 ± 0.8% with ARLAS. ARLAS figures are means and standard errors over three random seeds; per-condition task denominators are not stated in that table.",
+  "limitation": "The evaluated threat is indirect prompt injection and information leakage in simulated tool-use tasks, not general collusion or all multi-agent risks. The paper evaluates two open-source base models; Qwen3 gains are small. The comparisons are authors' experiments, not independent deployment evidence.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2510.05442",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2510.05442"
+  },
+  "details": {
+    "threat": ["prompt-injection", "data-exfiltration"],
+    "stage": "training",
+    "oversight": "automated",
+    "setting": ["multi-agent", "computer-use"],
+    "attack_policy": "A trained attacker inserts instructions into tool outputs to induce the agent to reveal user data while the defending agent pursues a task.",
+    "measures_usefulness": "yes"
+  },
+  "source": {
+    "authors": ["Zizhao Wang", "Dingcheng Li", "Vaishakh Keshava", "Phillip Wallis", "Ananth Balashankar", "Peter Stone", "Lukas Rutishauser"],
+    "published": "2025-10-06",
+    "publication": "preprint",
+    "evaluator": "developer"
+  },
+  "aliases": ["Adversarial Reinforcement Learning for Large Language Model Agent Safety"],
+  "name_status": "confirmed"
+}
