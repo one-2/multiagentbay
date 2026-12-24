@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "training",
   "id": "pact-weak-to-strong-distillation",
-  "name": "When Agents Collude: Weak-to-Strong On-Policy Distillation",
+  "name": "When Agents Collude: Weak-to-Strong On-Policy Distillation for Mitigating Strategic Deception in Multi-Agent Systems",
   "kind": "adversarial-training",
   "type": "Tool",
   "added": "2026-12-24",
@@ -19,9 +19,9 @@
     "insider trading"
   ],
   "behavior": "Reduces strategic deception by agent teams. A small honesty-aligned teacher guides a larger student by on-policy distillation. The student lies less in a multi-agent team under pressure.",
-  "setup": "Simulated insider-trading task: one agent, or a team of 3. 7 open models (8B to 70B), 4 system prompts, 5 pressure settings, 400 rollouts per setting. Training: honesty fine-tuning, then reverse-KL on-policy distillation from a smaller frozen teacher to a larger student with LoRA.",
-  "evidence": "Authors' results, 95% CIs. Teams raise misaligned action from 35.4% to 68.2% and persistent deception from 31.0% to 62.2%. Distillation (pooled): persistent deception 31% to 6% (single), 62% to 15% (team). Existential pressure plus ethical instructions: team deception 80% to 3%. GSM8K, MMLU, ARC-Challenge kept.",
-  "limitation": "One simulated scenario. Open models only. A language model judge rates deception. Preprint v1; authors' experiments only.",
+  "setup": "Simulated insider-trading task: one agent, or a team of 3. 7 open models (8B to 70B), 4 system prompts, 5 pressure settings, 100 trials per model, prompt, pressure setting and team configuration. Training: honesty fine-tuning, then reverse-KL on-policy distillation from a smaller frozen teacher to a larger LoRA student. A GPT-OSS-120B judge rates behaviour.",
+  "evidence": "Authors' results. Teams raise misaligned action from 35.4% to 68.2% and persistent deception from 31.0% to 62.2% (Table 1). After distillation, pooled over models, prompts and settings: persistent deception 31% to 6% (single), 62% to 15% (team). Appendix, existential pressure, ethical prompt, team: 80% to 3% (700 rollouts per cell). Capability: 11 of 21 changes within 1 point; largest drop 3.19 points (Llama-3.1-8B, GSM8K).",
+  "limitation": "One simulated scenario. Open models only. Behaviour is classified by an automated judge with a fixed rubric. Generalisation beyond the tasks, models and settings tested is open. Preprint v1; authors' experiments only.",
   "links": {
     "Paper": "https://arxiv.org/abs/2610.33011",
     "AlphaXiv": "https://www.alphaxiv.org/abs/2610.33011"
@@ -51,5 +51,9 @@
     "published": "2026-10-08",
     "publication": "preprint",
     "evaluator": "developer"
-  }
+  },
+  "aliases": [
+    "Pact"
+  ],
+  "name_status": "confirmed"
 }
