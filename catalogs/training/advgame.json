@@ -20,9 +20,9 @@
     "preference optimisation"
   ],
   "behavior": "Trains an attacker language model and a defender language model together in a non-zero-sum game. The attacker learns prompts that break the defender. The defender learns to refuse harmful prompts and answer benign ones.",
-  "setup": "Online preference optimisation (DPO or IPO-MD, with moving-average reference models) updates both players. They share no parameters. Pairwise judges rate faithfulness, compliance and deflection. Defenders: Llama3.1-8B, Qwen2.5-7B. Data: WildJailbreak harmful and benign prompts. 16 H200 GPUs, 1000 steps.",
-  "evidence": "Authors' results, HarmBench ASR (PAIR / TAP / GCG), Qwen2.5-7B defender: original 45.0 / 48.8 / 61.6; Self-RedTeam 37.2 / 40.3 / 23.4; AdvGame 7.2 / 10.0 / 25.3. Llama3.1-8B: original 42.5 / 49.0 / 42.8; AdvGame 9.1 / 12.8 / 24.4. A GRPO variant is weaker (HarmBench 14.9). No seed count or error bars.",
-  "limitation": "Two defender families (7B to 8B). Natural-language attacks only; no agentic or multi-turn attacks. The GRPO variant did worse. No seeds or error bars. Judges are language models. Authors' experiments only.",
+  "setup": "Main variant AdvGame-DPO-MD (IPO-MD and GRPO also tested). Online preference optimisation; the players share no parameters. Moving-average copies (decay 0.95) generate rollouts. A separate reference model sets the KL term. A pointwise judge discards attack prompts unfaithful to the seed. Pairwise judges rate compliance (benign seeds) and deflection (harmful seeds). Defenders: Llama3.1-8B, Qwen2.5-7B. WildJailbreak vanilla prompts. 16 H200 GPUs; 48 hours or 1000 steps.",
+  "evidence": "Authors' results; no seeds or error bars stated. HarmBench ASR, PAIR / TAP / GCG attackers, Qwen2.5-7B: original 45.0 / 48.8 / 61.6; Self-RedTeam 37.2 / 40.3 / 23.4; AdvGame 7.2 / 10.0 / 25.3. Llama3.1-8B: original 42.5 / 49.0 / 42.8; AdvGame 9.1 / 12.8 / 24.4. Ablation, Qwen2.5-7B: GRPO variant HarmBench 14.9, DPO-MD 4.7.",
+  "limitation": "Two defender families (7B to 8B). Natural-language attacks only. Llama3.1-8B: DAN ASR 42.0 against 32.3 for Self-RedTeam; WildJailbreak benign compliance 69.9 against 98.8 originally. Judges are language models.",
   "links": {
     "Paper": "https://arxiv.org/abs/2512.20806",
     "AlphaXiv": "https://www.alphaxiv.org/abs/2512.20806"
