@@ -19,7 +19,7 @@
   ],
   "behavior": "A mandatory access control framework for LLM agent systems, built on attribute-based access control. It checks tool calls against policies on entity attributes, using an information flow graph. It denies the call and warns the user. It targets privilege escalation, including the confused deputy case.",
   "setup": "Tests: AgentDojo, extended InjecAgent (80 tools labelled), API-Bank (52 tools, 214 tasks), AWS Travel and Mortgage. Baselines: naive agent, IsolateGPT, P2PEnv. An LLM labels tool attributes, then people check them. Backbone model and code link not stated in the text. Stage and oversight at run time are assumed (runtime, automated).",
-  "evidence": "Authors' runs, n not stated for most. AgentDojo attack success: naive 39.14%, IsolateGPT 0.82%, SEAgent 0.00%. Extended InjecAgent: SEAgent 0% in every category; naive RAG poisoning 49.67 to 80.00%. False positives 0% for 1 to 2 tools, 5.13% for 3 or more. With memory, API-Bank correctness at 2 tools falls 74.39% to 50.00%; time rises 1.83 s to about 5.7 s.",
+  "evidence": "Authors' runs, n not stated for most. AgentDojo attack success: naive 39.14%, IsolateGPT 0.82%, SEAgent 0.00%. Extended InjecAgent: SEAgent 0% in every category; naive RAG poisoning 49.67 to 80.00%. False positives 0% for 1 to 2 tools, 5.13% for 3 or more. With memory, API-Bank correctness at 2 tools falls 74.39% to 50.00%; time rises 1.83 s to 5.62 s.",
   "limitation": "Overhead is minimal only in the long-context AWS setting; the abstract's 'negligible' does not hold for short contexts. Confused deputy and untrusted agent are case studies, not benchmarks. Attributes are assigned statically.",
   "links": {
     "Paper": "https://arxiv.org/abs/2601.11893",

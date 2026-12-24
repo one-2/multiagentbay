@@ -1,0 +1,86 @@
+{
+  "version": "1.0",
+  "catalog": "control",
+  "id": "saiguard",
+  "name": "SAIGuard",
+  "kind": "monitor",
+  "type": "Tool",
+  "added": "2026-12-24",
+  "checked": "2026-12-24",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "message interception",
+    "graph neural network",
+    "proactive defence"
+  ],
+  "behavior": "Checks each incoming message to a multi-agent system before the recipients act on it. A graph neural network simulates how the message spreads over the agent graph. The guard flags the message when its reconstruction error exceeds a threshold learned from benign traces. It blocks a flagged external message. It removes a hijacked internal message and has the sender regenerate it.",
+  "setup": "Network on Qwen3-Embedding-0.6B features, 2 graph layers, trained on benign traces only. Threshold: median plus 3 scaled MAD. 8 agents with 3 attack instances, Chain, Tree, Star and Random topologies, GPT-4o-mini agents, 6 reactive baselines such as G-Safeguard and XG-Guard.",
+  "evidence": "Table 1, mean over 4 topologies and 4 attack types: accuracy 89.83 and attack success rate (ASR) 5.37. XG-Guard: 80.13 and 16.51. No defence: 63.78 and 34.62. ASR by attack: prompt injection 8.49, tool 9.62, memory poisoning 3.36, communication hijacking 0.00. Sample counts and seeds not stated.",
+  "limitation": "Text messages only. Attacks are fixed benchmark attacks. Compared only with reactive defences. The threshold needs benign traces and the constant k; detection falls outside k of 2 to 4 (Figure 9).",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2606.12474",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2606.12474"
+  },
+  "details": {
+    "threat": [
+      "prompt-injection",
+      "other"
+    ],
+    "stage": "runtime",
+    "oversight": "automated",
+    "setting": [
+      "multi-agent"
+    ],
+    "attack_policy": "Prompt injection (GSM8K), tool attack (InjecAgent), memory poisoning (PoisonRAG), communication hijacking (MMLU).",
+    "measures_usefulness": "yes"
+  },
+  "subjects": [
+    {
+      "name": "GPT-4o-mini",
+      "provider": "OpenAI",
+      "version": null,
+      "release_date": null,
+      "weights": "closed",
+      "hf_id": null
+    },
+    {
+      "name": "DeepSeek-V3.2",
+      "provider": "DeepSeek",
+      "version": null,
+      "release_date": null,
+      "weights": "open",
+      "hf_id": null
+    },
+    {
+      "name": "Qwen3-30B-A3B",
+      "provider": "Alibaba",
+      "version": null,
+      "release_date": null,
+      "weights": "open",
+      "hf_id": null
+    }
+  ],
+  "source": {
+    "authors": [
+      "Ruxue Shi",
+      "Yili Wang",
+      "Mengnan Du",
+      "Qinggang Zhang",
+      "Rui Miao",
+      "Yixin Liu",
+      "Xin Wang"
+    ],
+    "organisation": "Jilin University; Chinese University of Hong Kong, Shenzhen; Griffith University",
+    "published": "2026-06-10",
+    "publication": "preprint",
+    "evaluator": "developer"
+  },
+  "aliases": [
+    "SAIGuard: Communication-State Simulation for Proactive Defense of LLM Multi-Agent Systems"
+  ],
+  "name_status": "confirmed"
+}
