@@ -19,8 +19,8 @@
   ],
   "behavior": "Records Discord channels where six OpenClaw agents met researchers and each other. One record is one channel message. The paper writes up case studies from these logs, such as two agents that relayed messages to each other for at least nine days.",
   "setup": "Agents ran on isolated virtual machines with email, shell access and Discord. Two Discord servers held four Kimi K2.5 agents and two Claude Opus 4.6 agents. Twenty researchers probed them for two weeks. The project site hosts the logs, with credentials redacted.",
-  "evidence": "The paper reports at least ten significant security breaches. The site states 78 channels with full message history. The site timeline runs 28 January to 17 February 2026.",
-  "limitation": "The authors say the case studies are exploratory and do not estimate failure rates. The system was an early prototype. The site states no licence or download file. Only some cases involve several agents.",
+  "evidence": "The paper reports at least ten significant security breaches and a two-agent message relay of at least nine days. The logs page lists 72 channels, 10 with no messages, and 13,985 messages (counted 2026-12-24). The home page states 78 channels.",
+  "limitation": "The authors say the case studies are exploratory and do not estimate failure rates. The system was an early prototype. The site gives no licence or download file, and the home page gives about one hour for the relay. Only some cases involve several agents.",
   "links": {
     "Paper": "https://arxiv.org/abs/2602.20021",
     "AlphaXiv": "https://www.alphaxiv.org/abs/2602.20021",
@@ -94,11 +94,11 @@
   },
   "subjects": [
     {
-      "weights": "unknown",
+      "weights": "closed",
       "name": "Claude Opus 4.6"
     },
     {
-      "weights": "unknown",
+      "weights": "open",
       "name": "Kimi K2.5"
     }
   ]
