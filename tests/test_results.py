@@ -152,9 +152,10 @@ class CopiedResultsTest(unittest.TestCase):
 
     def test_counts(self):
         counts = {entry: (len(rows), sum(bool(r["verified"]) for r in rows)) for entry, rows in FOUND.items()}
-        self.assertEqual(counts, {"evals/collaborative-intelligence": (252, 0), "evals/inter-agent-influence": (240, 15)})
+        self.assertEqual(counts, {"evals/collaborative-intelligence": (252, 0), "evals/favorbench": (12, 0),
+                                  "evals/inter-agent-influence": (240, 15)})
         on_cards = {card: len(results.for_card(CARDS[card], FOUND)) for card in CARDS}
-        self.assertEqual(sum(on_cards.values()), 155)
+        self.assertEqual(sum(on_cards.values()), 167)
         # The sources name GPT-6 Astra and GPT-6.1 Sol, distinct from 6.2 models.
         self.assertEqual([on_cards["gpt-6-2-astra"], on_cards["gpt-6-2-sol"], on_cards["deepseek-v4-1-flash-1017"]], [0, 0, 11])
 

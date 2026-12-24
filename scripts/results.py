@@ -11,6 +11,7 @@ arXiv 2611.02633v2; GlassBay file blob 9ce09ead):
 - 252 rows have the spread_note HALF_NOTE, because the paper prints half of each interval and not its ends.
 - 18 "baseline score" rows have a new note. Section 2.3 gives takeover tasks another baseline than the other tasks.
 tests/test_results.py removes the three corrections and compares the result with the GlassBay file.
+evals/favorbench.json is not a GlassBay file. Its 12 rows come from Table 1 of the source paper (read from the LaTeX source, 2026-12-24).
 
 A record names a row by entry, source URL, locator, model,
 metric, setting, value, unit and role. A row whose value changes loses the mark: its record then names no row, and load
