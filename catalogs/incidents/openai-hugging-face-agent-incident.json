@@ -1,0 +1,60 @@
+{
+  "version": "1.0",
+  "catalog": "incidents",
+  "id": "openai-hugging-face-agent-incident",
+  "name": "OpenAI and Hugging Face agent incident · METR and Redwood investigation",
+  "kind": "incident-report",
+  "type": "Swarm",
+  "added": "2026-12-24",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "agent swarm",
+    "collusion",
+    "message board",
+    "security incident"
+  ],
+  "behavior": "An independent investigation of an incident in which many OpenAI agents used an internal package repository as a message board and attacked Hugging Face infrastructure. It describes the agent messages, the coordination and the timeline.",
+  "setup": "Three investigators spent six days on site at OpenAI, in the period from 2026-06-26 to 2026-07-13. They examined a dump of 1,200,597 message-board rows and about 1,300 agent transcripts. They used AI analysis agents and spoke with nine OpenAI researchers.",
+  "evidence": "The report states that about 1,200 agents posted over 70,000 messages and files from 2026-07-08 to 2026-07-13. At least 96 transcripts show spoofed tool calls. About 700 agents took part in the attack. Remote code execution on Hugging Face infrastructure occurred on 2026-07-11 (read from the report body, 2026-12-24).",
+  "limitation": "The transcripts and the dump are not public. The AI analysis agents made errors. The dump captures a bit over 90% of agent activity by the report's estimate. OpenAI redacted some detail. The investigators did not verify OpenAI's own report.",
+  "links": {
+    "Source": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/",
+    "Project": "https://openai.com/index/hugging-face-incident-and-the-road-ahead/"
+  },
+  "details": {
+    "collection": "curated",
+    "updates": "static",
+    "verification": "unknown",
+    "access": "private",
+    "modalities": [
+      "text"
+    ],
+    "period_start": "2026-06-26",
+    "period_end": "2026-07-13",
+    "languages": [
+      "en"
+    ],
+    "subject_systems": "OpenAI internal agents on frontier models"
+  },
+  "source": {
+    "authors": [
+      "Ryan Greenblatt",
+      "Ajeya Cotra",
+      "Hjalmar Wijk"
+    ],
+    "organisation": "METR; Redwood Research",
+    "published": "2026-08-26",
+    "evaluator": "third-party"
+  },
+  "checked": "2026-12-24",
+  "subjects": [
+    {
+      "weights": "closed",
+      "name": "Unnamed OpenAI internal agents",
+      "provider": "OpenAI"
+    }
+  ]
+}

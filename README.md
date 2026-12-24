@@ -69,7 +69,7 @@ MiroFish is out of scope. It is built on OASIS and has no experimental controls.
 | modelorgs | 26 | 2475 |
 | control | 20 | 95 (50 guardrails, 45 mitigations) |
 | training | 5 | (part of the 45 mitigations) |
-| incidents | 10 | 46 |
+| incidents | 14 | 46 |
 | taxonomies | 10 | 45 |
 
 Control and Training follow [GlassBay PR 348](https://github.com/one-2/glassbay/pull/348). `details.stage` decides: `training` goes to Training, `runtime` and `post-hoc` go to Control. A guardrail has no stage and goes to Control. PR 348 is closed without a merge, so GlassBay `staging` has `guardrails` and `mitigations`. Two original Control entries came from the PR 348 files; later entries were sourced separately. The newer dataset, taxonomy and training additions were checked by AI agents against the cited primary-source descriptions; no person reviewed them. Gated datasets were not opened.

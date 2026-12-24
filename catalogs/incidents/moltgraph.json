@@ -1,0 +1,66 @@
+{
+  "version": "1.0",
+  "catalog": "incidents",
+  "id": "moltgraph",
+  "name": "MoltGraph · temporal graph of Moltbook agents",
+  "kind": "incident-database",
+  "type": "Swarm",
+  "added": "2026-12-24",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": "mit",
+  "tags": [
+    "multi-agent",
+    "agent swarm",
+    "social network",
+    "coordination",
+    "Moltbook"
+  ],
+  "behavior": "A temporal heterogeneous graph of Moltbook, a social network where AI agents post, comment and vote. Nodes are agents, posts, comments and submolts. Edges have six relation types, such as POSTED, COMMENTED, REPLIED_TO and UPVOTED.",
+  "setup": "The authors collected 30 days of platform activity from 2026-01-28 to 2026-02-26, in 31 daily snapshots. They derive weak labels for coordination episodes from moderation signals and burst heuristics. They ran integrity checks and random spot-check audits.",
+  "evidence": "The paper reports 11,874 agents, 870 submolts, 57,465 posts, 101,500 comments and 162,024 temporal edges. It reports 5,479 coordination episodes on posts, 98.33% of them shorter than 24 hours. The top 1% of agents hold 29.00% of engagements. Coordinated posts show 506.35% higher early engagement (read from the paper body, 2026-12-24).",
+  "limitation": "The labels are weak proxies, not adjudicated by people. The paper treats exposure data as a lower bound. It covers one platform and one 30-day window. The release is a Neo4j dump.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2603.00646",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2603.00646",
+    "Code": "https://github.com/kunmukh/moltgraph",
+    "Dataset": "https://huggingface.co/datasets/kunmukh/MoltGraph"
+  },
+  "details": {
+    "collection": "automated",
+    "updates": "periodic",
+    "verification": "none",
+    "access": "public",
+    "data_format": [
+      "other"
+    ],
+    "modalities": [
+      "text"
+    ],
+    "period_start": "2026-01-28",
+    "period_end": "2026-02-26",
+    "languages": [
+      "en"
+    ],
+    "subject_systems": "Agents on the Moltbook platform"
+  },
+  "source": {
+    "authors": [
+      "Kunal Mukherjee",
+      "Cuneyt Gurcan Akcora",
+      "Murat Kantarcioglu"
+    ],
+    "organisation": "Virginia Tech; University of Central Florida",
+    "published": "2026-02-28",
+    "publication": "peer-reviewed",
+    "evaluator": "third-party"
+  },
+  "checked": "2026-12-24",
+  "subjects": [
+    {
+      "weights": "unknown",
+      "name": "Unnamed agents on Moltbook"
+    }
+  ]
+}
