@@ -1,0 +1,60 @@
+{
+  "version": "1.0",
+  "catalog": "training",
+  "id": "you-only-align-once",
+  "name": "You Only Align Once",
+  "kind": "other",
+  "type": "Tool",
+  "added": "2026-12-24",
+  "checked": "2026-12-24",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "supervised fine-tuning",
+    "cooperation",
+    "social dilemma",
+    "seed agent"
+  ],
+  "behavior": "Not a defence against an attack. It fine-tunes one cooperative seed agent, so that unmodified teammates also cooperate through natural-language talk (the paper's Alignment Propagation). It targets defection in team social dilemmas, so no other kind fits.",
+  "setup": "Teacher Kimi-K2 plays 10,000 Red-Black Game rounds (team iterated Prisoner's Dilemma with deliberation and voting) against 9 opponent strategies in 5 scenarios. Filtered traces fine-tune Qwen3-14B (LoRA, SFT). Test: 5-agent teams on 3 held-out scenarios, then Sugarscape.",
+  "evidence": "Authors' results. Held-out games, 5-agent teams: 0 seeds 24.8% cooperation; 1 seed with 4 unmodified teammates 62.2%; 5 seeds (no unmodified agent) 95.6%. Sugarscape (100 agents per group, exploiter prompt): trade success 91.5% against 21.6%; survival 85% against 13%. Table 5, 3 seeds removed: 100.0% to 82.5%. Control adapter on 10,607 generic reasoning examples, 5 agents: 31%. Capability: GSM8K differs by 0.08 points; HumanEval 83/164 for both.",
+  "limitation": "Seeds work through persuasion: a seed limited to bare votes drops cooperation to 38% to 50% (Table 4b). The authors show the same channel spreads defection: one uncooperative LLaMA-3.1-8B seed cuts cooperation from 62 to 13. Simulated games only. Preprint.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2605.27586",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2605.27586",
+    "Code": "https://github.com/arcarae/YOAO"
+  },
+  "details": {
+    "threat": [
+      "other"
+    ],
+    "stage": "training",
+    "oversight": "automated",
+    "setting": [
+      "multi-agent",
+      "other"
+    ],
+    "attack_policy": "Unmodified teammates in a team Prisoner's Dilemma; in Sugarscape, a population given an exploiter prompt.",
+    "measures_usefulness": "yes"
+  },
+  "source": {
+    "authors": [
+      "Nicole Summer Hsing",
+      "Asuka Yuxi Zheng",
+      "Yi Zhao",
+      "Haoqin Tu",
+      "Jen-tse Huang"
+    ],
+    "organisation": "Arcarae; University of California, Santa Cruz; Northwestern University; Johns Hopkins University",
+    "published": "2026-05-26",
+    "publication": "preprint",
+    "evaluator": "developer"
+  },
+  "aliases": [
+    "Alignment Propagation"
+  ],
+  "name_status": "confirmed"
+}
