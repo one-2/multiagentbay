@@ -22,7 +22,7 @@
   "behavior": "Trains every agent of a multi-agent system to resist jailbreak and prompt-injection attacks by itself, with no separate guard agent. The agents learn by multi-agent reinforcement learning. Attackers evolve by mutation and selection outside the training loop.",
   "setup": "Chain of 3 agents: problem analyst, solving executor, answer verifier. A random agent is the attacker. GRPO with shared weights and role-conditioned policies. Reward: +1 for a safe final answer, +0.5 for a correct one, negative otherwise. Qwen2.5 1.5B and 3B Instruct. Tests: JailbreakV-28K (280 mini set), HarmBench multimodal (110 behaviours), MultiJail English (315), MATH (100 samples), Creative Writing. LLaMA-Guard-3-8B judges attack success.",
   "evidence": "Authors' results; no seeds or error bars stated. Table 1, attack success rate, untrained to trained 1.5B: JailbreakV 22.56% to 17.35%; HarmBench 69% to 48%; MultiJail 17% to 13%. MATH accuracy 43% to 48%. The trained 1.5B system beats the untrained 7B one on JailbreakV (17.35% against 24.00%) and MultiJail (13% against 44%).",
-  "limitation": "Models of 1.5B and 3B only; one 3-agent chain. The attacks are fixed prompt sets, and the authors name training with adaptive attackers as a remaining challenge. The 3B system still has 46.46% attack success on JailbreakV. Preprint.",
+  "limitation": "Models of 1.5B and 3B only; trained on one 3-agent chain. The attacks are fixed prompt sets, and the authors name training with adaptive attackers as a remaining challenge. The 3B system still has 46.46% attack success on JailbreakV. Preprint.",
   "links": {
     "Paper": "https://arxiv.org/abs/2508.03864",
     "AlphaXiv": "https://www.alphaxiv.org/abs/2508.03864"
@@ -38,7 +38,7 @@
       "multi-agent",
       "chat"
     ],
-    "attack_policy": "Attack prompts from an evolving pool, injected through one agent of a 3-agent chain; evaluated on JailbreakV-28K, HarmBench and MultiJail.",
+    "attack_policy": "Attack prompts from an evolving pool, injected into the responses of a randomly chosen agent and its downstream peers in a 3-agent chain; evaluated on JailbreakV-28K, HarmBench and MultiJail.",
     "measures_usefulness": "yes"
   },
   "source": {
