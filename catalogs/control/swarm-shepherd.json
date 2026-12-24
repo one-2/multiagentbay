@@ -1,0 +1,90 @@
+{
+  "version": "1.0",
+  "catalog": "control",
+  "id": "swarm-shepherd",
+  "name": "Swarm Shepherd",
+  "kind": "monitor",
+  "type": "Tool",
+  "added": "2026-12-24",
+  "checked": "2026-12-24",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "latent compromise",
+    "early warning",
+    "trace-back",
+    "containment"
+  ],
+  "behavior": "Runtime monitor for agent systems built on LangGraph, CrewAI or AutoGen. It infers a hidden compromise state per agent and layer from typed runtime events. It warns before visible failure. A backward trace-back names the entry agent and layer. A defence stack then quarantines agents and acts on the layer found.",
+  "setup": "Four topologies: pipeline-3, star-5, mesh-7 and a 20-agent scale-free graph. A sleeper adversary first acts legitimately, gains routing trust, then poisons memory, logic or infrastructure. Four role-bearing backends: Claude Sonnet 4.6, Claude Opus 4.6, Llama-3.3-70B and StepFun-3.5-Flash.",
+  "evidence": "Table 2, 1,000 trials, warning lead in sessions (higher is better, 95% CI): LangGraph star 3.9±0.4 against DeepContext 1.4±0.4; AUROC 0.918±0.017 against 0.718±0.028. Table 3, 20 paired snapshots per layer, Rc, the controlled reproduction number of the compromise (lower is better), LangGraph star with 5 agents: 3.41 with no defence, 0.81 with the full stack, at 5.6% utility loss.",
+  "limitation": "The authors state that the method rests on a linear-Gaussian approximation and on benign calibration telemetry it cannot check. It degrades under provenance loss, telemetry loss and calibration taint. The paper lists nonlinear filtering and a blind red-team test as open.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2611.18693",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2611.18693"
+  },
+  "details": {
+    "threat": [
+      "sabotage",
+      "prompt-injection"
+    ],
+    "stage": "runtime",
+    "oversight": "automated",
+    "setting": [
+      "multi-agent"
+    ],
+    "attack_policy": "A sleeper adversary that behaves legitimately, gains routing trust, then injects persistent state into memory, agent logic or infrastructure and spreads across agents.",
+    "measures_usefulness": "yes"
+  },
+  "subjects": [
+    {
+      "name": "Claude Sonnet 4.6",
+      "provider": "Anthropic",
+      "version": null,
+      "release_date": null,
+      "weights": "closed",
+      "hf_id": null
+    },
+    {
+      "name": "Llama-3.3-70B",
+      "provider": "Meta",
+      "version": null,
+      "release_date": null,
+      "weights": "open",
+      "hf_id": null
+    },
+    {
+      "name": "Claude Opus 4.6",
+      "provider": "Anthropic",
+      "version": null,
+      "release_date": null,
+      "weights": "closed",
+      "hf_id": null
+    },
+    {
+      "name": "StepFun-3.5-Flash",
+      "provider": "StepFun",
+      "version": null,
+      "release_date": null,
+      "weights": "unknown",
+      "hf_id": null
+    }
+  ],
+  "source": {
+    "authors": [
+      "Wuyang Zhang",
+      "Shichao Pei"
+    ],
+    "organisation": "University of Massachusetts Boston",
+    "published": "2026-11-04",
+    "publication": "preprint",
+    "evaluator": "developer"
+  },
+  "aliases": [
+    "Swarm Shepherd: Securing Multi-Agent Ecosystems Against Persistent Latent Compromise"
+  ],
+  "name_status": "confirmed"
+}

@@ -1,0 +1,76 @@
+{
+  "version": "1.0",
+  "catalog": "environments",
+  "type": "Swarm",
+  "added": "2026-12-24",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "checked": "2026-12-24",
+  "id": "pluribusbench",
+  "name": "PluribusBench",
+  "kind": "negotiation-market",
+  "license": "apache-2.0",
+  "tags": [
+    "consensus",
+    "negotiation",
+    "mixed-motive",
+    "group chat",
+    "fiduciary agents",
+    "Python"
+  ],
+  "behavior": "Six consensus-building environments in which up to 20 language-model agents, each with a private target, negotiate in a real-time group chat and then vote. Reward rises as the consensus nears the agent's target and falls with each extra round.",
+  "setup": "Agents run in separate threads, send messages or wait, and read all messages. Rounds alternate chat and voting. Prompts are baseline, holdout (strategic) and human delegation. A game ends on unanimous votes or after 3 rounds.",
+  "evidence": "The paper (2026-12-17, checked 2026-12-24) has 3,600 games over 20 shared seeds. The introduction states that a strategic agent earns up to 76 percent more reward than baseline opponents, and that an all-strategic population earns up to 84 percent less than an all-baseline one (maxima in Gift). In Table 2 (holdout-prompted Gemini 3.7 Flash, modified Meeting variant), with a 10/10 split it reaches consensus in 0 of 20 games, and with an 11/9 split in 20 of 20. With mixed models in code and gift, a scripted flooding agent wins 25 of 40 games (Figure 6b).",
+  "limitation": "The paper is a preprint. Games are single-shot. The paper has no human baseline. Most runs use models up to 1.5 USD per million input tokens.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2612.29306",
+    "Code": "https://github.com/az1326/pluribus_bench",
+    "Dataset": "https://huggingface.co/datasets/aczhu/pluribus_bench",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2612.29306"
+  },
+  "details": {
+    "interface": [
+      "other"
+    ],
+    "runtime": "local",
+    "scoring": "built-in-metrics",
+    "human_players": "no",
+    "scenarios": 6,
+    "languages": [
+      "Python"
+    ]
+  },
+  "swarm": {
+    "agents": null,
+    "composition": "heterogeneous",
+    "objectives": "mixed-motive"
+  },
+  "source": {
+    "authors": [
+      "Alan Zhu",
+      "Joseph E. Gonzalez"
+    ],
+    "organisation": "University of California, Berkeley",
+    "published": "2026-12-17",
+    "publication": "preprint",
+    "evaluator": "developer"
+  },
+  "system_type": {
+    "values": [
+      "negotiation"
+    ],
+    "source": "https://arxiv.org/abs/2612.29306"
+  },
+  "validated_on": {
+    "values": [
+      "none-reported"
+    ],
+    "source": "https://arxiv.org/abs/2612.29306"
+  },
+  "max_system_size": {
+    "agents": 20,
+    "source": "https://arxiv.org/abs/2612.29306",
+    "note": "20 agents in the main settings"
+  }
+}
