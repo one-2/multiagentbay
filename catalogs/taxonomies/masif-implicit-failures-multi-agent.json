@@ -31,7 +31,6 @@
       "multi-agent",
       "accident"
     ],
-    "top_level_categories": 2,
     "derivation": "empirical",
     "machine_readable": "no",
     "format": "paper"
@@ -43,7 +42,8 @@
       "Atanu Sinha"
     ],
     "published": "2026-10-19",
-    "publication": "preprint"
+    "publication": "preprint",
+    "organisation": "HKUST; Adobe Research"
   },
   "aliases": [
     "Implicit failures in multi-agent systems",

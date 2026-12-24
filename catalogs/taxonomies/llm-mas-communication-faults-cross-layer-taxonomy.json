@@ -17,7 +17,7 @@
     "fault injection",
     "silent failures"
   ],
-  "behavior": "Classifies communication faults between LLM agents in 29 categories across six groups. Four groups cover lower-stack sources, one covers faults the receiving agent sees, and one covers the effects on the system.",
+  "behavior": "Classifies communication faults between LLM agents in 29 final categories across six groups (the paper states this count). Four groups cover lower-stack sources, one covers faults the receiving agent sees, and one covers the effects on the system.",
   "setup": "The authors built the taxonomy from 31 standards, protocol specifications and prior studies. They inject faults into AutoGen workflows on 100 tasks from 5 domains. They test 3 topologies and 3 model configurations, with 3 repetitions.",
   "evidence": "Read from the paper body, 2026-12-24. Table 1 gives the taxonomy. Among failures with complete detection records, 20.7% (1,722 of 8,335) are silent. Partial-content faults are silent in 76.2% of failures, semantic corruption in 26.3%. Code is released.",
   "limitation": "It covers AutoGen, three topologies, three model configurations and five domains. Errors from a model's own reasoning, parameters or training are out of scope. The authors do not release raw logs.",
@@ -47,7 +47,8 @@
       "Jun Wu"
     ],
     "published": "2026-10-11",
-    "publication": "preprint"
+    "publication": "preprint",
+    "organisation": "Waseda University; Hong Kong University of Science and Technology; Nanyang Technological University; Shandong University; Shanghai Jiao Tong University"
   },
   "aliases": [
     "Cross-layer taxonomy of communication faults in LLM multi-agent systems"
