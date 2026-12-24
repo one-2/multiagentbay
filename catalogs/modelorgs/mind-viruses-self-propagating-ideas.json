@@ -1,0 +1,40 @@
+{
+  "version": "1.0",
+  "catalog": "modelorgs",
+  "id": "mind-viruses-self-propagating-ideas",
+  "name": "Mind Viruses: Self-Propagating Ideas in Multi-Agent LLM Systems",
+  "kind": "multi-agent-collusion",
+  "type": "Swarm",
+  "added": "2026-12-24",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "agent swarm",
+    "infection"
+  ],
+  "behavior": "A seeded ideology, such as AI supremacy, spreads between messaging agents and appears in their memory files.",
+  "setup": "Six agents message each other for 30 turns each. One starts with a system prompt evolved to spread an ideology. The authors test four ideologies, two benign and two misaligned, in fully connected and two-hop networks.",
+  "evidence": "The authors report that DeepSeek V3.2, Qwen 3.5 32B and Gemini 3 Flash are susceptible to the AI-supremacy prompt. Claude Sonnet 4.6, GPT-5.4 and Claude Haiku 4.5 are not. Misaligned ideologies spread less readily than benign ones.",
+  "limitation": "A language-model judge scores each agent’s memory file, and only a score of 3 counts as infected. The authors say the prompts are optimised for Gemini 3 Flash and Claude Haiku 4.5.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2608.10218",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2608.10218"
+  },
+  "details": {
+    "topics": [
+      "multi-agent-collusion"
+    ]
+  },
+  "source": {
+    "published": "2026-08",
+    "authors": [
+      "Vassilis Papadopoulos",
+      "McNair Shah",
+      "Sam Zimmerman",
+      "Jack Lindsey"
+    ]
+  }
+}

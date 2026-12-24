@@ -225,5 +225,10 @@
    "value": null,
    "note": "No lookup was performed for this non-CIB suite row."
   }
- ]
+ ],
+ "archived": {
+  "date": "2026-12-24",
+  "reason": "Superseded: OpenAI lists GPT-6.2 Sol. GPT-6.1 Sol is not in the OpenAI model list.",
+  "successor": "GPT-6.2 Sol"
+ }
 }

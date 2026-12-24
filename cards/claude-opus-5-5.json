@@ -834,5 +834,10 @@
     }
    ]
   }
- ]
+ ],
+ "archived": {
+  "date": "2026-12-24",
+  "reason": "Superseded: Anthropic lists Claude Opus 5.6 (2026-12-21) as its current Opus.",
+  "successor": "Claude Opus 5.6"
+ }
 }

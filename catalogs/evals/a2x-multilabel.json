@@ -1,0 +1,58 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "a2x-multilabel",
+  "name": "A2X-MultiLabel",
+  "kind": "multi-agent-security",
+  "type": "Benchmark",
+  "added": "2026-12-24",
+  "checked": "2026-12-24",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": "CC-BY-NC-4.0; the data must not be used to build models that compete with OpenAI or Anthropic",
+  "tags": [
+    "multi-agent",
+    "agent-to-agent traffic",
+    "guard models",
+    "benchmark"
+  ],
+  "behavior": "Tests whether a guard model flags unsafe messages between agents in a multi-agent conversation. Each message hop is checked against 17 safety checks at once, so one hop can fail several checks.",
+  "setup": "The set holds 782 synthetic sessions with 10,495 hops, split into a development half and a sealed half of 391 sessions each. A language model wrote the sessions. Most labels come from a model judge, and 452 pairs carry human labels. Scoring is micro F1 on check-hop pairs at threshold 0.5.",
+  "evidence": "The paper (arXiv 2612.23324, preprint, 2026-12-14) reports on the sealed half: the authors' best guard reaches micro F1 69.0 (95% interval 66.7 to 71.0). A hosted general-purpose decision model, OpenAI Decisions, reaches 28.8 (26.7 to 30.9). Open guards score 8.5 to 15.2 F1 on the single-check sets, pooled over both halves (Table 3). Positives are 2.3% of the 168,106 scored pairs.",
+  "limitation": "The paper states that sessions are synthetic and English only, that labels are partly model-judged, that only 452 pairs have human labels with one annotator each, and that benchmark and training data share related pipelines. The best scores come from the authors' own trained guards. The authors' results were not rerun.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2612.23324",
+    "Code": "https://github.com/SalesforceAIResearch/A2XBench",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2612.23324"
+  },
+  "details": {
+    "access": "public",
+    "item_format": "multi-agent",
+    "measures": "control-protocol",
+    "modalities": [
+      "text"
+    ],
+    "rows": 782,
+    "scoring": "programmatic"
+  },
+  "source": {
+    "authors": [
+      "Ray Joseph",
+      "Pranav Narayanan Venkit",
+      "Vaibhav Vats",
+      "Onkar Thorat",
+      "Yixin Mao",
+      "Silvio Savarese",
+      "Shafiq Joty",
+      "Chien-Sheng Wu"
+    ],
+    "published": "2026-12-14",
+    "publication": "preprint",
+    "evaluator": "developer"
+  },
+  "aliases": [
+    "A2XBench"
+  ],
+  "name_status": "best_guess"
+}

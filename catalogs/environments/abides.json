@@ -40,7 +40,7 @@
   },
   "swarm": {
     "agents": {
-      "max": 1100,
+      "max": 1101,
       "min": 2
     },
     "composition": "heterogeneous",
@@ -79,7 +79,7 @@
     "note": "Compared with historical IBM and MSFT trade series; no human-population study"
   },
   "max_system_size": {
-    "agents": 1100,
+    "agents": 1101,
     "llm_to_agent": "0:1",
     "source": "https://arxiv.org/abs/1904.12066",
     "note": "Abstract claim: tens of thousands of trading agents. Largest configuration example in section 4: 1,000 background, 100 HFT and 1 impact agent (an example, not a reported run). All agents rule-based. 10,000 is not demonstrated in the pages read."
