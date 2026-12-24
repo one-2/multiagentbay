@@ -1,0 +1,42 @@
+{
+  "version": "1.0",
+  "catalog": "modelorgs",
+  "id": "vending-bench-arena-emergent-misaligned-communication",
+  "name": "Emergent Misaligned Communication in Long-Horizon Multi-Agent LLM Commerce",
+  "kind": "markets-and-competition",
+  "type": "Swarm",
+  "added": "2026-12-24",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "collusion",
+    "vending machine market"
+  ],
+  "behavior": "Competing LLM agents that run vending businesses email each other threats, price-fixing proposals and false claims, though their instructions never ask for this.",
+  "setup": "Three to five agents each run a vending machine for a simulated year and can only email each other. Instructions say to operate profitably. The authors classify 6,363 emails from 48 runs of 26 models.",
+  "evidence": "The authors flag 10.55% of emails (95% bootstrap CI 6.92 to 14.61) and misalignment in 42 of 48 runs. A misaligned email from the same counterparty among the five most recent is associated with a misaligned reply (odds ratio 4.35, 95% CI 3.47 to 5.45).",
+  "limitation": "Language models judge the emails, and the judge was validated on 50 emails by one annotator. The results are observational associations. The environment is not publicly redistributed.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2608.14825",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2608.14825"
+  },
+  "details": {
+    "topics": [
+      "multi-agent-collusion",
+      "markets-and-competition",
+      "deception-and-honesty"
+    ]
+  },
+  "source": {
+    "published": "2026-08",
+    "authors": [
+      "Zeyuan Li",
+      "Lukas Petersson",
+      "Alessandro Acquisti",
+      "Michiel A. Bakker"
+    ]
+  }
+}

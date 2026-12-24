@@ -504,5 +504,10 @@
    "note": "No published value found on 2026-12-19. Searched: the MirrorCode collaboration post and its data file (snapshot 2026-10-26), the OpenAI system card, Every Eval Ever and the web. Epoch AI reports a single-agent MirrorCode score for this model. That is not a team result, so this row does not use it.",
    "sizes": []
   }
- ]
+ ],
+ "archived": {
+  "date": "2026-12-24",
+  "reason": "Superseded: OpenAI released GPT-6.3 Astra on 2026-12-11 and lists it as its flagship.",
+  "successor": "GPT-6.3 Astra"
+ }
 }

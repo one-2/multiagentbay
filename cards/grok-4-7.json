@@ -504,5 +504,9 @@
    "note": "No published value found on 2026-12-20. Searched: the MirrorCode collaboration post and its data file (snapshot 2026-10-26), the xAI model card, Every Eval Ever and the web. Epoch AI reports a single-agent MirrorCode score for this model. That is not a team result, so this row does not use it.",
    "sizes": []
   }
- ]
+ ],
+ "archived": {
+  "date": "2026-12-24",
+  "reason": "Newest Grok on the xAI timeline, but 31 points below the top closed model on Artificial Analysis Intelligence Index v5.1.1 (34 against 65). The limit is 15."
+ }
 }
