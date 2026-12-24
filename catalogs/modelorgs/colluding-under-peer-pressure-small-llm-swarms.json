@@ -40,5 +40,9 @@
     "organisation": "SPAR; Geodesic Research",
     "published": "2026-12",
     "publication": "preprint"
-  }
+  },
+  "aliases": [
+    "How Hall Monitors and Bad Apples Influence Small Multi-Agent Swarms"
+  ],
+  "name_status": "confirmed"
 }
