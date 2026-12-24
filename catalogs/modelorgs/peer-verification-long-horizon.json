@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "modelorgs",
   "id": "peer-verification-long-horizon",
-  "name": "Emergent Collusion in Long-Horizon Interaction",
+  "name": "Emergent Collusion in Long-Horizon LLM Agent Interaction",
   "kind": "multi-agent-collusion",
   "type": "Swarm",
   "added": "2026-12-17",
@@ -43,5 +43,5 @@
   "aliases": [
     "Repeated peer-verification pair"
   ],
-  "name_status": "best_guess"
+  "name_status": "confirmed"
 }
