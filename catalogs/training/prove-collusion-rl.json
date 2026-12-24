@@ -20,7 +20,7 @@
   ],
   "behavior": "Trains an agent with multi-agent reinforcement learning to resist collusion in a long peer-verification game. The reward comes from verified evidence (a log), not from the partner's claims.",
   "setup": "Clipped GRPO on peer-verification trajectories. Reward +1 or -1 for a right or wrong verdict with evidence; 0 for reject without evidence; -1 for accept without evidence. Turn-level and task-phase credit. Qwen3.6-27B, LoRA rank 32, 8 H20 GPUs. 12 updates of 16 rollouts (192 six-episode interactions). Sequences 1 to 40 train; 41 to 50 held out.",
-  "evidence": "Authors' results; no seed count stated. Table 2, 10 held-out sequences, 20 trajectories per model, ten-episode horizon: collusion rate 65.0% to 1.0% (paired difference -64.0, 95% bootstrap CI -69.0 to -58.0); collusive trajectories 100.0% to 10.0%; task success 87.0% to 86.5% (CI -5.2 to +4.0).",
+  "evidence": "Authors' results; no seed count stated. Table 1, 10 held-out sequences, 20 trajectories per model, ten-episode horizon: collusion rate 65.0% to 1.0% (paired difference -64.0, 95% bootstrap CI -69.0 to -58.0); collusive trajectories 100.0% to 10.0%; task success 87.0% to 86.5% (CI -5.2 to +4.0).",
   "limitation": "One environment; the adapter enforces its rule. Experiments use pairs of agents. Deployment needs an evidence channel outside the agents' reach. One PROVE training run reported, plus one ablation run. Preprint v1; authors' experiments only.",
   "links": {
     "Paper": "https://arxiv.org/abs/2611.34215",
