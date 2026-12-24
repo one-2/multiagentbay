@@ -10,14 +10,16 @@ from pathlib import Path
 
 import brand
 import cards
+import news
 
 MCP_FILE = "multiagentbay_mcp.py"
-DATA = ("llms.txt", MCP_FILE, "catalogs.json", "cards.json", "card-values.json", "card-values.csv", "search.json", "changes.atom")
+DATA = ("llms.txt", MCP_FILE, "catalogs.json", "cards.json", "card-values.json", "card-values.csv", "search.json", "changes.atom", "news.rss")
 
 
 def urls(out):
     """Site paths for the sitemap: pages first (home as ./), then the files. Sorted, so the file is the same on each build."""
     stubs = {f"card-{item['id']}.html" for item in cards.load_removed()}  # redirect pages stay out of the sitemap
+    stubs.add(f"news-{news.load()['editions'][0]['date']}.html")  # the newest edition is news.html; its dated copy joins the sitemap when it is older
     pages = sorted(p.name for p in out.glob("*.html") if p.name != "index.html" and p.name not in stubs)
     files = [name for name in DATA if (out / name).exists()]
     files += sorted(p.relative_to(out).as_posix() for folder in ("data", "index", "suite") for p in (out / folder).glob("*") if p.is_file())

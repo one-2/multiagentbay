@@ -30,6 +30,8 @@ RAW = "https://raw.githubusercontent.com/one-2/multiagent-news/{}/{}"
 CODE = "https://github.com/Integuide/ai-news"
 LIVE = "https://www.stelliott.online/multiagent-news/"
 RECENT_DAYS = 7
+FEED = "news.rss"
+SITE = "https://multiagentbay.org/"
 RAW_PREFIX = "https://raw.githubusercontent.com/one-2/multiagent-news/"
 MAX_PAGE_BYTES = 1_000_000  # one fetched source page
 MAX_FIELD = 6000  # characters in one text field
@@ -38,10 +40,12 @@ MAX_STORIES = 40
 MAX_EDITIONS = 1000
 COMMIT = re.compile(r"^[0-9a-f]{40}$")
 SOURCE_PATH = re.compile(r"^(index\.html|editions/\d{4}-\d\d-\d\d\.html)$")
+CONTROL = re.compile("[\x00-\x08\x0b\x0c\x0e-\x1f\x7f\ud800-\udfff\ufffe\uffff]")  # not valid in XML or text
 BAD_URL = re.compile(r"[\s\x00-\x1f\x7f]")
 TEXT = ("date", "subject", "edition", "headline", "lede", "intro", "note", "disclaimer")
 STORY = ("num", "label", "title", "url", "body")
 VOID = {"br", "meta", "link", "img", "input", "hr"}
+DAYS = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
 MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
 # Source text the pages leave out (issue 71). The snapshot keeps it.
 LEDE_CUT = re.compile(r":\s*how agents cooperate, compete, communicate and scale\.$")
@@ -132,6 +136,17 @@ class Index(HTMLParser):
             self.href = None
 
 
+def strip_control(value):
+    """The value with control characters removed from every string in it."""
+    if isinstance(value, str):
+        return CONTROL.sub("", value)
+    if isinstance(value, list):
+        return [strip_control(v) for v in value]
+    if isinstance(value, dict):
+        return {k: strip_control(v) for k, v in value.items()}
+    return value
+
+
 def check_edition(edition):
     """Raise ValueError unless one edition is complete and every link is https."""
     if not isinstance(edition, dict):
@@ -139,6 +154,8 @@ def check_edition(edition):
     for field in TEXT:
         if not isinstance(edition.get(field), str) or not edition[field]:
             raise ValueError(f"digest: edition field {field} is missing")
+        if CONTROL.search(edition[field]):
+            raise ValueError(f"digest: edition field {field} has a control character")
         if len(edition[field]) > MAX_FIELD:
             raise ValueError(f"digest: edition field {field} is longer than {MAX_FIELD} characters")
     try:
@@ -146,6 +163,8 @@ def check_edition(edition):
     except ValueError:
         raise ValueError(f"digest: edition date '{edition['date']}' is not YYYY-MM-DD") from None
     meta, stories = edition.get("meta"), edition.get("stories")
+    if isinstance(meta, list) and any(isinstance(m, str) and CONTROL.search(m) for m in meta):
+        raise ValueError("digest: meta has a control character")
     if not isinstance(meta, list) or not meta or not all(isinstance(m, str) and m for m in meta):
         raise ValueError("digest: meta (story count and source label) is missing")
     if not isinstance(stories, list):
@@ -156,6 +175,8 @@ def check_edition(edition):
         for field in STORY:
             if not isinstance(story, dict) or not isinstance(story.get(field), str) or not story[field]:
                 raise ValueError(f"digest: a story has no {field}")
+            if CONTROL.search(story[field]):
+                raise ValueError(f"digest: story field {field} has a control character")
             if len(story[field]) > MAX_FIELD:
                 raise ValueError(f"digest: story field {field} is longer than {MAX_FIELD} characters")
         url = story["url"]
@@ -193,7 +214,7 @@ def parse(html, date, subject):
     page.close()
     if page.open:
         raise ValueError(f"source page: <{page.open[-1][0]}> is not closed")
-    return check_edition({"date": date, "subject": subject, **page.found})
+    return check_edition(strip_control({"date": date, "subject": subject, **page.found}))
 
 
 def parse_index(html):
@@ -254,6 +275,7 @@ def render(digest, edition, header, footer):
         f'<ul class="entries">{stories}</ul>'
         + listing(digest, "Previous news", recent) + listing(digest, "Past news", past)
         + f'<p class="meta">{e(edition["disclaimer"])}</p>'
+        f'<p class="meta"><a href="{FEED}">RSS feed</a></p>'
         f'<p class="meta">Copied from <a href="{LIVE}">Multi-Agent News</a> '
         f'(<a href="{REPO}">one-2/multiagent-news</a>, commit <a href="{REPO}/commit/{e(commit)}">{e(commit[:7])}</a>).</p>'
         f'<p class="meta">Made with code from <a href="{CODE}">Integuide AI News</a> (MIT licence).</p>'
@@ -263,10 +285,37 @@ def render(digest, edition, header, footer):
     return text.replace("<!--NEWS-->", body)  # Last, so source text is never read as a mark.
 
 
+def rfc822(date):
+    """The edition date as 00:00:00 GMT. It never reads the clock."""
+    d = datetime.date.fromisoformat(date)
+    return f"{DAYS[d.weekday()]}, {d.day:02d} {MONTHS[d.month - 1][:3]} {d.year} 00:00:00 GMT"
+
+
+def feed(digest):
+    """The RSS 2.0 feed: one item for each edition, newest first, with absolute links and the story titles."""
+    e = escape
+    items = "".join(
+        f"<item><title>{e(x['subject'])}</title><link>{SITE}news-{x['date']}.html</link>"
+        f'<guid isPermaLink="false">multiagentbay-news-{x["date"]}</guid><pubDate>{rfc822(x["date"])}</pubDate>'
+        f"<description>{e('; '.join(s['title'] for s in x['stories']) or 'No stories in this edition.')}</description></item>\n"
+        for x in digest["editions"])
+    return ('<?xml version="1.0" encoding="utf-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>'
+            f"<title>MultiAgentBay news</title><link>{SITE}news.html</link>"
+            "<description>Daily news on multi-agent AI, copied from Multi-Agent News.</description><language>en-AU</language>"
+            f'<lastBuildDate>{rfc822(digest["editions"][0]["date"])}</lastBuildDate>'
+            f'<atom:link rel="self" type="application/rss+xml" href="{SITE}{FEED}"/>\n{items}</channel></rss>\n')
+
+
 def write(out, header, footer, digest=None):
     digest = digest or load()
     for edition in digest["editions"]:
-        (Path(out) / href(digest, edition)).write_text(render(digest, edition, header, footer))
+        page = render(digest, edition, header, footer)
+        (Path(out) / href(digest, edition)).write_text(page)
+        dated = page
+        if edition is digest["editions"][0]:  # the newest edition is the same page twice: the dated copy points to news.html
+            dated = page.replace("</head>", f'<link rel="canonical" href="{SITE}news.html"></head>', 1)
+        (Path(out) / f"news-{edition['date']}.html").write_text(dated)  # a dated page for every edition, so a feed link never moves
+    (Path(out) / FEED).write_text(feed(digest), encoding="utf-8")
 
 
 def check_source(url):
@@ -292,12 +341,16 @@ def fetch(commit, path):
 
 
 def check_update(old, new):
-    """Raise ValueError if the new snapshot has fewer editions than the committed one (a sudden drop)."""
-    if len(new["editions"]) < len(old["editions"]):
-        raise ValueError(f"source lists {len(new['editions'])} editions, the snapshot has {len(old['editions'])}: refused")
+    """Raise ValueError if the source lost more than half of the committed editions (a sudden drop).
+
+    A smaller prune is accepted, so a source that retires old editions does not block the daily run for good."""
+    before, after = len(old["editions"]), len(new["editions"])
+    if after * 2 < before:
+        raise ValueError(f"source lists {after} editions, the snapshot has {before}: refused. "
+                         "If the source really retired them, run `python3 scripts/news.py sync --accept-drop` locally, review the diff and open a PR.")
 
 
-def sync():
+def sync(accept_drop=False):
     """Read the current gh-pages branch at its commit and rewrite the snapshot with every listed edition.
 
     Nothing is written unless every check passes."""
@@ -310,13 +363,16 @@ def sync():
         raise ValueError("source index lists no editions")
     editions = [parse(fetch(commit, f"editions/{date}.html"), date, subject) for date, subject in listed]
     digest = check({"source_commit": commit, "editions": editions})
-    if DIGEST.exists():
+    if DIGEST.exists() and not accept_drop:
         check_update(load(), digest)
     DIGEST.write_text(json.dumps(digest, ensure_ascii=False, indent=1) + "\n")
     print(f"Wrote {DIGEST.relative_to(ROOT)}: {len(editions)} editions, {sum(len(x['stories']) for x in editions)} stories from {commit[:7]}")
 
 
 if __name__ == "__main__":
-    if sys.argv[1:] != ["sync"]:
-        sys.exit("usage: python3 scripts/news.py sync")
-    sync()
+    if sys.argv[1:] not in (["sync"], ["sync", "--accept-drop"]):
+        sys.exit("usage: python3 scripts/news.py sync [--accept-drop]")
+    try:
+        sync(accept_drop=len(sys.argv) > 2)
+    except ValueError as error:
+        sys.exit(f"sync refused: {error}")
