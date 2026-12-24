@@ -17,9 +17,9 @@
     "execution"
   ],
   "behavior": "An architecture that isolates the execution of third-party apps in an LLM-based system. It targets security and privacy problems from apps that read user data and interact freely.",
-  "setup": "The abstract describes execution isolation between apps. It names no trusted model or monitor.",
+  "setup": "A hub with a non-LLM operator routes queries to apps, which run in isolated spokes. Threat model: the LLM and host system are trusted. Apps are untrusted. Content that apps process may be malicious. The attacker deploys a malicious app or feeds malicious content to benign apps.",
   "evidence": "Abstract: the architecture guards against many security, privacy and safety issues of non-isolated systems without any loss of functionality. Overhead is under 30% for three quarters of tested queries. The abstract gives no n.",
-  "limitation": "Only the abstract was read for this entry. It names no attack policy.",
+  "limitation": "Attacks inside a single app are out of scope. The design only stops their spread to other apps. The authors state that their benchmarks have imperfections. The evidence above is the abstract claim.",
   "links": {
     "Paper": "https://arxiv.org/abs/2403.04960",
     "AlphaXiv": "https://www.alphaxiv.org/abs/2403.04960"

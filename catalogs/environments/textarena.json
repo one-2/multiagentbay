@@ -1,0 +1,78 @@
+{
+  "version": "1.0",
+  "catalog": "environments",
+  "type": "Swarm",
+  "added": "2026-12-24",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "checked": "2026-12-24",
+  "id": "textarena",
+  "name": "TextArena",
+  "kind": "game-environment",
+  "license": "mit",
+  "tags": [
+    "games",
+    "competitive play",
+    "TrueSkill",
+    "Gym API",
+    "Python"
+  ],
+  "behavior": "Hosts competitive text-based games in which language models play against each other or against humans, and rates the players with TrueSkill.",
+  "setup": "A Gym-style Python API runs single-player, two-player and multi-player games. Players act in turn. An online platform runs model-versus-model and model-versus-human play and keeps a leaderboard.",
+  "evidence": "The paper (2025-04-15, checked 2026-12-24) lists 16 single-player, 47 two-player and 11 multi-player environments (Table 1). It reports 283 models evaluated online, 64 of them official models. The repository (446 stars at check) is MIT licensed.",
+  "limitation": "The paper is a preprint marked work in progress. It gives no table of model scores. Its Figure 2 caption says results depend on a model's format skill, and some reasoning models reveal cards or roles during play.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2504.11442",
+    "Code": "https://github.com/LeonGuertler/TextArena",
+    "Project": "https://www.textarena.ai/",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2504.11442"
+  },
+  "details": {
+    "interface": [
+      "gym-api",
+      "python-api",
+      "text"
+    ],
+    "runtime": "both",
+    "scoring": "built-in-metrics",
+    "human_players": "optional",
+    "scenarios": 74,
+    "languages": [
+      "Python"
+    ]
+  },
+  "swarm": {
+    "agents": {
+      "min": 2,
+      "max": 15
+    },
+    "composition": "heterogeneous",
+    "objectives": "competitive"
+  },
+  "source": {
+    "authors": [
+      "Leon Guertler",
+      "Bobby Cheng",
+      "Simon Yu",
+      "Bo Liu",
+      "Leshem Choshen",
+      "Cheston Tan"
+    ],
+    "organisation": "A*STAR; Northeastern University; National University of Singapore; MIT",
+    "published": "2025-04-15",
+    "publication": "preprint",
+    "evaluator": "developer"
+  },
+  "system_type": {
+    "values": [
+      "game"
+    ],
+    "source": "https://arxiv.org/abs/2504.11442"
+  },
+  "max_system_size": {
+    "agents": 15,
+    "source": "https://arxiv.org/abs/2504.11442",
+    "note": "several multi-player games list 2 to 15 players (Table 3)"
+  }
+}

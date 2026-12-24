@@ -1,0 +1,88 @@
+{
+  "version": "1.0",
+  "catalog": "control",
+  "id": "masif",
+  "name": "MASIF",
+  "kind": "runtime-restriction",
+  "type": "Tool",
+  "added": "2026-12-24",
+  "checked": "2026-12-24",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "prompt infection",
+    "information-flow control",
+    "taint tracking"
+  ],
+  "behavior": "Information-flow control for agents that message each other. Untrusted tool output sits in a global store as an opaque reference, with taint labels and attribute-based access control. Trusted agents forward references. Untrusted agents talk only through a schema-enforcing boundary. It targets prompt infection: an injection that spreads through inter-agent messages and causes exfiltration or unauthorised actions.",
+  "setup": "Each agent has a privileged LLM and a sandbox LLM. Tested on Massette, the authors' benchmark: 73 user tasks and 20 injection tasks (254 attack cases) in Travel, Medical and Workspace suites. 3 open-weight models, 5 repeats per configuration, 14,715 runs.",
+  "evidence": "Table III, all agents trusted: attack success rate (ASR) is up to 61.2% undefended and 0.0% in 8 of 9 cells under MASIF (gemma-4-31b on Medical: 0.6%, 3 of 509). Clean utility falls 2.9 to 27.4 points. Token cost is 2.0 to 5.1 times the baseline. With a per-tool argument rule, 0 of 487 attacks succeed on Medical.",
+  "limitation": "Attacks are not adaptive. Hop count is confounded with injection task. Untrusted-agent and FIDES runs use one model (gemma-4-31b). Five repeats leave per-cell utility uncertain by up to 17 points. An LLM judge scores Medical utility.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2612.37946",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2612.37946"
+  },
+  "details": {
+    "threat": [
+      "prompt-injection",
+      "data-exfiltration"
+    ],
+    "stage": "runtime",
+    "oversight": "automated",
+    "setting": [
+      "multi-agent"
+    ],
+    "attack_policy": "Self-replicating prompt payload with role-conditional branching, up to 4 inter-agent hops.",
+    "measures_usefulness": "yes"
+  },
+  "subjects": [
+    {
+      "name": "gemma-4-31b",
+      "provider": "Google",
+      "version": null,
+      "release_date": null,
+      "weights": "open",
+      "hf_id": null
+    },
+    {
+      "name": "qwen3.6-27b",
+      "provider": "Alibaba",
+      "version": null,
+      "release_date": null,
+      "weights": "open",
+      "hf_id": null
+    },
+    {
+      "name": "gpt-oss-120b",
+      "provider": "OpenAI",
+      "version": null,
+      "release_date": null,
+      "weights": "open",
+      "hf_id": null
+    }
+  ],
+  "source": {
+    "authors": [
+      "Marlena Flüh",
+      "Tolga Erdönmez",
+      "Johannes Lohmöller",
+      "Soo-Yon Kim",
+      "Sandra Geisler",
+      "Daniel Truhn",
+      "Klaus Wehrle",
+      "Jan Pennekamp"
+    ],
+    "organisation": "RWTH Aachen University",
+    "published": "2026-12-22",
+    "publication": "preprint",
+    "evaluator": "developer"
+  },
+  "aliases": [
+    "Beyond a Single Agent: Information-Flow Control Against Prompt Infection in Multi-Agent LLM Systems",
+    "Massette"
+  ],
+  "name_status": "confirmed"
+}
