@@ -12,6 +12,7 @@ from common import ROOT, card_fixture
 
 import build
 import card_pages
+import cards
 import changes
 import export
 import mcp_server
@@ -147,7 +148,7 @@ class SizeChartTest(unittest.TestCase):
         self.addCleanup(shutil.rmtree, out)
         build.build(ROOT, out / "site")
         grid = (out / "site/grid.html").read_text()
-        found = [json.loads(path.read_text()) for path in sorted((ROOT / "cards").glob("*.json"))]
+        found = cards.frontier([json.loads(path.read_text()) for path in sorted((ROOT / "cards").glob("*.json"))])
         pages = {path.name: path.read_text() for path in (out / "site").glob("sizes-*.html")}
         self.assertEqual(sorted(re.findall(r'href="(sizes-[a-z0-9-]+\.html)">Chart by size', grid)), sorted(pages))
         points = sum(len(value["sizes"]) for one in found for value in one["values"]

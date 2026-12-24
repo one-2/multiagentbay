@@ -3,9 +3,11 @@ import json
 import os
 import re
 import shutil
+import tempfile
 import subprocess
 import unittest
 from html import escape
+from pathlib import Path
 
 from common import ROOT, make_root
 
@@ -16,13 +18,18 @@ import suite
 
 SUITE = suite.load()
 CARDS = cards.load()
+SAMPLE = next(c for c in CARDS if c["id"] == "claude-haiku-5-5")  # a card with sourced values
+# The 25 card ids of main before the frontier rule (docs/SPEC.md section 4d).
+OLD_CARD_IDS = """claude-haiku-5-5 claude-opus-5-5 claude-sonnet-5-5 deepseek-v4-1-flash-1017 gemini-4-argon gemini-4-neon glm-5-3
+gpt-6-1-sol gpt-6-1-terra gpt-6-2-astra gpt-6-2-sol gpt-6-luna grok-4-7 kimi-k3-1-pro muse-ember-1-1 muse-ember muse-glimmer-1-5
+muse-glimmer muse-spark-1-1 muse-spark-1-2 muse-spark-1-3 muse-spark-open muse-spark muse-wonder-full muse-wonder""".split()
 SPECIAL = 'Say <|im_end|> </script><img src=x onerror=alert(1)> {{TITLE}} <!--HEADER--> "q"'
 AREAS = len(card_pages.areas(SUITE))
 
 
 def card_with(status):
     """A card with every field and value set to placeholder or none."""
-    card = copy.deepcopy(CARDS[0])
+    card = copy.deepcopy(SAMPLE)
     for field in [card["release_date"], card["weights"], *card["values"]]:
         for key in set(field) - {"row"}:
             field[key] = None
@@ -119,7 +126,7 @@ class CardPagesTest(unittest.TestCase):
 
     def test_pages_define_n(self):
         # The definition is a tip on the n header (card) and on the n label of a popover (grid), not a paragraph.
-        card = card_pages.card_body(CARDS[0], SUITE)
+        card = card_pages.card_body(SAMPLE, SUITE)
         self.assertIn(f'data-tip="{card_pages.N_TIP}"', card)
         self.assertNotIn(f"<p>{card_pages.N_TIP}</p>", card)
         self.assertIn(f'data-tip="{card_pages.N_TIP}"', card_pages.grid_body(CARDS, SUITE))
@@ -140,7 +147,7 @@ class CardPagesTest(unittest.TestCase):
         self.assertEqual(card_pages.coverage(card, SUITE), (1, 0, AREAS - 1))
 
     def test_special_tokens_in_sizes_stay_data(self):
-        card = copy.deepcopy(CARDS[0])
+        card = copy.deepcopy(SAMPLE)
         sub = next(sub for v in card["values"] for sub in v["sizes"])
         for key in ("group", "location", "unit", "spread", "note"):
             sub[key] = SPECIAL + " <blink"
@@ -157,7 +164,7 @@ class CardPagesTest(unittest.TestCase):
         self.assertIn(card_pages.DEMO_LINE, card_pages.card_body(card, SUITE))
 
     def test_malformed_or_unclosed_input_and_special_tokens_stay_data(self):
-        card = copy.deepcopy(CARDS[0])
+        card = copy.deepcopy(SAMPLE)
         card["model"] = card["developer"] = SPECIAL + " <blink"
         value = next(v for v in card["values"] if v["status"] == "sourced")
         value["note"] = value["location"] = value["unit"] = value["spread"] = SPECIAL
@@ -483,10 +490,49 @@ class CardPagesTest(unittest.TestCase):
         self.assertIn('<a href="grid.html">Model cards</a>', (out / "index.html").read_text())
         for card in CARDS:
             page = (out / f"card-{card['id']}.html").read_text()
-            self.assertIn(f'href="card-{card["id"]}.html"', grid)
+            self.assertEqual(f'href="card-{card["id"]}.html"' in grid, "archived" not in card)
+            self.assertEqual("Earlier model, not on the frontier list" in page, "archived" in card)
             self.assertIn('content="noindex"', page)
             self.assertIn("Coverage: ", page)
             self.assertNotRegex(page.lower(), r"composite|\bgrade:")
+
+    def test_earlier_models_page_and_redirects(self):
+        out = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, out)
+        build.build(ROOT, out)
+        earlier = (out / "earlier-models.html").read_text()
+        for card in cards.earlier(CARDS):
+            self.assertIn(f'href="card-{card["id"]}.html"', earlier)
+        for item in cards.load_removed():
+            self.assertIn(escape(item["model"]), earlier)
+            self.assertIn(f'data-label="Release date">{item["release_date"]["value"]}<', earlier)
+            self.assertIn(f'data-label="Weights">{item["weights"]["value"]}<', earlier)
+            stub = (out / f"card-{item['id']}.html").read_text()
+            self.assertIn('http-equiv="refresh" content="0; url=earlier-models.html"', stub)
+            self.assertFalse((out / "cards" / f"{item['id']}.json").exists())
+        # Every card address that existed before this change still answers (page, or redirect page).
+        for old in OLD_CARD_IDS:
+            self.assertTrue((out / f"card-{old}.html").exists(), old)
+        # An archived card keeps its data file, and the site files list its page.
+        for card in cards.earlier(CARDS):
+            self.assertTrue((out / "cards" / f"{card['id']}.json").exists())
+        sitemap = (out / "sitemap.xml").read_text()
+        self.assertIn("earlier-models.html", sitemap)
+        for item in cards.load_removed():  # redirect pages stay out of the sitemap
+            self.assertNotIn(f"card-{item['id']}.html", sitemap)
+        self.assertIn("card-claude-haiku-5-5.html", sitemap)  # an archived card keeps its page in the sitemap
+        for label in ("Developer", "Successor", "Archived", "Reason"):
+            self.assertIn(f'data-label="{label}"', earlier)
+        self.assertIn("earlier-models.html", (out / "grid.html").read_text())
+
+    def test_earlier_page_with_no_card(self):
+        self.assertIn("None.", card_pages.earlier_body([], [], SUITE))
+        item = {"id": "x", "model": "<b>", "date": "2026-12-24", "reason": "<script>",
+                "release_date": {"value": "2026-01-01", "source": "https://e.com/<i>"}, "weights": {"value": "open", "source": "https://e.com"}}
+        page = card_pages.earlier_body([], [item], SUITE)
+        self.assertIn("&lt;b&gt;", page)
+        self.assertNotIn("<script>", page)
+        self.assertIn('data-label="Weights">open<', page)
 
 
 if __name__ == "__main__":
