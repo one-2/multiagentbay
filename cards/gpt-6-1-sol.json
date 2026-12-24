@@ -228,7 +228,7 @@
  ],
  "archived": {
   "date": "2026-12-24",
-  "reason": "Superseded: OpenAI lists GPT-6.2 Sol. GPT-6.1 Sol is not in the OpenAI model list.",
+  "reason": "Not tested by SwarmHarm, the source that sets the frontier list. The card keeps its published values.",
   "successor": "GPT-6.2 Sol"
  }
 }

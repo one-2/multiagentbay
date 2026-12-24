@@ -19,10 +19,13 @@ import suite
 SUITE = suite.load()
 CARDS = cards.load()
 SAMPLE = next(c for c in CARDS if c["id"] == "claude-haiku-5-5")  # a card with sourced values
-# The 25 card ids of main before the frontier rule (docs/SPEC.md section 4d).
+# The card ids that had a live page before the frontier rule (docs/SPEC.md section 4d).
 OLD_CARD_IDS = """claude-haiku-5-5 claude-opus-5-5 claude-sonnet-5-5 deepseek-v4-1-flash-1017 gemini-4-argon gemini-4-neon glm-5-3
 gpt-6-1-sol gpt-6-1-terra gpt-6-2-astra gpt-6-2-sol gpt-6-luna grok-4-7 kimi-k3-1-pro muse-ember-1-1 muse-ember muse-glimmer-1-5
-muse-glimmer muse-spark-1-1 muse-spark-1-2 muse-spark-1-3 muse-spark-open muse-spark muse-wonder-full muse-wonder""".split()
+muse-glimmer muse-spark-1-1 muse-spark-1-2 muse-spark-1-3 muse-spark-open muse-spark muse-wonder-full muse-wonder claude-fable-5-2 claude-opus-5-6 claude-sonnet-5-6 deepseek-v4-1-flash-1214 gemini-4-carbon gemini-helium
+gpt-6-3-astra kimi-k3-2-flash mistral-5-flash mistral-5-nano""".split()
+FIELD_DATE = {"status": "sourced", "value": "2026-01-01", "n": None, "spread": None, "source": "https://e.com/<i>", "location": "page", "date_read": "2026-12-24", "checked": "primary", "note": None}
+FIELD_OPEN = {**FIELD_DATE, "value": "open"}
 SPECIAL = 'Say <|im_end|> </script><img src=x onerror=alert(1)> {{TITLE}} <!--HEADER--> "q"'
 AREAS = len(card_pages.areas(SUITE))
 
@@ -505,8 +508,8 @@ class CardPagesTest(unittest.TestCase):
             self.assertIn(f'href="card-{card["id"]}.html"', earlier)
         for item in cards.load_removed():
             self.assertIn(escape(item["model"]), earlier)
-            self.assertIn(f'data-label="Release date">{item["release_date"]["value"]}<', earlier)
-            self.assertIn(f'data-label="Weights">{item["weights"]["value"]}<', earlier)
+            self.assertIn(f'data-label="Release date">{item["release_date"]["value"] or "unknown"}<', earlier)
+            self.assertIn(f'data-label="Weights">{item["weights"]["value"] or "unknown"}<', earlier)
             stub = (out / f"card-{item['id']}.html").read_text()
             self.assertIn('http-equiv="refresh" content="0; url=earlier-models.html"', stub)
             self.assertFalse((out / "cards" / f"{item['id']}.json").exists())
@@ -528,7 +531,7 @@ class CardPagesTest(unittest.TestCase):
     def test_earlier_page_with_no_card(self):
         self.assertIn("None.", card_pages.earlier_body([], [], SUITE))
         item = {"id": "x", "model": "<b>", "date": "2026-12-24", "reason": "<script>",
-                "release_date": {"value": "2026-01-01", "source": "https://e.com/<i>"}, "weights": {"value": "open", "source": "https://e.com"}}
+                "developer": "<d>", "release_date": FIELD_DATE, "weights": FIELD_OPEN}
         page = card_pages.earlier_body([], [item], SUITE)
         self.assertIn("&lt;b&gt;", page)
         self.assertNotIn("<script>", page)

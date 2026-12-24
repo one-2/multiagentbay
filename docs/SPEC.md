@@ -36,7 +36,7 @@ Areas of concern follow Hammond et al. 2025 (miscoordination, conflict, collusio
 | Cooperation capability | CoopEval; MultiAgentBench | as reported | CoopEval 6 models, none of them a card model; MultiAgentBench older models only | not defined |
 | Scaling | SwarmHarm: failed runs by group size; MirrorCode | as reported | SwarmHarm 13 current; MirrorCode 5 by team size, 1 of them also pooled (2026-12-20) | SwarmHarm: swarm runs. MirrorCode: runs |
 
-Checked for the 24 card models that existed then (section 4d moved 21 of the 25 later cards off the frontier list on 2026-12-24) (9 on 2026-12-19, 4 on 2026-12-20, 11 on 2026-12-21): no published value for SovSim, GovSim, Inter-Agent Influence, CoopEval or MultiAgentBench. CIB has no value for Gemini 4 Neon, GPT-6.1 Terra, GPT-6.2 Astra or GPT-6.2 Sol. The 11 Meta models (Muse Spark, Spark 1.1 to 1.3, Glimmer, Glimmer 1.5, Wonder, Wonder Full, Spark Open, Ember, Ember 1.1) have no published value for any of the 14 rows, SwarmHarm and CIB included. Muse Image, Muse Video (and their later versions), Muse Realtime Voice and Muse Voice Transcribe have no card: they are image, video, speech-to-speech and audio-to-text models.
+Checked for the 24 card models that existed then (section 4d lists 13 of them on the frontier list and removes the cards with no published value) (9 on 2026-12-19, 4 on 2026-12-20, 11 on 2026-12-21): no published value for SovSim, GovSim, Inter-Agent Influence, CoopEval or MultiAgentBench. CIB has no value for Gemini 4 Neon, GPT-6.1 Terra, GPT-6.2 Astra or GPT-6.2 Sol. The 11 Meta models (Muse Spark, Spark 1.1 to 1.3, Glimmer, Glimmer 1.5, Wonder, Wonder Full, Spark Open, Ember, Ember 1.1) have no published value for any of the 14 rows, SwarmHarm and CIB included. Muse Image, Muse Video (and their later versions), Muse Realtime Voice and Muse Voice Transcribe have no card: they are image, video, speech-to-speech and audio-to-text models.
 
 Rules:
 - The suite is fixed per release. A change gets a new suite version on the card.
@@ -134,33 +134,29 @@ Export, About page and change log:
 
 ## 4d. Frontier list (owner request 2026-12-24)
 
-The grid and the home page show frontier models only. A model that fails the rule moves off the list. Its data stays when it holds a result.
+The grid and the home page show the frontier list only. The list shows one generation of models, with their published values.
 
-Rule. A card is on the frontier list when all 3 tests pass on the check date:
-1. Current. The developer's model page or API docs list the model with no deprecation notice, and the developer has no newer model in the same tier.
-2. Scored. The model has a number on the current Artificial Analysis Intelligence Index. Read the index version from the page. Scores of different versions are not comparable: read every score on one page, on one day.
-3. Near the top of its class. Its score is at most 15 points below the highest score of its class on the same page. A model is judged against its own class only.
+Rule. A card is on the frontier list when both tests pass:
+1. Generation. The model is one of the models that the main suite source tests. The main suite source is SwarmHarm (https://swarmharm.com/), the source of most rows of the suite. Its model list is in `catalogs/evals/swarmharm.json` (`subjects`).
+2. Value. The card holds at least 1 published value: a row with status `sourced` or `run`, or a row with size rows.
 
-Classes. Choose the class in this order. (1) Open-weight: the weights are released on the check date, not only announced. (2) Closed small/fast: the developer's current docs call the model "fast", "efficient", "high-volume" or "small". (3) Closed: all other models, including those the docs call "flagship" or "balanced". A model with announced weights is judged as closed until they ship.
+When the main suite source publishes a newer generation, the list moves to that generation. Change this section and the cards in the same pull request.
 
-Archive a card in 3 cases only. (a) The model is superseded and the successor has a card. (b) The model is superseded and the successor fails test 2 or 3, so it gets no card (GLM-5.3, successor GLM-5.4). (c) The model is current but fails test 2 or 3, and its developer has no other model of the class that passes. Add the successor's card in the same change as the archive.
+Outcome of a card that is off the list:
+- It holds a published value but is not in the generation: archived. The card keeps `cards/<id>.json`, its page `card-<id>.html` and its place in `card-values.*`, `cards.json` and the MCP tools. The JSON has `archived`: `date`, `reason` and `successor` (optional). The page shows one line: "Earlier model, not on the frontier list". `earlier-models.html` lists it. The grid, the size charts and the home count leave it out. The home search marks it "Earlier model".
+- It holds no published value: removed. The file leaves `cards/` and the card has no page. `cards-removed.json` keeps its facts: `id`, `model`, `developer`, `date`, `reason`, `release_date` and `weights`. The last two are card fields with value, source, location and date read. A card comes back at once: copy the facts into a card, add its 14 rows, and delete the item. A removed id that had a live page keeps `card-<id>.html` as a redirect to `earlier-models.html`, so no address breaks. The change log shows the removal.
 
-A card holds values only from its own model. A new card with no published result has every value "none". Never copy the values of a predecessor.
+A card holds values only from its own model. A new card has every value "none" until a source publishes a value for that model. Never copy the values of a predecessor.
 
-Outcome of a card that fails:
-- It holds a `sourced` or `run` value, or has result rows: archived. The card keeps `cards/<id>.json`, its page `card-<id>.html` and its place in `card-values.*`, `cards.json` and the MCP tools. The JSON has `archived`: `date`, `reason`, and `successor` (optional). The page shows one line: "Earlier model, not on the frontier list". `earlier-models.html` lists it. The grid, the size charts and the home count leave it out. The home search marks it "Earlier model".
-- It holds no such value and no result row: removed. The file leaves `cards/`. `cards-removed.json` keeps `id`, `model`, `date`, `reason`, `release_date` and `weights` (each with `value` and `source`, copied from the removed card), and the build writes `card-<id>.html` as a redirect to `earlier-models.html`, so no address breaks. The change log shows the removal.
-
-Check on 2026-12-24 (Artificial Analysis Intelligence Index v5.1.1, page read the same day; the page prints no date). Class tops: closed 65 (Claude Opus 5.6), closed small/fast 55 (Gemini Helium), open-weight 43 (Kimi K3.1 Pro). Gemini Helium is in class closed small/fast because Google's own words for it are "speed and efficiency", which match the rule's "fast" and "efficient" words. Cut-offs: 50, 40 and 28. Each new card cites the developer's own page or the page metadata for the release date. Closed weights cite Epoch AI where the developer is silent.
+Check on 2026-12-24. SwarmHarm tests 13 models (page read 2026-12-19 and 2026-12-20). All 13 have a card and hold values.
 
 | Result | Cards |
 |---|---|
-| Frontier list (15) | Existing: Gemini 4 Neon (59), GPT-6.2 Sol (54), GPT-6.1 Terra (47, small/fast), Kimi K3.1 Pro (43, open), Muse Glimmer 1.5 (31, open). Added: Claude Opus 5.6 (65), Claude Fable 5.2 (62), GPT-6.3 Astra (61), Claude Sonnet 5.6 (59), Gemini 4 Carbon (55), Gemini Helium (55, small/fast), Kimi K3.2 Flash (44, small/fast, weights not released), DeepSeek V4.1 Flash 1214 (40, open), Mistral 5 Flash (37, open preview), Mistral 5 Nano (34, open preview) |
-| Archived (10) | Claude Opus 5.5, Claude Sonnet 5.5, DeepSeek V4.1 Flash 1017, Gemini 4 Argon, GPT-6.1 Sol, GPT-6.2 Astra (superseded, successor card added or kept); GLM-5.3 (case b: GLM-5.4 is closed and scores 37, below 50); Claude Haiku 5.5 (34), GPT-6 Luna (24) (small/fast, below 40); Grok 4.7 (34, closed, below 50) |
-| Removed (10) | The 10 Meta Muse cards that hold no value: Spark, Spark 1.1, 1.2, 1.3, Spark Open, Glimmer, Ember, Ember 1.1, Wonder, Wonder Full |
-| No card (current, fails the rule) | MiniMax-M4 (43, weights not released, closed cut-off 50), Qwen4 Max (39, closed), Qwen4 35B A3B (24, open, cut-off 28), GLM-5.4 (37, weights not released) |
+| Frontier list (13) | Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5, DeepSeek V4.1 Flash 1017, Gemini 4 Argon, Gemini 4 Neon, GLM-5.3, GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Terra, GPT-6 Luna, Grok 4.7, Kimi K3.1 Pro |
+| Archived (1) | GPT-6.1 Sol: 3 published values (Collaborative Intelligence Benchmark), not tested by SwarmHarm |
+| Removed (21) | No published value. 10 Meta Muse cards (Spark, Spark 1.1, 1.2, 1.3, Spark Open, Glimmer, Ember, Ember 1.1, Wonder, Wonder Full) and 11 newer cards: Claude Fable 5.2, Claude Opus 5.6, Claude Sonnet 5.6, DeepSeek V4.1 Flash 1214, Gemini 4 Carbon, Gemini Helium, GPT-6.3 Astra, Kimi K3.2 Flash, Mistral 5 Flash, Mistral 5 Nano, Muse Glimmer 1.5 |
 
-Open questions: a current model that passes the rule and has no card gets a card in a later issue. Re-check the list on each new Artificial Analysis index version.
+Open question: when a published value exists for a removed model, restore its card from `cards-removed.json`.
 
 ## 4a. Entry page
 
