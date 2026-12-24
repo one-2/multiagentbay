@@ -504,10 +504,5 @@
    "note": "No published value found on 2026-12-19. Searched: the MirrorCode collaboration post and its data file (snapshot 2026-10-26), the Anthropic system card, Every Eval Ever and the web. Epoch AI reports a single-agent MirrorCode score for this model. That is not a team result, so this row does not use it.",
    "sizes": []
   }
- ],
- "archived": {
-  "date": "2026-12-24",
-  "reason": "Superseded: Anthropic lists Claude Sonnet 5.6 (2026-12-21) as its current Sonnet.",
-  "successor": "Claude Sonnet 5.6"
- }
+ ]
 }

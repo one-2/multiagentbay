@@ -568,8 +568,8 @@ def earlier_body(earlier, removed, suite_v):
 
     def gone(item):
         return (f'<tr><th scope="row">{escape(item["model"])}</th>'
-                f'<td data-label="Release date">{escape(item["release_date"]["value"])}</td>'
-                f'<td data-label="Weights">{escape(item["weights"]["value"])}</td>'
+                f'<td data-label="Release date">{escape(item["release_date"]["value"] or "unknown")}</td>'
+                f'<td data-label="Weights">{escape(item["weights"]["value"] or "unknown")}</td>'
                 f'<td data-label="Removed">{escape(item["date"])}</td><td data-label="Reason">{escape(item["reason"])}</td></tr>')
     kept_table = (f'<table class="card"><thead><tr>{heads(("Model", "Developer", "Evals with a value", "Successor", "Archived", "Reason"))}'
                   f'</tr></thead><tbody>{"".join(map(kept, earlier))}</tbody></table>') if earlier else "<p>None.</p>"
@@ -579,7 +579,7 @@ def earlier_body(earlier, removed, suite_v):
             '<p class="meta">These models are not on the frontier list. The rule is in the spec, section 4d. '
             '<a href="grid.html">Frontier model cards</a></p>'
             "<h2>Archived: card page and data kept</h2>" + kept_table +
-            "<h2>Removed: no value to keep</h2><p>The page of each removed card redirects here.</p>" + gone_table)
+            "<h2>Removed: no published value</h2><p>The page of each removed card redirects here. A card returns when a published value exists.</p>" + gone_table)
 
 
 def redirect_page(item):
