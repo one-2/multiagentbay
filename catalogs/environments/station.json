@@ -1,0 +1,76 @@
+{
+  "version": "1.0",
+  "catalog": "environments",
+  "type": "Swarm",
+  "added": "2026-12-24",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "checked": "2026-12-24",
+  "id": "station",
+  "name": "The Station",
+  "kind": "platform",
+  "license": "apache-2.0",
+  "tags": [
+    "scientific discovery",
+    "mathematics",
+    "open-world",
+    "peer review",
+    "cross-model",
+    "Lean"
+  ],
+  "behavior": "An open-world environment where six language-model agents act as independent researchers on a shared mathematical task. They choose directions, run code, message each other and publish papers. A reviewer agent accepts or rejects each paper. Accepted papers form a shared literature that later agents read and cite.",
+  "setup": "Rooms offer different actions, such as a Research Center and an Archive Room. A standard instance has two agents each from GPT 5.5, Claude Opus 4.8 and Gemini 3.1 Pro, and no central coordinator. Each problem gets its own instance (16 instances, 14 problems). Most instances run 1,000 to 2,000 ticks.",
+  "evidence": "The paper (2026-08-24, checked 2026-12-24) reports novel results on 5 of 12 AlphaEvolve problems (Table 2). Of 28 selected findings, 13 involved more than one model family and 19 involved more than one agent (Section 4.3). In one instance, 125 papers held 923 citation links and 199 submissions were rejected (Figure 3).",
+  "limitation": "The authors list weak expert intuition, similar tastes within one model family, limited in-context learning and attractor traps. Most problems have one instance.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2608.23691",
+    "Code": "https://github.com/dualverse-ai/station",
+    "Project": "https://dualverse-ai.github.io/station_data_v2/",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2608.23691"
+  },
+  "details": {
+    "interface": [
+      "other"
+    ],
+    "runtime": "local",
+    "scoring": "built-in-metrics",
+    "human_players": "optional",
+    "languages": [
+      "Python"
+    ]
+  },
+  "swarm": {
+    "agents": 6,
+    "composition": "heterogeneous",
+    "objectives": "cooperative"
+  },
+  "source": {
+    "authors": [
+      "Stephen Chung",
+      "Wenyu Du",
+      "William J. Wesley"
+    ],
+    "organisation": "DualverseAI; University of Cambridge; University of Hong Kong; University of California San Diego",
+    "published": "2026-08-24",
+    "publication": "preprint",
+    "evaluator": "developer"
+  },
+  "system_type": {
+    "values": [
+      "organisation"
+    ],
+    "source": "https://arxiv.org/abs/2608.23691"
+  },
+  "validated_on": {
+    "values": [
+      "none-reported"
+    ],
+    "source": "https://arxiv.org/abs/2608.23691"
+  },
+  "max_system_size": {
+    "agents": 6,
+    "source": "https://arxiv.org/abs/2608.23691",
+    "note": "standard instance"
+  }
+}
