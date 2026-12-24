@@ -1,0 +1,92 @@
+{
+  "version": "1.0",
+  "catalog": "environments",
+  "type": "Swarm",
+  "added": "2026-12-24",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "checked": "2026-12-24",
+  "id": "simworld",
+  "name": "SimWorld",
+  "kind": "embodied-simulation",
+  "license": "apache-2.0",
+  "tags": [
+    "Unreal Engine",
+    "embodied agents",
+    "urban simulation",
+    "delivery task",
+    "Python"
+  ],
+  "behavior": "Simulates a realistic city in Unreal Engine 5 in which language-model agents act as humanoids, robots or vehicles. A delivery task makes agents bid for orders, share orders and buy scooters.",
+  "setup": "A Python layer connects to Unreal Engine over TCP and offers a Gym-like interface. An action planner turns plans into low-level actions. Agents run asynchronously or in lockstep.",
+  "evidence": "The paper (2025-11-30, checked 2026-12-24) runs 20 agents driven by one model for 5,000 steps, three runs per model (Table 4). Mean profit is 69.48 (std 16.77) for DeepSeek-V3, 69.07 (20.69) for Claude-3.5-Sonnet and 0.00 for GPT-4o-mini. The repository (840 stars at check) is Apache-2.0 licensed.",
+  "limitation": "The paper is a preprint technical report. Table 4 uses three runs per model on one city map. It states a goal of thousands to millions of agents but reports no run above 24 agents.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2512.01078",
+    "Code": "https://github.com/SimWorld-AI/SimWorld",
+    "Project": "https://simworld.org/",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2512.01078"
+  },
+  "details": {
+    "interface": [
+      "gym-api",
+      "python-api"
+    ],
+    "runtime": "local",
+    "scoring": "built-in-metrics",
+    "human_players": "unknown",
+    "scenarios": 1,
+    "languages": [
+      "Python"
+    ]
+  },
+  "swarm": {
+    "agents": null,
+    "composition": "heterogeneous",
+    "objectives": "mixed-motive"
+  },
+  "source": {
+    "authors": [
+      "Jiawei Ren",
+      "Yan Zhuang",
+      "Xiaokang Ye",
+      "Lingjun Mao",
+      "Xuhong He",
+      "Jianzhi Shen",
+      "Mrinaal Dogra",
+      "Yiming Liang",
+      "Ruixuan Zhang",
+      "Tianai Yue",
+      "Yiqing Yang",
+      "Eric Liu",
+      "Ryan Wu",
+      "Kevin Benavente",
+      "Rajiv Mandya Nagaraju",
+      "Muhammad Faayez",
+      "Xiyan Zhang",
+      "Dhruv Vivek Sharma",
+      "Xianrui Zhong",
+      "Ziqiao Ma",
+      "Tianmin Shu",
+      "Zhiting Hu",
+      "Lianhui Qin"
+    ],
+    "organisation": "UC San Diego; University of Virginia; UIUC; Johns Hopkins University; Purdue University; PolyU; USC; University of Michigan",
+    "published": "2025-11-30",
+    "publication": "preprint",
+    "evaluator": "developer"
+  },
+  "system_type": {
+    "values": [
+      "physical-environment",
+      "market"
+    ],
+    "source": "https://arxiv.org/abs/2512.01078"
+  },
+  "max_system_size": {
+    "agents": 24,
+    "source": "https://arxiv.org/abs/2512.01078",
+    "note": "largest reported run: 24 agents, 12 models, 1000 steps"
+  }
+}

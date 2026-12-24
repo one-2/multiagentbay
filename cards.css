@@ -98,8 +98,8 @@ td.placeholder { background: repeating-linear-gradient(45deg, transparent 0 6px,
 .tip { position: fixed; z-index: 40; max-width: min(18rem, calc(100vw - 16px)); padding: var(--s-1) var(--s-2); border-radius: var(--r); background: var(--ink); color: var(--paper); font: 400 var(--fs-s)/1.4 var(--sans); text-transform: none; letter-spacing: 0; pointer-events: none; }
 .tip[hidden] { display: none; }
 /* The group toggle sits in the corner: it expands the models to all, or collapses them to the selected one. */
-.grid .group { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .4rem; margin-top: .25rem; min-height: 28px; padding: .1rem .5rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); font: 600 .72rem/1.3 var(--sans); text-transform: none; letter-spacing: 0; text-align: left; cursor: pointer; }
-.grid .group .gmore { padding: 0 .4rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-weight: 400; font-size: .68rem; }
+.grid .group { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .4rem; margin-top: .25rem; min-height: 28px; padding: .1rem .5rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); font: 600 .75rem/1.3 var(--sans); text-transform: none; letter-spacing: 0; text-align: left; cursor: pointer; }
+.grid .group .gmore { padding: 0 .4rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-weight: 400; font-size: .75rem; }
 .grid .group .chev { order: 1; }
 .grid .group .gmore { order: 2; }
 .grid .group .chev::before { content: "\25BE" / ""; }
@@ -151,7 +151,7 @@ td.placeholder { background: repeating-linear-gradient(45deg, transparent 0 6px,
 h1 + p, h1 + .demo { margin-top: var(--s-2); }
 .demo { border: 1px solid var(--warn-line); background: var(--warn-bg); color: var(--warn-ink); border-radius: var(--r); font-size: var(--fs-m); }
 .scroll { border: 1px solid var(--line); border-radius: var(--r-l); }
-.card thead th, .grid thead th:first-child, .facts dt { font: 500 .68rem/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.card thead th, .grid thead th:first-child, .facts dt { font: 500 .75rem/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
 .area th { background: var(--subtle); }
 .grid tfoot th, .grid tfoot td { border-bottom: 0; color: var(--muted); }
 .number { font-family: var(--mono); }

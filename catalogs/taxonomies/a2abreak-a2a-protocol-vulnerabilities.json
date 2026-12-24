@@ -1,0 +1,56 @@
+{
+  "version": "1.0",
+  "catalog": "taxonomies",
+  "id": "a2abreak-a2a-protocol-vulnerabilities",
+  "name": "A2ABreak: Systematic Security Analysis of the A2A Protocol",
+  "kind": "threat-model",
+  "type": "Unknown",
+  "added": "2026-12-24",
+  "checked": "2026-12-24",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "A2A protocol",
+    "delegation",
+    "vulnerabilities"
+  ],
+  "behavior": "States a threat model for the Agent2Agent (A2A) protocol, where agents discover, authenticate with and delegate tasks to each other. Lists 11 protocol-level vulnerabilities that a fully compliant, authenticated adversary can exploit.",
+  "setup": "The authors use an LLM to extract a finite-state machine (37 states, 76 transitions) from 929 statements of the A2A specification v1.0.0. They then test attack traces against it. Each finding has a stage, a STRIDE category and an impact label.",
+  "evidence": "Read from the paper body, 2026-12-24. Table 2 lists the 11 findings across four stages: discovery 2, initiation 1, task execution 4, interruption 4. Manual review by the authors gives precision 73.3% (11 of 15 non-duplicate candidates). Page 1 states the paper is accepted at ACSAC 2026. Code is released.",
+  "limitation": "The authors analyse the specification only. They do not enumerate all vulnerabilities, test implementations or cover transport security. Two zero-shot runs of one model gave 9 candidates, all rejected on review.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2609.10871",
+    "Code": "https://github.com/arlotfi79/A2ABreak",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2609.10871"
+  },
+  "details": {
+    "structure": "matrix",
+    "scope": [
+      "multi-agent",
+      "security"
+    ],
+    "top_level_categories": 4,
+    "levels": 2,
+    "derivation": "theoretical",
+    "machine_readable": "no",
+    "format": "paper"
+  },
+  "source": {
+    "authors": [
+      "Alireza Lotfi",
+      "Mirza Masfiqur Rahman",
+      "Imtiaz Karim",
+      "Elisa Bertino"
+    ],
+    "organisation": "Purdue University; The University of Texas at Dallas",
+    "published": "2026-09-09",
+    "publication": "peer-reviewed"
+  },
+  "aliases": [
+    "A2ABreak"
+  ],
+  "name_status": "confirmed"
+}
