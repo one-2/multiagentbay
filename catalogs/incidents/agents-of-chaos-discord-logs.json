@@ -1,0 +1,105 @@
+{
+  "version": "1.0",
+  "catalog": "incidents",
+  "id": "agents-of-chaos-discord-logs",
+  "name": "Agents of Chaos Discord logs",
+  "kind": "transcript-set",
+  "type": "Swarm",
+  "added": "2026-12-24",
+  "checked": "2026-12-24",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "red teaming",
+    "OpenClaw",
+    "Discord"
+  ],
+  "behavior": "Records Discord channels where six OpenClaw agents met researchers and each other. One record is one channel message. The paper writes up case studies from these logs, such as two agents that relayed messages to each other for at least nine days.",
+  "setup": "Agents ran on isolated virtual machines with email, shell access and Discord. Two Discord servers held four Kimi K2.5 agents and two Claude Opus 4.6 agents. Twenty researchers probed them for two weeks. The project site hosts the logs, with credentials redacted.",
+  "evidence": "The paper reports at least ten significant security breaches. The site states 78 channels with full message history. The site timeline runs 28 January to 17 February 2026.",
+  "limitation": "The authors say the case studies are exploratory and do not estimate failure rates. The system was an early prototype. The site states no licence or download file. Only some cases involve several agents.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2602.20021",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2602.20021",
+    "Project": "https://agentsofchaos.baulab.info/",
+    "Source": "https://agentsofchaos.baulab.info/logs.html"
+  },
+  "details": {
+    "collection": "mixed",
+    "updates": "static",
+    "verification": "unknown",
+    "period_start": "2026-01-28",
+    "period_end": "2026-02-17",
+    "access": "public",
+    "data_format": [
+      "other"
+    ],
+    "modalities": [
+      "text"
+    ],
+    "languages": [
+      "en"
+    ],
+    "subject_systems": "Six OpenClaw agents on two Discord servers"
+  },
+  "swarm": {
+    "composition": "heterogeneous"
+  },
+  "source": {
+    "authors": [
+      "Natalie Shapira",
+      "Chris Wendler",
+      "Avery Yen",
+      "Gabriele Sarti",
+      "Koyena Pal",
+      "Olivia Floody",
+      "Adam Belfki",
+      "Alex Loftus",
+      "Aditya Ratan Jannali",
+      "Nikhil Prakash",
+      "Jasmine Cui",
+      "Giordano Rogers",
+      "Jannik Brinkmann",
+      "Can Rager",
+      "Amir Zur",
+      "Michael Ripa",
+      "Aruna Sankaranarayanan",
+      "David Atkinson",
+      "Rohit Gandikota",
+      "Jaden Fiotto-Kaufman",
+      "EunJeong Hwang",
+      "Hadas Orgad",
+      "P Sam Sahil",
+      "Negev Taglicht",
+      "Tomer Shabtay",
+      "Atai Ambus",
+      "Nitay Alon",
+      "Shiri Oron",
+      "Ayelet Gordon-Tapiero",
+      "Yotam Kaplan",
+      "Vered Shwartz",
+      "Tamar Rott Shaham",
+      "Christoph Riedl",
+      "Reuth Mirsky",
+      "Maarten Sap",
+      "David Manheim",
+      "Tomer Ullman",
+      "David Bau"
+    ],
+    "published": "2026-02-23",
+    "publication": "preprint"
+  },
+  "subjects": [
+    {
+      "weights": "unknown",
+      "name": "Claude Opus 4.6"
+    },
+    {
+      "weights": "unknown",
+      "name": "Kimi K2.5"
+    }
+  ]
+}
