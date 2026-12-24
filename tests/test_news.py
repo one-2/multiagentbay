@@ -26,6 +26,34 @@ def digest(*dates):
     return {"source_commit": "abc1234", "editions": [edition(d, f"Digest {d}") for d in dates]}
 
 
+class SyncChecks(unittest.TestCase):
+    def test_only_our_repo_and_known_paths(self):
+        ok = news.RAW.format("a" * 40, "editions/2026-12-24.html")
+        news.check_source(ok)
+        for bad in ("https://raw.githubusercontent.com/other/repo/" + "a" * 40 + "/index.html",
+                    "https://evil.example/one-2/multiagent-news/" + "a" * 40 + "/index.html",
+                    news.RAW.format("main", "index.html"), news.RAW.format("a" * 40, "../x.html"), ""):
+            with self.assertRaises(ValueError):
+                news.check_source(bad)
+
+    def test_links_must_be_plain_https(self):
+        for url in ("http://example.org/a", "javascript:alert(1)", "https://user@example.org/a", "https://example.org/a b", "https://example.org/" + "a" * 3000):
+            with self.assertRaises(ValueError):
+                edition("2026-12-24", url=url)
+
+    def test_oversized_text_and_story_count_are_refused(self):
+        with self.assertRaises(ValueError):
+            edition("2026-12-24", text="x" * (news.MAX_FIELD + 1))
+        with self.assertRaises(ValueError):
+            edition("2026-12-24", stories=news.MAX_STORIES + 1)
+
+    def test_a_drop_in_editions_is_refused(self):
+        news.check_update(digest("2026-12-24", "2026-12-23"), digest("2026-12-25", "2026-12-24", "2026-12-23"))
+        news.check_update(digest("2026-12-24"), digest("2026-12-24"))
+        with self.assertRaises(ValueError):
+            news.check_update(digest("2026-12-24", "2026-12-23"), digest("2026-12-24"))
+
+
 class News(unittest.TestCase):
     def test_parts_are_read(self):
         e = edition("2026-12-20")

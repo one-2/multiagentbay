@@ -282,5 +282,16 @@ class Site(unittest.TestCase):
         self.assertEqual(workflow.count("actions/checkout@"), workflow.count("fetch-depth: 0"))
 
 
+    def test_scheduled_deploy_syncs_then_tests_and_pull_requests_do_not_sync(self):
+        workflow = (ROOT / ".github/workflows/check.yml").read_text()
+        validate, deploy = workflow.split("  deploy:")
+        self.assertIn("schedule:", workflow)
+        self.assertNotIn("news.py sync", validate)
+        self.assertLess(deploy.index("news.py sync"), deploy.index("scripts/build.py"))
+        self.assertLess(deploy.index("scripts/build.py"), deploy.index("unittest discover"))
+        self.assertLess(deploy.index("unittest discover"), deploy.index("upload-pages-artifact"))
+        self.assertIn('"$EVENT" = "schedule" ]; then exit 1', deploy)
+
+
 if __name__ == "__main__":
     unittest.main()
