@@ -759,5 +759,9 @@
     }
    ]
   }
- ]
+ ],
+ "archived": {
+  "date": "2026-12-24",
+  "reason": "Current small/fast model, but 21 points below the top small/fast model on Artificial Analysis Intelligence Index v5.1.1 (34 against 55). The limit is 15."
+ }
 }

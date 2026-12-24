@@ -17,6 +17,8 @@ from entries import ROOT
 
 PATH = ROOT / "cards"
 TOP = {"id", "model", "developer", "release_date", "weights", "suite", "values"}
+# A card of an earlier model also has "archived" (docs/SPEC.md section 4d): date, reason, and optional successor.
+ARCHIVED = {"date", "reason", "successor"}
 FIELD = {"status", "value", "n", "spread", "source", "location", "date_read", "checked", "note"}
 VALUE = FIELD | {"row", "unit", "sizes"}
 SIZE = FIELD | {"group", "size", "size_unit", "unit"}
@@ -136,8 +138,13 @@ def _sizes(value):
 
 def validate(card, suite_v):
     """Raise ValueError if card is not a valid card for the eval suite suite_v."""
-    if not isinstance(card, dict) or set(card) != TOP:
-        raise ValueError(f"A card needs exactly these fields: {sorted(TOP)}")
+    if not isinstance(card, dict) or set(card) - {"archived"} != TOP:
+        raise ValueError(f"A card needs exactly these fields: {sorted(TOP)}, and optionally archived")
+    if "archived" in card:
+        note = card["archived"]
+        if not (isinstance(note, dict) and set(note) - {"successor"} == ARCHIVED - {"successor"} and set(note) <= ARCHIVED
+                and _date(note["date"]) and _text(note["reason"]) and (note.get("successor") is None or _text(note["successor"]))):
+            raise ValueError("archived needs a date, a reason, and optionally a successor, as text")
     if not (_text(card["id"]) and re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", card["id"])):
         raise ValueError("id must be lower-case words joined by hyphens")
     if not (_text(card["model"]) and _text(card["developer"])):
@@ -177,3 +184,23 @@ def load(path=PATH, suite_v=None):
             raise ValueError(f"{file.name}: {error}") from None
         cards.append(card)
     return cards
+
+
+def frontier(model_cards):
+    """The cards on the frontier list: no "archived" field."""
+    return [card for card in model_cards if "archived" not in card]
+
+
+def earlier(model_cards):
+    """The cards of earlier models: they keep their data and their page, and leave the frontier list."""
+    return [card for card in model_cards if "archived" in card]
+
+
+def load_removed(path=ROOT / "cards-removed.json"):
+    """Cards removed with no result to keep: [{"id", "model", "date", "reason"}]. Each id keeps a redirect page."""
+    items = json.loads(Path(path).read_text()) if Path(path).exists() else []
+    for item in items:
+        if not (isinstance(item, dict) and set(item) == {"id", "model", "date", "reason"} and _text(item["model"])
+                and _text(item["reason"]) and _date(item["date"]) and re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", str(item["id"]))):
+            raise ValueError(f"cards-removed.json: bad item {item!r}")
+    return items

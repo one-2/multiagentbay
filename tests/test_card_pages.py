@@ -3,9 +3,11 @@ import json
 import os
 import re
 import shutil
+import tempfile
 import subprocess
 import unittest
 from html import escape
+from pathlib import Path
 
 from common import ROOT, make_root
 
@@ -16,6 +18,10 @@ import suite
 
 SUITE = suite.load()
 CARDS = cards.load()
+# The 25 card ids of main before the frontier rule (docs/SPEC.md section 4d).
+OLD_CARD_IDS = """claude-haiku-5-5 claude-opus-5-5 claude-sonnet-5-5 deepseek-v4-1-flash-1017 gemini-4-argon gemini-4-neon glm-5-3
+gpt-6-1-sol gpt-6-1-terra gpt-6-2-astra gpt-6-2-sol gpt-6-luna grok-4-7 kimi-k3-1-pro muse-ember-1-1 muse-ember muse-glimmer-1-5
+muse-glimmer muse-spark-1-1 muse-spark-1-2 muse-spark-1-3 muse-spark-open muse-spark muse-wonder-full muse-wonder""".split()
 SPECIAL = 'Say <|im_end|> </script><img src=x onerror=alert(1)> {{TITLE}} <!--HEADER--> "q"'
 AREAS = len(card_pages.areas(SUITE))
 
@@ -483,10 +489,37 @@ class CardPagesTest(unittest.TestCase):
         self.assertIn('<a href="grid.html">Model cards</a>', (out / "index.html").read_text())
         for card in CARDS:
             page = (out / f"card-{card['id']}.html").read_text()
-            self.assertIn(f'href="card-{card["id"]}.html"', grid)
+            self.assertEqual(f'href="card-{card["id"]}.html"' in grid, "archived" not in card)
+            self.assertEqual("Earlier model, not on the frontier list" in page, "archived" in card)
             self.assertIn('content="noindex"', page)
             self.assertIn("Coverage: ", page)
             self.assertNotRegex(page.lower(), r"composite|\bgrade:")
+
+    def test_earlier_models_page_and_redirects(self):
+        out = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, out)
+        build.build(ROOT, out)
+        earlier = (out / "earlier-models.html").read_text()
+        for card in cards.earlier(CARDS):
+            self.assertIn(f'href="card-{card["id"]}.html"', earlier)
+        for item in cards.load_removed():
+            self.assertIn(escape(item["model"]), earlier)
+            stub = (out / f"card-{item['id']}.html").read_text()
+            self.assertIn('http-equiv="refresh" content="0; url=earlier-models.html"', stub)
+            self.assertFalse((out / "cards" / f"{item['id']}.json").exists())
+        # Every card address that existed before this change still answers (page, or redirect page).
+        for old in OLD_CARD_IDS:
+            self.assertTrue((out / f"card-{old}.html").exists(), old)
+        # An archived card keeps its data file, and the site files list its page.
+        for card in cards.earlier(CARDS):
+            self.assertTrue((out / "cards" / f"{card['id']}.json").exists())
+        self.assertIn("earlier-models.html", (out / "sitemap.xml").read_text())
+        self.assertIn("earlier-models.html", (out / "grid.html").read_text())
+
+    def test_earlier_page_with_no_card(self):
+        self.assertIn("None.", card_pages.earlier_body([], [], SUITE))
+        self.assertIn("&lt;b&gt;", card_pages.earlier_body([], [{"id": "x", "model": "<b>", "date": "2026-12-24", "reason": "<script>"}], SUITE))
+        self.assertNotIn("<script>", card_pages.earlier_body([], [{"id": "x", "model": "<b>", "date": "2026-12-24", "reason": "<script>"}], SUITE))
 
 
 if __name__ == "__main__":

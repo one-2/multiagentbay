@@ -1,0 +1,62 @@
+[
+ {
+  "id": "muse-spark",
+  "model": "Muse Spark",
+  "date": "2026-12-24",
+  "reason": "Not on the Artificial Analysis index, which lists current models only. No value on the card."
+ },
+ {
+  "id": "muse-spark-1-1",
+  "model": "Muse Spark 1.1",
+  "date": "2026-12-24",
+  "reason": "Not on the Artificial Analysis index, which lists current models only. No value on the card."
+ },
+ {
+  "id": "muse-spark-1-2",
+  "model": "Muse Spark 1.2",
+  "date": "2026-12-24",
+  "reason": "Not on the Artificial Analysis index, which lists current models only. No value on the card."
+ },
+ {
+  "id": "muse-spark-1-3",
+  "model": "Muse Spark 1.3",
+  "date": "2026-12-24",
+  "reason": "Not on the Artificial Analysis index, which lists current models only. No value on the card."
+ },
+ {
+  "id": "muse-spark-open",
+  "model": "Muse Spark Open",
+  "date": "2026-12-24",
+  "reason": "Open weights, but no score on Artificial Analysis Intelligence Index v5.1.1. No value on the card."
+ },
+ {
+  "id": "muse-glimmer",
+  "model": "Muse Glimmer",
+  "date": "2026-12-24",
+  "reason": "Superseded by Muse Glimmer 1.5 (2026-12-18). No value on the card."
+ },
+ {
+  "id": "muse-ember",
+  "model": "Muse Ember",
+  "date": "2026-12-24",
+  "reason": "Superseded by Muse Ember 1.1 (2026-12-08). No value on the card."
+ },
+ {
+  "id": "muse-ember-1-1",
+  "model": "Muse Ember 1.1",
+  "date": "2026-12-24",
+  "reason": "37 on Artificial Analysis Intelligence Index v5.1.1 is 28 below the top closed model (65). The limit is 15. No value on the card."
+ },
+ {
+  "id": "muse-wonder",
+  "model": "Muse Wonder",
+  "date": "2026-12-24",
+  "reason": "40 on Artificial Analysis Intelligence Index v5.1.1 is 25 below the top closed model (65). The limit is 15. No value on the card."
+ },
+ {
+  "id": "muse-wonder-full",
+  "model": "Muse Wonder Full",
+  "date": "2026-12-24",
+  "reason": "46 on Artificial Analysis Intelligence Index v5.1.1 is 19 below the top closed model (65). The limit is 15. No value on the card."
+ }
+]
