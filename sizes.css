@@ -4,7 +4,7 @@
 .panels figure { margin: 0; padding: .6rem .6rem .4rem; border: 1px solid var(--line); border-radius: 8px; }
 .panels figcaption { font-size: .9rem; font-weight: 600; margin-bottom: .25rem; }
 .panels figcaption .meta { font-weight: 400; }
-.panels svg { display: block; width: 100%; height: auto; font-family: var(--mono); font-size: 11px; }
+.panels svg { display: block; width: 100%; height: auto; font-family: var(--mono); font-size: 12px; }
 .panels .grid-line { stroke: var(--line); stroke-width: 1; }
 .panels polyline { fill: none; stroke-linejoin: round; stroke-linecap: round; }
 .panels .other { stroke: var(--muted); stroke-width: 1; opacity: .35; }
@@ -24,7 +24,7 @@
 
 /* Platforms by system size (platforms-by-size.html). */
 .platforms { margin: .75rem 0; }
-.platforms svg { display: block; width: 100%; max-width: 36rem; height: auto; font-family: var(--mono); font-size: 11px; }
+.platforms svg { display: block; width: 100%; max-width: 36rem; height: auto; font-family: var(--mono); font-size: 12px; }
 .platforms .grid-line { stroke: var(--line); stroke-width: 1; }
 .platforms .tick, .platforms .gap { fill: var(--muted); }
 .platforms .name { fill: var(--ink); font-weight: 600; }

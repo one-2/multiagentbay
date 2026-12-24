@@ -569,10 +569,5 @@
    "note": "No published value found on 2026-12-19. Searched: the MirrorCode collaboration post and its data file (snapshot 2026-10-26), the developer model card on Hugging Face, Every Eval Ever and the web. Epoch AI reports a single-agent MirrorCode score for DeepSeek V4.1 Flash (the record names no 1017 version). That is not a team result, so this row does not use it.",
    "sizes": []
   }
- ],
- "archived": {
-  "date": "2026-12-24",
-  "reason": "Superseded: DeepSeek lists DeepSeek-V4.1-Flash-1214 (2026-12-14) under the same API name.",
-  "successor": "DeepSeek-V4.1-Flash-1214"
- }
+ ]
 }

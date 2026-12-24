@@ -34,11 +34,23 @@ class CardsTest(unittest.TestCase):
             cards.validate(card, SUITE)
 
     def test_committed_cards(self):
-        self.assertEqual(len(CARDS), 25)
-        self.assertEqual(len(cards.frontier(CARDS)), 15)
-        self.assertEqual(len(cards.earlier(CARDS)), 10)
+        self.assertEqual(len(CARDS), 14)
+        self.assertEqual(len(cards.frontier(CARDS)), 13)
+        self.assertEqual(len(cards.earlier(CARDS)), 1)
         for card in CARDS:
             self.assertEqual([v["row"] for v in card["values"]], [r["id"] for r in SUITE["rows"]])
+
+    def test_frontier_cards_hold_a_published_value(self):
+        # docs/SPEC.md section 4d: a card is on the list only when it holds at least one published value.
+        for card in cards.frontier(CARDS):
+            self.assertTrue(any(v["status"] in ("sourced", "run") or v.get("sizes") for v in card["values"]), card["id"])
+        removed = cards.load_removed()
+        self.assertFalse({item["id"] for item in removed} & {card["id"] for card in CARDS})
+        for item in removed:  # a removed card comes back with its facts and 14 empty rows
+            back = {"id": item["id"], "model": item["model"], "developer": item["developer"], "release_date": item["release_date"],
+                    "weights": item["weights"], "suite": {"version": SUITE["version"], "date": SUITE["date"]},
+                    "values": [{**dict.fromkeys(cards.VALUE), "row": r["id"], "status": "none", "sizes": []} for r in SUITE["rows"]]}
+            cards.validate(back, SUITE)
 
     def test_archived_field(self):
         card = example()
@@ -63,20 +75,32 @@ class CardsTest(unittest.TestCase):
         self.assertEqual(cards.frontier([]) + cards.earlier([]), [])
 
     def test_removed_cards_file(self):
+        field = {"status": "sourced", "value": "2026-04-08", "n": None, "spread": None, "source": "https://example.com/a",
+                 "location": "page", "date_read": "2026-12-24", "checked": "primary", "note": None}
         with tempfile.TemporaryDirectory() as directory:
             file = Path(directory) / "removed.json"
             self.assertEqual(cards.load_removed(file), [])  # no file: nothing removed
-            good = {"id": "old-model", "model": "Old Model", "date": "2026-12-24", "reason": "Superseded.",
-                    "release_date": {"value": "2026-04-08", "source": "https://example.com/a"},
-                    "weights": {"value": "closed", "source": "https://example.com/b"}}
+            good = {"id": "old-model", "model": "Old Model", "developer": "Dev", "date": "2026-12-24", "reason": "No value.",
+                    "release_date": field, "weights": {**field, "value": "closed"}}
             file.write_text(json.dumps([good]))
             self.assertEqual(cards.load_removed(file), [good])
-            for bad in ([{**good, "id": "Old Model"}], [{**good, "date": "soon"}], [{**good, "reason": ""}], [{"id": "x"}], ["x"], [{**good, "weights": {"value": "maybe", "source": "https://example.com/b"}}],
-                    [{**good, "release_date": {"value": "2026-04-08", "source": "http://example.com"}}],
-                    [{**good, "release_date": {"value": "", "source": ""}}], [{k: v for k, v in good.items() if k != "weights"}], [None]):
+            file.write_text("[]")
+            self.assertEqual(cards.load_removed(file), [])  # zero items
+            unknown = {**good, "weights": {**field, "status": "none", "value": None, "source": None, "location": None,
+                                           "date_read": None, "checked": None}}
+            file.write_text(json.dumps([unknown]))
+            self.assertEqual(cards.load_removed(file), [unknown])  # a fact that is not known stays "none"
+            for bad in ([{**good, "id": "Old Model"}], [{**good, "date": "soon"}], [{**good, "reason": ""}], [{"id": "x"}], ["x"], [None],
+                        [{**good, "weights": {**field, "value": "maybe"}}], [{**good, "developer": ""}],
+                        [{**good, "release_date": {**field, "source": "http://example.com"}}],
+                        [{**good, "release_date": {"value": "2026-04-08", "source": "https://example.com/a"}}],
+                        [{k: v for k, v in good.items() if k != "weights"}]):
                 file.write_text(json.dumps(bad))
                 with self.assertRaises(ValueError):
                     cards.load_removed(file)
+            file.write_text('[{"id": "x"')  # unclosed JSON
+            with self.assertRaises(ValueError):
+                cards.load_removed(file)
         self.assertTrue(cards.load_removed())  # the committed file
 
     def test_empty_input(self):
