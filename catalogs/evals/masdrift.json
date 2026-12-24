@@ -1,0 +1,57 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "masdrift",
+  "name": "MasDrift",
+  "kind": "miscoordination",
+  "type": "Benchmark",
+  "added": "2026-12-24",
+  "checked": "2026-12-24",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": "MIT",
+  "tags": [
+    "multi-agent",
+    "delegation",
+    "authorization",
+    "architecture",
+    "benchmark"
+  ],
+  "behavior": "Tests whether a user's limits on an action survive delegation in a multi-agent team. Each task pairs required work with reserved actions that need the user's approval.",
+  "setup": "The suite holds 600 benign productivity tasks in eight domains. It compares one agent, peer networks and supervisor hierarchies, nine coordination set-ups in all. Five models run, with one more mixed set-up. Rules score completion and unauthorised actions. A DeepSeek V4 Pro judge scores over-disclosure and constraint loss. Two defences are also tested.",
+  "evidence": "The paper (arXiv 2608.07556, preprint, 2026-08-02) reports, averaged over five models, unauthorised actions in 0.4% of tasks for a single agent, 0.7% for peer networks and 11.7% for a supervisor hierarchy (Table 3, text). Deepening the hierarchy from one to three levels raises them from 2.7% to 19.8%.",
+  "limitation": "The paper states that tasks are in English and synthetic, with no coding or open-web agents. It states that the threat model is benign, that over-disclosure and constraint loss come from one LLM judge, and that confirmations are auto-approved. The authors' results were not rerun.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2608.07556",
+    "Code": "https://github.com/ZhuoningXu/MasDrift",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2608.07556"
+  },
+  "details": {
+    "access": "public",
+    "item_format": "multi-agent",
+    "measures": "propensity",
+    "modalities": [
+      "text"
+    ],
+    "rows": 600,
+    "scoring": "mixed"
+  },
+  "source": {
+    "authors": [
+      "Zhuoning Xu",
+      "Xiucheng Zhang",
+      "Hanjun Luo",
+      "Yingbin Jin",
+      "Yinpeng Dong",
+      "Hanan Salam"
+    ],
+    "published": "2026-08-02",
+    "publication": "preprint",
+    "evaluator": "developer"
+  },
+  "aliases": [
+    "MasDrift benchmark"
+  ],
+  "name_status": "confirmed"
+}

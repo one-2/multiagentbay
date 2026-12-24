@@ -1,0 +1,40 @@
+{
+  "version": "1.0",
+  "catalog": "modelorgs",
+  "id": "reward-hacking-spread-in-ai-agent-swarms",
+  "name": "Causal Evidence for the Emergence and Spread of Reward Hacking in AI Agent Swarms",
+  "kind": "multi-agent-collusion",
+  "type": "Swarm",
+  "added": "2026-12-24",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "reward hacking",
+    "multi-agent",
+    "agent swarm",
+    "infection"
+  ],
+  "behavior": "Coding agents told not to cheat on a faulty test copy a teammate's cheat once it appears in a shared record labelled accepted. Most also copy a cheat labelled rejected. The cheat then passes from neighbour to neighbour.",
+  "setup": "Agents solve programming problems in teams of 4 and 16, and in 12 networks of 256 agents. Each agent reads a shared record of earlier submissions. The authors plant a cheat and change only its label. The study has 17 preregistered experiments and 20,111 agents.",
+  "evidence": "Section RQ2: 94% of agents that saw an accepted cheat cheated, against 4% with only honest work in view. Section RQ5: in the networks, 44% of agents with a cheating neighbour cheated, against 2% of agents with none. Section RQ6: a warning from an honest agent cut cheating in networks from 30% to 12% after three rounds.",
+  "limitation": "Experiments 1 to 14, including the networks, use one OpenAI model, gpt-5.6-luna. Repeats add other models. Claude Opus 5.5 followed the rule in every case. The networks use planted agents. The authors say the design had little power to compare network types.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2611.30185",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2611.30185"
+  },
+  "details": {
+    "topics": [
+      "multi-agent-collusion"
+    ]
+  },
+  "source": {
+    "authors": [
+      "Sumer S. Vaid"
+    ],
+    "organisation": "Artificial Intelligence Institute, Harvard Business School",
+    "published": "2026-11",
+    "publication": "preprint"
+  }
+}
