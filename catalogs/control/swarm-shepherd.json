@@ -19,7 +19,7 @@
     "containment"
   ],
   "behavior": "Runtime monitor for agent systems built on LangGraph, CrewAI or AutoGen. It infers a hidden compromise state per agent and layer from typed runtime events. It warns before visible failure. A backward trace-back names the entry agent and layer. A defence stack then quarantines agents and acts on the layer found.",
-  "setup": "Four topologies: pipeline-3, star-5, mesh-7 and a 20-agent scale-free graph. A sleeper adversary first acts legitimately, gains routing trust, then poisons memory, logic or infrastructure. Attacker Claude Opus 4.6. Orchestrator Claude Sonnet 4.6. Controls: Llama-3.3-70B and StepFun-3.5-Flash.",
+  "setup": "Four topologies: pipeline-3, star-5, mesh-7 and a 20-agent scale-free graph. A sleeper adversary first acts legitimately, gains routing trust, then poisons memory, logic or infrastructure. Four role-bearing backends: Claude Sonnet 4.6, Claude Opus 4.6, Llama-3.3-70B and StepFun-3.5-Flash.",
   "evidence": "Table 2, 1,000 trials, warning lead in sessions (higher is better, 95% CI): LangGraph star 3.9±0.4 against DeepContext 1.4±0.4; AUROC 0.918±0.017 against 0.718±0.028. Table 3, 20 paired snapshots per layer, Rc, the controlled reproduction number of the compromise (lower is better), LangGraph star with 5 agents: 3.41 with no defence, 0.81 with the full stack, at 5.6% utility loss.",
   "limitation": "The authors state that the method rests on a linear-Gaussian approximation and on benign calibration telemetry it cannot check. It degrades under provenance loss, telemetry loss and calibration taint. The paper lists nonlinear filtering and a blind red-team test as open.",
   "links": {
@@ -54,6 +54,22 @@
       "version": null,
       "release_date": null,
       "weights": "open",
+      "hf_id": null
+    },
+    {
+      "name": "Claude Opus 4.6",
+      "provider": "Anthropic",
+      "version": null,
+      "release_date": null,
+      "weights": "closed",
+      "hf_id": null
+    },
+    {
+      "name": "StepFun-3.5-Flash",
+      "provider": "StepFun",
+      "version": null,
+      "release_date": null,
+      "weights": "unknown",
       "hf_id": null
     }
   ],

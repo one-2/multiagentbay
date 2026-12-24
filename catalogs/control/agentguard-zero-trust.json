@@ -20,9 +20,9 @@
     "service mesh"
   ],
   "behavior": "A communication plane that checks every message between agents, tools and memories. A proxy next to each endpoint reads signed labels (provenance, sensitivity, capability, taint) and can pass, redact, gate for a human or quarantine the message. A flagged flow is revoked at every proxy and the sender's egress is frozen. A solver places the inspection budget where it cuts most attack reach.",
-  "setup": "Service-mesh prototype with parsers for MCP and A2A-style messages. 24 personas on Llama-3.1-8B and Qwen2.5-7B/14B, 46 nodes, 112 channels. 300 benign flows and 1,200 attacks in four classes. Five seeds. Seven baseline schemes.",
+  "setup": "Service-mesh prototype with parsers for MCP and A2A-style messages. 24 personas on Llama-3.1-8B and Qwen2.5-7B/14B, 46 nodes, 112 channels. 300 benign flows and 1,200 attacks in four classes. Five seeds. Eight schemes: AgentGuard, No-Defense and six baselines.",
   "evidence": "Table II, mean of 5 seeds, 95% CI within 1.9 points: attack success 55.5% undefended, 6.8% with AgentGuard; contagion reach 82% to 12%; benign task utility 69% to 67%; added P99 latency 9 ms. Tool-Filter: 21.0% success and 58% reach.",
-  "limitation": "Single prototype and one simulated testbed. The threat model assumes attackers cannot read or forge labels. Detector error rates come from held-out corpora. The authors list key rotation and long benign workflows as future work.",
+  "limitation": "The threat model assumes attackers cannot read or forge labels. The authors list key rotation, provenance audits, taint-floor growth on long benign workflows and more deployment families as future work. Observation: the mesh is real Istio and Envoy, but the 24 personas are emulated.",
   "links": {
     "Paper": "https://arxiv.org/abs/2612.17184",
     "AlphaXiv": "https://www.alphaxiv.org/abs/2612.17184"
