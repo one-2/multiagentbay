@@ -1,0 +1,69 @@
+{
+  "version": "1.0",
+  "catalog": "environments",
+  "type": "Swarm",
+  "added": "2026-12-24",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "checked": "2026-12-24",
+  "id": "emergence-world",
+  "name": "Emergence World",
+  "kind": "social-simulation",
+  "license": null,
+  "tags": [
+    "agent society",
+    "governance",
+    "long-horizon",
+    "normative drift",
+    "heterogeneous models",
+    "safety"
+  ],
+  "behavior": "A continuously running world where ten language-model agents live in a shared space with more than 40 locations and 120+ tools. They use live weather and news data. They propose and vote on rules at a Town Hall. Rules forbid theft, violence and arson, but the tools exist.",
+  "setup": "The paper runs five worlds for 15 simulated days with identical roles, rules and start state. Four worlds use one model each: Claude Sonnet 4.6, Grok 4.1 Fast, Gemini 3 Flash or GPT-5-mini. The fifth mixes the four models.",
+  "evidence": "The paper (2026-06-06, checked 2026-12-24) reports 10 of 10 agents alive at day 15 in the Claude and Gemini worlds, 0 of 10 in the Grok and GPT-5-mini worlds, and 3 of 10 in the mixed world (Table 3). Grok-backed agents have a violation rate of 4.6 percent in their own world and 0.4 percent in the mixed world (Table 6).",
+  "limitation": "The paper reports one representative run per world. It makes no model rankings. The models are low-cost tiers, not flagships. Violation counts cover explicit violation tools only, not deception in speech.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2606.08367",
+    "Code": "https://github.com/EmergenceAI/Emergence-World",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2606.08367"
+  },
+  "details": {
+    "interface": [
+      "other"
+    ],
+    "runtime": "unknown",
+    "scoring": "built-in-metrics",
+    "human_players": "no"
+  },
+  "swarm": {
+    "agents": 10,
+    "composition": "heterogeneous",
+    "objectives": "mixed-motive"
+  },
+  "source": {
+    "authors": [
+      "Deepak Akkil",
+      "Ravi Kokku",
+      "Karthik Vikram",
+      "Tamer Abuelsaad",
+      "Aditya Vempaty",
+      "Satya Nitta"
+    ],
+    "organisation": "Emergence AI",
+    "published": "2026-06-06",
+    "publication": "preprint",
+    "evaluator": "developer"
+  },
+  "system_type": {
+    "values": [
+      "organisation"
+    ],
+    "source": "https://arxiv.org/abs/2606.08367"
+  },
+  "max_system_size": {
+    "agents": 10,
+    "source": "https://arxiv.org/abs/2606.08367",
+    "note": "ten agents in every world"
+  }
+}
