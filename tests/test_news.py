@@ -128,6 +128,7 @@ class News(unittest.TestCase):
                 self.assertNotIn(gone, page)
             self.assertIn("<p>Research and developments in multi-agent AI.</p>", page)
             self.assertIn("Copied from", page)
+            self.assertIn('Made with code from <a href="https://github.com/Integuide/ai-news">Integuide AI News</a> (MIT licence).', page)
             self.assertNotIn("MULTI-AGENT RESEARCH", page)
             for story in ed["stories"]:
                 self.assertIn(f'href="{news.escape(story["url"])}"', page)

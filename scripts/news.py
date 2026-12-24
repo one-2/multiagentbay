@@ -26,6 +26,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DIGEST = ROOT / "news/digest.json"
 REPO = "https://github.com/one-2/multiagent-news"
 RAW = "https://raw.githubusercontent.com/one-2/multiagent-news/{}/{}"
+CODE = "https://github.com/Integuide/ai-news"
 LIVE = "https://www.stelliott.online/multiagent-news/"
 RECENT_DAYS = 7
 TEXT = ("date", "subject", "edition", "headline", "lede", "intro", "note", "disclaimer")
@@ -236,6 +237,7 @@ def render(digest, edition, header, footer):
         + f'<p class="meta">{e(edition["disclaimer"])}</p>'
         f'<p class="meta">Copied from <a href="{LIVE}">Multi-Agent News</a> '
         f'(<a href="{REPO}">one-2/multiagent-news</a>, commit <a href="{REPO}/commit/{e(commit)}">{e(commit[:7])}</a>).</p>'
+        f'<p class="meta">Made with code from <a href="{CODE}">Integuide AI News</a> (MIT licence).</p>'
     )
     text = (ROOT / "news.html").read_text().replace("<!--HEADER-->", header).replace("<!--FOOTER-->", footer)
     text = text.replace("<!--TITLE-->", e(f"{long_date(edition['date'])} \u00b7 News"))
