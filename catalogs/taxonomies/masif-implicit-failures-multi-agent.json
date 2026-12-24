@@ -1,0 +1,53 @@
+{
+  "version": "1.0",
+  "catalog": "taxonomies",
+  "id": "masif-implicit-failures-multi-agent",
+  "name": "MASIF: Implicit Failures for Process Observability in Multi-Agent Systems",
+  "kind": "failure-taxonomy",
+  "type": "Unknown",
+  "added": "2026-12-24",
+  "checked": "2026-12-24",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "implicit failures",
+    "traces",
+    "process observability"
+  ],
+  "behavior": "Defines implicit failures (IFs): local errors in a multi-agent trace that do not decide the final outcome. Two taxonomies classify them, 8 error types and 6 absorption patterns that show how the system handled each error.",
+  "setup": "An LLM judge (Gemini 3.1 Pro) annotated 1,828 traces from 9 benchmark configurations. The authors derived both taxonomies by open coding on 45 traces with 3 annotators. A replay study repairs one IF at a time.",
+  "evidence": "Read from the paper body, 2026-12-24. The corpus has 3,044 IFs. Table 2: Failed Tool Use is the largest type (24.5%). Table 3: Trivial issue is 36.6% of IFs, Unresolved propagation 17.6%, Peer repair 1.4%. The paper says absorption labels do not establish causal effects.",
+  "limitation": "The authors state that LLM annotation may add bias and miss subtle errors. Coverage of domains, architectures and models is limited. The replay study repairs one IF at a time.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2610.25852",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2610.25852"
+  },
+  "details": {
+    "structure": "flat-list",
+    "scope": [
+      "multi-agent",
+      "accident"
+    ],
+    "derivation": "empirical",
+    "machine_readable": "no",
+    "format": "paper"
+  },
+  "source": {
+    "authors": [
+      "Yanwei Huang",
+      "Arpit Narechania",
+      "Atanu Sinha"
+    ],
+    "published": "2026-10-19",
+    "publication": "preprint",
+    "organisation": "HKUST; Adobe Research"
+  },
+  "aliases": [
+    "Implicit failures in multi-agent systems",
+    "MASIF"
+  ],
+  "name_status": "confirmed"
+}

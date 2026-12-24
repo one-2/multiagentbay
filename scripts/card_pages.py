@@ -233,6 +233,17 @@ def result_table(card, found, names):
     return intro + f'<table class="card"><thead><tr>{head}</tr></thead>{groups}</table>'
 
 
+def earlier_note(card):
+    """One line on the card of an earlier model: it is off the frontier list, and why. Empty for a frontier card."""
+    note = card.get("archived")
+    if not note:
+        return ""
+    successor = f" Successor: {escape(note['successor'])}." if note.get("successor") else ""
+    return (f'<p class="meta earlier">Earlier model, not on the frontier list since {escape(note["date"])}. '
+            f'{escape(note["reason"])}{successor} The values below stay as read. '
+            f'<a href="earlier-models.html">Earlier models</a></p>')
+
+
 def card_body(card, suite_v, found=None, names=None):
     """The card page. With found (results.load), the per-model results of the catalogue entries follow the card."""
     extra = "" if found is None else result_table(card, found, names or {})
@@ -246,7 +257,7 @@ def card_body(card, suite_v, found=None, names=None):
         + "".join(card_row(row, values[row["id"]]) for row in rows) + "</tbody>"
         for area, rows in areas(suite_v))
     demo = f'<p class="demo">{DEMO_LINE}</p>' if has_placeholder(card) else ""
-    return (f'<h1>{escape(card["model"])}</h1>{demo}'
+    return (f'<h1>{escape(card["model"])}</h1>{demo}{earlier_note(card)}'
             f'<dl class="facts">{"".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in facts)}</dl>'
             f'<p class="meta">{coverage_line(card, suite_v)}</p>{KEY_CHECKS}'
             f'<table class="card"><thead><tr>{head}</tr></thead>{groups}</table>{extra}'
@@ -537,7 +548,8 @@ def grid_body(cards, suite_v, entries=(), charts=None):
     demo = f'<p class="demo">{DEMO_LINE}</p>' if any(map(has_placeholder, cards)) else ""
     return (f"<h1>Model cards</h1>{demo}"
             f'<p class="meta">Suite {escape(suite_v["version"])}, {escape(suite_v["date"])} · {len(cards)} models · '
-            f'Export: <a href="card-values.csv" download>CSV</a> · <a href="card-values.json" download>JSON</a></p>'
+            f'Export: <a href="card-values.csv" download>CSV</a> · <a href="card-values.json" download>JSON</a> · '
+            f'<a href="earlier-models.html">Earlier models</a></p>'
             f'<div class="frame">{TOOLS.format(options, models)}<p class="meta">{KEY}</p>'
             f'<div class="scroll" tabindex="0" role="region" aria-label="Model grid"><table class="grid">'
             f'<thead><tr><th scope="col"><span class="corner">Eval</span></th>{head}</tr></thead><tbody>{rows}</tbody>'
@@ -565,10 +577,62 @@ def document(title, body, header, footer, script=""):
 """
 
 
-def write(out, header, footer, suite_v, cards, found=None, names=None, charts=None):
+def earlier_body(earlier, removed, suite_v):
+    """The page of earlier models: archived cards (data and page kept) and removed cards (redirect only)."""
+    def kept(card):
+        note = card["archived"]
+        shown = sum(1 for v in card["values"] if v["status"] in RESULTS or v.get("sizes"))
+        successor = escape(note["successor"]) if note.get("successor") else "none"
+        return (f'<tr><th scope="row"><a href="card-{escape(card["id"])}.html">{escape(card["model"])}</a></th>'
+                f'<td data-label="Developer">{escape(card["developer"])}</td>'
+                f'<td data-label="Evals with a value">{shown} of {len(suite_v["rows"])}</td>'
+                f'<td data-label="Successor">{successor}</td><td data-label="Archived">{escape(note["date"])}</td>'
+                f'<td data-label="Reason">{escape(note["reason"])}</td></tr>')
+
+    def gone(item):
+        return (f'<tr><th scope="row">{escape(item["model"])}</th>'
+                f'<td data-label="Release date">{escape(item["release_date"]["value"])}</td>'
+                f'<td data-label="Weights">{escape(item["weights"]["value"])}</td>'
+                f'<td data-label="Removed">{escape(item["date"])}</td><td data-label="Reason">{escape(item["reason"])}</td></tr>')
+    kept_table = (f'<table class="card"><thead><tr>{heads(("Model", "Developer", "Evals with a value", "Successor", "Archived", "Reason"))}'
+                  f'</tr></thead><tbody>{"".join(map(kept, earlier))}</tbody></table>') if earlier else "<p>None.</p>"
+    gone_table = (f'<table class="card"><thead><tr>{heads(("Model", "Release date", "Weights", "Removed", "Reason"))}</tr></thead>'
+                  f'<tbody>{"".join(map(gone, removed))}</tbody></table>') if removed else "<p>None.</p>"
+    return ("<h1>Earlier models</h1>"
+            '<p class="meta">These models are not on the frontier list. The rule is in the spec, section 4d. '
+            '<a href="grid.html">Frontier model cards</a></p>'
+            "<h2>Archived: card page and data kept</h2>" + kept_table +
+            "<h2>Removed: no value to keep</h2><p>The page of each removed card redirects here.</p>" + gone_table)
+
+
+def redirect_page(item):
+    """A page at the old address of a removed card. It sends the reader to earlier-models.html."""
+    return f"""<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="refresh" content="0; url=earlier-models.html">
+  <link rel="canonical" href="earlier-models.html">
+  <title>{escape(item["model"])} · MultiAgentBay</title>
+</head>
+<body>
+<p>The card of {escape(item["model"])} is removed. See <a href="earlier-models.html">Earlier models</a>.</p>
+</body>
+</html>
+"""
+
+
+def write(out, header, footer, suite_v, cards, found=None, names=None, charts=None, removed=()):
+    """cards holds every card. The grid shows the frontier cards. Each card, archived or not, keeps its page."""
     for name in ("cards.css", "grid.js"):
         shutil.copy(ROOT / name, out / name)
-    (out / "grid.html").write_text(document("Model cards", grid_body(cards, suite_v, names or (), charts), header, footer,
+    shown = [card for card in cards if "archived" not in card]
+    (out / "grid.html").write_text(document("Model cards", grid_body(shown, suite_v, names or (), charts), header, footer,
                                             "grid.js"))
+    (out / "earlier-models.html").write_text(document(
+        "Earlier models", earlier_body([c for c in cards if "archived" in c], list(removed), suite_v), header, footer))
     for card in cards:
         (out / f"card-{card['id']}.html").write_text(document(card["model"], card_body(card, suite_v, found, names), header, footer))
+    for item in removed:
+        (out / f"card-{item['id']}.html").write_text(redirect_page(item))

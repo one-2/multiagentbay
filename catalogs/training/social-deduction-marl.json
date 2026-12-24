@@ -18,7 +18,7 @@
     "deception",
     "adversarial training"
   ],
-  "behavior": "Trains language-model agents with multi-agent reinforcement learning to find a hidden deceiver in free-form discussion. In Among Us, crewmates learn to name the imposter and imposters learn to deceive. Crewmates sometimes invent evidence, and imposters counter-accuse.",
+  "behavior": "Trains language-model agents with multi-agent reinforcement learning to find a hidden deceiver in free-form discussion. In Among Us, crewmates learn to name the imposter and imposters learn to deceive. Crewmates and imposters sometimes make statements not backed by evidence, and imposters counter-accuse.",
   "setup": "RWKV models (1.5B in ablations; 7B also run) train with independent PPO. A listening loss predicts the imposter. A speaking reward is the change in other crewmates' belief in the correct imposter. Iterated self-play trains crewmates against imposters. Games have 4 crewmates and 1 imposter. 3 seeds.",
   "evidence": "Authors' results, read from figures and text; no win-rate table. The full method wins about twice as often as RL alone. Base models win under 20%. Against adversarially trained imposters, crewmate win rate converges to 0.51 to 0.56 across seeds. Number of games not stated.",
   "limitation": "One simulated game, small models. The listening signal is specific to the game. A low KL term makes models drift from natural language. Training all crewmates at once gives degenerate silence. No test outside the game. Authors' experiments only.",
