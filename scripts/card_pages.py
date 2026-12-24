@@ -79,7 +79,7 @@ def card_notes(card, suite_v, changed=None):
     ran = sum(v["status"] == "run" for v in got)
     dates = sorted(v["date_read"] for v in got if v.get("date_read"))
     last = f" Last read {escape(dates[-1])}." if dates else ""
-    last += f" Last changed {escape(changed)}." if changed else ""
+    last += f" Values last changed {escape(changed)}." if changed else ""
     no_n = sum(v["n"] is None for v in got)
     return ('<ul class="meta notes">'
             f'<li>Tests: {len(got)} of {len(suite_v["rows"])} evals have a value.</li>'
@@ -93,7 +93,8 @@ def value_counts(cards):
     values = [v for card in cards for v in card["values"]]
     sourced = sum(v["status"] in RESULTS or bool(v["sizes"]) for v in values)
     placeholder = sum(v["status"] == "placeholder" for v in values)
-    return f"{len(values)} values: {sourced} with a source, {len(values) - sourced - placeholder} no data, {placeholder} placeholder"
+    held = f", {placeholder} placeholder" if placeholder else ""
+    return f"{len(values)} values: {sourced} with a source, {len(values) - sourced - placeholder} no data{held}"
 
 
 def has_placeholder(card):

@@ -47,18 +47,20 @@ class Review(unittest.TestCase):
         a = card("a", "Acme")
         a["values"][0].update(status="none", sizes=[])
         a["values"][1].update(status="none", sizes=[{"size": 1}])
+        for v in a["values"][2:]:
+            v.update(status="none", sizes=[])
         line = card_pages.value_counts([a])
         total = len(a["values"])
         self.assertIn(f"{total} values:", line)
-        self.assertRegex(line, r"(\d+) with a source, (\d+) no data, (\d+) placeholder")
-        self.assertEqual(sum(map(int, re.findall(r"(\d+) (?:with|no|placeholder)", line))), total)
+        self.assertNotIn("placeholder", line)  # none here, so the line does not say "0 placeholder"
+        self.assertEqual(sum(map(int, re.findall(r"(\d+) (?:with|no)", line))), total)
 
     def test_last_changed_shows_only_with_a_date(self):
         one = card("a", "Acme")
         one["values"][0].update(status="sourced", value=1.0, unit="%", source="https://example.org/", location="T1",
                                 checked="primary", date_read="2026-12-19")
-        self.assertIn("Last changed 2026-12-24.", card_pages.card_body(one, SUITE, changed="2026-12-24"))
-        self.assertNotIn("Last changed", card_pages.card_body(one, SUITE))
+        self.assertIn("Values last changed 2026-12-24.", card_pages.card_body(one, SUITE, changed="2026-12-24"))
+        self.assertNotIn("Values last changed", card_pages.card_body(one, SUITE))
 
     def test_last_changed_is_empty_without_history(self):
         import tempfile
@@ -66,3 +68,29 @@ class Review(unittest.TestCase):
         with tempfile.TemporaryDirectory() as root:
             self.assertEqual(changes.last_changed(root), {})
         self.assertRegex(next(iter(changes.last_changed(changes.ROOT).values()), "2000-01-01"), r"^\d{4}-\d\d-\d\d$")
+
+    def test_text_edit_keeps_the_date_and_a_value_change_moves_it(self):
+        import json
+        import os
+        import subprocess
+        import tempfile
+        from pathlib import Path
+        import changes
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "cards").mkdir()
+
+            def commit(day, note, value):
+                field = {"row": "r1", "status": "sourced", "value": value, "unit": "%", "n": 4, "spread": None, "note": note}
+                text = json.dumps({"id": "m", "model": "M", "values": [field]}, indent=note and 2 or None)
+                (root / "cards/m.json").write_text(text)
+                env = {**os.environ, "GIT_COMMITTER_DATE": f"{day}T12:00:00Z", "GIT_AUTHOR_DATE": f"{day}T12:00:00Z"}
+                subprocess.run(["git", "-C", tmp, "add", "-A"], check=True, env=env)
+                subprocess.run(["git", "-C", tmp, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", day], check=True, env=env)
+            subprocess.run(["git", "-C", tmp, "init", "-q"], check=True)
+            commit("2026-12-01", "a", 1.0)
+            self.assertEqual(changes.last_changed(root), {"m": "2026-12-01"})  # a new card counts from its first day
+            commit("2026-12-10", "b", 1.0)  # text and format only
+            self.assertEqual(changes.last_changed(root), {"m": "2026-12-01"})
+            commit("2026-12-20", "b", 2.0)  # one value
+            self.assertEqual(changes.last_changed(root), {"m": "2026-12-20"})
