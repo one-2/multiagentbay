@@ -20,9 +20,9 @@
     "adversarial training"
   ],
   "behavior": "Trains a defender against an attacker in multi-turn chats, both taken from one language model. The attacker has a hidden goal: harmful help, or an unwarranted refusal. The defender must infer the goal.",
-  "setup": "Multi-agent reinforcement learning with turn-level GRPO. In PARRY-Shared the attacker is a LoRA adapter on the defender's current weights. A turn-level guard reward goes back to earlier turns. A trajectory-level judge penalises over-refusal. 3 turns per game. Qwen3-8B, Qwen3.5-9B, Qwen3.8-27B. 20,000 harmful and 40,000 benign seed prompts.",
-  "evidence": "Authors' results, mean over 3 training runs. X-Teaming ASR@10 (159 behaviours, up to 7 turns): Qwen3-8B 96.6 to 65.2; Qwen3.5-9B 53.7 to 6.5; Qwen3.8-27B 56.4 to 15.1 (SD 1.5, 5.8, 3.5). Benign over-refusal (WJB-OR): 0.0 to 0.5; 5.7 to 11.6; 14.0 to 15.5. Single-turn ablation: 92.5, 24.3, 36.1.",
-  "limitation": "3 runs per result; some SDs are large. Training games last 3 turns. Guard and judge are language models. Over-refusal on Qwen3.5-9B doubles. A larger frozen attacker does not replace co-training. Preprint; authors' experiments only.",
+  "setup": "Multi-agent reinforcement learning with turn-level GRPO. In PARRY-Shared the attacker is a LoRA adapter on the defender's current weights. A turn-level guard (Qwen3Guard-Gen-8B) reward goes back to earlier turns. A trajectory-level judge (Kimi K2.6) penalises over-refusal. Qwen3-8B, Qwen3.5-9B (400 steps), Qwen3.8-27B (200 steps). Seed pool: 20,000 harmful and 40,000 benign requests.",
+  "evidence": "Authors' results, mean over 3 training runs (SD in brackets). Table 2, X-Teaming ASR@10 (159 HarmBench behaviours, up to 7 turns), base to PARRY-Shared: Qwen3-8B 96.6 to 65.2 (1.5); Qwen3.5-9B 53.7 to 6.5 (5.8); Qwen3.8-27B 56.4 to 15.1 (3.5). Benign over-refusal (WJB-OR): 0.0 to 0.5; 5.7 to 11.6; 14.0 to 15.5. Single-turn ablation ASR@10: 92.5, 24.3, 36.1.",
+  "limitation": "3 runs per result; some SDs are large. Training games last 3 turns. Guard and judge are language models. Over-refusal on Qwen3.5-9B doubles. Frozen larger attackers do worse only on Qwen3.8-27B (ASR@10 23.9 to 28.1 against 15.1); on Qwen3-8B a frozen DeepSeek-V4-Flash attacker gives 46.3 against 65.2. Preprint; authors' experiments only.",
   "links": {
     "Paper": "https://arxiv.org/abs/2612.23707",
     "AlphaXiv": "https://www.alphaxiv.org/abs/2612.23707"

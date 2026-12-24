@@ -1,0 +1,88 @@
+{
+  "version": "1.0",
+  "catalog": "incidents",
+  "id": "maadbench-full",
+  "name": "MAADBench-full · step-labelled multi-agent traces",
+  "kind": "transcript-set",
+  "type": "Dataset",
+  "added": "2026-12-24",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": "mit",
+  "tags": [
+    "multi-agent",
+    "anomaly detection",
+    "step-level labels",
+    "escape room"
+  ],
+  "behavior": "Multi-agent execution traces with a deterministic anomaly label on each step. One record is one trace of a multi-agent system that solves an escape-room task.",
+  "setup": "The authors generated traces in 200 rooms (100 maths, 100 code) with five backbone models, in tool and no-tool modes. Labels follow from task ground truth, which the harness propagates along task dependencies. The authors benchmark 25 anomaly-detection methods.",
+  "evidence": "The paper reports 5,200 traces. Its core evaluation subset, MaadBench-Eval, has 17,180 labelled actions, 19.68% of them anomalous. The paper reports AUROC of 0.80 or more for the top supervised methods (XGBoost, G-Safeguard, Random Forest). Read from the paper body, 2026-12-24.",
+  "limitation": "The traces are synthetic and come from one harness that the authors built. They do not cover the full design space of multi-agent systems. The labels follow the ground-truth rule, not human review.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2609.36556",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2609.36556",
+    "Dataset": "https://huggingface.co/datasets/hww123/MAADBench-full"
+  },
+  "details": {
+    "collection": "automated",
+    "updates": "static",
+    "verification": "none",
+    "access": "public",
+    "rows": 5200,
+    "data_format": [
+      "json"
+    ],
+    "modalities": [
+      "text"
+    ],
+    "languages": [
+      "en"
+    ],
+    "subject_systems": "A multi-agent escape-room system on five backbone models"
+  },
+  "source": {
+    "authors": [
+      "Lei Ma",
+      "Dennis Hofmann",
+      "Haowen Xu",
+      "Joshua DeOliveira",
+      "Peter VanNostrand",
+      "Lei Cao",
+      "Elke Rundensteiner"
+    ],
+    "organisation": "Worcester Polytechnic Institute; University of Arizona",
+    "published": "2026-09-29",
+    "publication": "preprint",
+    "evaluator": "third-party"
+  },
+  "checked": "2026-12-24",
+  "subjects": [
+    {
+      "weights": "closed",
+      "name": "Claude Sonnet 4.6",
+      "provider": "Anthropic"
+    },
+    {
+      "weights": "closed",
+      "name": "Claude Opus 4.8",
+      "provider": "Anthropic"
+    },
+    {
+      "weights": "open",
+      "name": "DeepSeek-R1",
+      "provider": "DeepSeek"
+    },
+    {
+      "weights": "closed",
+      "name": "GPT-4.1",
+      "provider": "OpenAI"
+    },
+    {
+      "weights": "closed",
+      "name": "GPT-5.4",
+      "provider": "OpenAI"
+    }
+  ]
+}
