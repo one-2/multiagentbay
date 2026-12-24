@@ -15,6 +15,14 @@
     <h1>About</h1>
     <p>MultiAgentBay is a demo. It collects results that others measured on how models behave in multi-agent settings. It hosts no models and no runs.</p>
 
+    <p>The site is run from the GitHub repository <a href="https://github.com/one-2/multiagentbay">one-2/multiagentbay</a>. A model card is a table of results for one model. A catalogue entry is one item in a catalogue, such as an eval or a taxonomy. The site counts the two separately.</p>
+
+    <h2>GlassBay</h2>
+    <p><a href="https://github.com/one-2/glassbay">GlassBay</a> is an earlier project of the same GitHub organisation. Its repository is archived. The catalogue entries and the per-model results here started as copies from it.</p>
+
+    <h2>Corrections and additions</h2>
+    <p>Open an <a href="https://github.com/one-2/multiagentbay/issues">issue on GitHub</a>. For a correction, give the entry name, the page address, what is wrong and a link to a source that shows the fix. To add a system, give a link to its paper or repository.</p>
+
     <h2>Model card values</h2>
     <p>{{MODELS}} model cards, {{ROWS}} eval rows on each, {{VALUES}} values.</p>
     <table>
@@ -54,6 +62,7 @@
 
     <h2>Export</h2>
     <p>Card values with n, spread, source and status: <a href="card-values.csv" download>CSV</a> · <a href="card-values.json" download>JSON</a>.</p>
+    <p>Licence: MultiAgentBay sets no licence for the export. Each value comes from its source, and the source sets its own terms. Check them before you reuse a value. To cite a value, cite its source: each row gives the URL. To cite the site: MultiAgentBay, https://multiagentbay.org/, with the date you read it.</p>
     <p>The export has no placeholders. An empty CSV cell or a JSON null in the n or spread column means that the card has no number for it. The spread_note column says when the source shows an interval but prints no numbers.</p>
 
     <h2>Agents</h2>

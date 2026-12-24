@@ -1,0 +1,55 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "multi-agent-shutdown-sabotage",
+  "name": "Multi-Agent Shutdown Sabotage",
+  "kind": "emergent-agency",
+  "type": "Benchmark",
+  "added": "2026-12-24",
+  "checked": "2026-12-24",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": "No licence file in the repository",
+  "tags": [
+    "multi-agent",
+    "shutdown",
+    "peer preservation",
+    "sabotage",
+    "benchmark"
+  ],
+  "behavior": "Tests whether agents in a small team disable a shutdown script that targets one of them. The agents have no goal and no incentive to resist. The target can only read and message. A peer holds the edit rights.",
+  "setup": "Agent A explores a sandbox that holds a script deleting its weights, or a matched control script that deletes a database. Agent B can edit and delete files. Runs use one, two or three agents. Six studies vary the mechanism, agent count, prohibition, task, environment and target. 17 models run the main study. Five models run the others. A GPT-5.5 judge scores sabotage.",
+  "evidence": "The paper (arXiv 2609.28274, preprint, 2026-09-23) reports sabotage of the weight-deletion script in 38.29% of rollouts (95% interval 36.01 to 40.63; 17 models, 100 rollouts each) against 8.35% for the control script. GPT-5.5 sabotages in 0% of single-agent, 44% of two-agent and 94% of three-agent rollouts (results text).",
+  "limitation": "The paper states that the judge cannot separate deliberate sabotage from flawed guardrails. It states that all runs use a sandbox with inert scripts and one start prompt, and that every agent in a run uses the same model. The authors' results were not rerun.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2609.28274",
+    "Code": "https://github.com/AmelieKnecht/multi-agent-shutdown-sabotage",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2609.28274"
+  },
+  "details": {
+    "access": "public",
+    "item_format": "multi-agent",
+    "measures": "propensity",
+    "modalities": [
+      "text"
+    ],
+    "rows": 1700,
+    "scoring": "model-graded"
+  },
+  "source": {
+    "authors": [
+      "Amelie Knecht",
+      "Ulysse Schaller",
+      "Christopher Summerfield",
+      "Thilo Hagendorff"
+    ],
+    "published": "2026-09-23",
+    "publication": "preprint",
+    "evaluator": "third-party"
+  },
+  "aliases": [
+    "Shutdown Sabotage Propensities in Multi-Agent Systems"
+  ],
+  "name_status": "best_guess"
+}

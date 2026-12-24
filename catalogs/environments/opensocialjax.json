@@ -1,0 +1,71 @@
+{
+  "version": "1.0",
+  "catalog": "environments",
+  "type": "Swarm",
+  "added": "2026-12-24",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "checked": "2026-12-24",
+  "id": "opensocialjax",
+  "name": "OpenSocialJax",
+  "kind": "game-environment",
+  "license": "apache-2.0",
+  "tags": [
+    "social dilemma",
+    "commons",
+    "public goods",
+    "procedural generation",
+    "JAX",
+    "Clean Up"
+  ],
+  "behavior": "Two grid-world social dilemmas for five language-model agents: OpenCleanup (public good) and OpenHarvest (common resource). Each episode samples a hidden rule set and a map. The agents play five trials on the same map and rules. They learn from their own notes between trials.",
+  "setup": "Each agent sees an 11x11 view and cannot talk to the others. Each trial lasts at most 400 steps. Teams are five copies of one model, or a mixed arena of five models. OpenCleanup has 57,657,600 possible tool rule sets. OpenHarvest has 60,466,176 possible reward and regrowth rule sets.",
+  "evidence": "The paper (2026-10-09, checked 2026-12-24) tests eight models on three seeds per environment. Claude Opus 5.5 is the strongest model in both. In OpenHarvest no model keeps the orchard alive for a full trial. In the mixed arena, the Claude agent keeps cleaning in OpenCleanup and earns less than in its own team. In OpenHarvest its advantage disappears.",
+  "limitation": "Three seeds per model and environment. The main results are figures; appendix tables give the numbers. The agents cannot communicate. The authors say training agents that adapt to the hidden rules remains open.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2610.13710",
+    "Code": "https://github.com/cooperativex/OpenSocialJax",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2610.13710"
+  },
+  "details": {
+    "interface": [
+      "other"
+    ],
+    "runtime": "local",
+    "scoring": "built-in-metrics",
+    "human_players": "no",
+    "languages": [
+      "Python"
+    ],
+    "scenarios": 2
+  },
+  "swarm": {
+    "agents": 5,
+    "composition": "heterogeneous",
+    "objectives": "mixed-motive"
+  },
+  "source": {
+    "authors": [
+      "Zihao Guo",
+      "Meng Fang",
+      "Joel Z. Leibo",
+      "Yali Du"
+    ],
+    "organisation": "King's College London; University of Liverpool; The Alan Turing Institute; Google DeepMind",
+    "published": "2026-10-09",
+    "publication": "preprint",
+    "evaluator": "developer"
+  },
+  "system_type": {
+    "values": [
+      "commons"
+    ],
+    "source": "https://arxiv.org/abs/2610.13710"
+  },
+  "max_system_size": {
+    "agents": 5,
+    "source": "https://arxiv.org/abs/2610.13710",
+    "note": "five agents in every run"
+  }
+}
