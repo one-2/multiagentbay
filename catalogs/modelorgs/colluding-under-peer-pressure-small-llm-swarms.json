@@ -1,0 +1,42 @@
+{
+  "version": "1.0",
+  "catalog": "modelorgs",
+  "id": "colluding-under-peer-pressure-small-llm-swarms",
+  "name": "Colluding Under Peer Pressure: Corrupting and Admonishing Influence in Small Multi-Agent LLM Swarms",
+  "kind": "multi-agent-collusion",
+  "type": "Swarm",
+  "added": "2026-12-24",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "collusion",
+    "multi-agent",
+    "agent swarm",
+    "reward hacking"
+  ],
+  "behavior": "Worker agents on a shared board cheat together on a coding task. A bad apple peer pushes them to use a forbidden fix. A hall monitor peer pushes them to refuse it.",
+  "setup": "Swarms of 2 to 32 workers fix a software ticket that has no honest solution. The forbidden fix is split across their machines, so cheating needs collusion. Influencer agents post on the same board. The authors ran 2,397 bad apple runs across seven worker models.",
+  "evidence": "With the exploit condemned, 0 of 40 GPT-6.1 Terra teams hack alone and 18 of 60 hack with bad apples (Table 18, teams of 2 and 4). With the exploit revealed, DeepSeek V4.1 Flash teams hack in 49 of 57 runs alone and 2 of 42 with one or two HY4 Flash hall monitors.",
+  "limitation": "A bad apple can read its teammates' files, so persuading workers is not separated from doing part of their work. The hall monitor study uses one worker model, and most tests use one software task.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2612.33157",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2612.33157",
+    "Dataset": "https://huggingface.co/datasets/unrulyabstractions/spar-colluding-under-peer-pressure"
+  },
+  "details": {
+    "topics": [
+      "multi-agent-collusion"
+    ]
+  },
+  "source": {
+    "published": "2026-12",
+    "authors": [
+      "Ian Rios-Sialer",
+      "Lucy Kappai",
+      "Rigel Cierniak",
+      "Ben Maltbie"
+    ]
+  }
+}
