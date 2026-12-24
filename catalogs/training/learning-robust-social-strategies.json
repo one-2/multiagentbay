@@ -1,0 +1,55 @@
+{
+  "version": "1.0",
+  "catalog": "training",
+  "id": "learning-robust-social-strategies",
+  "name": "Learning Robust Social Strategies with Large Language Models",
+  "kind": "adversarial-training",
+  "type": "Tool",
+  "added": "2026-12-24",
+  "checked": "2026-12-24",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "reinforcement learning",
+    "social dilemma",
+    "cooperation",
+    "opponent-learning awareness"
+  ],
+  "behavior": "Fine-tunes language models to cooperate without being exploited in multi-agent social dilemmas. Plain multi-agent reinforcement learning makes models defect. Advantage Alignment lets each agent weigh how its action changes the other agent's advantage.",
+  "setup": "Advantage Alignment adapted to language models, with a multi-turn group baseline and a buffer of past agents for self-play. Three two-player games: Iterated Prisoner's Dilemma, Split No-Comm, Trust-and-Split (new; uses natural-language talk). Qwen2.5-7B-Instruct with LoRA, 8 seeds, 256 games per seed.",
+  "evidence": "Authors' results, mean +/- SD over 8 seeds. Split No-Comm self-play welfare 109.8 +/- 17.5; defectors 82.5 +/- 0.0. Trust-and-Split self-play 41.6 +/- 8.5. Ablation (Trust-and-Split): full 41.34 +/- 8.12; no advantage term 29.04 +/- 0.92; no group baseline 26.96 +/- 0.96. An RL agent exploits gpt-oss-120b (3 seeds).",
+  "limitation": "Qwen2.5 family only (Olmo3 7B diverged in 3 of 3 seeds). Two players only. 2 of 8 seeds converge to greedy play. Robustness is empirical, not proven. Needs other agents' advantages during training. Authors' experiments only.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2511.19405",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2511.19405"
+  },
+  "details": {
+    "threat": [
+      "other"
+    ],
+    "stage": "training",
+    "oversight": "automated",
+    "setting": [
+      "multi-agent"
+    ],
+    "attack_policy": "Defecting and exploiting opponents (including frontier models in a small test) in repeated social dilemmas; the trained agent plays them in self-play and against fixed strategies.",
+    "measures_usefulness": "yes"
+  },
+  "source": {
+    "authors": [
+      "Dereck Piche",
+      "Mohammed Muqeeth",
+      "Milad Aghajohari",
+      "Juan Duque",
+      "Michael Noukhovitch",
+      "Aaron Courville"
+    ],
+    "organisation": "Mila; Université de Montréal",
+    "published": "2025-11-24",
+    "publication": "peer-reviewed",
+    "evaluator": "developer"
+  }
+}

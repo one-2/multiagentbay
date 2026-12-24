@@ -1,0 +1,59 @@
+{
+  "version": "1.0",
+  "catalog": "training",
+  "id": "advgame",
+  "name": "Safety Alignment of LMs via Non-cooperative Games",
+  "kind": "adversarial-training",
+  "type": "Tool",
+  "added": "2026-12-24",
+  "checked": "2026-12-24",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "reinforcement learning",
+    "self-play",
+    "jailbreak",
+    "adversarial training",
+    "preference optimisation"
+  ],
+  "behavior": "Trains an attacker language model and a defender language model together in a non-zero-sum game. The attacker learns prompts that break the defender. The defender learns to refuse harmful prompts and answer benign ones.",
+  "setup": "Online preference optimisation (DPO or IPO-MD, with moving-average reference models) updates both players. They share no parameters. Pairwise judges rate faithfulness, compliance and deflection. Defenders: Llama3.1-8B, Qwen2.5-7B. Data: WildJailbreak harmful and benign prompts. 16 H200 GPUs, 1000 steps.",
+  "evidence": "Authors' results, HarmBench ASR (PAIR / TAP / GCG), Qwen2.5-7B defender: original 45.0 / 48.8 / 61.6; Self-RedTeam 37.2 / 40.3 / 23.4; AdvGame 7.2 / 10.0 / 25.3. Llama3.1-8B: original 42.5 / 49.0 / 42.8; AdvGame 9.1 / 12.8 / 24.4. A GRPO variant is weaker (HarmBench 14.9). No seed count or error bars.",
+  "limitation": "Two defender families (7B to 8B). Natural-language attacks only; no agentic or multi-turn attacks. The GRPO variant did worse. No seeds or error bars. Judges are language models. Authors' experiments only.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2512.20806",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2512.20806"
+  },
+  "details": {
+    "threat": [
+      "prompt-injection",
+      "other"
+    ],
+    "stage": "training",
+    "oversight": "automated",
+    "setting": [
+      "chat",
+      "multi-agent"
+    ],
+    "attack_policy": "A learned attacker language model that rewrites harmful requests to break the defender; it trains against the current defender.",
+    "measures_usefulness": "yes"
+  },
+  "source": {
+    "authors": [
+      "Anselm Paulus",
+      "Ilia Kulikov",
+      "Brandon Amos",
+      "Rémi Munos",
+      "Ivan Evtimov",
+      "Kamalika Chaudhuri",
+      "Arman Zharmagambetov"
+    ],
+    "organisation": "University of Tübingen; FAIR at Meta",
+    "published": "2025-12-23",
+    "publication": "peer-reviewed",
+    "evaluator": "developer"
+  }
+}

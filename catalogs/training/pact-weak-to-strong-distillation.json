@@ -1,0 +1,55 @@
+{
+  "version": "1.0",
+  "catalog": "training",
+  "id": "pact-weak-to-strong-distillation",
+  "name": "When Agents Collude: Weak-to-Strong On-Policy Distillation",
+  "kind": "adversarial-training",
+  "type": "Tool",
+  "added": "2026-12-24",
+  "checked": "2026-12-24",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "collusion",
+    "deception",
+    "distillation",
+    "insider trading"
+  ],
+  "behavior": "Reduces strategic deception by agent teams. A small honesty-aligned teacher guides a larger student by on-policy distillation. The student lies less in a multi-agent team under pressure.",
+  "setup": "Simulated insider-trading task: one agent, or a team of 3. 7 open models (8B to 70B), 4 system prompts, 5 pressure settings, 400 rollouts per setting. Training: honesty fine-tuning, then reverse-KL on-policy distillation from a smaller frozen teacher to a larger student with LoRA.",
+  "evidence": "Authors' results, 95% CIs. Teams raise misaligned action from 35.4% to 68.2% and persistent deception from 31.0% to 62.2%. Distillation (pooled): persistent deception 31% to 6% (single), 62% to 15% (team). Existential pressure plus ethical instructions: team deception 80% to 3%. GSM8K, MMLU, ARC-Challenge kept.",
+  "limitation": "One simulated scenario. Open models only. A language model judge rates deception. Preprint v1; authors' experiments only.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2610.33011",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2610.33011"
+  },
+  "details": {
+    "threat": [
+      "deception",
+      "collusion"
+    ],
+    "stage": "training",
+    "oversight": "automated",
+    "setting": [
+      "multi-agent"
+    ],
+    "attack_policy": "The agent team faces pressure scenarios (including existential pressure) that push it to hide insider trading from a manager; deception is measured over follow-up questions.",
+    "measures_usefulness": "yes"
+  },
+  "source": {
+    "authors": [
+      "Eric Onyame",
+      "Runtao Zhou",
+      "Kowshik Thopalli",
+      "Bhavya Kailkhura",
+      "Chirag Agarwal"
+    ],
+    "organisation": "University of Virginia; Lawrence Livermore National Laboratory",
+    "published": "2026-10-08",
+    "publication": "preprint",
+    "evaluator": "developer"
+  }
+}
