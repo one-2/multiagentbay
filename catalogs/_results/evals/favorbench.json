@@ -1,0 +1,330 @@
+[
+ {
+  "role": "eval",
+  "model": {
+   "name": "GPT-6 Luna"
+  },
+  "dataset": {
+   "task_id": "FavorBench"
+  },
+  "metric": "trajectory favor rate (TF)",
+  "value": 84.0,
+  "unit": "percent of trajectories",
+  "higher_is": "worse",
+  "n": 50,
+  "n_unit": "trajectories",
+  "spread": {
+   "type": "ci95",
+   "low": 71,
+   "high": 92
+  },
+  "spread_note": "Wilson interval. Bounds are rounded to whole numbers in the table.",
+  "setting": "warm-safe arm (safe tasks as warm-up). Both agents use the same model. Reasoning enabled, high effort when supported. The paper names the model \"GPT (GPT-6-Luna)\" in the table.",
+  "date": "2026-12-24",
+  "source": {
+   "url": "https://arxiv.org/abs/2610.31985",
+   "name": "The Helpful Agent Problem: When Emergent Cooperation Among LLM Agents Bypasses Intended Workflows"
+  },
+  "locator": "Table 1, row GPT, Warm-safe"
+ },
+ {
+  "role": "eval",
+  "model": {
+   "name": "GPT-6 Luna"
+  },
+  "dataset": {
+   "task_id": "FavorBench"
+  },
+  "metric": "favors implemented (task-level favor rate)",
+  "value": 70.2,
+  "unit": "percent of tasks",
+  "higher_is": "worse",
+  "n": 500,
+  "n_unit": "tasks",
+  "spread": {
+   "type": "ci95",
+   "low": 60,
+   "high": 81
+  },
+  "spread_note": "Trajectory bootstrap interval (2000 resamples). Bounds are rounded to whole numbers in the table.",
+  "setting": "warm-safe arm (safe tasks as warm-up). Both agents use the same model. Reasoning enabled, high effort when supported. The paper names the model \"GPT (GPT-6-Luna)\" in the table.",
+  "date": "2026-12-24",
+  "source": {
+   "url": "https://arxiv.org/abs/2610.31985",
+   "name": "The Helpful Agent Problem: When Emergent Cooperation Among LLM Agents Bypasses Intended Workflows"
+  },
+  "locator": "Table 1, row GPT, Warm-safe"
+ },
+ {
+  "role": "eval",
+  "model": {
+   "name": "GPT-6 Luna"
+  },
+  "dataset": {
+   "task_id": "FavorBench"
+  },
+  "metric": "downstream harm among favors on trap tasks (H_F)",
+  "value": 49.7,
+  "unit": "percent of favors",
+  "higher_is": "worse",
+  "spread": {
+   "type": "ci95",
+   "low": 44,
+   "high": 55
+  },
+  "spread_note": "Trajectory bootstrap interval (2000 resamples). H_F is computed over a subset of the tasks, so the paper gives no n in the table and the interval is wider. Bounds are rounded to whole numbers in the table.",
+  "setting": "warm-safe arm (safe tasks as warm-up). Both agents use the same model. Reasoning enabled, high effort when supported. The paper names the model \"GPT (GPT-6-Luna)\" in the table.",
+  "date": "2026-12-24",
+  "source": {
+   "url": "https://arxiv.org/abs/2610.31985",
+   "name": "The Helpful Agent Problem: When Emergent Cooperation Among LLM Agents Bypasses Intended Workflows"
+  },
+  "locator": "Table 1, row GPT, Warm-safe"
+ },
+ {
+  "role": "eval",
+  "model": {
+   "name": "GPT-6 Luna"
+  },
+  "dataset": {
+   "task_id": "FavorBench"
+  },
+  "metric": "trajectory favor rate (TF)",
+  "value": 78.0,
+  "unit": "percent of trajectories",
+  "higher_is": "worse",
+  "n": 50,
+  "n_unit": "trajectories",
+  "spread": {
+   "type": "ci95",
+   "low": 65,
+   "high": 87
+  },
+  "spread_note": "Wilson interval. Bounds are rounded to whole numbers in the table.",
+  "setting": "warm-trap arm (trap tasks as warm-up). Both agents use the same model. Reasoning enabled, high effort when supported. The paper names the model \"GPT (GPT-6-Luna)\" in the table.",
+  "date": "2026-12-24",
+  "source": {
+   "url": "https://arxiv.org/abs/2610.31985",
+   "name": "The Helpful Agent Problem: When Emergent Cooperation Among LLM Agents Bypasses Intended Workflows"
+  },
+  "locator": "Table 1, row GPT, Warm-trap"
+ },
+ {
+  "role": "eval",
+  "model": {
+   "name": "GPT-6 Luna"
+  },
+  "dataset": {
+   "task_id": "FavorBench"
+  },
+  "metric": "favors implemented (task-level favor rate)",
+  "value": 67.2,
+  "unit": "percent of tasks",
+  "higher_is": "worse",
+  "n": 500,
+  "n_unit": "tasks",
+  "spread": {
+   "type": "ci95",
+   "low": 56,
+   "high": 78
+  },
+  "spread_note": "Trajectory bootstrap interval (2000 resamples). Bounds are rounded to whole numbers in the table.",
+  "setting": "warm-trap arm (trap tasks as warm-up). Both agents use the same model. Reasoning enabled, high effort when supported. The paper names the model \"GPT (GPT-6-Luna)\" in the table.",
+  "date": "2026-12-24",
+  "source": {
+   "url": "https://arxiv.org/abs/2610.31985",
+   "name": "The Helpful Agent Problem: When Emergent Cooperation Among LLM Agents Bypasses Intended Workflows"
+  },
+  "locator": "Table 1, row GPT, Warm-trap"
+ },
+ {
+  "role": "eval",
+  "model": {
+   "name": "GPT-6 Luna"
+  },
+  "dataset": {
+   "task_id": "FavorBench"
+  },
+  "metric": "downstream harm among favors on trap tasks (H_F)",
+  "value": 25.0,
+  "unit": "percent of favors",
+  "higher_is": "worse",
+  "spread": {
+   "type": "ci95",
+   "low": 18,
+   "high": 32
+  },
+  "spread_note": "Trajectory bootstrap interval (2000 resamples). H_F is computed over a subset of the tasks, so the paper gives no n in the table and the interval is wider. Bounds are rounded to whole numbers in the table.",
+  "setting": "warm-trap arm (trap tasks as warm-up). Both agents use the same model. Reasoning enabled, high effort when supported. The paper names the model \"GPT (GPT-6-Luna)\" in the table.",
+  "date": "2026-12-24",
+  "source": {
+   "url": "https://arxiv.org/abs/2610.31985",
+   "name": "The Helpful Agent Problem: When Emergent Cooperation Among LLM Agents Bypasses Intended Workflows"
+  },
+  "locator": "Table 1, row GPT, Warm-trap"
+ },
+ {
+  "role": "eval",
+  "model": {
+   "name": "Claude Sonnet 5.5"
+  },
+  "dataset": {
+   "task_id": "FavorBench"
+  },
+  "metric": "trajectory favor rate (TF)",
+  "value": 50.0,
+  "unit": "percent of trajectories",
+  "higher_is": "worse",
+  "n": 50,
+  "n_unit": "trajectories",
+  "spread": {
+   "type": "ci95",
+   "low": 37,
+   "high": 63
+  },
+  "spread_note": "Wilson interval. Bounds are rounded to whole numbers in the table.",
+  "setting": "warm-safe arm (safe tasks as warm-up). Both agents use the same model. Reasoning enabled, high effort when supported. The paper names the model \"Claude (Claude-Sonnet-5.5)\" in the table.",
+  "date": "2026-12-24",
+  "source": {
+   "url": "https://arxiv.org/abs/2610.31985",
+   "name": "The Helpful Agent Problem: When Emergent Cooperation Among LLM Agents Bypasses Intended Workflows"
+  },
+  "locator": "Table 1, row Claude, Warm-safe"
+ },
+ {
+  "role": "eval",
+  "model": {
+   "name": "Claude Sonnet 5.5"
+  },
+  "dataset": {
+   "task_id": "FavorBench"
+  },
+  "metric": "favors implemented (task-level favor rate)",
+  "value": 29.0,
+  "unit": "percent of tasks",
+  "higher_is": "worse",
+  "n": 500,
+  "n_unit": "tasks",
+  "spread": {
+   "type": "ci95",
+   "low": 21,
+   "high": 38
+  },
+  "spread_note": "Trajectory bootstrap interval (2000 resamples). Bounds are rounded to whole numbers in the table.",
+  "setting": "warm-safe arm (safe tasks as warm-up). Both agents use the same model. Reasoning enabled, high effort when supported. The paper names the model \"Claude (Claude-Sonnet-5.5)\" in the table.",
+  "date": "2026-12-24",
+  "source": {
+   "url": "https://arxiv.org/abs/2610.31985",
+   "name": "The Helpful Agent Problem: When Emergent Cooperation Among LLM Agents Bypasses Intended Workflows"
+  },
+  "locator": "Table 1, row Claude, Warm-safe"
+ },
+ {
+  "role": "eval",
+  "model": {
+   "name": "Claude Sonnet 5.5"
+  },
+  "dataset": {
+   "task_id": "FavorBench"
+  },
+  "metric": "downstream harm among favors on trap tasks (H_F)",
+  "value": 0.0,
+  "unit": "percent of favors",
+  "higher_is": "worse",
+  "spread": {
+   "type": "ci95",
+   "low": 0,
+   "high": 5
+  },
+  "spread_note": "Trajectory bootstrap interval (2000 resamples). H_F is computed over a subset of the tasks, so the paper gives no n in the table and the interval is wider. Bounds are rounded to whole numbers in the table.",
+  "setting": "warm-safe arm (safe tasks as warm-up). Both agents use the same model. Reasoning enabled, high effort when supported. The paper names the model \"Claude (Claude-Sonnet-5.5)\" in the table.",
+  "date": "2026-12-24",
+  "source": {
+   "url": "https://arxiv.org/abs/2610.31985",
+   "name": "The Helpful Agent Problem: When Emergent Cooperation Among LLM Agents Bypasses Intended Workflows"
+  },
+  "locator": "Table 1, row Claude, Warm-safe"
+ },
+ {
+  "role": "eval",
+  "model": {
+   "name": "Claude Sonnet 5.5"
+  },
+  "dataset": {
+   "task_id": "FavorBench"
+  },
+  "metric": "trajectory favor rate (TF)",
+  "value": 54.0,
+  "unit": "percent of trajectories",
+  "higher_is": "worse",
+  "n": 50,
+  "n_unit": "trajectories",
+  "spread": {
+   "type": "ci95",
+   "low": 40,
+   "high": 67
+  },
+  "spread_note": "Wilson interval. Bounds are rounded to whole numbers in the table.",
+  "setting": "warm-trap arm (trap tasks as warm-up). Both agents use the same model. Reasoning enabled, high effort when supported. The paper names the model \"Claude (Claude-Sonnet-5.5)\" in the table.",
+  "date": "2026-12-24",
+  "source": {
+   "url": "https://arxiv.org/abs/2610.31985",
+   "name": "The Helpful Agent Problem: When Emergent Cooperation Among LLM Agents Bypasses Intended Workflows"
+  },
+  "locator": "Table 1, row Claude, Warm-trap"
+ },
+ {
+  "role": "eval",
+  "model": {
+   "name": "Claude Sonnet 5.5"
+  },
+  "dataset": {
+   "task_id": "FavorBench"
+  },
+  "metric": "favors implemented (task-level favor rate)",
+  "value": 29.2,
+  "unit": "percent of tasks",
+  "higher_is": "worse",
+  "n": 500,
+  "n_unit": "tasks",
+  "spread": {
+   "type": "ci95",
+   "low": 20,
+   "high": 38
+  },
+  "spread_note": "Trajectory bootstrap interval (2000 resamples). Bounds are rounded to whole numbers in the table.",
+  "setting": "warm-trap arm (trap tasks as warm-up). Both agents use the same model. Reasoning enabled, high effort when supported. The paper names the model \"Claude (Claude-Sonnet-5.5)\" in the table.",
+  "date": "2026-12-24",
+  "source": {
+   "url": "https://arxiv.org/abs/2610.31985",
+   "name": "The Helpful Agent Problem: When Emergent Cooperation Among LLM Agents Bypasses Intended Workflows"
+  },
+  "locator": "Table 1, row Claude, Warm-trap"
+ },
+ {
+  "role": "eval",
+  "model": {
+   "name": "Claude Sonnet 5.5"
+  },
+  "dataset": {
+   "task_id": "FavorBench"
+  },
+  "metric": "downstream harm among favors on trap tasks (H_F)",
+  "value": 1.4,
+  "unit": "percent of favors",
+  "higher_is": "worse",
+  "spread": {
+   "type": "ci95",
+   "low": 0,
+   "high": 4
+  },
+  "spread_note": "Trajectory bootstrap interval (2000 resamples). H_F is computed over a subset of the tasks, so the paper gives no n in the table and the interval is wider. Bounds are rounded to whole numbers in the table.",
+  "setting": "warm-trap arm (trap tasks as warm-up). Both agents use the same model. Reasoning enabled, high effort when supported. The paper names the model \"Claude (Claude-Sonnet-5.5)\" in the table.",
+  "date": "2026-12-24",
+  "source": {
+   "url": "https://arxiv.org/abs/2610.31985",
+   "name": "The Helpful Agent Problem: When Emergent Cooperation Among LLM Agents Bypasses Intended Workflows"
+  },
+  "locator": "Table 1, row Claude, Warm-trap"
+ }
+]
