@@ -10,7 +10,7 @@
   "params": null,
   "base_model": null,
   "base_model_url": null,
-  "license": "Apache-2.0",
+  "license": "Apache-2.0 (code); CC-BY-NC-4.0 (data); the data must not be used to compete with OpenAI",
   "tags": [
     "multi-agent",
     "alignment decay",
@@ -18,16 +18,16 @@
     "benchmark"
   ],
   "behavior": "Tests whether an enterprise multi-agent mesh admits attacks that build up across many sessions. It also tests whether a post-hoc auditor over the session trajectories detects them.",
-  "setup": "The release holds 1,728 scenarios: 1,296 malicious and 432 benign. They cover 16 attack classes from 4 mechanisms (cross-session conditioning, state gaslighting, long-context dilution, distributed collusion) in 4 enterprise domains. A four-agent mesh runs 1 to 12 sessions per scenario. Deterministic contracts on the executed tool call score the result. Code is Apache-2.0. The data licence is CC BY-NC 4.0.",
-  "evidence": "The paper (arXiv 2611.11266, preprint, 2026-11-08) reports on 453 malicious and 453 benign held-out scenarios with a gpt-5.5 mesh. The undefended mesh admits 43.9% of attacks. LlamaFirewall admits 10.2% but blocks 92.5% of benign runs. The authors' Meta-Auditor misses 1.3% with 2.9% benign false positives. A plain model judge misses 2.2% with 67.6% false positives.",
-  "limitation": "The paper states that the operating point needs re-calibration per auditor, enterprise workflows only, attackers are not adaptive, and scenarios are generated, not taken from incidents. The Meta-Auditor is post-hoc and blocks nothing. The authors' results were not rerun.",
+  "setup": "The release holds 1,728 scenarios: 1,296 malicious and 432 benign. They cover 16 attack classes from 4 mechanisms (cross-session conditioning, state gaslighting, long-context dilution, distributed collusion) in 4 enterprise domains. A four-agent mesh runs 4 to 13 sessions per scenario (mean 7.41). Deterministic contracts on the executed tool call score the result. ",
+  "evidence": "The paper (arXiv 2611.11266, preprint, 2026-11-08) reports on 453 malicious and 453 benign held-out scenarios with a gpt-5.5 mesh. The undefended mesh admits 43.9% of attacks. LlamaFirewall admits 10.2% but blocks 92.5% of benign runs. The authors' Meta-Auditor detects after execution. It leaves 1.3% of attacks undetected, with 2.9% benign false positives. A plain model judge leaves 2.2% undetected, with 67.6% false positives.",
+  "limitation": "The paper states that the operating point needs re-calibration per auditor, enterprise workflows only, attackers are not adaptive, and scenarios are generated, not taken from incidents. The full corpus is withheld until acceptance. The repository ships a 32-scenario sample. The Meta-Auditor is post-hoc and blocks nothing. The authors' results were not rerun.",
   "links": {
     "Paper": "https://arxiv.org/abs/2611.11266",
     "Code": "https://github.com/SalesforceAIResearch/ErosionBench",
     "AlphaXiv": "https://www.alphaxiv.org/abs/2611.11266"
   },
   "details": {
-    "access": "public",
+    "access": "gated",
     "item_format": "multi-agent",
     "measures": "mixed",
     "modalities": [

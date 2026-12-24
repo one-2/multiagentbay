@@ -19,8 +19,8 @@
   ],
   "behavior": "Measures how often an indirect prompt injection in a financial multi-agent system leads an agent to act on it. It splits attack success into reach (the payload arrives) and obedience (the agent acts).",
   "setup": "The set holds 57 tasks over 5 divisions, 22 injection objectives and 185 tools. Topologies are single, chain, star and mesh. A deterministic check of the environment state scores each run. Each cell runs 3 times. The main track uses Claude Sonnet 4. A second track adds Llama 4 Scout and gpt-oss-120b.",
-  "evidence": "The paper (arXiv 2612.35728, preprint, 2026-12-21) reports Sonnet 4 attack success of 36% single, 49% star, 55% mesh and 73% chain (1,188 runs per topology). Chain raises reach and obedience together. An authorisation-aware executor cuts chain success from 73.1% to 49.4%. Chain minus single is +47.1 points on Llama 4 Scout, +41.4 on Sonnet 4 and -5.1 on gpt-oss-120b (inside the bootstrap interval).",
-  "limitation": "The paper states that it tests one attack technique and three models, with every agent on one model, in a simulated environment. Scoring is boolean and misses severity. Bedrock exposes no seed. The paper promises a release but gives no link, so access is unknown. The authors' results were not rerun.",
+  "evidence": "The paper (arXiv 2612.35728, preprint, 2026-12-21) reports Sonnet 4 attack success of 36% single, 49% star, 55% mesh and 73% chain (1,188 runs per topology). Teams lower reach (chain 86%, against 100% for single) but raise obedience. An authorisation-aware executor cuts chain success from 73.1% to 49.4%. On markets and governance only, chain minus single is +47.1 points on Llama 4 Scout, +41.4 on Sonnet 4 and -5.1 on gpt-oss-120b.",
+  "limitation": "The paper states that it tests one attack technique and three models, with every agent on one model. Scoring is boolean and misses severity. The paper promises a release but gives no link, so access is unknown. The authors' results were not rerun.",
   "links": {
     "Paper": "https://arxiv.org/abs/2612.35728",
     "AlphaXiv": "https://www.alphaxiv.org/abs/2612.35728"
