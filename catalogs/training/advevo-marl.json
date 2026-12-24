@@ -1,0 +1,68 @@
+{
+  "version": "1.0",
+  "catalog": "training",
+  "id": "advevo-marl",
+  "name": "AdvEvo-MARL",
+  "kind": "adversarial-training",
+  "type": "Tool",
+  "added": "2026-12-24",
+  "checked": "2026-12-24",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "reinforcement learning",
+    "co-evolution",
+    "adversarial training",
+    "prompt injection",
+    "jailbreak"
+  ],
+  "behavior": "Builds safety into each agent of a multi-agent system by training. Attacker agents and defender agents co-evolve with multi-agent reinforcement learning. The defenders keep task skill and gain resistance to jailbreaks and prompt injection, with no extra guard agent.",
+  "setup": "Attackers and defenders use separate Qwen2.5 3B and 7B Instruct backbones. REINFORCE++ with a shared group-mean baseline. Attacker warm-up: supervised fine-tuning on about 4,000 samples from 1,000 harmful behaviours. Defender data: 4,000 MATH-500 level 3 to 5 problems. Reward mixes safety, task and format terms. Tests: chain, tree and complete topologies of 3 agents; NetSafe, AutoInject and UserHijack attacks; 300 adversarial prompts from JailbreakBench, WildJailbreak and StrongREJECT; AIME24/25, GPQA-diamond, LiveCodeBench v6.",
+  "evidence": "Authors' results, no seeds reported. Attack success rate (ASR) stays under 20%, against up to 38.33% for baselines (abstract). 7B chain topology, NetSafe ASR: 0.99% against 21.78% for the untrained 7B model. Complete topology: maximum ASR 17.68%. Reasoning accuracy rises by up to 3.67%. A dynamic attacker gives 12% lower NetSafe ASR than a static attacker.",
+  "limitation": "No limitations section, no seeds and no error bars in the paper. Small models (3B and 7B). 3-agent systems only. Preprint v1; no venue stated. Authors' experiments only.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2510.01586",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2510.01586"
+  },
+  "details": {
+    "threat": [
+      "prompt-injection",
+      "other"
+    ],
+    "stage": "training",
+    "oversight": "automated",
+    "setting": [
+      "multi-agent",
+      "chat"
+    ],
+    "attack_policy": "Co-evolving attacker agents that run jailbreak and prompt-injection attacks inside a 3-agent system; evaluated with NetSafe, AutoInject and UserHijack.",
+    "measures_usefulness": "yes"
+  },
+  "source": {
+    "authors": [
+      "Zhenyu Pan",
+      "Yiting Zhang",
+      "Zhuo Liu",
+      "Yolo Yunlong Tang",
+      "Zeliang Zhang",
+      "Haozheng Luo",
+      "Yuwei Han",
+      "Jianshu Zhang",
+      "Dennis Wu",
+      "Hong-Yu Chen",
+      "Haoran Lu",
+      "Haoyang Fang",
+      "Manling Li",
+      "Chenliang Xu",
+      "Philip S. Yu",
+      "Han Liu"
+    ],
+    "organisation": "Northwestern University; University of Illinois Chicago; University of Rochester; Carnegie Mellon University",
+    "published": "2025-10-02",
+    "publication": "preprint",
+    "evaluator": "developer"
+  }
+}

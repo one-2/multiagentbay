@@ -68,7 +68,7 @@ MiroFish is out of scope. It is built on OASIS and has no experimental controls.
 | environments | 47 (37 moved, 8 from vetted sources, 2 from issue 83) | 40 |
 | modelorgs | 26 | 2475 |
 | control | 20 | 95 (50 guardrails, 45 mitigations) |
-| training | 5 | (part of the 45 mitigations) |
+| training | 12 | (part of the 45 mitigations) |
 | incidents | 10 | 46 |
 | taxonomies | 10 | 45 |
 
