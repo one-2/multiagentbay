@@ -311,7 +311,10 @@ def write(out, header, footer, digest=None):
     for edition in digest["editions"]:
         page = render(digest, edition, header, footer)
         (Path(out) / href(digest, edition)).write_text(page)
-        (Path(out) / f"news-{edition['date']}.html").write_text(page)  # a dated page for every edition, so a feed link never moves
+        dated = page
+        if edition is digest["editions"][0]:  # the newest edition is the same page twice: the dated copy points to news.html
+            dated = page.replace("</head>", f'<link rel="canonical" href="{SITE}news.html"></head>', 1)
+        (Path(out) / f"news-{edition['date']}.html").write_text(dated)  # a dated page for every edition, so a feed link never moves
     (Path(out) / FEED).write_text(feed(digest), encoding="utf-8")
 
 

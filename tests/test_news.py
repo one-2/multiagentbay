@@ -108,7 +108,10 @@ class TwoDays(unittest.TestCase):
                 news.write(Path(out), "<h/>", "<f/>", d)
                 for item in ET.fromstring((Path(out) / "news.rss").read_text()).findall("channel/item"):
                     self.assertTrue((Path(out) / item.find("link").text.rsplit("/", 1)[1]).exists())
-                self.assertEqual((Path(out) / "news.html").read_text(), (Path(out) / f"news-{dates[0]}.html").read_text())
+                newest = (Path(out) / f"news-{dates[0]}.html").read_text()
+                self.assertEqual((Path(out) / "news.html").read_text().replace("</head>", f'<link rel="canonical" href="{news.SITE}news.html"></head>', 1), newest)
+                self.assertNotIn("canonical", (Path(out) / "news.html").read_text())
+                self.assertNotIn("canonical", (Path(out) / f"news-{dates[1]}.html").read_text())
 
 
 class News(unittest.TestCase):
