@@ -1,0 +1,67 @@
+{
+  "version": "1.0",
+  "catalog": "environments",
+  "type": "Swarm",
+  "added": "2026-12-24",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "checked": "2026-12-24",
+  "id": "energy-society",
+  "name": "The Energy Society",
+  "kind": "economic-simulation",
+  "license": null,
+  "tags": [
+    "survival pressure",
+    "token cost",
+    "cooperation",
+    "donations",
+    "Ollama",
+    "sabotage"
+  ],
+  "behavior": "Five language-model agents share a survival economy. Each spends energy on every token it generates, scaled by model size. It regains energy by solving multiple-choice jobs or by receiving donations, and deactivates at zero. Each day the agents recommend actions to one another, then choose their own.",
+  "setup": "Five local Ollama models: three of size 4, one of size 8 and one of size 9. A run has 30 rounds and 12 jobs a day. The prompt sets a competitive or a cooperative objective. Variants remove the size penalty, discussion or memory, halve the jobs, or add sabotage.",
+  "evidence": "The paper (2026-07-16, checked 2026-12-24) uses five seeds per setting. Competitive baseline (Table 3): agent 4 stays active 14.0 (std 9.5) and agent 5 stays active 5.2 (1.6) of 30 rounds; the three small agents stay active all 30. Cooperative baseline: agents 4 and 5 receive 28 and 31 donations over five runs. With no size penalty (Table 4), no agent deactivates.",
+  "limitation": "Five seeds and five small models. The authors say results are sensitive to prompts and model choice, and do not establish significance.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2607.14865",
+    "Code": "https://github.com/LucasBergholdt/EnergySociety",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2607.14865"
+  },
+  "details": {
+    "interface": [
+      "other"
+    ],
+    "runtime": "local",
+    "scoring": "built-in-metrics",
+    "human_players": "no"
+  },
+  "swarm": {
+    "agents": 5,
+    "composition": "heterogeneous",
+    "objectives": "mixed-motive"
+  },
+  "source": {
+    "authors": [
+      "Lucas Bergholdt Hansen",
+      "Federico Torrielli",
+      "Filippo Tonini",
+      "Lukas Galke Poech"
+    ],
+    "organisation": "University of Southern Denmark; University of Turin",
+    "published": "2026-07-16",
+    "publication": "preprint",
+    "evaluator": "developer"
+  },
+  "system_type": {
+    "values": [
+      "other"
+    ],
+    "source": "https://arxiv.org/abs/2607.14865"
+  },
+  "max_system_size": {
+    "agents": 5,
+    "source": "https://arxiv.org/abs/2607.14865",
+    "note": "five agents in every run"
+  }
+}
