@@ -21,7 +21,7 @@
   ],
   "behavior": "Six country agents negotiate tariffs and trade shares in natural language. Signed terms are checked, applied and settled under exporter capacity limits. Agents are scored by an Economic Health Index (EHI) of macroeconomic outcomes, which arrive after settlement.",
   "setup": "Each episode covers five years in 20 quarters, with a negotiation window each year. Two agent types each control three countries. All language-model agents use GPT-4o-mini. Two shock scenarios, technology controls and energy crisis, can be added.",
-  "evidence": "The paper (2026-10-30, checked 2026-12-24) runs 100 baseline cross-play games (Table 2). PromptLLM reaches 75% agreement and EHI 57.1; the TACTIC agent reaches 85% and 68.8. Over 20 episodes and three seeds, TACTIC EHI rises from 58.2 to 73.2; an ablation without cross-episode updates reaches 65.2. Under technology controls, TACTIC loses 16.7% and PromptLLM 32.2%.",
+  "evidence": "The paper (2026-10-30, checked 2026-12-24) runs 100 baseline cross-play games (Table 2). PromptLLM reaches 75% agreement and EHI 57.1; the TACTIC agent reaches 85% and 68.8. Over 20 episodes and three seeds, TACTIC EHI rises from 58.2 (mean of episodes 1 to 3) to 73.2 (mean of episodes 18 to 20); an ablation without cross-episode updates reaches 65.2. Under technology controls, TACTIC loses 16.7% and PromptLLM 32.2%.",
   "limitation": "The authors state that the countries are synthetic. TradeWar and TACTIC were introduced together, so TACTIC may be co-adapted. One backbone model only.",
   "links": {
     "Paper": "https://arxiv.org/abs/2610.42004",
@@ -49,7 +49,7 @@
     ],
     "organisation": "Beijing Information Science and Technology University",
     "published": "2026-10-30",
-    "publication": "preprint",
+    "publication": "peer-reviewed",
     "evaluator": "developer"
   },
   "system_type": {

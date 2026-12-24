@@ -22,7 +22,7 @@
   "behavior": "Two grid-world social dilemmas for five language-model agents: OpenCleanup (public good) and OpenHarvest (common resource). Each episode samples a hidden rule set and a map. The agents play five trials on the same map and rules. They learn from their own notes between trials.",
   "setup": "Each agent sees an 11x11 view and cannot talk to the others. Each trial lasts at most 400 steps. Teams are five copies of one model, or a mixed arena of five models. OpenCleanup has 57,657,600 possible tool rule sets. OpenHarvest has 60,466,176 possible reward and regrowth rule sets.",
   "evidence": "The paper (2026-10-09, checked 2026-12-24) tests eight models on three seeds per environment. Claude Opus 5.5 is the strongest model in both. In OpenHarvest no model keeps the orchard alive for a full trial. In the mixed arena, the Claude agent keeps cleaning in OpenCleanup and earns less than in its own team. In OpenHarvest its advantage disappears.",
-  "limitation": "Three seeds per model and environment. Results are shown in figures, not tables. The agents cannot communicate. The authors say training agents that adapt to the hidden rules remains open.",
+  "limitation": "Three seeds per model and environment. The main results are figures; appendix tables give the numbers. The agents cannot communicate. The authors say training agents that adapt to the hidden rules remains open.",
   "links": {
     "Paper": "https://arxiv.org/abs/2610.13710",
     "Code": "https://github.com/cooperativex/OpenSocialJax",
