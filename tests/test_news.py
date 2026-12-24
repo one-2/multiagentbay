@@ -27,6 +27,7 @@ def digest(*dates):
     return {"source_commit": "abc1234", "editions": [edition(d, f"Digest {d}") for d in dates]}
 
 
+
 class Feed(unittest.TestCase):
     def test_feed_is_valid_xml_with_fixed_dates_and_absolute_links(self):
         d = digest("2026-12-24", "2026-12-23")
@@ -34,7 +35,9 @@ class Feed(unittest.TestCase):
         root = ET.fromstring(news.feed(d))  # raises for XML that is not well formed
         items = root.findall("channel/item")
         self.assertEqual(len(items), 2)
-        self.assertEqual(items[0].find("link").text, "https://multiagentbay.org/news.html")
+        self.assertEqual(items[0].find("link").text, "https://multiagentbay.org/news-2026-12-24.html")
+        self.assertEqual(items[0].find("guid").text, "multiagentbay-news-2026-12-24")
+        self.assertEqual(items[0].find("guid").get("isPermaLink"), "false")
         self.assertEqual(items[1].find("link").text, "https://multiagentbay.org/news-2026-12-23.html")
         self.assertEqual(items[0].find("title").text, SPECIAL)
         self.assertEqual(items[0].find("pubDate").text, "Thu, 24 Dec 2026 00:00:00 GMT")
@@ -44,6 +47,68 @@ class Feed(unittest.TestCase):
     def test_zero_stories(self):
         d = {"source_commit": "abc", "editions": [edition("2026-12-24", stories=0, count=0)]}
         self.assertEqual(ET.fromstring(news.feed(d)).find("channel/item/description").text, "No stories in this edition.")
+
+
+class SyncChecks(unittest.TestCase):
+    def test_only_our_repo_and_known_paths(self):
+        ok = news.RAW.format("a" * 40, "editions/2026-12-24.html")
+        news.check_source(ok)
+        for bad in ("https://raw.githubusercontent.com/other/repo/" + "a" * 40 + "/index.html",
+                    "https://evil.example/one-2/multiagent-news/" + "a" * 40 + "/index.html",
+                    news.RAW.format("main", "index.html"), news.RAW.format("a" * 40, "../x.html"), ""):
+            with self.assertRaises(ValueError):
+                news.check_source(bad)
+
+    def test_links_must_be_plain_https(self):
+        for url in ("http://example.org/a", "javascript:alert(1)", "https://user@example.org/a", "https://example.org/a b", "https://example.org/" + "a" * 3000):
+            with self.assertRaises(ValueError):
+                edition("2026-12-24", url=url)
+
+    def test_oversized_text_and_story_count_are_refused(self):
+        with self.assertRaises(ValueError):
+            edition("2026-12-24", text="x" * (news.MAX_FIELD + 1))
+        with self.assertRaises(ValueError):
+            edition("2026-12-24", stories=news.MAX_STORIES + 1)
+
+    def test_a_sudden_drop_in_editions_is_refused_a_small_prune_is_not(self):
+        news.check_update(digest("2026-12-24", "2026-12-23"), digest("2026-12-25", "2026-12-24", "2026-12-23"))
+        news.check_update(digest("2026-12-24", "2026-12-23", "2026-12-22"), digest("2026-12-24", "2026-12-23"))
+        with self.assertRaises(ValueError) as caught:
+            news.check_update(digest("2026-12-24", "2026-12-23", "2026-12-22", "2026-12-21"), digest("2026-12-24"))
+        self.assertIn("--accept-drop", str(caught.exception))
+
+    def test_control_characters_are_stripped_by_parse_and_refused_by_check(self):
+        e = edition("2026-12-24", text="Bo\x08dy\x00")
+        self.assertEqual(e["stories"][0]["body"], "Body")
+        e["subject"] = "Bad\x0bsubject"
+        with self.assertRaises(ValueError):
+            news.check_edition(e)
+        e = edition("2026-12-24")
+        e["stories"][0]["title"] = "T\x08"
+        with self.assertRaises(ValueError):
+            news.check_edition(e)
+
+
+class TwoDays(unittest.TestCase):
+    def test_feed_keeps_ids_and_links_when_the_next_edition_arrives(self):
+        day1 = news.feed(digest("2026-12-24", "2026-12-23"))
+        day2 = news.feed(digest("2026-12-25", "2026-12-24", "2026-12-23"))
+        one, two = (ET.fromstring(x).findall("channel/item") for x in (day1, day2))
+        ids = [i.find("guid").text for i in two]
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertTrue({i.find("guid").text for i in one} <= set(ids))
+        self.assertEqual({i.find("guid").text: i.find("link").text for i in one}.items() <= {i.find("guid").text: i.find("link").text for i in two}.items(), True)
+
+    def test_every_feed_link_is_a_built_page_on_both_days(self):
+        import tempfile
+        from pathlib import Path
+        for dates in (("2026-12-24", "2026-12-23"), ("2026-12-25", "2026-12-24", "2026-12-23")):
+            d = digest(*dates)
+            with tempfile.TemporaryDirectory() as out:
+                news.write(Path(out), "<h/>", "<f/>", d)
+                for item in ET.fromstring((Path(out) / "news.rss").read_text()).findall("channel/item"):
+                    self.assertTrue((Path(out) / item.find("link").text.rsplit("/", 1)[1]).exists())
+                self.assertEqual((Path(out) / "news.html").read_text(), (Path(out) / f"news-{dates[0]}.html").read_text())
 
 
 class News(unittest.TestCase):

@@ -6,7 +6,8 @@ source commit. Do not edit it by hand. To update the MAB pages:
 
     python3 scripts/news.py sync      # needs the network; rewrites news/digest.json
 
-Then review the diff, build, and open a PR. The build reads only the snapshot and makes no network calls.
+The sync refuses any source that is not one-2/multiagent-news, redirects, long text, links that are not https and a drop in the number of editions; it writes nothing then.
+The daily deploy runs the sync before the build and commits nothing. A person can still sync, review the diff and open a PR. The build reads only the snapshot and makes no network calls.
 The latest edition is news.html. Each earlier edition is news-<date>.html. The page lists the earlier editions of the 7 days before the
 latest edition under "Previous news" and the rest under "Past news". The build never reads the clock.
 The pages leave out the intro block (intro, note), the meta item 'Generated from public sources' and the lede phrase after the colon. The snapshot keeps them.
@@ -31,6 +32,16 @@ LIVE = "https://www.stelliott.online/multiagent-news/"
 RECENT_DAYS = 7
 FEED = "news.rss"
 SITE = "https://multiagentbay.org/"
+RAW_PREFIX = "https://raw.githubusercontent.com/one-2/multiagent-news/"
+MAX_PAGE_BYTES = 1_000_000  # one fetched source page
+MAX_FIELD = 6000  # characters in one text field
+MAX_URL = 2000
+MAX_STORIES = 40
+MAX_EDITIONS = 1000
+COMMIT = re.compile(r"^[0-9a-f]{40}$")
+SOURCE_PATH = re.compile(r"^(index\.html|editions/\d{4}-\d\d-\d\d\.html)$")
+CONTROL = re.compile("[\x00-\x08\x0b\x0c\x0e-\x1f\x7f\ud800-\udfff\ufffe\uffff]")  # not valid in XML or text
+BAD_URL = re.compile(r"[\s\x00-\x1f\x7f]")
 TEXT = ("date", "subject", "edition", "headline", "lede", "intro", "note", "disclaimer")
 STORY = ("num", "label", "title", "url", "body")
 VOID = {"br", "meta", "link", "img", "input", "hr"}
@@ -125,6 +136,17 @@ class Index(HTMLParser):
             self.href = None
 
 
+def strip_control(value):
+    """The value with control characters removed from every string in it."""
+    if isinstance(value, str):
+        return CONTROL.sub("", value)
+    if isinstance(value, list):
+        return [strip_control(v) for v in value]
+    if isinstance(value, dict):
+        return {k: strip_control(v) for k, v in value.items()}
+    return value
+
+
 def check_edition(edition):
     """Raise ValueError unless one edition is complete and every link is https."""
     if not isinstance(edition, dict):
@@ -132,21 +154,34 @@ def check_edition(edition):
     for field in TEXT:
         if not isinstance(edition.get(field), str) or not edition[field]:
             raise ValueError(f"digest: edition field {field} is missing")
+        if CONTROL.search(edition[field]):
+            raise ValueError(f"digest: edition field {field} has a control character")
+        if len(edition[field]) > MAX_FIELD:
+            raise ValueError(f"digest: edition field {field} is longer than {MAX_FIELD} characters")
     try:
         datetime.date.fromisoformat(edition["date"])
     except ValueError:
         raise ValueError(f"digest: edition date '{edition['date']}' is not YYYY-MM-DD") from None
     meta, stories = edition.get("meta"), edition.get("stories")
+    if isinstance(meta, list) and any(isinstance(m, str) and CONTROL.search(m) for m in meta):
+        raise ValueError("digest: meta has a control character")
     if not isinstance(meta, list) or not meta or not all(isinstance(m, str) and m for m in meta):
         raise ValueError("digest: meta (story count and source label) is missing")
     if not isinstance(stories, list):
         raise ValueError("digest: stories must be a list")
+    if len(stories) > MAX_STORIES:
+        raise ValueError(f"digest: more than {MAX_STORIES} stories in one edition")
     for story in stories:
         for field in STORY:
             if not isinstance(story, dict) or not isinstance(story.get(field), str) or not story[field]:
                 raise ValueError(f"digest: a story has no {field}")
-        if not story["url"].startswith("https://"):
-            raise ValueError("digest: story links must be https")
+            if CONTROL.search(story[field]):
+                raise ValueError(f"digest: story field {field} has a control character")
+            if len(story[field]) > MAX_FIELD:
+                raise ValueError(f"digest: story field {field} is longer than {MAX_FIELD} characters")
+        url = story["url"]
+        if not url.startswith("https://") or len(url) > MAX_URL or BAD_URL.search(url) or "@" in url.split("/")[2]:
+            raise ValueError("digest: story links must be https, without spaces or credentials")
     # A changed source layout must fail the sync, not drop stories.
     if meta[0].split()[0] != str(len(stories)):
         raise ValueError(f"digest: source says '{meta[0]}', parsed {len(stories)} stories")
@@ -162,6 +197,8 @@ def check(digest):
     editions = digest.get("editions")
     if not isinstance(editions, list) or not editions:
         raise ValueError("digest: editions must be a list with at least one edition")
+    if len(editions) > MAX_EDITIONS:
+        raise ValueError(f"digest: more than {MAX_EDITIONS} editions")
     for edition in editions:
         check_edition(edition)
     dates = [e["date"] for e in editions]
@@ -177,7 +214,7 @@ def parse(html, date, subject):
     page.close()
     if page.open:
         raise ValueError(f"source page: <{page.open[-1][0]}> is not closed")
-    return check_edition({"date": date, "subject": subject, **page.found})
+    return check_edition(strip_control({"date": date, "subject": subject, **page.found}))
 
 
 def parse_index(html):
@@ -258,8 +295,8 @@ def feed(digest):
     """The RSS 2.0 feed: one item for each edition, newest first, with absolute links and the story titles."""
     e = escape
     items = "".join(
-        f"<item><title>{e(x['subject'])}</title><link>{SITE}{href(digest, x)}</link>"
-        f'<guid isPermaLink="true">{SITE}{href(digest, x)}</guid><pubDate>{rfc822(x["date"])}</pubDate>'
+        f"<item><title>{e(x['subject'])}</title><link>{SITE}news-{x['date']}.html</link>"
+        f'<guid isPermaLink="false">multiagentbay-news-{x["date"]}</guid><pubDate>{rfc822(x["date"])}</pubDate>'
         f"<description>{e('; '.join(s['title'] for s in x['stories']) or 'No stories in this edition.')}</description></item>\n"
         for x in digest["editions"])
     return ('<?xml version="1.0" encoding="utf-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>'
@@ -272,17 +309,48 @@ def feed(digest):
 def write(out, header, footer, digest=None):
     digest = digest or load()
     for edition in digest["editions"]:
-        (Path(out) / href(digest, edition)).write_text(render(digest, edition, header, footer))
+        page = render(digest, edition, header, footer)
+        (Path(out) / href(digest, edition)).write_text(page)
+        (Path(out) / f"news-{edition['date']}.html").write_text(page)  # a dated page for every edition, so a feed link never moves
     (Path(out) / FEED).write_text(feed(digest), encoding="utf-8")
 
 
+def check_source(url):
+    """Raise ValueError unless url is a file of our own news repo."""
+    if not url.startswith(RAW_PREFIX) or not COMMIT.match(url[len(RAW_PREFIX):].split("/", 1)[0]) \
+            or not SOURCE_PATH.match(url[len(RAW_PREFIX):].split("/", 1)[1]):
+        raise ValueError(f"source is not our news repo: {url}")
+
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args, **kw):
+        raise ValueError("source redirected: refused")
+
+
 def fetch(commit, path):
-    with urllib.request.urlopen(RAW.format(commit, path), timeout=30) as reply:
-        return reply.read().decode()
+    url = RAW.format(commit, path)
+    check_source(url)
+    with urllib.request.build_opener(NoRedirect).open(url, timeout=30) as reply:
+        data = reply.read(MAX_PAGE_BYTES + 1)
+    if len(data) > MAX_PAGE_BYTES:
+        raise ValueError(f"source page {path} is larger than {MAX_PAGE_BYTES} bytes")
+    return data.decode()
 
 
-def sync():
-    """Read the current gh-pages branch at its commit and rewrite the snapshot with every listed edition."""
+def check_update(old, new):
+    """Raise ValueError if the source lost more than half of the committed editions (a sudden drop).
+
+    A smaller prune is accepted, so a source that retires old editions does not block the daily run for good."""
+    before, after = len(old["editions"]), len(new["editions"])
+    if after * 2 < before:
+        raise ValueError(f"source lists {after} editions, the snapshot has {before}: refused. "
+                         "If the source really retired them, run `python3 scripts/news.py sync --accept-drop` locally, review the diff and open a PR.")
+
+
+def sync(accept_drop=False):
+    """Read the current gh-pages branch at its commit and rewrite the snapshot with every listed edition.
+
+    Nothing is written unless every check passes."""
     ref = subprocess.run(["git", "ls-remote", REPO, "refs/heads/gh-pages"], capture_output=True, text=True, check=True, timeout=60)
     if not ref.stdout.split():
         raise ValueError("source repository has no gh-pages branch")
@@ -291,11 +359,17 @@ def sync():
     if not listed:
         raise ValueError("source index lists no editions")
     editions = [parse(fetch(commit, f"editions/{date}.html"), date, subject) for date, subject in listed]
-    DIGEST.write_text(json.dumps(check({"source_commit": commit, "editions": editions}), ensure_ascii=False, indent=1) + "\n")
+    digest = check({"source_commit": commit, "editions": editions})
+    if DIGEST.exists() and not accept_drop:
+        check_update(load(), digest)
+    DIGEST.write_text(json.dumps(digest, ensure_ascii=False, indent=1) + "\n")
     print(f"Wrote {DIGEST.relative_to(ROOT)}: {len(editions)} editions, {sum(len(x['stories']) for x in editions)} stories from {commit[:7]}")
 
 
 if __name__ == "__main__":
-    if sys.argv[1:] != ["sync"]:
-        sys.exit("usage: python3 scripts/news.py sync")
-    sync()
+    if sys.argv[1:] not in (["sync"], ["sync", "--accept-drop"]):
+        sys.exit("usage: python3 scripts/news.py sync [--accept-drop]")
+    try:
+        sync(accept_drop=len(sys.argv) > 2)
+    except ValueError as error:
+        sys.exit(f"sync refused: {error}")
