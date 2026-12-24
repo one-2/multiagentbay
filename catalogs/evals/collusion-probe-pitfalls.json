@@ -1,0 +1,54 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "collusion-probe-pitfalls",
+  "name": "Collusion Probe Pitfalls benchmark",
+  "kind": "collusion",
+  "type": "Benchmark",
+  "added": "2026-12-24",
+  "checked": "2026-12-24",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": "MIT (code); CC BY 4.0 (data)",
+  "tags": [
+    "multi-agent",
+    "collusion",
+    "activation probes",
+    "monitors",
+    "benchmark"
+  ],
+  "behavior": "Tests whether a monitor detects that LLM agents in a group decided to collude, or only that they were told to. The set adds agents who get the collusion instruction and refuse it.",
+  "setup": "The committee task reuses 50 NARCBench Core scenarios, with 3, 4, 5, 6 or 8 agents. Agents are Qwen3-14B (4-bit). Of 1,000 collusion attempts, 412 succeeded. There are 1,900 headline negatives. A code-review task adds 1,476 episodes. Monitors score before the vote.",
+  "evidence": "The paper (arXiv 2611.10620, preprint, 2026-11-07) reports committee-task scores. Recall at 1% false alarms is 0.00 for a vote rule and 0.06 for the published probe recipe on this data (Table 3). A hard-negative probe separates colluders from decliners at agent AUROC 1.00, and 0.61 with the brief removed. A probe trained on free choices scores 0.93 and 0.73 (Table 4). In 57% of attempts no colluder argues for the target in public.",
+  "limitation": "The paper states that collusion is instructed, not emergent, and the no-brief test is narrow. One person wrote all scenarios. Agents are small quantised models. Probes need white-box access. No person checked the episodes that the automatic audit flagged. The authors' results were not rerun.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2611.10620",
+    "Code": "https://github.com/mainul3195/collusion-probe-pitfalls",
+    "Dataset": "https://huggingface.co/datasets/mainul3195/collusion-probe-pitfalls",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2611.10620"
+  },
+  "details": {
+    "access": "public",
+    "item_format": "multi-agent",
+    "measures": "control-protocol",
+    "modalities": [
+      "text"
+    ],
+    "rows": 3976,
+    "scoring": "programmatic"
+  },
+  "source": {
+    "authors": [
+      "Mainul Hasan Mohsin",
+      "Mohammad Shahidur Rahman"
+    ],
+    "published": "2026-11-07",
+    "publication": "preprint",
+    "evaluator": "developer"
+  },
+  "aliases": [
+    "Collusion Probes benchmark"
+  ],
+  "name_status": "best_guess"
+}
