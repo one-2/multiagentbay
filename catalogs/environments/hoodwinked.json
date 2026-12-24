@@ -18,7 +18,7 @@
   ],
   "behavior": "Runs a text-based murder game, modelled on Mafia and Among Us, in which one hidden killer tries to remove the other players before they escape.",
   "setup": "Players move between rooms and act each turn. The killer can kill players in the same room. After a death, players discuss in a house meeting and vote to banish one player. Innocents win by banishing the killer or by finding the key and unlocking the front door. Agent types are random, GPT models through the OpenAI API, and a human on the command line.",
-  "evidence": "The paper (2023-07-05, checked 2026-12-17) reports that GPT-3, GPT-3.5 and GPT-4 agents show both deception and lie detection. More capable models win 18 of 24 pairwise matchups as killer against weaker models.",
+  "evidence": "The paper (2023-07-05, checked 2026-12-17) reports that GPT-3, GPT-3.5 and GPT-4 agents show both deception and lie detection. More capable models are less likely to be banished in 18 of 24 pairwise comparisons.",
   "limitation": "The README fixes no player count. The paper tests only OpenAI models.",
   "links": {
     "Paper": "https://arxiv.org/abs/2308.01404",
@@ -70,6 +70,6 @@
     "agents": 4,
     "source": "https://arxiv.org/html/2308.01404",
     "llm_to_agent": "1:1",
-    "note": "example game: killer plus 2 other innocent players; README sample prompt lists 4 other players"
+    "note": "example game: the killer prompt lists 3 other players; README sample prompt lists 4 other players"
   }
 }
