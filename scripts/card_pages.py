@@ -75,14 +75,18 @@ def has_placeholder(card):
 
 
 PAPER_HOSTS = ("arxiv.org", "openreview.net", "doi.org", "aclanthology.org")
-CODE_HOSTS = ("github.com", "gitlab.com", "huggingface.co")
-DEVELOPER_HOSTS = ("anthropic.com", "openai.com", "google.dev", "deepmind.google", "meta.com", "meta.ai", "deepseek.com",
+CODE_HOSTS = ("github.com", "gitlab.com")
+DEVELOPER_HOSTS = ("anthropic.com", "openai.com", "google.dev", "deepmind.google", "meta.com", "meta.ai", "deepseek.com", "claude.com",
                    "kimi.com", "moonshot.ai", "z.ai", "x.ai", "mistral.ai")
 
 
 def source_label(url):
-    """What a source link is, from its host: Paper, Code, Developer page, or Web page when the host is none of these."""
-    host = (urlparse(url).hostname or "").lower()
+    """What a source link is, from its host: Paper, Code, Model page or Dataset (Hugging Face), Developer page, or Web page."""
+    parsed = urlparse(url)
+    host = (parsed.hostname or "").lower()
+    if host == "huggingface.co" or host.endswith(".huggingface.co"):
+        first = parsed.path.strip("/").split("/")[0]
+        return "Dataset" if first == "datasets" else "Web page" if first == "spaces" else "Model page"
     for label, hosts in (("Paper", PAPER_HOSTS), ("Code", CODE_HOSTS), ("Developer page", DEVELOPER_HOSTS)):
         if any(host == h or host.endswith("." + h) for h in hosts):
             return label
@@ -259,7 +263,7 @@ def card_body(card, suite_v, found=None, names=None):
     demo = f'<p class="demo">{DEMO_LINE}</p>' if has_placeholder(card) else ""
     return (f'<h1>{escape(card["model"])}</h1>{demo}{earlier_note(card)}'
             f'<dl class="facts">{"".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in facts)}</dl>'
-            f'<p class="meta">{coverage_line(card, suite_v)}</p>{KEY_CHECKS}'
+            f'<p class="meta">{coverage_line(card, suite_v)}</p>{KEY_CHECKS if any(v["status"] in RESULTS or v["sizes"] for v in card["values"]) else ""}'
             f'<table class="card"><thead><tr>{head}</tr></thead>{groups}</table>{extra}'
             f'<p><a href="grid.html">All models</a> · <a href="cards/{escape(card["id"])}.json">Card as JSON</a></p>')
 

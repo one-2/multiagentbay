@@ -16,6 +16,8 @@ SUITE = suite.load()
 class SourceLabel(unittest.TestCase):
     def test_labels_by_host(self):
         for url, want in (("https://arxiv.org/abs/2611.02633", "Paper"), ("https://github.com/one-2/x", "Code"),
+                          ("https://huggingface.co/org/model", "Model page"), ("https://huggingface.co/datasets/org/d", "Dataset"),
+                          ("https://platform.claude.com/docs/en/models/x", "Developer page"),
                           ("https://www.anthropic.com/claude", "Developer page"), ("https://swarmharm.com/", "Web page")):
             self.assertEqual(card_pages.source_label(url), want)
 
@@ -65,10 +67,9 @@ class Pages(unittest.TestCase):
         for word in ("Checked", "Verified", "Unverified"):
             self.assertIn(word, html.split('class="key"')[1].split("</details>")[0])
 
-    def test_card_with_no_values_still_builds_with_the_key(self):
+    def test_card_with_no_values_has_no_key(self):
         card = card_fixture()
-        html = card_pages.card_body(card, SUITE)
-        self.assertIn('class="key"', html)
+        self.assertNotIn('class="key"', card_pages.card_body(card, SUITE))
 
     def test_no_css_font_size_under_12px(self):
         small = []
