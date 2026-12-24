@@ -21,3 +21,22 @@ Two methods are already in the catalogue. One additional multi-agent safety-case
 | [StruQ](https://github.com/one-2/glassbay/blob/b1f20bebeab3a0f5d14b4ead17b2e5bdd4f2dc4a/catalogs/mitigations/struq-structured-queries.json) | [Paper](https://arxiv.org/abs/2402.06363) | Not multi-agent | Trains a model to separate instructions from untrusted data. |
 | [Tamper-resistant safeguards](https://github.com/one-2/glassbay/blob/b1f20bebeab3a0f5d14b4ead17b2e5bdd4f2dc4a/catalogs/mitigations/tamper-resistant-safeguards.json) | [Paper](https://arxiv.org/abs/2408.00761) | Not multi-agent | Safeguards for an individual model against fine-tuning attacks. |
 | [Weak-to-strong generalisation](https://github.com/one-2/glassbay/blob/b1f20bebeab3a0f5d14b4ead17b2e5bdd4f2dc4a/catalogs/mitigations/weak-to-strong-generalization.json) | [Paper](https://arxiv.org/abs/2312.09390) | Adjacent | A weaker model supervises a stronger one; interacting agent training is not established. |
+
+## Second screen (issue 99, 2026-12-24)
+
+This screen widens the first one. It covers GlassBay entries and candidates that mention training, RL or fine-tuning together with multi-agent, self-play or debate. The author read the full body of the kept paper and of 4 dropped papers (2505.19591, 2510.05124, 2509.04310, 2508.03905). The author screened 2402.06782, 2305.20076, 2605.08321 and 2510.14401 by abstract, contents and targeted searches only.
+
+| Paper | arXiv | Multi-agent | Decision | Reason |
+| --- | --- | --- | --- | --- |
+| Training Language Models for Social Deduction with MARL | 2502.06060 | yes | keep | Adds `social-deduction-marl`. Trains agents against a deceiving agent by self-play. |
+| MADS | 2510.05124 | yes | drop | Multi-agent self-play to make persuasion data. No safety target, so no Training kind fits. |
+| Multi-Agent Collaboration via Evolving Orchestration | 2505.19591 | yes | follow-up | RL-trained orchestrator. Capability target, no safety target. |
+| EvoEmo | 2509.04310 | yes | follow-up | Evolves a prompt policy. No weights change. |
+| Sotopia-RL | 2508.03905 | no | drop | Trains one agent against a fixed partner. |
+| Debating with More Persuasive LLMs | 2402.06782 | yes | drop | Inference-time debate evaluation. |
+| LLM Wardens | 2605.08321 | yes | drop | Inference-time oversight, no training. |
+| Social Learning and Collective Norm Formation | 2510.14401 | yes | drop | Simulation, no weight training. |
+| Decision-Oriented Dialogue | 2305.20076 | yes | drop | Benchmark, no training. |
+| Alignment safety case sketch (debate) | 2505.03989 | yes | drop | Proposal; overlaps `ai-safety-via-debate`. |
+
+The pool of strong multi-agent training entries is 1, below the cap of 8.
