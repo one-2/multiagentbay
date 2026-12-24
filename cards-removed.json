@@ -1,0 +1,142 @@
+[
+ {
+  "id": "muse-spark",
+  "model": "Muse Spark",
+  "date": "2026-12-24",
+  "reason": "Not on the Artificial Analysis index, which lists current models only. No value on the card.",
+  "release_date": {
+   "value": "2026-04-08",
+   "source": "https://ai.meta.com/blog/introducing-muse-spark-msl/"
+  },
+  "weights": {
+   "value": "closed",
+   "source": "https://epoch.ai/data/all_ai_models.csv"
+  }
+ },
+ {
+  "id": "muse-spark-1-1",
+  "model": "Muse Spark 1.1",
+  "date": "2026-12-24",
+  "reason": "Not on the Artificial Analysis index, which lists current models only. No value on the card.",
+  "release_date": {
+   "value": "2026-07-09",
+   "source": "https://ai.meta.com/blog/introducing-muse-spark-meta-model-api/"
+  },
+  "weights": {
+   "value": "closed",
+   "source": "https://epoch.ai/data/all_ai_models.csv"
+  }
+ },
+ {
+  "id": "muse-spark-1-2",
+  "model": "Muse Spark 1.2",
+  "date": "2026-12-24",
+  "reason": "Not on the Artificial Analysis index, which lists current models only. No value on the card.",
+  "release_date": {
+   "value": "2026-08-05",
+   "source": "https://research.meta.ai/blog/introducing-muse-code-and-muse-spark-1-2"
+  },
+  "weights": {
+   "value": "closed",
+   "source": "https://epoch.ai/data/all_ai_models.csv"
+  }
+ },
+ {
+  "id": "muse-spark-1-3",
+  "model": "Muse Spark 1.3",
+  "date": "2026-12-24",
+  "reason": "Not on the Artificial Analysis index, which lists current models only. No value on the card.",
+  "release_date": {
+   "value": "2026-09-02",
+   "source": "https://research.meta.ai/blog/introducing-muse-spark-1-3"
+  },
+  "weights": {
+   "value": "closed",
+   "source": "https://epoch.ai/data/all_ai_models.csv"
+  }
+ },
+ {
+  "id": "muse-spark-open",
+  "model": "Muse Spark Open",
+  "date": "2026-12-24",
+  "reason": "Open weights, but no score on Artificial Analysis Intelligence Index v5.1.1. No value on the card.",
+  "release_date": {
+   "value": "2026-10-15",
+   "source": "https://research.meta.ai/blog/muse-spark-open"
+  },
+  "weights": {
+   "value": "open",
+   "source": "https://research.meta.ai/blog/muse-spark-open"
+  }
+ },
+ {
+  "id": "muse-glimmer",
+  "model": "Muse Glimmer",
+  "date": "2026-12-24",
+  "reason": "Superseded by Muse Glimmer 1.5 (2026-12-18). No value on the card.",
+  "release_date": {
+   "value": "2026-08-10",
+   "source": "https://research.meta.ai/blog/introducing-muse-glimmer-open-agentic-model"
+  },
+  "weights": {
+   "value": "open",
+   "source": "https://research.meta.ai/blog/introducing-muse-glimmer-open-agentic-model"
+  }
+ },
+ {
+  "id": "muse-ember",
+  "model": "Muse Ember",
+  "date": "2026-12-24",
+  "reason": "Superseded by Muse Ember 1.1 (2026-12-08). No value on the card.",
+  "release_date": {
+   "value": "2026-11-09",
+   "source": "https://research.meta.ai/blog/muse-ember"
+  },
+  "weights": {
+   "value": "closed",
+   "source": "https://epoch.ai/data/all_ai_models.csv"
+  }
+ },
+ {
+  "id": "muse-ember-1-1",
+  "model": "Muse Ember 1.1",
+  "date": "2026-12-24",
+  "reason": "37 on Artificial Analysis Intelligence Index v5.1.1 is 28 below the top closed model (65). The limit is 15. No value on the card.",
+  "release_date": {
+   "value": "2026-12-08",
+   "source": "https://research.meta.ai/blog/muse-ember-1-1"
+  },
+  "weights": {
+   "value": "closed",
+   "source": "https://epoch.ai/data/all_ai_models.csv"
+  }
+ },
+ {
+  "id": "muse-wonder",
+  "model": "Muse Wonder",
+  "date": "2026-12-24",
+  "reason": "40 on Artificial Analysis Intelligence Index v5.1.1 is 25 below the top closed model (65). The limit is 15. No value on the card.",
+  "release_date": {
+   "value": "2026-10-12",
+   "source": "https://research.meta.ai/blog/muse-wonder"
+  },
+  "weights": {
+   "value": "closed",
+   "source": "https://epoch.ai/data/all_ai_models.csv"
+  }
+ },
+ {
+  "id": "muse-wonder-full",
+  "model": "Muse Wonder Full",
+  "date": "2026-12-24",
+  "reason": "46 on Artificial Analysis Intelligence Index v5.1.1 is 19 below the top closed model (65). The limit is 15. No value on the card.",
+  "release_date": {
+   "value": "2026-10-12",
+   "source": "https://research.meta.ai/blog/muse-wonder"
+  },
+  "weights": {
+   "value": "closed",
+   "source": "https://epoch.ai/data/all_ai_models.csv"
+  }
+ }
+]
