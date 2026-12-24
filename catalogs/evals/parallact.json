@@ -1,0 +1,56 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "parallact",
+  "name": "ParallACT",
+  "kind": "miscoordination",
+  "type": "Benchmark",
+  "added": "2026-12-24",
+  "checked": "2026-12-24",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": "MIT",
+  "tags": [
+    "multi-agent",
+    "coding agents",
+    "shared codebase",
+    "benchmark"
+  ],
+  "behavior": "Tests whether two coding agents that work in parallel on one repository, each with its own requirement and no shared planner, produce changes that pass both sets of tests together.",
+  "setup": "The set holds 155 instances: 85 contradictory (the two requirements conflict) and 70 complementary. Requirement A comes from SWE-Bench Pro. Requirement B is written for the instance. Executable tests score joint success. Set-ups range from one oracle agent to parallel agents with messages or sync. Models: Claude Opus (85 instances) and three open-weight models in Claude Code and Codex.",
+  "evidence": "The paper (arXiv 2611.00314, preprint, 2026-10-30) reports Claude Opus pass rates on 85 instances (Table 1). Contradictory: oracle 62%, parallel unaware 16%, sequential A then B 54%. Complementary: oracle 86%, parallel unaware 57%. Across six open-weight set-ups (Table 2), the mean contradictory pass rate falls from 60% (oracle) to 19% (parallel unaware).",
+  "limitation": "The paper states that it covers two agents only and a small set of coding tasks, and that it is diagnostic, not a prevalence estimate. Executable tests limit it to coding. The authors' results were not rerun.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2611.00314",
+    "Code": "https://github.com/rm206/ParallACT_data_and_code",
+    "Project": "https://lingyunxiao18.github.io/ParallACT/",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2611.00314"
+  },
+  "details": {
+    "access": "public",
+    "item_format": "multi-agent",
+    "measures": "capability",
+    "modalities": [
+      "text"
+    ],
+    "rows": 155,
+    "scoring": "programmatic"
+  },
+  "source": {
+    "authors": [
+      "Rishabh Mediratta",
+      "Lingyun Xiao",
+      "Peter Stone",
+      "Joydeep Biswas",
+      "Elias Stengel-Eskin"
+    ],
+    "published": "2026-10-30",
+    "publication": "preprint",
+    "evaluator": "developer"
+  },
+  "aliases": [
+    "ParallACT benchmark"
+  ],
+  "name_status": "confirmed"
+}
