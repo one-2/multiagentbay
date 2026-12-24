@@ -1,0 +1,84 @@
+{
+  "version": "1.0",
+  "catalog": "control",
+  "id": "agentguard-zero-trust",
+  "name": "AgentGuard",
+  "kind": "runtime-restriction",
+  "type": "Tool",
+  "added": "2026-12-24",
+  "checked": "2026-12-24",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "zero trust",
+    "quarantine",
+    "MCP",
+    "A2A",
+    "service mesh"
+  ],
+  "behavior": "A communication plane that checks every message between agents, tools and memories. A proxy next to each endpoint reads signed labels (provenance, sensitivity, capability, taint) and can pass, redact, gate for a human or quarantine the message. A flagged flow is revoked at every proxy and the sender's egress is frozen. A solver places the inspection budget where it cuts most attack reach.",
+  "setup": "Service-mesh prototype with parsers for MCP and A2A-style messages. 24 personas on Llama-3.1-8B and Qwen2.5-7B/14B, 46 nodes, 112 channels. 300 benign flows and 1,200 attacks in four classes. Five seeds. Seven baseline schemes.",
+  "evidence": "Table II, mean of 5 seeds, 95% CI within 1.9 points: attack success 55.5% undefended, 6.8% with AgentGuard; contagion reach 82% to 12%; benign task utility 69% to 67%; added P99 latency 9 ms. Tool-Filter: 21.0% success and 58% reach.",
+  "limitation": "Single prototype and one simulated testbed. The threat model assumes attackers cannot read or forge labels. Detector error rates come from held-out corpora. The authors list key rotation and long benign workflows as future work.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2612.17184",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2612.17184"
+  },
+  "details": {
+    "threat": [
+      "prompt-injection",
+      "data-exfiltration",
+      "other"
+    ],
+    "stage": "runtime",
+    "oversight": "hybrid",
+    "setting": [
+      "multi-agent"
+    ],
+    "attack_policy": "Direct and indirect prompt injection, tool compromise and agent-to-agent propagation seeded at ingress, with five adaptive levels (L0 to L4).",
+    "measures_usefulness": "yes"
+  },
+  "subjects": [
+    {
+      "name": "Llama-3.1-8B",
+      "provider": "Meta",
+      "version": null,
+      "release_date": null,
+      "weights": "open",
+      "hf_id": null
+    },
+    {
+      "name": "Qwen2.5-7B",
+      "provider": "Alibaba",
+      "version": null,
+      "release_date": null,
+      "weights": "open",
+      "hf_id": null
+    },
+    {
+      "name": "Qwen2.5-14B",
+      "provider": "Alibaba",
+      "version": null,
+      "release_date": null,
+      "weights": "open",
+      "hf_id": null
+    }
+  ],
+  "source": {
+    "authors": [
+      "Md Tahmid Rashid",
+      "Md Jawad Siddique"
+    ],
+    "organisation": "Illinois State University; Southern Illinois University",
+    "published": "2026-12-10",
+    "publication": "preprint",
+    "evaluator": "developer"
+  },
+  "aliases": [
+    "Towards a Zero-Trust Communication Plane for Networked LLM Agent Systems"
+  ],
+  "name_status": "confirmed"
+}

@@ -1,0 +1,78 @@
+{
+  "version": "1.0",
+  "catalog": "control",
+  "id": "propguard",
+  "name": "PropGuard",
+  "kind": "runtime-restriction",
+  "type": "Tool",
+  "added": "2026-12-24",
+  "checked": "2026-12-24",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "propagation tracing",
+    "source remediation",
+    "graph defence"
+  ],
+  "behavior": "Traces how a malicious input spreads between agents and repairs it. It builds a graph of messages, memories and tool outputs over rounds. A small model scores node risk. A reinforcement-learning inspector grows a suspicious subgraph from the riskiest nodes. A diagnosis step confirms harmful nodes. The system then corrects the source nodes and replays the affected downstream steps.",
+  "setup": "Four topologies (chain, tree, star, random). Attacks: prompt injection (CSQA, MMLU, MATH), tool attack (InjecAgent) and memory poisoning (PoisonRAG). Agents and diagnosis use GPT-4o-mini. The inspector is Qwen3.5-4B, trained on the random topology only. Seven baseline defences. Three interaction rounds.",
+  "evidence": "Table 1, attack success rate (ASR, lower is better) and task-level defence success rate (MDSR, higher is better). Random topology, CSQA: no defence 44.7 ASR and 55.0 MDSR; PropGuard 18.3 and 83.3. Tool attack: 48.3 and 51.7 to 7.3 and 96.7. Table 2, random topology, CSQA MDSR: full 83.3, without remediation 76.7.",
+  "limitation": "The paper reports no sample counts, seeds or intervals. The backbone is a closed model. Attack data follow one earlier protocol. Results come from simulated attacks with known source agents.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2605.16346",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2605.16346"
+  },
+  "details": {
+    "threat": [
+      "prompt-injection",
+      "other"
+    ],
+    "stage": "runtime",
+    "oversight": "automated",
+    "setting": [
+      "multi-agent"
+    ],
+    "attack_policy": "Injected malicious instructions or poisoned tool outputs and memories at attacker agents, which spread over three rounds.",
+    "measures_usefulness": "yes"
+  },
+  "subjects": [
+    {
+      "name": "GPT-4o-mini",
+      "provider": "OpenAI",
+      "version": null,
+      "release_date": null,
+      "weights": "closed",
+      "hf_id": null
+    },
+    {
+      "name": "Qwen3.5-4B",
+      "provider": "Alibaba",
+      "version": null,
+      "release_date": null,
+      "weights": "open",
+      "hf_id": null
+    }
+  ],
+  "source": {
+    "authors": [
+      "Bingyu Yan",
+      "Xiaoming Zhang",
+      "Jinyu Hou",
+      "Chaozhuo Li",
+      "Ziyi Zhou",
+      "Xiaozhe Zhang",
+      "Litian Zhang"
+    ],
+    "organisation": "Beihang University; Beijing University of Posts and Telecommunications; City University of Hong Kong",
+    "published": "2026-05-08",
+    "publication": "preprint",
+    "evaluator": "developer"
+  },
+  "aliases": [
+    "PropGuard: Safeguarding LLM-MAS via Propagation-Aware Exploration and Remediation"
+  ],
+  "name_status": "confirmed"
+}
