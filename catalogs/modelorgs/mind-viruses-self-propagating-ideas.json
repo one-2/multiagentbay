@@ -29,12 +29,14 @@
     ]
   },
   "source": {
-    "published": "2026-08",
     "authors": [
       "Vassilis Papadopoulos",
       "McNair Shah",
       "Sam Zimmerman",
       "Jack Lindsey"
-    ]
+    ],
+    "organisation": "Anthropic Fellows Program; EPFL; Anthropic",
+    "published": "2026-08",
+    "publication": "preprint"
   }
 }

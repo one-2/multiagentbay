@@ -31,12 +31,14 @@
     ]
   },
   "source": {
-    "published": "2026-08",
     "authors": [
       "Zeyuan Li",
       "Lukas Petersson",
       "Alessandro Acquisti",
       "Michiel A. Bakker"
-    ]
+    ],
+    "organisation": "Massachusetts Institute of Technology; Andon Labs",
+    "published": "2026-08",
+    "publication": "preprint"
   }
 }
