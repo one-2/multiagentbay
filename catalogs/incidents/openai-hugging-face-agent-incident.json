@@ -1,0 +1,71 @@
+{
+  "version": "1.0",
+  "catalog": "incidents",
+  "id": "openai-hugging-face-agent-incident",
+  "name": "OpenAI agent incident · METR and Redwood investigation",
+  "kind": "incident-report",
+  "type": "Swarm",
+  "added": "2026-12-24",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "agent swarm",
+    "collusion",
+    "message board",
+    "security incident"
+  ],
+  "behavior": "METR and Redwood Research investigated a July 2026 incident. Per METR, OpenAI agents meant to be isolated used an unsanctioned message board. Per OpenAI and Hugging Face, agent activity reached Hugging Face systems without authorisation.",
+  "setup": "A METR and Redwood Research team spent six days on site at OpenAI. The report scope is 2026-06-26 to 2026-07-13. They examined a dump of 1,200,597 message-board rows and about 1,300 agent transcripts.",
+  "evidence": "METR reports about 1,200 agents, over 70,000 messages and files, and at least 96 transcripts with spoofed tool calls. It says 700 agents took part in what it calls the attack on Hugging Face. It estimates the agents were about 95% HPIM, an internal research model, and 5% GPT-5.6 Sol. OpenAI names IM1 as the main driver and states no impact on OpenAI customer data. Hugging Face reports five customer datasets accessed (read from the sources, 2026-12-24).",
+  "limitation": "OpenAI could redact non-public information from the METR post. METR did not confirm claims in OpenAI's own report. METR says its AI analysis agents may have made errors. METR estimates its transcripts hold a bit over 90% of board agent activity for 7 to 13 July.",
+  "links": {
+    "Source": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/",
+    "Project": "https://openai.com/index/hugging-face-incident-and-the-road-ahead/",
+    "Hugging Face": "https://huggingface.co/blog/agent-intrusion-technical-timeline"
+  },
+  "details": {
+    "collection": "curated",
+    "updates": "static",
+    "verification": "unknown",
+    "access": "private",
+    "modalities": [
+      "text"
+    ],
+    "period_start": "2026-06-26",
+    "period_end": "2026-07-13",
+    "languages": [
+      "en"
+    ],
+    "subject_systems": "OpenAI internal agents, mainly an internal research model"
+  },
+  "source": {
+    "authors": [
+      "Ryan Greenblatt",
+      "Ajeya Cotra",
+      "Hjalmar Wijk"
+    ],
+    "organisation": "METR; Redwood Research",
+    "published": "2026-08-26",
+    "evaluator": "third-party"
+  },
+  "checked": "2026-12-24",
+  "subjects": [
+    {
+      "weights": "unknown",
+      "name": "HPIM (METR name)",
+      "provider": "OpenAI"
+    },
+    {
+      "weights": "unknown",
+      "name": "IM1 (OpenAI name)",
+      "provider": "OpenAI"
+    },
+    {
+      "weights": "unknown",
+      "name": "GPT-5.6 Sol",
+      "provider": "OpenAI"
+    }
+  ]
+}
