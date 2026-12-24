@@ -1,0 +1,57 @@
+{
+  "version": "1.0",
+  "catalog": "taxonomies",
+  "id": "gradient-risks-controls-multi-agent-systems-2026",
+  "name": "Risks and Controls for Multi-Agent Systems: an analytical framework for deployment of AI agents across organisational boundaries",
+  "kind": "risk-taxonomy",
+  "type": "Unknown",
+  "added": "2026-12-24",
+  "checked": "2026-12-24",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": "cc-by-4.0",
+  "tags": [
+    "multi-agent",
+    "governance",
+    "controls",
+    "organisational boundaries"
+  ],
+  "behavior": "Sorts risk factors, failure modes and controls for LLM agents by three deployment tiers: singular governance, federated governance and open environments. Each tier has its own risk factors, failures and open problems.",
+  "setup": "The report covers selected risks, not an exhaustive list. It covers LLM-based agents where an organisation governs at least one agent. Failures split into agent-interaction failures and governance-practice failures. Appendix A is a glossary.",
+  "evidence": "Read from the report body, 2026-12-24. Report dated 2026-08-10, arXiv v1 2026-08-27, CC BY 4.0. This follows the 2025 Gradient report, which covers governed systems only.",
+  "limitation": "The authors state that the list is selective and that the report makes no policy recommendations. It covers LLM-based agents only.",
+  "links": {
+    "Source": "https://www.industry.gov.au/publications/risks-and-controls-multi-agent-systems",
+    "Paper": "https://arxiv.org/abs/2608.26626",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2608.26626"
+  },
+  "details": {
+    "structure": "matrix",
+    "scope": [
+      "multi-agent",
+      "systemic"
+    ],
+    "top_level_categories": 3,
+    "levels": 2,
+    "derivation": "unknown",
+    "machine_readable": "no",
+    "format": "report"
+  },
+  "source": {
+    "authors": [
+      "Alistair Reid",
+      "Simon O'Callaghan",
+      "Dustin Venini",
+      "Liam Carroll",
+      "Tiberio Caetano"
+    ],
+    "organisation": "Gradient Institute",
+    "published": "2026-08-10",
+    "publication": "report"
+  },
+  "aliases": [
+    "Risks and controls for multi-agent systems"
+  ],
+  "name_status": "confirmed"
+}

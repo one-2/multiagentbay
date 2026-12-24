@@ -35,8 +35,49 @@ class CardsTest(unittest.TestCase):
 
     def test_committed_cards(self):
         self.assertEqual(len(CARDS), 25)
+        self.assertEqual(len(cards.frontier(CARDS)), 15)
+        self.assertEqual(len(cards.earlier(CARDS)), 10)
         for card in CARDS:
             self.assertEqual([v["row"] for v in card["values"]], [r["id"] for r in SUITE["rows"]])
+
+    def test_archived_field(self):
+        card = example()
+        card["archived"] = {"date": "2026-12-24", "reason": "Superseded."}
+        cards.validate(card, SUITE)
+        card["archived"]["successor"] = "Next model"
+        cards.validate(card, SUITE)
+        for bad in ({}, {"date": "2026-12-24"}, {"date": "24 Dec", "reason": "x"}, {"date": "2026-12-24", "reason": " "},
+                    {"date": "2026-12-24", "reason": "x", "other": 1}, {"date": "2026-12-24", "reason": "x", "successor": ""},
+                    None, "", []):
+            card["archived"] = bad
+            self.rejects(card)
+
+    def test_frontier_and_earlier_split_every_card(self):
+        card = example()
+        card["archived"] = {"date": "2026-12-24", "reason": "Superseded."}
+        plain = example()
+        plain.pop("archived", None)
+        both = [plain, card]
+        self.assertEqual(cards.frontier(both), [plain])
+        self.assertEqual(cards.earlier(both), [card])
+        self.assertEqual(cards.frontier([]) + cards.earlier([]), [])
+
+    def test_removed_cards_file(self):
+        with tempfile.TemporaryDirectory() as directory:
+            file = Path(directory) / "removed.json"
+            self.assertEqual(cards.load_removed(file), [])  # no file: nothing removed
+            good = {"id": "old-model", "model": "Old Model", "date": "2026-12-24", "reason": "Superseded.",
+                    "release_date": {"value": "2026-04-08", "source": "https://example.com/a"},
+                    "weights": {"value": "closed", "source": "https://example.com/b"}}
+            file.write_text(json.dumps([good]))
+            self.assertEqual(cards.load_removed(file), [good])
+            for bad in ([{**good, "id": "Old Model"}], [{**good, "date": "soon"}], [{**good, "reason": ""}], [{"id": "x"}], ["x"], [{**good, "weights": {"value": "maybe", "source": "https://example.com/b"}}],
+                    [{**good, "release_date": {"value": "2026-04-08", "source": "http://example.com"}}],
+                    [{**good, "release_date": {"value": "", "source": ""}}], [{k: v for k, v in good.items() if k != "weights"}], [None]):
+                file.write_text(json.dumps(bad))
+                with self.assertRaises(ValueError):
+                    cards.load_removed(file)
+        self.assertTrue(cards.load_removed())  # the committed file
 
     def test_empty_input(self):
         for empty in ({}, [], None, ""):
