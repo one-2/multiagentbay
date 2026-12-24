@@ -70,6 +70,22 @@ def coverage_line(card, suite_v):
     return f"Coverage: {sourced} areas with a sourced value, {placeholder} placeholder, {none} no data."
 
 
+def card_notes(card, suite_v):
+    """Three lines from the card data: the tests, who ran them, the limits. The last date read stands for the last change."""
+    values = card["values"]
+    got = [v for v in values if v["status"] in RESULTS]
+    if not got:
+        return ""
+    ran = sum(v["status"] == "run" for v in got)
+    dates = sorted(v["date_read"] for v in got if v.get("date_read"))
+    last = f" Last read {escape(dates[-1])}." if dates else ""
+    no_n = sum(v["n"] is None for v in got)
+    return ('<ul class="meta notes">'
+            f'<li>Tests: {len(got)} of {len(suite_v["rows"])} evals have a value.</li>'
+            f'<li>Who ran them: {ran} run by MultiAgentBay, {len(got) - ran} copied from a published source.{last}</li>'
+            f'<li>Limits: n is not reported for {no_n} of {len(got)} values. <a href="about.html">About this data</a></li></ul>')
+
+
 def has_placeholder(card):
     return any(field["status"] == "placeholder" for field in [card["release_date"], card["weights"], *card["values"]])
 
@@ -263,7 +279,7 @@ def card_body(card, suite_v, found=None, names=None):
     demo = f'<p class="demo">{DEMO_LINE}</p>' if has_placeholder(card) else ""
     return (f'<h1>{escape(card["model"])}</h1>{demo}{earlier_note(card)}'
             f'<dl class="facts">{"".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in facts)}</dl>'
-            f'<p class="meta">{coverage_line(card, suite_v)}</p>{KEY_CHECKS if any(v["status"] in RESULTS or v["sizes"] for v in card["values"]) else ""}'
+            f'<p class="meta">{coverage_line(card, suite_v)}</p>{card_notes(card, suite_v)}{KEY_CHECKS if any(v["status"] in RESULTS or v["sizes"] for v in card["values"]) else ""}'
             f'<table class="card"><thead><tr>{head}</tr></thead>{groups}</table>{extra}'
             f'<p><a href="grid.html">All models</a> · <a href="cards/{escape(card["id"])}.json">Card as JSON</a></p>')
 
@@ -526,6 +542,7 @@ TOOLS = ('<div class="tools" hidden>'
          '<label>Search <input type="search" data-act="search" placeholder="Name" autocomplete="off" spellcheck="false" '
          'data-tip="Show only the evals whose name has these words"></label>'
          '<label>Category <select data-act="category" data-tip="Show the evals of one category"><option value="">All categories</option>{}</select></label>'
+         '<label>Developer <select data-act="dev" data-tip="Show only the models of one developer"><option value="">All developers</option>{}</select></label>'
          '<label>Model <select data-act="pick" data-tip="Choose the model to show when the models are collapsed, and to mark when they are all shown">{}</select></label>'
          '<button type="button" data-act="cats" aria-pressed="false" data-tip="Show one row for each category in place of the evals" '
          'data-tip-on="Show the evals again">Categories</button>'
@@ -535,10 +552,11 @@ TOOLS = ('<div class="tools" hidden>'
 KEY = ("Stronger shade is better within a row; bold is best. No shade: direction not stated, or all values equal.")
 
 
-def grid_body(cards, suite_v, entries=(), charts=None):
+def grid_body(cards, suite_v, entries=(), charts=None, exported=None):
     if not cards:
         return "<h1>Model cards</h1><p>No model cards.</p>"
-    head = "".join(f'<th scope="col"><a href="card-{escape(c["id"])}.html">{escape(c["model"])}</a></th>' for c in cards)
+    head = "".join(f'<th scope="col" data-dev="{escape(c["developer"])}"><a href="card-{escape(c["id"])}.html">{escape(c["model"])}</a></th>'
+                   for c in cards)
     values = [{value["row"]: value for value in card["values"]} for card in cards]
     pops = itertools.count()
     groups = areas(suite_v)
@@ -548,13 +566,16 @@ def grid_body(cards, suite_v, entries=(), charts=None):
     rows += category_rows(groups, cards, values, lambda: f"pop-{next(pops)}")
     options = "".join(f'<option value="{key}">{escape(area)}</option>' for key, (area, _) in enumerate(groups))
     models = "".join(f'<option value="{i}">{escape(c["model"])}</option>' for i, c in enumerate(cards))
+    devs = "".join(f'<option value="{escape(d)}">{escape(d)}</option>' for d in sorted({c["developer"] for c in cards}))
+    earlier = (exported or len(cards)) - len(cards)
+    export = f' ({len(cards) + earlier} models, with {earlier} earlier)' if earlier else ""
     cover = "".join(f"<td>{' / '.join(map(str, coverage(c, suite_v)))}</td>" for c in cards)
     demo = f'<p class="demo">{DEMO_LINE}</p>' if any(map(has_placeholder, cards)) else ""
     return (f"<h1>Model cards</h1>{demo}"
             f'<p class="meta">Suite {escape(suite_v["version"])}, {escape(suite_v["date"])} · {len(cards)} models · '
-            f'Export: <a href="card-values.csv" download>CSV</a> · <a href="card-values.json" download>JSON</a> · '
+            f'Export: <a href="card-values.csv" download>CSV</a> · <a href="card-values.json" download>JSON</a>{export} · '
             f'<a href="earlier-models.html">Earlier models</a></p>'
-            f'<div class="frame">{TOOLS.format(options, models)}<p class="meta">{KEY}</p>'
+            f'<div class="frame">{TOOLS.format(options, devs, models)}<p class="meta">{KEY}</p>'
             f'<div class="scroll" tabindex="0" role="region" aria-label="Model grid"><table class="grid">'
             f'<thead><tr><th scope="col"><span class="corner">Eval</span></th>{head}</tr></thead><tbody>{rows}</tbody>'
             f'<tfoot><tr><th scope="row">Areas: sourced / placeholder / no data</th>{cover}</tr></tfoot></table></div></div>')
@@ -606,7 +627,7 @@ def earlier_body(earlier, removed, suite_v):
             '<p class="meta">These models are not on the frontier list. The rule is in the spec, section 4d. '
             '<a href="grid.html">Frontier model cards</a></p>'
             "<h2>Archived: card page and data kept</h2>" + kept_table +
-            "<h2>Removed: no published value</h2><p>The page of each removed card redirects here. A card returns when a published value exists.</p>" + gone_table)
+            "<h2>Removed: no published value</h2><p class=\"meta\">The page of each removed card redirects here. A card returns when a published value exists.</p>" + gone_table)
 
 
 def redirect_page(item):
@@ -632,7 +653,7 @@ def write(out, header, footer, suite_v, cards, found=None, names=None, charts=No
     for name in ("cards.css", "grid.js"):
         shutil.copy(ROOT / name, out / name)
     shown = [card for card in cards if "archived" not in card]
-    (out / "grid.html").write_text(document("Model cards", grid_body(shown, suite_v, names or (), charts), header, footer,
+    (out / "grid.html").write_text(document("Model cards", grid_body(shown, suite_v, names or (), charts, len(cards)), header, footer,
                                             "grid.js"))
     (out / "earlier-models.html").write_text(document(
         "Earlier models", earlier_body([c for c in cards if "archived" in c], list(removed), suite_v), header, footer))

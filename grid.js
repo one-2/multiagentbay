@@ -83,7 +83,7 @@
   if (!frame) return;
   const box = frame.querySelector('.scroll'), table = frame.querySelector('table'), tools = frame.querySelector('.tools');
   const control = name => tools.querySelector(`[data-act=${name}]`);
-  const [search, category, pick, cats, flip, full] = ['search', 'category', 'pick', 'cats', 'flip', 'full'].map(control);
+  const [search, category, dev, pick, cats, flip, full] = ['search', 'category', 'dev', 'pick', 'cats', 'flip', 'full'].map(control);
   const found = tools.querySelector('.found');
   const head = table.tHead.rows[0], body = table.tBodies[0], foot = table.tFoot.rows[0];
   const [corner, ...models] = head.cells;
@@ -111,7 +111,8 @@
     return flag;
   });
   const flipped = () => box.classList.contains('flipped');
-  const modelOn = i => state.expanded || i === state.pick;
+  // A developer filter shows every model of that developer, collapsed or not.
+  const modelOn = i => (!dev.value || models[i].dataset.dev === dev.value) && (state.expanded || i === state.pick || !!dev.value);
 
   // Lower case, no accents, words of letters and digits.
   const plain = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
@@ -209,6 +210,7 @@
   const start = () => { box.scrollLeft = 0; box.scrollTop = 0; apply(); };
   search.addEventListener('input', () => { state.query = search.value; start(); });
   category.addEventListener('change', start);
+  dev.addEventListener('change', start);
   pick.addEventListener('change', () => { state.pick = Number(pick.value); start(); });
   cats.addEventListener('click', () => { state.cats = !state.cats; start(); });
   group.addEventListener('click', () => { state.expanded = !state.expanded; start(); });
