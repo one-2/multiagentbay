@@ -1,0 +1,43 @@
+{
+  "version": "1.0",
+  "catalog": "modelorgs",
+  "id": "accidental-ai-cartel-auction-collusion",
+  "name": "The Accidental AI Cartel: Toward Behavioral Foundations of LLM Collusion",
+  "kind": "markets-and-competition",
+  "type": "Swarm",
+  "added": "2026-12-24",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "collusion",
+    "auction",
+    "multi-agent",
+    "markets"
+  ],
+  "behavior": "Two language-model bidders in a repeated first-price auction settle on bids below their valuations, which cuts the seller's revenue. With one text message before the auction, Gemini 3 Flash bids near zero and the pair take turns winning. gpt-4o does not converge this way.",
+  "setup": "Two buyers with private valuations bid for one item over 50 rounds. Each sees only the winning bid and its own payoff. The authors ran 10 trials per model. In a second arm each buyer sends one non-binding text message before round 1.",
+  "evidence": "Table 1 gives the average maximum final bid over the Nash bid, with 95% CI over 10 trials: 0.641 ± 0.084 for Gemini 3 Flash and 0.923 ± 0.047 for Claude Sonnet 4.5. The authors report that Sonnet 5.5 reaches the competitive bid in all runs. With one message, Gemini 3 Flash bids under 1 dollar in 9 of 10 runs (0.9% to 2.1% of the competitive bid).",
+  "limitation": "The main runs use two bidders, one auction format and 10 trials per model. The authors note that bids alone cannot show collusion, because the valuations are hidden.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2612.34046",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2612.34046"
+  },
+  "details": {
+    "topics": [
+      "markets-and-competition",
+      "multi-agent-collusion"
+    ]
+  },
+  "source": {
+    "authors": [
+      "Tom Yan",
+      "Simon Du",
+      "Natasha Jaques"
+    ],
+    "organisation": "Paul G. Allen School of Computer Science and Engineering, University of Washington",
+    "published": "2026-12",
+    "publication": "preprint"
+  }
+}

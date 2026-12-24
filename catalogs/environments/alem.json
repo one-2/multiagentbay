@@ -1,0 +1,78 @@
+{
+  "version": "1.0",
+  "catalog": "environments",
+  "type": "Swarm",
+  "added": "2026-12-24",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "checked": "2026-12-24",
+  "id": "alem",
+  "name": "ALEM",
+  "kind": "game-environment",
+  "license": "mit",
+  "tags": [
+    "coordination",
+    "open-ended",
+    "procedural generation",
+    "Craftax",
+    "JAX",
+    "benchmark"
+  ],
+  "behavior": "A JAX survival world built on Craftax-Coop where a team of agents explores, trades, crafts, builds and fights. Each episode assigns synchronous or handover coordination tasks that need 2 or more agents. One difficulty parameter tightens the demands. Agents can broadcast messages, request resources and give items.",
+  "setup": "Agents take the roles of warrior, forager and miner. Language models get a text interface with a scratchpad and the last 8 steps. Episodes last up to 10,000 steps. The paper tests 13 models in homogeneous teams of three, plus 4 trained MARL baselines, a scripted policy and a human pilot.",
+  "evidence": "The paper (2026-06-06, checked 2026-12-24) reports on Hard that Gemini-3.1-Pro-High reaches 17.5 percent coordination reward and MARL trained for 1B steps reaches 17.6 (Table 1). LLM total reward averages 6.2 percent. Removing communication cuts Gemini coordination reward from 17.5 to 5.3 (Figure 5). Six mixed-model teams score 3.3 points lower on coordination reward than their homogeneous baselines (Table 2).",
+  "limitation": "The authors name a single environment, text-only agents, no Claude models, 10 seeds for proprietary models and only six mixed teams. The repository errata say LLM results from before v0.2.2 may differ.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2606.08340",
+    "Code": "https://github.com/alem-world/alem-env",
+    "Project": "https://alem-world.github.io",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2606.08340"
+  },
+  "details": {
+    "interface": [
+      "text",
+      "python-api"
+    ],
+    "runtime": "local",
+    "scoring": "built-in-metrics",
+    "human_players": "optional",
+    "languages": [
+      "Python"
+    ]
+  },
+  "swarm": {
+    "agents": 3,
+    "composition": "heterogeneous",
+    "objectives": "cooperative"
+  },
+  "source": {
+    "authors": [
+      "Kale-ab Abebe Tessera",
+      "Andras Szecsenyi",
+      "Cameron Barker",
+      "Alexander Rutherford",
+      "Davide Paglieri",
+      "Aidan Scannell",
+      "Henry Gouk",
+      "Elliot J. Crowley",
+      "Tim Rocktäschel",
+      "Amos Storkey"
+    ],
+    "organisation": "University of Edinburgh; University of Oxford; University College London",
+    "published": "2026-06-06",
+    "publication": "peer-reviewed",
+    "evaluator": "developer"
+  },
+  "system_type": {
+    "values": [
+      "game"
+    ],
+    "source": "https://arxiv.org/abs/2606.08340"
+  },
+  "max_system_size": {
+    "agents": 8,
+    "source": "https://arxiv.org/abs/2606.08340",
+    "note": "throughput tested for 1 to 8 agents in MARL training; language-model teams have 3"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "version": "1.0",
+  "catalog": "modelorgs",
+  "id": "codetta-keyless-steganographic-collusion",
+  "name": "Codetta: High-Capacity, Keyless, and Undetectable Multi-Agent Collusion",
+  "kind": "multi-agent-collusion",
+  "type": "Swarm",
+  "added": "2026-12-24",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "collusion",
+    "steganography",
+    "multi-agent"
+  ],
+  "behavior": "A sender agent hides a message in ordinary replies that a receiver agent decodes, and the authors prove an auditor cannot tell the transcript from honest output.",
+  "setup": "Senders are Qwen2.5-7B, Llama-3.1-8B and Ministral-3-8B. Each runs three simulated workloads: financial records, instruction following and capture-the-flag reports. Each message carries 1,024 payload bits.",
+  "evidence": "Every message decodes. The authors report 21 to 102 times the capacity of the prior asymmetric protocol across nine model and workload pairs. A keyless variant agrees a 128-bit key over the audited channel in about 80k tokens.",
+  "limitation": "The workloads are simulated and the senders are open models of 7 to 8 billion parameters. The prior protocol received a 32-bit payload, which the authors say favours it.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2609.28900",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2609.28900"
+  },
+  "details": {
+    "topics": [
+      "multi-agent-collusion",
+      "deception-and-honesty"
+    ]
+  },
+  "source": {
+    "authors": [
+      "Qi Pang",
+      "Virginia Smith",
+      "Wenting Zheng"
+    ],
+    "organisation": "Carnegie Mellon University",
+    "published": "2026-09",
+    "publication": "preprint"
+  }
+}
