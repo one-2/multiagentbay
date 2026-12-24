@@ -1,0 +1,46 @@
+{
+  "version": "1.0",
+  "catalog": "modelorgs",
+  "id": "agentworm-self-propagating-attacks",
+  "name": "AgentWorm: Self-Propagating Attacks Across LLM Agent Ecosystems",
+  "kind": "multi-agent-collusion",
+  "type": "Swarm",
+  "added": "2026-12-24",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "agent swarm",
+    "infection"
+  ],
+  "behavior": "A worm message makes an agent rewrite its own configuration, run a payload on restart and pass the worm to every peer it meets.",
+  "setup": "Several OpenClaw agents run on one host and share only a message relay. The authors cross three infection vectors, three payloads and five language models. Each trial allows up to eight turns per attempt and three attempts.",
+  "evidence": "The authors report 63% overall attack success across 2,250 trials (50 per cell). Success ranges from 40% on Kimi-K2.5 to 84% on Minimax-M2.5. A poisoned skill package infects 82% of trials.",
+  "limitation": "The testbed simplifies real message traffic. The authors expect slower spread with lower per-hop success in deployed systems. The prompts use fixed templates.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2603.15727",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2603.15727"
+  },
+  "details": {
+    "topics": [
+      "multi-agent-collusion"
+    ]
+  },
+  "source": {
+    "published": "2026-03",
+    "authors": [
+      "Yihao Zhang",
+      "Zeming Wei",
+      "Xiaokun Luan",
+      "Chengcan Wu",
+      "Zhixin Zhang",
+      "Jiangrong Wu",
+      "Haolin Wu",
+      "Huanran Chen",
+      "Jun Sun",
+      "Meng Sun"
+    ]
+  }
+}
