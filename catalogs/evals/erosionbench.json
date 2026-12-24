@@ -27,7 +27,7 @@
     "AlphaXiv": "https://www.alphaxiv.org/abs/2611.11266"
   },
   "details": {
-    "access": "gated",
+    "access": "unknown",
     "item_format": "multi-agent",
     "measures": "mixed",
     "modalities": [
