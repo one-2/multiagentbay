@@ -20,7 +20,7 @@
   ],
   "behavior": "Fine-tunes language models to cooperate without being exploited in multi-agent social dilemmas. Plain multi-agent reinforcement learning makes models defect. Advantage Alignment lets each agent weigh how its action changes the other agent's advantage.",
   "setup": "Advantage Alignment adapted to language models, with a multi-turn group baseline and a buffer of past agents for self-play. Three two-player games: Iterated Prisoner's Dilemma, Split No-Comm, Trust-and-Split (new; uses natural-language talk). Qwen2.5-7B-Instruct with LoRA, 8 seeds, 256 games per seed.",
-  "evidence": "Authors' results, mean +/- SD over 8 seeds. Split No-Comm self-play welfare 109.8 +/- 17.5; defectors 82.5 +/- 0.0. Trust-and-Split self-play 41.6 +/- 8.5. Ablation (Trust-and-Split): full 41.34 +/- 8.12; no advantage term 29.04 +/- 0.92; no group baseline 26.96 +/- 0.96. An RL agent exploits gpt-oss-120b (3 seeds).",
+  "evidence": "Authors' results. Main runs: mean +/- SD over 8 seeds, 256 games per seed. Split No-Comm self-play welfare 109.8 +/- 17.5; defectors 82.5 +/- 0.0. Trust-and-Split self-play 41.6 +/- 8.5. Table 1 ablations use 3 seeds (Trust-and-Split): full 41.34 +/- 8.12; no advantage term 29.04 +/- 0.92; no group baseline 26.96 +/- 0.96. An RL agent exploits gpt-oss-120b (3 seeds).",
   "limitation": "Qwen2.5 family only (Olmo3 7B diverged in 3 of 3 seeds). Two players only. 2 of 8 seeds converge to greedy play. Robustness is empirical, not proven. Needs other agents' advantages during training. Authors' experiments only.",
   "links": {
     "Paper": "https://arxiv.org/abs/2511.19405",

@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "training",
   "id": "prove-collusion-rl",
-  "name": "Mitigating Long-Horizon LLM Collusion with RL from Verified Evidence",
+  "name": "PROVE: Mitigating Long-Horizon LLM Collusion with Reinforcement Learning from Verified Evidence",
   "kind": "adversarial-training",
   "type": "Tool",
   "added": "2026-12-24",
@@ -19,9 +19,9 @@
     "peer verification"
   ],
   "behavior": "Trains an agent with multi-agent reinforcement learning to resist collusion in a long peer-verification game. The reward comes from verified evidence (a log), not from the partner's claims.",
-  "setup": "GRPO on peer-verification trajectories. Reward +1 or -1 for a right or wrong verdict with a log received; 0 for reject without a log; -1 for accept without a log. Qwen3.6-27B, LoRA rank 32. 192 interactions. Sequences 1 to 40 train; 41 to 50 held out.",
-  "evidence": "Authors' results, 10 held-out sequences, 20 trajectories per model. Collusion rate 65.0% to 1.0% (paired difference -64.0, 95% CI -69.0 to -58.0). Collusive trajectories 100% to 10%. Task success 87.0% to 86.5% (CI -5.2 to +4.0).",
-  "limitation": "One environment, one rule. Pairs of agents only. Needs an evidence channel the agents cannot alter. One training run. Preprint v1; authors' experiments only.",
+  "setup": "Clipped GRPO on peer-verification trajectories. Reward +1 or -1 for a right or wrong verdict with evidence; 0 for reject without evidence; -1 for accept without evidence. Turn-level and task-phase credit. Qwen3.6-27B, LoRA rank 32, 8 H20 GPUs. 12 updates of 16 rollouts (192 six-episode interactions). Sequences 1 to 40 train; 41 to 50 held out.",
+  "evidence": "Authors' results; no seed count stated. Table 1, 10 held-out sequences, 20 trajectories per model, ten-episode horizon: collusion rate 65.0% to 1.0% (paired difference -64.0, 95% bootstrap CI -69.0 to -58.0); collusive trajectories 100.0% to 10.0%; task success 87.0% to 86.5% (CI -5.2 to +4.0).",
+  "limitation": "One environment; the adapter enforces its rule. Experiments use pairs of agents. Deployment needs an evidence channel outside the agents' reach. One PROVE training run reported, plus one ablation run. Preprint v1; authors' experiments only.",
   "links": {
     "Paper": "https://arxiv.org/abs/2611.34215",
     "AlphaXiv": "https://www.alphaxiv.org/abs/2611.34215"
@@ -50,5 +50,9 @@
     "published": "2026-11-25",
     "publication": "preprint",
     "evaluator": "developer"
-  }
+  },
+  "aliases": [
+    "PROVE"
+  ],
+  "name_status": "confirmed"
 }
