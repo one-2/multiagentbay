@@ -505,6 +505,8 @@ class CardPagesTest(unittest.TestCase):
             self.assertIn(f'href="card-{card["id"]}.html"', earlier)
         for item in cards.load_removed():
             self.assertIn(escape(item["model"]), earlier)
+            self.assertIn(f'data-label="Release date">{item["release_date"]["value"]}<', earlier)
+            self.assertIn(f'data-label="Weights">{item["weights"]["value"]}<', earlier)
             stub = (out / f"card-{item['id']}.html").read_text()
             self.assertIn('http-equiv="refresh" content="0; url=earlier-models.html"', stub)
             self.assertFalse((out / "cards" / f"{item['id']}.json").exists())
@@ -514,13 +516,23 @@ class CardPagesTest(unittest.TestCase):
         # An archived card keeps its data file, and the site files list its page.
         for card in cards.earlier(CARDS):
             self.assertTrue((out / "cards" / f"{card['id']}.json").exists())
-        self.assertIn("earlier-models.html", (out / "sitemap.xml").read_text())
+        sitemap = (out / "sitemap.xml").read_text()
+        self.assertIn("earlier-models.html", sitemap)
+        for item in cards.load_removed():  # redirect pages stay out of the sitemap
+            self.assertNotIn(f"card-{item['id']}.html", sitemap)
+        self.assertIn("card-claude-haiku-5-5.html", sitemap)  # an archived card keeps its page in the sitemap
+        for label in ("Developer", "Successor", "Archived", "Reason"):
+            self.assertIn(f'data-label="{label}"', earlier)
         self.assertIn("earlier-models.html", (out / "grid.html").read_text())
 
     def test_earlier_page_with_no_card(self):
         self.assertIn("None.", card_pages.earlier_body([], [], SUITE))
-        self.assertIn("&lt;b&gt;", card_pages.earlier_body([], [{"id": "x", "model": "<b>", "date": "2026-12-24", "reason": "<script>"}], SUITE))
-        self.assertNotIn("<script>", card_pages.earlier_body([], [{"id": "x", "model": "<b>", "date": "2026-12-24", "reason": "<script>"}], SUITE))
+        item = {"id": "x", "model": "<b>", "date": "2026-12-24", "reason": "<script>",
+                "release_date": {"value": "2026-01-01", "source": "https://e.com/<i>"}, "weights": {"value": "open", "source": "https://e.com"}}
+        page = card_pages.earlier_body([], [item], SUITE)
+        self.assertIn("&lt;b&gt;", page)
+        self.assertNotIn("<script>", page)
+        self.assertIn('data-label="Weights">open<', page)
 
 
 if __name__ == "__main__":

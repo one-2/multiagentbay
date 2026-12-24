@@ -196,11 +196,18 @@ def earlier(model_cards):
     return [card for card in model_cards if "archived" in card]
 
 
+def _removed_field(field, valid):
+    return (isinstance(field, dict) and set(field) == {"value", "source"} and valid(field["value"])
+            and isinstance(field["source"], str) and field["source"].startswith("https://"))
+
+
 def load_removed(path=ROOT / "cards-removed.json"):
-    """Cards removed with no result to keep: [{"id", "model", "date", "reason"}]. Each id keeps a redirect page."""
+    """Cards removed with no result to keep: [{"id", "model", "date", "reason", "release_date", "weights"}].
+    release_date and weights are {"value", "source"}, copied from the removed card. Each id keeps a redirect page."""
     items = json.loads(Path(path).read_text()) if Path(path).exists() else []
     for item in items:
-        if not (isinstance(item, dict) and set(item) == {"id", "model", "date", "reason"} and _text(item["model"])
+        if not (isinstance(item, dict) and set(item) == {"id", "model", "date", "reason", "release_date", "weights"} and _text(item["model"])
+                and _removed_field(item["release_date"], _date) and _removed_field(item["weights"], lambda v: v in ("open", "closed"))
                 and _text(item["reason"]) and _date(item["date"]) and re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", str(item["id"]))):
             raise ValueError(f"cards-removed.json: bad item {item!r}")
     return items

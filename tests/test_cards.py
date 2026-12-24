@@ -34,8 +34,8 @@ class CardsTest(unittest.TestCase):
             cards.validate(card, SUITE)
 
     def test_committed_cards(self):
-        self.assertEqual(len(CARDS), 24)
-        self.assertEqual(len(cards.frontier(CARDS)), 14)
+        self.assertEqual(len(CARDS), 25)
+        self.assertEqual(len(cards.frontier(CARDS)), 15)
         self.assertEqual(len(cards.earlier(CARDS)), 10)
         for card in CARDS:
             self.assertEqual([v["row"] for v in card["values"]], [r["id"] for r in SUITE["rows"]])
@@ -66,10 +66,14 @@ class CardsTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             file = Path(directory) / "removed.json"
             self.assertEqual(cards.load_removed(file), [])  # no file: nothing removed
-            good = {"id": "old-model", "model": "Old Model", "date": "2026-12-24", "reason": "Superseded."}
+            good = {"id": "old-model", "model": "Old Model", "date": "2026-12-24", "reason": "Superseded.",
+                    "release_date": {"value": "2026-04-08", "source": "https://example.com/a"},
+                    "weights": {"value": "closed", "source": "https://example.com/b"}}
             file.write_text(json.dumps([good]))
             self.assertEqual(cards.load_removed(file), [good])
-            for bad in ([{**good, "id": "Old Model"}], [{**good, "date": "soon"}], [{**good, "reason": ""}], [{"id": "x"}], ["x"]):
+            for bad in ([{**good, "id": "Old Model"}], [{**good, "date": "soon"}], [{**good, "reason": ""}], [{"id": "x"}], ["x"], [{**good, "weights": {"value": "maybe", "source": "https://example.com/b"}}],
+                    [{**good, "release_date": {"value": "2026-04-08", "source": "http://example.com"}}],
+                    [{**good, "release_date": {"value": "", "source": ""}}], [{k: v for k, v in good.items() if k != "weights"}], [None]):
                 file.write_text(json.dumps(bad))
                 with self.assertRaises(ValueError):
                     cards.load_removed(file)

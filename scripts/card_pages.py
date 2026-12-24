@@ -561,15 +561,19 @@ def earlier_body(earlier, removed, suite_v):
         shown = sum(1 for v in card["values"] if v["status"] in RESULTS or v.get("sizes"))
         successor = escape(note["successor"]) if note.get("successor") else "none"
         return (f'<tr><th scope="row"><a href="card-{escape(card["id"])}.html">{escape(card["model"])}</a></th>'
-                f'<td>{escape(card["developer"])}</td><td>{shown} of {len(suite_v["rows"])}</td><td>{successor}</td>'
-                f'<td>{escape(note["date"])}</td><td>{escape(note["reason"])}</td></tr>')
+                f'<td data-label="Developer">{escape(card["developer"])}</td>'
+                f'<td data-label="Evals with a value">{shown} of {len(suite_v["rows"])}</td>'
+                f'<td data-label="Successor">{successor}</td><td data-label="Archived">{escape(note["date"])}</td>'
+                f'<td data-label="Reason">{escape(note["reason"])}</td></tr>')
 
     def gone(item):
-        return (f'<tr><th scope="row">{escape(item["model"])}</th><td>{escape(item["date"])}</td>'
-                f'<td>{escape(item["reason"])}</td></tr>')
+        return (f'<tr><th scope="row">{escape(item["model"])}</th>'
+                f'<td data-label="Release date">{escape(item["release_date"]["value"])}</td>'
+                f'<td data-label="Weights">{escape(item["weights"]["value"])}</td>'
+                f'<td data-label="Removed">{escape(item["date"])}</td><td data-label="Reason">{escape(item["reason"])}</td></tr>')
     kept_table = (f'<table class="card"><thead><tr>{heads(("Model", "Developer", "Evals with a value", "Successor", "Archived", "Reason"))}'
                   f'</tr></thead><tbody>{"".join(map(kept, earlier))}</tbody></table>') if earlier else "<p>None.</p>"
-    gone_table = (f'<table class="card"><thead><tr>{heads(("Model", "Removed", "Reason"))}</tr></thead>'
+    gone_table = (f'<table class="card"><thead><tr>{heads(("Model", "Release date", "Weights", "Removed", "Reason"))}</tr></thead>'
                   f'<tbody>{"".join(map(gone, removed))}</tbody></table>') if removed else "<p>None.</p>"
     return ("<h1>Earlier models</h1>"
             '<p class="meta">These models are not on the frontier list. The rule is in the spec, section 4d. '

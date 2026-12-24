@@ -9,6 +9,7 @@ from html import escape
 from pathlib import Path
 
 import brand
+import cards
 
 MCP_FILE = "multiagentbay_mcp.py"
 DATA = ("llms.txt", MCP_FILE, "catalogs.json", "cards.json", "card-values.json", "card-values.csv", "search.json", "changes.atom")
@@ -16,7 +17,8 @@ DATA = ("llms.txt", MCP_FILE, "catalogs.json", "cards.json", "card-values.json",
 
 def urls(out):
     """Site paths for the sitemap: pages first (home as ./), then the files. Sorted, so the file is the same on each build."""
-    pages = sorted(p.name for p in out.glob("*.html") if p.name != "index.html")
+    stubs = {f"card-{item['id']}.html" for item in cards.load_removed()}  # redirect pages stay out of the sitemap
+    pages = sorted(p.name for p in out.glob("*.html") if p.name != "index.html" and p.name not in stubs)
     files = [name for name in DATA if (out / name).exists()]
     files += sorted(p.relative_to(out).as_posix() for folder in ("data", "index", "suite") for p in (out / folder).glob("*") if p.is_file())
     files += sorted(p.relative_to(out).as_posix() for p in (out / "cards").glob("*.json"))
