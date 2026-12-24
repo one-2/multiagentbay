@@ -40,3 +40,29 @@ class Part2(unittest.TestCase):
     def test_earlier_models_text_is_small(self):
         body = card_pages.earlier_body([], [], SUITE)
         self.assertNotIn("<p>The page of each removed", body)
+
+
+class Review(unittest.TestCase):
+    def test_value_counts_add_up(self):
+        a = card("a", "Acme")
+        a["values"][0].update(status="none", sizes=[])
+        a["values"][1].update(status="none", sizes=[{"size": 1}])
+        line = card_pages.value_counts([a])
+        total = len(a["values"])
+        self.assertIn(f"{total} values:", line)
+        self.assertRegex(line, r"(\d+) with a source, (\d+) no data, (\d+) placeholder")
+        self.assertEqual(sum(map(int, re.findall(r"(\d+) (?:with|no|placeholder)", line))), total)
+
+    def test_last_changed_shows_only_with_a_date(self):
+        one = card("a", "Acme")
+        one["values"][0].update(status="sourced", value=1.0, unit="%", source="https://example.org/", location="T1",
+                                checked="primary", date_read="2026-12-19")
+        self.assertIn("Last changed 2026-12-24.", card_pages.card_body(one, SUITE, changed="2026-12-24"))
+        self.assertNotIn("Last changed", card_pages.card_body(one, SUITE))
+
+    def test_last_changed_is_empty_without_history(self):
+        import tempfile
+        import changes
+        with tempfile.TemporaryDirectory() as root:
+            self.assertEqual(changes.last_changed(root), {})
+        self.assertRegex(next(iter(changes.last_changed(changes.ROOT).values()), "2000-01-01"), r"^\d{4}-\d\d-\d\d$")

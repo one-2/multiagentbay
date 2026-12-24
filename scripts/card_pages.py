@@ -70,7 +70,7 @@ def coverage_line(card, suite_v):
     return f"Coverage: {sourced} areas with a sourced value, {placeholder} placeholder, {none} no data."
 
 
-def card_notes(card, suite_v):
+def card_notes(card, suite_v, changed=None):
     """Three lines from the card data: the tests, who ran them, the limits. The last date read stands for the last change."""
     values = card["values"]
     got = [v for v in values if v["status"] in RESULTS]
@@ -79,11 +79,21 @@ def card_notes(card, suite_v):
     ran = sum(v["status"] == "run" for v in got)
     dates = sorted(v["date_read"] for v in got if v.get("date_read"))
     last = f" Last read {escape(dates[-1])}." if dates else ""
+    last += f" Last changed {escape(changed)}." if changed else ""
     no_n = sum(v["n"] is None for v in got)
     return ('<ul class="meta notes">'
             f'<li>Tests: {len(got)} of {len(suite_v["rows"])} evals have a value.</li>'
             f'<li>Who ran them: {ran} run by MultiAgentBay, {len(got) - ran} copied from a published source.{last}</li>'
             f'<li>Limits: n is not reported for {no_n} of {len(got)} values. <a href="about.html">About this data</a></li></ul>')
+
+
+def value_counts(cards):
+    """One line for the grid: the values (one for each eval of each card) with a source, with no data, and placeholders.
+    A value with results by size has a source. This is the About rule, so the About page counts the same values."""
+    values = [v for card in cards for v in card["values"]]
+    sourced = sum(v["status"] in RESULTS or bool(v["sizes"]) for v in values)
+    placeholder = sum(v["status"] == "placeholder" for v in values)
+    return f"{len(values)} values: {sourced} with a source, {len(values) - sourced - placeholder} no data, {placeholder} placeholder"
 
 
 def has_placeholder(card):
@@ -264,7 +274,7 @@ def earlier_note(card):
             f'<a href="earlier-models.html">Earlier models</a></p>')
 
 
-def card_body(card, suite_v, found=None, names=None):
+def card_body(card, suite_v, found=None, names=None, changed=None):
     """The card page. With found (results.load), the per-model results of the catalogue entries follow the card."""
     extra = "" if found is None else result_table(card, found, names or {})
     values = {value["row"]: value for value in card["values"]}
@@ -279,7 +289,7 @@ def card_body(card, suite_v, found=None, names=None):
     demo = f'<p class="demo">{DEMO_LINE}</p>' if has_placeholder(card) else ""
     return (f'<h1>{escape(card["model"])}</h1>{demo}{earlier_note(card)}'
             f'<dl class="facts">{"".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in facts)}</dl>'
-            f'<p class="meta">{coverage_line(card, suite_v)}</p>{card_notes(card, suite_v)}{KEY_CHECKS if any(v["status"] in RESULTS or v["sizes"] for v in card["values"]) else ""}'
+            f'<p class="meta">{coverage_line(card, suite_v)}</p>{card_notes(card, suite_v, changed)}{KEY_CHECKS if any(v["status"] in RESULTS or v["sizes"] for v in card["values"]) else ""}'
             f'<table class="card"><thead><tr>{head}</tr></thead>{groups}</table>{extra}'
             f'<p><a href="grid.html">All models</a> · <a href="cards/{escape(card["id"])}.json">Card as JSON</a></p>')
 
@@ -572,7 +582,7 @@ def grid_body(cards, suite_v, entries=(), charts=None, exported=None):
     cover = "".join(f"<td>{' / '.join(map(str, coverage(c, suite_v)))}</td>" for c in cards)
     demo = f'<p class="demo">{DEMO_LINE}</p>' if any(map(has_placeholder, cards)) else ""
     return (f"<h1>Model cards</h1>{demo}"
-            f'<p class="meta">Suite {escape(suite_v["version"])}, {escape(suite_v["date"])} · {len(cards)} models · '
+            f'<p class="meta">Suite {escape(suite_v["version"])}, {escape(suite_v["date"])} · {len(cards)} models · {value_counts(cards)} · '
             f'Export: <a href="card-values.csv" download>CSV</a> · <a href="card-values.json" download>JSON</a>{export} · '
             f'<a href="earlier-models.html">Earlier models</a></p>'
             f'<div class="frame">{TOOLS.format(options, devs, models)}<p class="meta">{KEY}</p>'
@@ -648,7 +658,7 @@ def redirect_page(item):
 """
 
 
-def write(out, header, footer, suite_v, cards, found=None, names=None, charts=None, removed=()):
+def write(out, header, footer, suite_v, cards, found=None, names=None, charts=None, removed=(), changed=None):
     """cards holds every card. The grid shows the frontier cards. Each card, archived or not, keeps its page."""
     for name in ("cards.css", "grid.js"):
         shutil.copy(ROOT / name, out / name)
@@ -658,6 +668,6 @@ def write(out, header, footer, suite_v, cards, found=None, names=None, charts=No
     (out / "earlier-models.html").write_text(document(
         "Earlier models", earlier_body([c for c in cards if "archived" in c], list(removed), suite_v), header, footer))
     for card in cards:
-        (out / f"card-{card['id']}.html").write_text(document(card["model"], card_body(card, suite_v, found, names), header, footer))
+        (out / f"card-{card['id']}.html").write_text(document(card["model"], card_body(card, suite_v, found, names, (changed or {}).get(card["id"])), header, footer))
     for item in removed:
         (out / f"card-{item['id']}.html").write_text(redirect_page(item))

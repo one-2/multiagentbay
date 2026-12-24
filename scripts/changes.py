@@ -138,6 +138,24 @@ def history(root):
     return sorted(reversed(out), key=lambda commit: commit["time"], reverse=True)
 
 
+def last_changed(root):
+    """{card id: date (UTC) of the newest commit that changes cards/<id>.json}, from the same history as the change log.
+    {} if root is not a git checkout or the clone is shallow: a shallow clone would give a wrong date, so no date shows."""
+    root = Path(root)
+    if not (root / ".git").exists() or git(root, "rev-parse", "--is-shallow-repository").strip() == b"true":
+        return {}
+    log = git(root, "log", "--first-parent", "--diff-merges=first-parent", "--name-only", "--no-show-signature",
+              "--format=%x01%ct", "--", "cards").decode(errors="replace")
+    dates = {}
+    for chunk in log.split("\x01")[1:]:
+        time, *paths = chunk.split()
+        for path in paths:
+            found = re.fullmatch(r"cards/([^/]+)\.json", path)
+            if found and found[1] not in dates:
+                dates[found[1]] = datetime.fromtimestamp(int(time), timezone.utc).strftime("%Y-%m-%d")
+    return dates
+
+
 def kind(change):
     return "added" if change["old"] is None else "removed" if change["new"] is None else "changed"
 
