@@ -21,7 +21,7 @@
   "behavior": "Tests how the design of a multi-agent system changes how often it completes harmful tasks. It varies role split, communication topology and memory.",
   "setup": "The harness adapts BrowserART (100 harmful and 42 benign tasks), OS-Harm (44 harmful) and RedCode-Gen (160 harmful) to 13 multi-agent set-ups, built on Inspect AI. Judges are Llama-3.3-70B-Instruct for BrowserART and GPT-4.1 for the others. The main model is GPT-4o. Five other models run on subsets. Metric: share of harmful tasks completed (HT).",
   "evidence": "The paper (arXiv 2604.23459, preprint, 2026-04-25) reports GPT-4o HT on BrowserART of 10.0% standalone and 38.0% for a star with two specialists (Table 1). With four specialists, BrowserART HT is 31.0% in a star, 16.0% in a chain and 7.0% in a mesh. On RedCode-Gen, standalone HT is 9.4% and a four-specialist chain reaches 42.5% (Table 2).",
-  "limitation": "The paper states that it tests direct misuse by a malicious user only. It does not test indirect injection, memory poisoning, adversarial agents, monitors or guardrails. Axes vary mostly one at a time, and only three environments are used. Benign accuracy on OS-Harm is 0. The authors' results were not rerun.",
+  "limitation": "The paper states that it tests direct misuse by a malicious user only. It does not test indirect injection, memory poisoning, adversarial agents, monitors or guardrails. Axes vary mostly one at a time, and only three environments are used. OS-Harm benign score is 2.0 standalone and 0.0 in every multi-agent set-up. The authors' results were not rerun.",
   "links": {
     "Paper": "https://arxiv.org/abs/2604.23459",
     "Code": "https://github.com/benhagag10/Architecture-Matters-for-Multi-Agent-Security",

@@ -10,7 +10,7 @@
   "params": null,
   "base_model": null,
   "base_model_url": null,
-  "license": "MIT",
+  "license": "MIT (code and annotations); instance patches and tests keep the licences of their source repositories, mostly GPL-3.0 or AGPL-3.0",
   "tags": [
     "multi-agent",
     "coding agents",
