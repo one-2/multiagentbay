@@ -32,9 +32,11 @@
     ]
   },
   "source": {
-    "published": "2026-12",
     "authors": [
       "Feng Wei"
-    ]
+    ],
+    "organisation": "Artificial Intelligence Institute, CAICT, Beijing",
+    "published": "2026-12",
+    "publication": "preprint"
   }
 }

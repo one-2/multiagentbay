@@ -30,11 +30,13 @@
     ]
   },
   "source": {
-    "published": "2026-09",
     "authors": [
       "Qi Pang",
       "Virginia Smith",
       "Wenting Zheng"
-    ]
+    ],
+    "organisation": "Carnegie Mellon University",
+    "published": "2026-09",
+    "publication": "preprint"
   }
 }

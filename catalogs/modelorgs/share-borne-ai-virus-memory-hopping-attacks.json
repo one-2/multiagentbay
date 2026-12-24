@@ -29,7 +29,6 @@
     ]
   },
   "source": {
-    "published": "2026-09",
     "authors": [
       "Sidharth Pulipaka",
       "Ansh Sharma",
@@ -38,6 +37,9 @@
       "Vyas Raina",
       "Ivaxi Sheth",
       "Mario Fritz"
-    ]
+    ],
+    "organisation": "SPAR; University of Cambridge; APTA AI; CISPA Helmholtz Center for Information Security",
+    "published": "2026-09",
+    "publication": "preprint"
   }
 }

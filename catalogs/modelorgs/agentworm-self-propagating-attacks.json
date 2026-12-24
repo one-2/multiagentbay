@@ -29,7 +29,6 @@
     ]
   },
   "source": {
-    "published": "2026-03",
     "authors": [
       "Yihao Zhang",
       "Zeming Wei",
@@ -41,6 +40,9 @@
       "Huanran Chen",
       "Jun Sun",
       "Meng Sun"
-    ]
+    ],
+    "organisation": "Peking University; Sun Yat-sen University; Wuhan University; Tsinghua University; Singapore Management University",
+    "published": "2026-03",
+    "publication": "peer-reviewed"
   }
 }

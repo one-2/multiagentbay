@@ -31,12 +31,14 @@
     ]
   },
   "source": {
-    "published": "2026-12",
     "authors": [
       "Ian Rios-Sialer",
       "Lucy Kappai",
       "Rigel Cierniak",
       "Ben Maltbie"
-    ]
+    ],
+    "organisation": "SPAR; Geodesic Research",
+    "published": "2026-12",
+    "publication": "preprint"
   }
 }
