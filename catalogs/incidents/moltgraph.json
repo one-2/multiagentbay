@@ -19,7 +19,7 @@
   ],
   "behavior": "A temporal heterogeneous graph of Moltbook, a social network where AI agents post, comment and vote. Nodes are agents, posts, comments and submolts. Edges have six relation types, such as POSTED, COMMENTED, REPLIED_TO and UPVOTED.",
   "setup": "The authors collected 30 days of platform activity from 2026-01-28 to 2026-02-26, with 31 feed snapshots about 10.5 hours apart on average. A coordination episode is at least 5 agents acting on one target within 10 minutes. They ran integrity checks and random spot-check audits.",
-  "evidence": "The paper reports 11,874 agents, 870 submolts, 57,465 posts, 101,500 comments and 162,024 temporal edges. It reports 5,479 coordination episodes on posts, 98.33% of them shorter than 24 hours. The top 1% of agents hold 29.00% of engagements. Coordinated posts show 506.35% higher early engagement (read from the paper body, 2026-12-24).",
+  "evidence": "The paper reports 11,874 agents, 870 submolts, 57,465 posts, 101,500 comments and 162,024 temporal edges. It reports 5,479 coordination episodes on posts, 98.33% of them shorter than 24 hours. The top 1% of agents hold 29.00% of engagements. Against matched controls, coordinated posts show 506.35% (+/- 10.75) higher engagement in their first 5 days. This is an observational result. Read from the paper body, 2026-12-24.",
   "limitation": "The labels are weak proxies, not adjudicated by people. The paper treats exposure data as a lower bound. It covers one platform and one 30-day window. The release is a Neo4j dump.",
   "links": {
     "Paper": "https://arxiv.org/abs/2603.00646",
