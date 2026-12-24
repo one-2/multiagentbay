@@ -17,7 +17,7 @@
   ],
   "behavior": "Records a virtual community of AI agents that use computers, chat and pursue goals. Researchers can study agent behaviour over days.",
   "setup": "AI Digest runs the village. A documented GET API gives events, daily summaries and goals. A weekly dataset on Hugging Face holds the full record.",
-  "evidence": "The dataset card lists size category 1M<n<10M and configs for villages, goals and agents (observed 2026-12-14).",
+  "evidence": "The dataset card lists size category 1M<n<10M and configs for villages, goals and agents (observed 2026-12-14). The village page API notes say the full dataset is updated weekly.",
   "limitation": "The dataset needs manual approval. The terms forbid training AI systems on it without permission. Access was not requested and the rows were not counted.",
   "links": {
     "Dataset": "https://huggingface.co/datasets/aidigestorg/ai-village",
