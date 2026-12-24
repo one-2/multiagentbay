@@ -45,6 +45,7 @@ function tools() {
   const corner = cell('th', ''), name = new Node('span', 'Eval');
   corner.querySelector = () => name;
   const m1 = cell('th', 'm1'), m2 = cell('th', 'm2');
+  m1.dataset.dev = 'X'; m2.dataset.dev = 'Y';
   const thead = tree('thead', tree('tr', corner, m1, m2));
   const body = tree('tbody', row('0', 'Alpha eval', '', 'A', 'A1', 'A2'), row('0', 'Alpha eval', 'size', 'a', 'a1', 'a2'),
                     row('1', 'Beta test', '', 'B', 'B1', 'B2'),
@@ -53,12 +54,12 @@ function tools() {
   const table = Object.assign(tree('table', thead, body, tfoot), { tHead: thead, tBodies: [body], tFoot: tfoot });
   const box = tree('div', table);
   const field = (tag, value = '') => Object.assign(new Node(tag), { value });
-  const search = field('input'), select = field('select'), picker = field('select', '0');
+  const search = field('input'), select = field('select'), dev = field('select'), picker = field('select', '0');
   const flip = new Node('button'), full = new Node('button', 'Full screen'), cats = new Node('button');
   Object.assign(cats.dataset, { tip: 'Categories tip', tipOn: 'Evals tip' });
   Object.assign(full.dataset, { tip: 'Full tip', tipOn: 'Back tip' });
   const found = new Node('span'), bar = Object.assign(new Node('div'), { hidden: true });
-  const controls = { search, category: select, pick: picker, cats, flip, full };
+  const controls = { search, category: select, dev, pick: picker, cats, flip, full };
   bar.querySelector = sel => sel === '.found' ? found : controls[sel.match(/data-act=(\w+)/)[1]];
   const frame = tree('div', box), behind = new Node('p'), page = tree('body', behind, frame);
   frame.querySelector = sel => ({ '.scroll': box, table, '.tools': bar })[sel];
@@ -97,6 +98,7 @@ function tools() {
   choose(select, '1'); out.category = grid();
   click(flip); out.back = grid();
   choose(select, ''); out.all = grid();
+  choose(dev, 'Y'); out.dev = grid(); choose(dev, '');
   click(full); out.full = screen();
   popup = {}; document.listeners.keydown({ key: 'Escape' }); out.escape_with_popup = screen();
   popup = null; document.listeners.keydown({ key: 'Escape' }); out.escape = screen();

@@ -138,6 +138,21 @@ def history(root):
     return sorted(reversed(out), key=lambda commit: commit["time"], reverse=True)
 
 
+def last_changed(root):
+    """{card id: date (UTC) of the newest commit that changes a value of the card}, from the change log history (history).
+    A new card counts from the day it was added. A text or format edit moves no date.
+    {} if root is not a git checkout or the history cannot give a date (shallow clone): no date shows then."""
+    try:
+        commits = history(root)
+    except HistoryError:
+        return {}
+    dates = {}
+    for commit in commits or []:  # newest first
+        for change in commit["changes"]:
+            dates.setdefault(change["card"], commit["time"].strftime("%Y-%m-%d"))
+    return dates
+
+
 def kind(change):
     return "added" if change["old"] is None else "removed" if change["new"] is None else "changed"
 

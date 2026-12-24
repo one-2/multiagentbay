@@ -328,6 +328,7 @@ class CardPagesTest(unittest.TestCase):
         self.assertEqual(got["search_none"]["found"], "0 of 2 evals")  # every word must match
         self.assertEqual(got["search_case"]["body"], got["search"]["body"])  # case does not matter
         self.assertEqual(got["search_short"]["body"], [])  # under 4 characters must start a word
+        self.assertEqual(got["dev"]["head"], ["Eval", "m2"])  # the developer filter shows the models of one developer
         self.assertEqual(got["cats"]["head"], ["Category", "m1", "m2"])
         self.assertEqual(got["cats"]["body"], [["C0", "1 of 1", "0 of 1"], ["C1", "1 of 1", "1 of 1"]])
         self.assertEqual((got["cats"]["cats"], got["cats"]["tip"]), ("true", "Evals tip"))
@@ -391,10 +392,10 @@ class CardPagesTest(unittest.TestCase):
     def test_the_new_controls_need_script(self):
         grid = card_pages.grid_body(CARDS, SUITE)
         tools = re.search(r'<div class="tools" hidden>.*?</div>', grid, re.S)[0]
-        for act in ("search", "category", "pick", "cats", "flip", "full"):
+        for act in ("search", "category", "dev", "pick", "cats", "flip", "full"):
             self.assertRegex(tools, rf'<(?:input|select|button) [^>]*data-act="{act}"')
             self.assertRegex(tools, rf'data-act="{act}"[^>]*data-tip="[^"]+"')  # a tip on each control
-        self.assertEqual(tools.count("<option"), AREAS + 1 + len(CARDS))
+        self.assertEqual(tools.count("<option"), AREAS + 1 + 1 + len({c["developer"] for c in CARDS}) + len(CARDS))
         self.assertEqual(tools.count('aria-pressed="false"'), 2)
         self.assertNotIn('class="group"', grid)  # the group toggle is made by grid.js
         self.assertEqual(grid.count('class="catrow"'), AREAS)
@@ -417,7 +418,7 @@ class CardPagesTest(unittest.TestCase):
         self.assertEqual(grid.count('class="catrow"'), 1)  # one area, as every row now has the same one
         self.assertIn(f'data-name="{escape(SPECIAL)}"', grid)
         self.assertIn(f'<option value="0">{escape(SPECIAL)}</option>', grid)  # picker names the model
-        self.assertEqual(grid.count("<option"), 1 + 1 + 2)  # all categories, one area, two models
+        self.assertEqual(grid.count("<option"), 1 + 1 + 1 + len({c["developer"] for c in cards_v}) + 2)  # all categories, one area, developers, two models
 
     def test_the_new_controls_with_no_cards_or_one_card(self):
         self.assertNotIn("data-act", card_pages.grid_body([], SUITE))  # nothing to search or pick

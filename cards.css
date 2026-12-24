@@ -161,3 +161,4 @@ h1 + p, h1 + .demo { margin-top: var(--s-2); }
 .where[open] { flex-basis: 100%; }
 .where summary { font-size: var(--fs-s); }
 .where p { margin: 0; }
+.notes { margin: var(--s-1) 0 0; padding-left: var(--s-4); }
