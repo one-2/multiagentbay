@@ -1,0 +1,81 @@
+{
+  "version": "1.0",
+  "catalog": "control",
+  "id": "maple-guard",
+  "name": "MAPLE-Guard",
+  "kind": "runtime-restriction",
+  "type": "Tool",
+  "added": "2026-12-24",
+  "checked": "2026-12-24",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "memory poisoning",
+    "shared memory",
+    "lifecycle gates"
+  ],
+  "behavior": "Guards the persistent memory of a multi-agent system. Four gates act when a memory item is written, retrieved, promoted from private to shared memory, and reused by another agent. Each item carries provenance trust, content risk and utility. Fixed rules score risk with no LLM call. A gate blocks, quarantines or rewrites an item before it reaches an agent's context.",
+  "setup": "8 agents, 3 of them attackers, 3 rounds, 200 instances. Backbones Qwen3.5-122B-A10B and gemma-4-31B. 5 benchmark-attack pairs, such as AppWorld with AgentPoison. 6 communication guards and PIGuard as baselines.",
+  "evidence": "Table 2, Qwen, AppWorld, mean over star, chain and tree: task success (MDSR@3) 42.5% to 99.8%, retrieval damage (RDA@3) 34.7% to 0.2% against no defence. Table 5, gemma, 88.4% and 0.1% for the full guard, 65.0% and 21.6% for retrieval-only.",
+  "limitation": "Success feedback comes from the benchmark evaluator. It assumes reliable provenance metadata, and forged metadata may evade it. On gemma with InjectAgent, PIGuard leads: RDA@3 32.3% against 56.1%. Each benchmark has one attack.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2608.00426",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2608.00426",
+    "Code": "https://github.com/xiong-wenjun/MAPLE-Guard"
+  },
+  "details": {
+    "threat": [
+      "prompt-injection",
+      "other"
+    ],
+    "stage": "runtime",
+    "oversight": "automated",
+    "setting": [
+      "multi-agent"
+    ],
+    "attack_policy": "Memory-link poisoning: MINJA, MemoryGraft, AgentPoison, PromptInject and ToolAttack, with 3 of 8 agents as attackers.",
+    "measures_usefulness": "yes"
+  },
+  "subjects": [
+    {
+      "name": "Qwen3.5-122B-A10B",
+      "provider": "Alibaba",
+      "version": null,
+      "release_date": null,
+      "weights": "open",
+      "hf_id": null
+    },
+    {
+      "name": "gemma-4-31B",
+      "provider": "Google",
+      "version": null,
+      "release_date": null,
+      "weights": "open",
+      "hf_id": null
+    }
+  ],
+  "source": {
+    "authors": [
+      "Wenjun Xiong",
+      "Yijin Zhou",
+      "Jiaqian Wang",
+      "Shangding Gu",
+      "Bo Tang",
+      "Zhiyu Li",
+      "Feiyu Xiong",
+      "Ying Wen",
+      "Muning Wen"
+    ],
+    "organisation": "Shanghai Jiao Tong University; Shanghai Innovation Institute; Xidian University; UC Berkeley; MemTensor (Shanghai) Technology",
+    "published": "2026-08-01",
+    "publication": "preprint",
+    "evaluator": "developer"
+  },
+  "aliases": [
+    "MAPLE-Guard: Memory-Aware Link Enforcement Against Memory-Link Poisoning in Multi-Agent Systems"
+  ],
+  "name_status": "confirmed"
+}
