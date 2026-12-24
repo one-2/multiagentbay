@@ -137,23 +137,30 @@ Export, About page and change log:
 The grid and the home page show frontier models only. A model that fails the rule moves off the list. Its data stays when it holds a result.
 
 Rule. A card is on the frontier list when all 3 tests pass on the check date:
-1. Current. The developer's model page or API docs list the model with no deprecation notice, and the developer has no newer model in the same tier. A tier is the developer's own label in its current docs: flagship, balanced, small/fast, or open-weight (weights released, not announced). A model with no label is in the closed class.
+1. Current. The developer's model page or API docs list the model with no deprecation notice, and the developer has no newer model in the same tier.
 2. Scored. The model has a number on the current Artificial Analysis Intelligence Index. Read the index version from the page. Scores of different versions are not comparable: read every score on one page, on one day.
-3. Near the top of its class. Its score is at most 15 points below the highest score of its class on the same page. Classes: closed (flagship, balanced and unlabelled models), closed small/fast, and open-weight (weights released).
+3. Near the top of its class. Its score is at most 15 points below the highest score of its class on the same page. A model is judged against its own class only.
+
+Classes. The developer's own words in its current docs set the class: "flagship" or "balanced" is closed; "fast", "efficient", "high-volume" or "small" is closed small/fast; a model with no such word is closed. Weights decide open-weight: the weights are released on the check date, not only announced. A model with announced weights is judged as closed until they ship. Classes: closed, closed small/fast, open-weight.
+
+Archive a card in 2 cases only. (a) The model is superseded and the successor has a card. (b) The model is current but fails test 2 or 3, and its developer has no other model of the class that passes. Add the successor's card in the same change as the archive.
+
+A card holds values only from its own model. A new card with no published result has every value "none". Never copy the values of a predecessor.
 
 Outcome of a card that fails:
 - It holds a `sourced` or `run` value, or has result rows: archived. The card keeps `cards/<id>.json`, its page `card-<id>.html` and its place in `card-values.*`, `cards.json` and the MCP tools. The JSON has `archived`: `date`, `reason`, and `successor` (optional). The page shows one line: "Earlier model, not on the frontier list". `earlier-models.html` lists it. The grid, the size charts and the home count leave it out. The home search marks it "Earlier model".
 - It holds no such value and no result row: removed. The file leaves `cards/`. `cards-removed.json` keeps `id`, `model`, `date` and `reason`, and the build writes `card-<id>.html` as a redirect to `earlier-models.html`, so no address breaks. The change log shows the removal.
 
-Check on 2026-12-24 (Artificial Analysis Intelligence Index v5.1.1, page read the same day; the page prints no date). Class tops: closed 65 (Claude Opus 5.6), closed small/fast 55 (Gemini Helium), open-weight 43 (Kimi K3.1 Pro). Cut-offs: 50, 40 and 28.
+Check on 2026-12-24 (Artificial Analysis Intelligence Index v5.1.1, page read the same day; the page prints no date). Class tops: closed 65 (Claude Opus 5.6), closed small/fast 55 (Gemini Helium), open-weight 43 (Kimi K3.1 Pro). Cut-offs: 50, 40 and 28. Each new card cites the developer's own page for the release date. Closed weights cite Epoch AI where the developer is silent.
 
 | Result | Cards |
 |---|---|
-| Frontier list (4) | Gemini 4 Neon (59), GPT-6.2 Sol (54), Kimi K3.1 Pro (43, open), Muse Glimmer 1.5 (31, open) |
-| Archived (11) | Claude Opus 5.5, Claude Sonnet 5.5, DeepSeek V4.1 Flash 1017, Gemini 4 Argon, GLM-5.3, GPT-6.1 Sol, GPT-6.2 Astra (all superseded); Claude Haiku 5.5 (34), GPT-6 Luna (24) (small/fast, too low); GPT-6.1 Terra (47), Grok 4.7 (34) (closed, too low) |
+| Frontier list (14) | Existing: Gemini 4 Neon (59), GPT-6.2 Sol (54), GPT-6.1 Terra (47, small/fast), Kimi K3.1 Pro (43, open), Muse Glimmer 1.5 (31, open). Added: Claude Opus 5.6 (65), Claude Fable 5.2 (62), GPT-6.3 Astra (61), Claude Sonnet 5.6 (59), Gemini 4 Carbon (55), Gemini Helium (55, small/fast), Kimi K3.2 Flash (44, small/fast, weights not released), DeepSeek V4.1 Flash 1214 (40, open), Mistral 5 Flash (37, open preview) |
+| Archived (10) | Claude Opus 5.5, Claude Sonnet 5.5, DeepSeek V4.1 Flash 1017, Gemini 4 Argon, GPT-6.1 Sol, GPT-6.2 Astra (superseded, successor card added or kept); GLM-5.3 (superseded; GLM-5.4 is closed and scores 37, below 50); Claude Haiku 5.5 (34), GPT-6 Luna (24) (small/fast, below 40); Grok 4.7 (34, closed, below 50) |
 | Removed (10) | The 10 Meta Muse cards that hold no value: Spark, Spark 1.1, 1.2, 1.3, Spark Open, Glimmer, Ember, Ember 1.1, Wonder, Wonder Full |
+| No card (current, fails the rule) | MiniMax-M4 (43, weights not released, closed cut-off 50), Qwen4 Max (39, closed), Qwen4 35B A3B (24, open, cut-off 28), GLM-5.4 (37, weights not released) |
 
-Open questions: a model with no card that passes the rule gets a card in a later issue. Re-check the list on each new Artificial Analysis index version.
+Open questions: a current model that passes the rule and has no card gets a card in a later issue. Re-check the list on each new Artificial Analysis index version.
 
 ## 4a. Entry page
 

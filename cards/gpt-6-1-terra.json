@@ -504,9 +504,5 @@
    "note": "No published value found on 2026-12-20. Searched: the MirrorCode collaboration post and its data file (snapshot 2026-10-26), the OpenAI system card addendum, Every Eval Ever and the web. Epoch AI reports a single-agent MirrorCode score for this model. That is not a team result, so this row does not use it.",
    "sizes": []
   }
- ],
- "archived": {
-  "date": "2026-12-24",
-  "reason": "OpenAI gives Terra no tier label, so it is in the closed class. 47 on Artificial Analysis Intelligence Index v5.1.1 is 18 below the top closed model (65). The limit is 15."
- }
+ ]
 }

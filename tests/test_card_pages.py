@@ -18,6 +18,7 @@ import suite
 
 SUITE = suite.load()
 CARDS = cards.load()
+SAMPLE = next(c for c in CARDS if c["id"] == "claude-haiku-5-5")  # a card with sourced values
 # The 25 card ids of main before the frontier rule (docs/SPEC.md section 4d).
 OLD_CARD_IDS = """claude-haiku-5-5 claude-opus-5-5 claude-sonnet-5-5 deepseek-v4-1-flash-1017 gemini-4-argon gemini-4-neon glm-5-3
 gpt-6-1-sol gpt-6-1-terra gpt-6-2-astra gpt-6-2-sol gpt-6-luna grok-4-7 kimi-k3-1-pro muse-ember-1-1 muse-ember muse-glimmer-1-5
@@ -28,7 +29,7 @@ AREAS = len(card_pages.areas(SUITE))
 
 def card_with(status):
     """A card with every field and value set to placeholder or none."""
-    card = copy.deepcopy(CARDS[0])
+    card = copy.deepcopy(SAMPLE)
     for field in [card["release_date"], card["weights"], *card["values"]]:
         for key in set(field) - {"row"}:
             field[key] = None
@@ -125,7 +126,7 @@ class CardPagesTest(unittest.TestCase):
 
     def test_pages_define_n(self):
         # The definition is a tip on the n header (card) and on the n label of a popover (grid), not a paragraph.
-        card = card_pages.card_body(CARDS[0], SUITE)
+        card = card_pages.card_body(SAMPLE, SUITE)
         self.assertIn(f'data-tip="{card_pages.N_TIP}"', card)
         self.assertNotIn(f"<p>{card_pages.N_TIP}</p>", card)
         self.assertIn(f'data-tip="{card_pages.N_TIP}"', card_pages.grid_body(CARDS, SUITE))
@@ -146,7 +147,7 @@ class CardPagesTest(unittest.TestCase):
         self.assertEqual(card_pages.coverage(card, SUITE), (1, 0, AREAS - 1))
 
     def test_special_tokens_in_sizes_stay_data(self):
-        card = copy.deepcopy(CARDS[0])
+        card = copy.deepcopy(SAMPLE)
         sub = next(sub for v in card["values"] for sub in v["sizes"])
         for key in ("group", "location", "unit", "spread", "note"):
             sub[key] = SPECIAL + " <blink"
@@ -163,7 +164,7 @@ class CardPagesTest(unittest.TestCase):
         self.assertIn(card_pages.DEMO_LINE, card_pages.card_body(card, SUITE))
 
     def test_malformed_or_unclosed_input_and_special_tokens_stay_data(self):
-        card = copy.deepcopy(CARDS[0])
+        card = copy.deepcopy(SAMPLE)
         card["model"] = card["developer"] = SPECIAL + " <blink"
         value = next(v for v in card["values"] if v["status"] == "sourced")
         value["note"] = value["location"] = value["unit"] = value["spread"] = SPECIAL
