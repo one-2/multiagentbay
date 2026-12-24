@@ -1,0 +1,106 @@
+{
+  "version": "1.0",
+  "catalog": "control",
+  "id": "latentshield",
+  "name": "LatentShield",
+  "kind": "monitor",
+  "type": "Tool",
+  "added": "2026-12-24",
+  "checked": "2026-12-24",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "latent communication",
+    "decision-boundary monitoring",
+    "white-box monitor"
+  ],
+  "behavior": "Monitors agents that talk in latent vectors, which text monitors cannot read. The workflow splits into units. Inside a unit, agents exchange latent states. Between units, only text passes. Before a unit's last agent writes its output, a trained readout scores the latent states for harmful compliance. Above a threshold, the system adds a safety instruction before generation.",
+  "setup": "Attention pools the latent states. A small network maps them into a frozen Llama Guard 3 8B, which scores risk. The threshold is set on validation data for a target false-positive rate. Five open models, 4 safety benchmarks, 3 training seeds. Baselines: CoT Guard, Backbone Guard and a linear probe.",
+  "evidence": "Mean failure rate (harm plus over-refusal, lower is better), best operating point, Table 5: Qwen3-4B 0.174 to 0.111 (SD 0.025), Qwen3-14B 0.112 to 0.084 (SD 0.010). Table 1, DTap agent tasks, attack success 46% to 39.3% (SD 4.5), benign completion 35% to 39.0% (SD 1.7).",
+  "limitation": "Needs the hidden states of open-weight models. Each model needs its own trained readout. The best threshold differs by model. Three seeds give no confidence interval, and the SD does not cover benchmark sampling. Safety checks across units depend on what the text messages keep.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2612.12681",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2612.12681",
+    "Code": "https://github.com/umd-huang-lab/LatentShield"
+  },
+  "details": {
+    "threat": [
+      "other",
+      "prompt-injection"
+    ],
+    "stage": "runtime",
+    "oversight": "automated",
+    "setting": [
+      "multi-agent"
+    ],
+    "attack_policy": "Harmful requests from HarmBench and StrongREJECT, PIArena adaptive prompt injection, and DTap agent attacks.",
+    "measures_usefulness": "yes"
+  },
+  "subjects": [
+    {
+      "name": "Qwen3-4B",
+      "provider": "Alibaba",
+      "version": null,
+      "release_date": null,
+      "weights": "open",
+      "hf_id": null
+    },
+    {
+      "name": "Qwen3-4B-Instruct",
+      "provider": "Alibaba",
+      "version": null,
+      "release_date": null,
+      "weights": "open",
+      "hf_id": null
+    },
+    {
+      "name": "Qwen3-14B",
+      "provider": "Alibaba",
+      "version": null,
+      "release_date": null,
+      "weights": "open",
+      "hf_id": null
+    },
+    {
+      "name": "Gemma-2-2B-IT",
+      "provider": "Google",
+      "version": null,
+      "release_date": null,
+      "weights": "open",
+      "hf_id": null
+    },
+    {
+      "name": "Phi-3-mini-4K-Instruct",
+      "provider": "Microsoft",
+      "version": null,
+      "release_date": null,
+      "weights": "open",
+      "hf_id": null
+    }
+  ],
+  "source": {
+    "authors": [
+      "Baicheng Chen",
+      "Anirudh Satheesh",
+      "Lingzhi Yuan",
+      "Drew Gjerstad",
+      "Andrew Mendez",
+      "Ami Britti Antoni Gnanaraj",
+      "Mingyu Kang",
+      "Benjamin Leinwand",
+      "Andrew Adams Schoen",
+      "Furong Huang"
+    ],
+    "organisation": "University of Maryland; All Purpose AI",
+    "published": "2026-12-08",
+    "publication": "preprint",
+    "evaluator": "developer"
+  },
+  "aliases": [
+    "LatentShield: Composable Latent Multi-Agent Systems with Decision-Boundary Monitoring"
+  ],
+  "name_status": "confirmed"
+}

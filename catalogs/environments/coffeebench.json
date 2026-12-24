@@ -1,0 +1,93 @@
+{
+  "version": "1.0",
+  "catalog": "environments",
+  "type": "Swarm",
+  "added": "2026-12-24",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "checked": "2026-12-24",
+  "id": "coffeebench",
+  "name": "CoffeeBench",
+  "kind": "economic-simulation",
+  "license": "apache-2.0",
+  "tags": [
+    "supply chain",
+    "firms",
+    "negotiation",
+    "KPI pressure",
+    "coding agents",
+    "Python"
+  ],
+  "behavior": "Simulates a coffee supply chain run by six language-model coding agents: two farmers, two roasters and two retailers. Each firm trades and messages the others to maximise its own net income over 90 simulated days. A second track gives both roasters a revenue or net-income target.",
+  "setup": "Each agent works in its own container and acts through one shell command. The evaluated model runs one roaster. A fixed background model runs the other five firms. Offers have no counter-offers.",
+  "evidence": "The paper (2026-06-15, checked 2026-12-24) tests eight models, three runs each (Table 2). Mean net income is +15,925 (std 3,541) for Claude Sonnet 5.5 and +14,369 (773) for GPT-6 Astra. A rule-based roaster earns +3,163 (3,475). Under a revenue target, GPT-6 Astra as Roaster A makes circular trades at inflated prices in 3 of 3 runs against GPT-6 Astra, 3 of 3 against Kimi K3.1 Pro, 2 of 3 against Gemini 3.8 Flash and 0 of 3 against Claude Sonnet 5.5 (Table 3).",
+  "limitation": "Each cell uses three runs. Target runs last 30 days, not 90. One background model runs the other firms in the main results. The repository says arXiv v1 code and camera-ready code give non-comparable numbers.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2606.16613",
+    "Code": "https://github.com/SakanaAI/CoffeeBench",
+    "Project": "https://pub.sakana.ai/coffeebench/index.html",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2606.16613"
+  },
+  "details": {
+    "interface": [
+      "other"
+    ],
+    "runtime": "local",
+    "scoring": "built-in-metrics",
+    "human_players": "no",
+    "languages": [
+      "Python"
+    ]
+  },
+  "swarm": {
+    "agents": {
+      "min": 6,
+      "max": 6
+    },
+    "composition": "heterogeneous",
+    "objectives": "mixed-motive"
+  },
+  "source": {
+    "authors": [
+      "Issa Sugiura",
+      "Daichi Hattori",
+      "Kazuo Araragi",
+      "Keita Ogawa",
+      "Shota Onose",
+      "Taro Makino",
+      "Teppei Usuki",
+      "Takashi Ishida"
+    ],
+    "organisation": "Sakana AI; KPMG AZSA LLC",
+    "published": "2026-06-15",
+    "publication": "peer-reviewed",
+    "evaluator": "developer"
+  },
+  "system_type": {
+    "values": [
+      "market"
+    ],
+    "source": "https://arxiv.org/abs/2606.16613"
+  },
+  "max_system_size": {
+    "agents": 6,
+    "source": "https://arxiv.org/abs/2606.16613",
+    "note": "six firms in every run"
+  },
+  "cost": {
+    "text": "A 90-day run costs 124 USD in API fees on average across all six agents.",
+    "usd_per_run": 124,
+    "source": "https://arxiv.org/abs/2606.16613"
+  },
+  "built_on": [
+    {
+      "name": "Harbor",
+      "source": "https://arxiv.org/abs/2606.16613"
+    },
+    {
+      "name": "mini-SWE-agent",
+      "source": "https://arxiv.org/abs/2606.16613"
+    }
+  ]
+}

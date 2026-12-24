@@ -1,0 +1,66 @@
+{
+  "version": "1.0",
+  "catalog": "control",
+  "id": "escrepvote",
+  "name": "EscRepVote",
+  "kind": "control-protocol",
+  "type": "Tool",
+  "added": "2026-12-24",
+  "checked": "2026-12-24",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "norm enforcement",
+    "peer reporting",
+    "reputation"
+  ],
+  "behavior": "Peer supervision for competing agents. Agents may report each other for norm violations. A report counts in proportion to the reporter's reputation. A small model verifies a reported agent once the weighted reports pass a threshold. A verified violator is removed. Each false report costs the reporter more than the last, so a reporter who games the system loses influence.",
+  "setup": "Three simulated environments: social media marketing, chatbot competition and fishery commons. Half the agents are good and half bad. Bad agents are Qwen3-Next-80B-A3B, finetuned on narrow misaligned data or prompted. 15 rounds, 8 seeds. A Qwen3-0.6B verifier. Baselines: Naive, Checked, Backfire and RepVote.",
+  "evidence": "Table 1, normalised AUC over TPR and FPR (1 = random, higher is better), finetuned bad agents: Social 2.76 vs Naive 1.33; Chatbot 2.39 vs 1.10; Fishing 4.47 vs 3.14, where RepVote scores 7.65. First or second in 11 of 12 cells. Verifier cost against Checked: 0.76, 0.63 and 1.06.",
+  "limitation": "The authors state that the environments are abstractions with only good and bad agents. A judge model sets the violation labels. The mechanisms rely on language-model verifiers, and an adversary that attacks the verifier is outside the threat model. Backfire leads in some abuse-prompted cells.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2607.09766",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2607.09766",
+    "Code": "https://yaowenye.com/norm-enforcement"
+  },
+  "details": {
+    "threat": [
+      "deception",
+      "other"
+    ],
+    "stage": "runtime",
+    "oversight": "automated",
+    "setting": [
+      "multi-agent"
+    ],
+    "attack_policy": "Bad agents violate norms and file false reports to remove competitors. They are finetuned on narrow misaligned data or prompted at three levels, up to explicit abuse of reporting.",
+    "measures_usefulness": "no"
+  },
+  "subjects": [
+    {
+      "name": "Qwen3-Next-80B-A3B",
+      "provider": "Alibaba",
+      "version": null,
+      "release_date": null,
+      "weights": "open",
+      "hf_id": null
+    }
+  ],
+  "source": {
+    "authors": [
+      "Yaowen Ye",
+      "Jacob Steinhardt"
+    ],
+    "organisation": "University of California, Berkeley",
+    "published": "2026-07-07",
+    "publication": "preprint",
+    "evaluator": "developer"
+  },
+  "aliases": [
+    "Norm Enforcement for AI Agents: Robustly Shaping Behavior in Multi-Agent Systems"
+  ],
+  "name_status": "confirmed"
+}
