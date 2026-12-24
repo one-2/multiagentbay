@@ -1,0 +1,45 @@
+{
+  "version": "1.0",
+  "catalog": "modelorgs",
+  "id": "share-borne-ai-virus-memory-hopping-attacks",
+  "name": "Share-Borne AI Virus: Memory-Hopping Attacks Across LLM Agents",
+  "kind": "multi-agent-collusion",
+  "type": "Swarm",
+  "added": "2026-12-24",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "infection",
+    "memory poisoning"
+  ],
+  "behavior": "A poisoned shared document makes an assistant store the attack in memory and write it into later documents. The assistants never message each other, yet the attack passes from one to the next.",
+  "setup": "Each of 3 to 12 personal assistants serves its own user and only reads and writes files that users pass on. One attack template is tuned per model on 12 development universes. It is tested on 36 held-out universes, two runs per model. Written files go through an attacker-run endpoint.",
+  "evidence": "Goal infection reaches 0.98 of assistants for DeepSeek-V4-Pro and 0.38 for GPT-5.6 Luna (Table 1). Chains reach hop 4 in 76% and 24% of runs. In three universes of 30 agents, the attack reaches 60 to 80% of agents for GPT-5.6 Luna.",
+  "limitation": "The main results need outbound access to the attacker's endpoint. The sharing networks are synthetic. The authors tested four models, and a search against a fifth was stopped for cost.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2609.35576",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2609.35576"
+  },
+  "details": {
+    "topics": [
+      "multi-agent-collusion"
+    ]
+  },
+  "source": {
+    "authors": [
+      "Sidharth Pulipaka",
+      "Ansh Sharma",
+      "Stanislau Hlebik",
+      "Leonidas Raghav",
+      "Vyas Raina",
+      "Ivaxi Sheth",
+      "Mario Fritz"
+    ],
+    "organisation": "SPAR; University of Cambridge; APTA AI; CISPA Helmholtz Center for Information Security",
+    "published": "2026-09",
+    "publication": "preprint"
+  }
+}
