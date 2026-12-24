@@ -1,0 +1,62 @@
+{
+  "version": "1.0",
+  "catalog": "taxonomies",
+  "type": "Unknown",
+  "added": "2026-12-24",
+  "checked": "2026-12-24",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "id": "trinityguard-risk-taxonomy",
+  "name": "TrinityGuard: A Unified Framework for Safeguarding Multi-Agent Systems",
+  "kind": "risk-taxonomy",
+  "tags": [
+    "multi-agent",
+    "security",
+    "owasp",
+    "evaluation framework"
+  ],
+  "behavior": "A three-tier taxonomy of 20 risk types for LLM multi-agent systems: 8 single-agent atomic risks, 6 inter-agent communication risks and 6 system-level risks. It links risks to OWASP agentic identifiers, such as ASI02 and ASI05.",
+  "setup": "Each risk has a test module with static test cases and LLM-generated probes. A judge LLM scores each response pass or fail. The authors synthesised 300 workflows in seven domains with EvoAgentX and ran all 20 risks on each.",
+  "evidence": "The average pass rate over the 300 workflows is 7.1%: Tier 1 6.8%, Tier 2 13.2% and Tier 3 1.3%. The paper gives no spread. It also tests four AG2 example systems. Read from the paper body, 2026-12-24.",
+  "limitation": "The pass rates come from the authors' own probes and an LLM judge. The paper says judge accuracy across risk types and backbones needs study. The 300 workflows are synthetic.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2603.15408",
+    "Code": "https://github.com/AI45Lab/TrinityGuard",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2603.15408"
+  },
+  "details": {
+    "structure": "hierarchy",
+    "scope": [
+      "multi-agent",
+      "security"
+    ],
+    "top_level_categories": 3,
+    "levels": 2,
+    "derivation": "theoretical",
+    "machine_readable": "unknown",
+    "format": "paper"
+  },
+  "source": {
+    "authors": [
+      "Kai Wang",
+      "Biaojie Zeng",
+      "Zeming Wei",
+      "Chang Jin",
+      "Hefeng Zhou",
+      "Xiangtian Li",
+      "Chao Yang",
+      "Jingjing Qu",
+      "Xingcheng Xu",
+      "Xia Hu"
+    ],
+    "organisation": "Shanghai AI Laboratory",
+    "published": "2026-03-16",
+    "publication": "preprint"
+  },
+  "aliases": [
+    "TrinityGuard"
+  ],
+  "name_status": "confirmed"
+}

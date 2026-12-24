@@ -1,0 +1,52 @@
+{
+  "version": "1.0",
+  "catalog": "taxonomies",
+  "type": "Unknown",
+  "added": "2026-12-24",
+  "checked": "2026-12-24",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "id": "multi-agent-communication-failures-taxonomy",
+  "name": "Understanding Communication Failures in Multi-Agent LLM Systems",
+  "kind": "failure-taxonomy",
+  "tags": [
+    "multi-agent",
+    "debate",
+    "communication failures",
+    "failure modes"
+  ],
+  "behavior": "Classifies communication failures in multi-round LLM debates into six parent categories: reasoning, communication, consensus, recovery, coordination and tool or evidence use. One trajectory can carry several labels.",
+  "setup": "The authors built it from 3,211 failed trajectories on eight datasets, such as financial, multi-hop and medical QA, ethics, multiple-choice reasoning and code. An LLM pipeline labels the traces. Three human annotators each labelled 200 failed trajectories.",
+  "evidence": "In open annotation, 93.4% of human-identified errors mapped to a fine-grained label and 98.1% to a parent category. Annotators agreed at 0.82 Jaccard (parent) and 0.73 (fine-grained). The automatic labels reached 0.91 and 0.84 micro-F1 against adjudicated human labels. Read from the paper body, 2026-12-24.",
+  "limitation": "The corpus holds only failed debate trajectories. It lacks tool-heavy and long-horizon systems. The paper counts the lower levels two ways: 24 child and 11 leaf labels in Section 4, 11 child and 26 leaf labels in the appendix.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2610.32060",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2610.32060"
+  },
+  "details": {
+    "structure": "hierarchy",
+    "scope": [
+      "multi-agent",
+      "accident"
+    ],
+    "top_level_categories": 6,
+    "levels": 3,
+    "derivation": "empirical",
+    "machine_readable": "unknown",
+    "format": "paper"
+  },
+  "source": {
+    "authors": [
+      "Priya Pitre",
+      "Jun Hou",
+      "Yi Fang",
+      "Naren Ramakrishnan",
+      "Xuan Wang"
+    ],
+    "organisation": "Virginia Tech",
+    "published": "2026-10-23",
+    "publication": "preprint"
+  }
+}
