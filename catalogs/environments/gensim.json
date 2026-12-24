@@ -40,7 +40,7 @@
     ]
   },
   "swarm": {
-    "agents": 100000,
+    "agents": null,
     "composition": "unknown",
     "objectives": "unknown"
   },

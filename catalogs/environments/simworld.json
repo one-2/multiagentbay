@@ -42,7 +42,7 @@
     ]
   },
   "swarm": {
-    "agents": 24,
+    "agents": null,
     "composition": "heterogeneous",
     "objectives": "mixed-motive"
   },
