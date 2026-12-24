@@ -12,7 +12,7 @@ import brand
 import cards
 
 MCP_FILE = "multiagentbay_mcp.py"
-DATA = ("llms.txt", MCP_FILE, "catalogs.json", "cards.json", "card-values.json", "card-values.csv", "search.json", "changes.atom")
+DATA = ("llms.txt", MCP_FILE, "catalogs.json", "cards.json", "card-values.json", "card-values.csv", "search.json", "changes.atom", "news.rss")
 
 
 def urls(out):

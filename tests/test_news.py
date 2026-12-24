@@ -1,5 +1,6 @@
 import datetime
 import unittest
+import xml.etree.ElementTree as ET
 
 from common import make_root
 import news
@@ -24,6 +25,25 @@ def edition(date, subject="Digest: A", **kw):
 
 def digest(*dates):
     return {"source_commit": "abc1234", "editions": [edition(d, f"Digest {d}") for d in dates]}
+
+
+class Feed(unittest.TestCase):
+    def test_feed_is_valid_xml_with_fixed_dates_and_absolute_links(self):
+        d = digest("2026-12-24", "2026-12-23")
+        d["editions"][0]["subject"] = SPECIAL
+        root = ET.fromstring(news.feed(d))  # raises for XML that is not well formed
+        items = root.findall("channel/item")
+        self.assertEqual(len(items), 2)
+        self.assertEqual(items[0].find("link").text, "https://multiagentbay.org/news.html")
+        self.assertEqual(items[1].find("link").text, "https://multiagentbay.org/news-2026-12-23.html")
+        self.assertEqual(items[0].find("title").text, SPECIAL)
+        self.assertEqual(items[0].find("pubDate").text, "Thu, 24 Dec 2026 00:00:00 GMT")
+        self.assertEqual(items[0].find("description").text, "Title")
+        self.assertEqual(news.feed(d), news.feed(d))
+
+    def test_zero_stories(self):
+        d = {"source_commit": "abc", "editions": [edition("2026-12-24", stories=0, count=0)]}
+        self.assertEqual(ET.fromstring(news.feed(d)).find("channel/item/description").text, "No stories in this edition.")
 
 
 class News(unittest.TestCase):
@@ -128,6 +148,8 @@ class News(unittest.TestCase):
                 self.assertNotIn(gone, page)
             self.assertIn("<p>Research and developments in multi-agent AI.</p>", page)
             self.assertIn("Copied from", page)
+            self.assertIn('<a href="news.rss">RSS feed</a>', page)
+            self.assertIn('rel="alternate" type="application/rss+xml"', page)
             self.assertIn('Made with code from <a href="https://github.com/Integuide/ai-news">Integuide AI News</a> (MIT licence).', page)
             self.assertNotIn("MULTI-AGENT RESEARCH", page)
             for story in ed["stories"]:

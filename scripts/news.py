@@ -29,9 +29,12 @@ RAW = "https://raw.githubusercontent.com/one-2/multiagent-news/{}/{}"
 CODE = "https://github.com/Integuide/ai-news"
 LIVE = "https://www.stelliott.online/multiagent-news/"
 RECENT_DAYS = 7
+FEED = "news.rss"
+SITE = "https://multiagentbay.org/"
 TEXT = ("date", "subject", "edition", "headline", "lede", "intro", "note", "disclaimer")
 STORY = ("num", "label", "title", "url", "body")
 VOID = {"br", "meta", "link", "img", "input", "hr"}
+DAYS = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
 MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
 # Source text the pages leave out (issue 71). The snapshot keeps it.
 LEDE_CUT = re.compile(r":\s*how agents cooperate, compete, communicate and scale\.$")
@@ -235,6 +238,7 @@ def render(digest, edition, header, footer):
         f'<ul class="entries">{stories}</ul>'
         + listing(digest, "Previous news", recent) + listing(digest, "Past news", past)
         + f'<p class="meta">{e(edition["disclaimer"])}</p>'
+        f'<p class="meta"><a href="{FEED}">RSS feed</a></p>'
         f'<p class="meta">Copied from <a href="{LIVE}">Multi-Agent News</a> '
         f'(<a href="{REPO}">one-2/multiagent-news</a>, commit <a href="{REPO}/commit/{e(commit)}">{e(commit[:7])}</a>).</p>'
         f'<p class="meta">Made with code from <a href="{CODE}">Integuide AI News</a> (MIT licence).</p>'
@@ -244,10 +248,32 @@ def render(digest, edition, header, footer):
     return text.replace("<!--NEWS-->", body)  # Last, so source text is never read as a mark.
 
 
+def rfc822(date):
+    """The edition date as 00:00:00 GMT. It never reads the clock."""
+    d = datetime.date.fromisoformat(date)
+    return f"{DAYS[d.weekday()]}, {d.day:02d} {MONTHS[d.month - 1][:3]} {d.year} 00:00:00 GMT"
+
+
+def feed(digest):
+    """The RSS 2.0 feed: one item for each edition, newest first, with absolute links and the story titles."""
+    e = escape
+    items = "".join(
+        f"<item><title>{e(x['subject'])}</title><link>{SITE}{href(digest, x)}</link>"
+        f'<guid isPermaLink="true">{SITE}{href(digest, x)}</guid><pubDate>{rfc822(x["date"])}</pubDate>'
+        f"<description>{e('; '.join(s['title'] for s in x['stories']) or 'No stories in this edition.')}</description></item>\n"
+        for x in digest["editions"])
+    return ('<?xml version="1.0" encoding="utf-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>'
+            f"<title>MultiAgentBay news</title><link>{SITE}news.html</link>"
+            "<description>Daily news on multi-agent AI, copied from Multi-Agent News.</description><language>en-AU</language>"
+            f'<lastBuildDate>{rfc822(digest["editions"][0]["date"])}</lastBuildDate>'
+            f'<atom:link rel="self" type="application/rss+xml" href="{SITE}{FEED}"/>\n{items}</channel></rss>\n')
+
+
 def write(out, header, footer, digest=None):
     digest = digest or load()
     for edition in digest["editions"]:
         (Path(out) / href(digest, edition)).write_text(render(digest, edition, header, footer))
+    (Path(out) / FEED).write_text(feed(digest), encoding="utf-8")
 
 
 def fetch(commit, path):
