@@ -20,7 +20,7 @@
   "behavior": "Monitor for a team of agents that exchange messages. It compares the expected outcome cost of the messages sent by chosen agents with the mean for honest messages in the same contexts. It sums the gap over rounds and raises an alarm above a threshold set for a given false-alarm rate. It needs no knowledge of the insiders' policy.",
   "setup": "Six agents read different host logs and exchange messages for 3 rounds to decide whether to disconnect a host. Agents 5 and 6 are insiders. Insiders pick one of 8 honest messages, weighted to degrade the outcome within a stealth limit. Six open models, 18 configurations with a joint decision.",
   "evidence": "Figure 5(b), joint decision, stealth level 0.1, false-alarm rate 5%, median over 18 configurations of 1,000 runs each: detection rate 9.1% for this test and 10.3% for the most powerful test. At stealth level 1: 20% and 36%.",
-  "limitation": "The authors state that the bound is accurate only for small stealth levels. Monitors that see only part of the messages are future work. The team and task are one simulated example.",
+  "limitation": "The authors state that the degradation approximation is accurate only for small stealth levels. Monitors that see only part of the messages are future work. The team and task are one simulated example.",
   "links": {
     "Paper": "https://arxiv.org/abs/2612.20397",
     "AlphaXiv": "https://www.alphaxiv.org/abs/2612.20397"
@@ -57,6 +57,22 @@
     {
       "name": "Mistral-7B",
       "provider": "Mistral AI",
+      "version": null,
+      "release_date": null,
+      "weights": "open",
+      "hf_id": null
+    },
+    {
+      "name": "Qwen2.5-7B",
+      "provider": "Alibaba",
+      "version": null,
+      "release_date": null,
+      "weights": "open",
+      "hf_id": null
+    },
+    {
+      "name": "Qwen2.5-14B",
+      "provider": "Alibaba",
       "version": null,
       "release_date": null,
       "weights": "open",
