@@ -10,6 +10,7 @@ import itertools
 import re
 import shutil
 from html import escape
+from urllib.parse import urlparse
 
 import results
 from entries import ROOT, entry_href
@@ -73,11 +74,26 @@ def has_placeholder(card):
     return any(field["status"] == "placeholder" for field in [card["release_date"], card["weights"], *card["values"]])
 
 
+PAPER_HOSTS = ("arxiv.org", "openreview.net", "doi.org", "aclanthology.org")
+CODE_HOSTS = ("github.com", "gitlab.com", "huggingface.co")
+DEVELOPER_HOSTS = ("anthropic.com", "openai.com", "google.dev", "deepmind.google", "meta.com", "meta.ai", "deepseek.com",
+                   "kimi.com", "moonshot.ai", "z.ai", "x.ai", "mistral.ai")
+
+
+def source_label(url):
+    """What a source link is, from its host: Paper, Code, Developer page, or Web page when the host is none of these."""
+    host = (urlparse(url).hostname or "").lower()
+    for label, hosts in (("Paper", PAPER_HOSTS), ("Code", CODE_HOSTS), ("Developer page", DEVELOPER_HOSTS)):
+        if any(host == h or host.endswith("." + h) for h in hosts):
+            return label
+    return "Web page"
+
+
 def link(field):
     """Source link of a sourced or run field, with its location as the title."""
     if field["status"] not in RESULTS:
         return ""
-    label = "run log" if field["status"] == "run" else "source"
+    label = "run log" if field["status"] == "run" else source_label(field["source"])
     return f'<a href="{escape(field["source"])}" title="{escape(field["location"])}">{label}</a>'
 
 
@@ -177,12 +193,19 @@ def result_row(row, lead=None):
     elif spread:
         kind = "95% CI" if spread["type"] == "ci95" else spread["type"]
         spread = f"{kind} {number(spread['low'])} to {number(spread['high'])}"
-    source = (f'<a href="{escape(row["source"]["url"])}">source</a>'
+    source = (f'<a href="{escape(row["source"]["url"])}">{source_label(row["source"]["url"])}</a>'
               f'<details class="where"><summary>Locator</summary><p>{escape(row["locator"])}</p></details>')
     status = f"verified {escape(row['verified'])}" if row["verified"] else "unverified"
     cells = [cell("Value", f'<span class="number">{number(row["value"])}</span><span class="meta">{escape(row["unit"])}</span>'),
              cell("n", escape(n)), cell("Spread", escape(spread or NOT_REPORTED)), cell("Source", source), cell("Status", status)]
     return f'<tr><th scope="row">{head}</th>{"".join(cells)}</tr>'
+
+
+KEY_CHECKS = ('<details class="key"><summary>What Checked, Verified and Unverified mean</summary><ul>'
+              "<li>Checked: the card records a reading of the source URL on the date shown. Nobody repeated the measurement. "
+              "Not checked: the value is copied from a report card.</li>"
+              "<li>Verified: two AI labellers matched the row to the paper text. No person checked the rows.</li>"
+              "<li>Unverified: there is no such record.</li></ul></details>")
 
 
 def result_heads(first):
@@ -225,7 +248,7 @@ def card_body(card, suite_v, found=None, names=None):
     demo = f'<p class="demo">{DEMO_LINE}</p>' if has_placeholder(card) else ""
     return (f'<h1>{escape(card["model"])}</h1>{demo}'
             f'<dl class="facts">{"".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in facts)}</dl>'
-            f'<p class="meta">{coverage_line(card, suite_v)}</p>'
+            f'<p class="meta">{coverage_line(card, suite_v)}</p>{KEY_CHECKS}'
             f'<table class="card"><thead><tr>{head}</tr></thead>{groups}</table>{extra}'
             f'<p><a href="grid.html">All models</a> · <a href="cards/{escape(card["id"])}.json">Card as JSON</a></p>')
 
