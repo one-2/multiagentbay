@@ -1,14 +1,20 @@
 name: Check and deploy
-# Pull requests: build and test only.
-# Push to main: build and test, then deploy _site/ to GitHub Pages at https://multiagentbay.org/.
+# Pull requests: build and test the committed news snapshot (news/digest.json), so tests stay repeatable.
+# Push to main and the daily schedule: sync the news editions, build, test, then deploy _site/ to GitHub Pages at https://multiagentbay.org/.
+# The sync commits nothing. The news repo publishes at about 21:30 UTC; its runs ended by 02:53 UTC (6 runs, 2026-12-19 to 2026-12-24).
+# The schedule runs at 04:17 UTC. A failed sync, build or test on the schedule deploys nothing and fails the run.
+# On a push to main a failed sync prints a warning and the build uses the committed snapshot.
 on:
   pull_request:
   push:
     branches: [main]
+  schedule:
+    - cron: "17 4 * * *"
 permissions:
   contents: read
 jobs:
   validate:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -17,8 +23,7 @@ jobs:
       - run: python3 scripts/build.py
       - run: python3 -m unittest discover -s tests
   deploy:
-    needs: validate
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'schedule' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -34,7 +39,15 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 0  # the change log is built from the git history
+      - name: Sync the news editions (fails the run on the schedule; warns on a push)
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          if python3 scripts/news.py sync; then exit 0; fi
+          if [ "$EVENT" = "schedule" ]; then exit 1; fi
+          echo "::warning::News sync failed; the build uses the committed snapshot."
       - run: python3 scripts/build.py
+      - run: python3 -m unittest discover -s tests
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         with:
           path: _site
