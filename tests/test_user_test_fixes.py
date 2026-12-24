@@ -41,15 +41,6 @@ class Pages(unittest.TestCase):
     def page(self, name):
         return (self.out / name).read_text()
 
-    def test_home_start_list_links_exist(self):
-        home = self.page("index.html")
-        start = home.split('id="start"')[1].split("</section>")[0]
-        links = re.findall(r'href="([^"#]+)"', start)
-        self.assertTrue(3 <= len(links) <= 5, links)
-        for href in links:
-            self.assertTrue((self.out / href).exists(), href)
-        self.assertIn("multi-agent system is a group of AI agents", start)
-
     def test_about_and_footer_route_corrections_to_github_and_hold_no_contact(self):
         for name in ("about.html", "index.html"):
             self.assertIn("https://github.com/one-2/multiagentbay/issues", self.page(name))
