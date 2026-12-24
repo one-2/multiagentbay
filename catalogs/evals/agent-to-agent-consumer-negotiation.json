@@ -18,7 +18,7 @@
     "consumer-markets"
   ],
   "behavior": "Measures the deals LLM buyer and seller agents reach for their users when they negotiate with each other, and losses caused by anomalous behaviour.",
-  "setup": "An LLM buyer agent negotiates a price with an LLM seller agent. The test uses 50 products at 5 budget levels and nine models. Price Reduction Rate and Relative Profit measure performance. Subjects are nine models from the GPT, DeepSeek and Qwen2.5 series.",
+  "setup": "An LLM buyer agent negotiates a price with an LLM seller agent. The dataset holds 100 products. The evaluation samples 50 products at random and runs 5 trials per product, one per budget level, with nine models. Price Reduction Rate and Relative Profit measure performance. Subjects are nine models from the GPT, DeepSeek and Qwen2.5 series.",
   "evidence": "The paper (arXiv 2506.00073v5, preprint) reports that more capable models consistently secure better deals as both buyers and sellers.",
   "limitation": "The setting is an experiment the authors design for a future scenario, not observed consumer trade.",
   "links": {
