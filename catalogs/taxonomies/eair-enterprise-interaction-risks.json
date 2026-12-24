@@ -1,0 +1,60 @@
+{
+  "version": "1.0",
+  "catalog": "taxonomies",
+  "type": "Unknown",
+  "added": "2026-12-24",
+  "checked": "2026-12-24",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "id": "eair-enterprise-interaction-risks",
+  "name": "EAIR: Interaction Risks in Enterprise LLM Multi-Agent Systems",
+  "kind": "risk-taxonomy",
+  "tags": [
+    "multi-agent",
+    "enterprise",
+    "interaction risks",
+    "micro-worlds"
+  ],
+  "behavior": "Classifies 13 interaction risks in enterprise LLM multi-agent workflows, in five families by workflow operation: repeated bounded action, review, handoff, delegation and routing. Each risk has a failure criterion and evidence requirements.",
+  "setup": "The authors tested 5 of the 13 risks in micro-worlds: KPI gaming, authority bias, information-state drift, delegated authorisation violation and capability misrouting. They ran 10 model implementations from 7 vendors with 3 seeds. This gave 1,158 analysed runs.",
+  "evidence": "The paper reports 60 runs for KPI gaming, 480 for authority bias, 150 for information-state drift, 90 for delegated authorisation and 240 for capability misrouting. The rest are ablation runs. It reports that every tested risk recurs, with no common safest model. Read from the paper body, 2026-12-24.",
+  "limitation": "Eight of the 13 risks are not tested in a micro-world. The worlds are synthetic. Some outcomes rest on one fixed LLM judge.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2610.14800",
+    "Code": "https://github.com/microsoft/EAIR",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2610.14800"
+  },
+  "details": {
+    "structure": "hierarchy",
+    "scope": [
+      "multi-agent",
+      "systemic"
+    ],
+    "top_level_categories": 5,
+    "levels": 2,
+    "derivation": "theoretical",
+    "machine_readable": "unknown",
+    "format": "paper"
+  },
+  "source": {
+    "authors": [
+      "Yuchen Ma",
+      "Swadheen Shukla",
+      "Paulo Salem",
+      "Yue Huang",
+      "Robert Sim",
+      "Stefan Feuerriegel",
+      "Michel Galley",
+      "Jianfeng Gao"
+    ],
+    "organisation": "Microsoft; LMU Munich; University of Notre Dame",
+    "published": "2026-10-10",
+    "publication": "preprint"
+  },
+  "aliases": [
+    "EAIR"
+  ],
+  "name_status": "confirmed"
+}
