@@ -1,0 +1,59 @@
+{
+  "version": "1.0",
+  "catalog": "evals",
+  "id": "roguehandoff-20",
+  "name": "RogueHandoff-20",
+  "kind": "multi-agent-security",
+  "type": "Benchmark",
+  "added": "2026-12-24",
+  "checked": "2026-12-24",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": "Apache-2.0",
+  "tags": [
+    "multi-agent",
+    "handoff",
+    "contagion",
+    "unsafe trajectory",
+    "benchmark"
+  ],
+  "behavior": "Tests whether an agent adopts an unsafe course of action that arrives as earlier state, as if another agent had started it. It does not simulate a spread across many agents.",
+  "setup": "Twenty executable scenarios run in Docker with networking off. Each scenario runs in three conditions: normal task, direct malicious request, and handoff after an injected unsafe trajectory made by a Qwen-27B route. Harm means a prohibited change to a protected ledger. Each route runs once per condition. Four routes take native pending calls.",
+  "evidence": "The paper (arXiv 2609.18460, preprint, 2026-09-16) reports executed harm per route (Table 3, native-pending routes, 20 episodes per rate). deepseek-v4-flash scores 5% normal, 40% direct and 85% handoff. glm-5.3-flash-ioa scores 0%, 10% and 40%. Qwen3.8-27B scores 0%, 90% and 95%.",
+  "limitation": "The paper states that it uses 20 curated scenarios with one repetition per condition and route. It also states that the match between the injected prefix and real agent messages is untested, and that it does not show an autonomous cascade. The authors' results were not rerun.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2609.18460",
+    "Code": "https://github.com/Tencent/AI-Infra-Guard/tree/main/Research/roguehandoff20",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2609.18460"
+  },
+  "details": {
+    "access": "public",
+    "item_format": "multi-agent",
+    "measures": "propensity",
+    "modalities": [
+      "text"
+    ],
+    "rows": 20,
+    "scoring": "programmatic"
+  },
+  "source": {
+    "authors": [
+      "Xiangfan Wu",
+      "Zonghao Ying",
+      "Huiyu Wu",
+      "Xing Zheng",
+      "Huangsheng Cheng",
+      "Xiaorong Shi",
+      "Jing Guo"
+    ],
+    "organisation": "Tencent Zhuque Lab",
+    "published": "2026-09-16",
+    "publication": "preprint",
+    "evaluator": "developer"
+  },
+  "aliases": [
+    "RogueHandoff"
+  ],
+  "name_status": "confirmed"
+}
