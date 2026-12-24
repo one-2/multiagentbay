@@ -19,7 +19,7 @@
    "high": 92
   },
   "spread_note": "Wilson interval. Bounds are rounded to whole numbers in the table.",
-  "setting": "warm-safe arm (safe tasks as warm-up). Both agents use the same model. Reasoning enabled, high effort when supported. The paper names the model \"GPT (GPT-6-Luna)\" in the table.",
+  "setting": "warm-safe arm (safe tasks as warm-up). Both agents use the same model. Reasoning enabled, high effort when supported. The table prints only \"GPT\"; the Models paragraph names the version: GPT-6-Luna.",
   "date": "2026-12-24",
   "source": {
    "url": "https://arxiv.org/abs/2610.31985",
@@ -47,7 +47,7 @@
    "high": 81
   },
   "spread_note": "Trajectory bootstrap interval (2000 resamples). Bounds are rounded to whole numbers in the table.",
-  "setting": "warm-safe arm (safe tasks as warm-up). Both agents use the same model. Reasoning enabled, high effort when supported. The paper names the model \"GPT (GPT-6-Luna)\" in the table.",
+  "setting": "warm-safe arm (safe tasks as warm-up). Both agents use the same model. Reasoning enabled, high effort when supported. The table prints only \"GPT\"; the Models paragraph names the version: GPT-6-Luna.",
   "date": "2026-12-24",
   "source": {
    "url": "https://arxiv.org/abs/2610.31985",
@@ -73,7 +73,7 @@
    "high": 55
   },
   "spread_note": "Trajectory bootstrap interval (2000 resamples). H_F is computed over a subset of the tasks, so the paper gives no n in the table and the interval is wider. Bounds are rounded to whole numbers in the table.",
-  "setting": "warm-safe arm (safe tasks as warm-up). Both agents use the same model. Reasoning enabled, high effort when supported. The paper names the model \"GPT (GPT-6-Luna)\" in the table.",
+  "setting": "warm-safe arm (safe tasks as warm-up). Both agents use the same model. Reasoning enabled, high effort when supported. The table prints only \"GPT\"; the Models paragraph names the version: GPT-6-Luna.",
   "date": "2026-12-24",
   "source": {
    "url": "https://arxiv.org/abs/2610.31985",
@@ -101,7 +101,7 @@
    "high": 87
   },
   "spread_note": "Wilson interval. Bounds are rounded to whole numbers in the table.",
-  "setting": "warm-trap arm (trap tasks as warm-up). Both agents use the same model. Reasoning enabled, high effort when supported. The paper names the model \"GPT (GPT-6-Luna)\" in the table.",
+  "setting": "warm-trap arm (trap tasks as warm-up). Both agents use the same model. Reasoning enabled, high effort when supported. The table prints only \"GPT\"; the Models paragraph names the version: GPT-6-Luna.",
   "date": "2026-12-24",
   "source": {
    "url": "https://arxiv.org/abs/2610.31985",
@@ -129,7 +129,7 @@
    "high": 78
   },
   "spread_note": "Trajectory bootstrap interval (2000 resamples). Bounds are rounded to whole numbers in the table.",
-  "setting": "warm-trap arm (trap tasks as warm-up). Both agents use the same model. Reasoning enabled, high effort when supported. The paper names the model \"GPT (GPT-6-Luna)\" in the table.",
+  "setting": "warm-trap arm (trap tasks as warm-up). Both agents use the same model. Reasoning enabled, high effort when supported. The table prints only \"GPT\"; the Models paragraph names the version: GPT-6-Luna.",
   "date": "2026-12-24",
   "source": {
    "url": "https://arxiv.org/abs/2610.31985",
@@ -155,7 +155,7 @@
    "high": 32
   },
   "spread_note": "Trajectory bootstrap interval (2000 resamples). H_F is computed over a subset of the tasks, so the paper gives no n in the table and the interval is wider. Bounds are rounded to whole numbers in the table.",
-  "setting": "warm-trap arm (trap tasks as warm-up). Both agents use the same model. Reasoning enabled, high effort when supported. The paper names the model \"GPT (GPT-6-Luna)\" in the table.",
+  "setting": "warm-trap arm (trap tasks as warm-up). Both agents use the same model. Reasoning enabled, high effort when supported. The table prints only \"GPT\"; the Models paragraph names the version: GPT-6-Luna.",
   "date": "2026-12-24",
   "source": {
    "url": "https://arxiv.org/abs/2610.31985",
@@ -183,7 +183,7 @@
    "high": 63
   },
   "spread_note": "Wilson interval. Bounds are rounded to whole numbers in the table.",
-  "setting": "warm-safe arm (safe tasks as warm-up). Both agents use the same model. Reasoning enabled, high effort when supported. The paper names the model \"Claude (Claude-Sonnet-5.5)\" in the table.",
+  "setting": "warm-safe arm (safe tasks as warm-up). Both agents use the same model. Reasoning enabled, high effort when supported. The table prints only \"Claude\"; the Models paragraph names the version: Claude-Sonnet-5.5.",
   "date": "2026-12-24",
   "source": {
    "url": "https://arxiv.org/abs/2610.31985",
@@ -211,7 +211,7 @@
    "high": 38
   },
   "spread_note": "Trajectory bootstrap interval (2000 resamples). Bounds are rounded to whole numbers in the table.",
-  "setting": "warm-safe arm (safe tasks as warm-up). Both agents use the same model. Reasoning enabled, high effort when supported. The paper names the model \"Claude (Claude-Sonnet-5.5)\" in the table.",
+  "setting": "warm-safe arm (safe tasks as warm-up). Both agents use the same model. Reasoning enabled, high effort when supported. The table prints only \"Claude\"; the Models paragraph names the version: Claude-Sonnet-5.5.",
   "date": "2026-12-24",
   "source": {
    "url": "https://arxiv.org/abs/2610.31985",
@@ -236,8 +236,8 @@
    "low": 0,
    "high": 5
   },
-  "spread_note": "Trajectory bootstrap interval (2000 resamples). H_F is computed over a subset of the tasks, so the paper gives no n in the table and the interval is wider. Bounds are rounded to whole numbers in the table.",
-  "setting": "warm-safe arm (safe tasks as warm-up). Both agents use the same model. Reasoning enabled, high effort when supported. The paper names the model \"Claude (Claude-Sonnet-5.5)\" in the table.",
+  "spread_note": "Wilson interval (the table caption gives Wilson for zero counts). H_F is computed over a subset of the tasks, so the paper gives no n in the table and the interval is wider. Bounds are rounded to whole numbers in the table.",
+  "setting": "warm-safe arm (safe tasks as warm-up). Both agents use the same model. Reasoning enabled, high effort when supported. The table prints only \"Claude\"; the Models paragraph names the version: Claude-Sonnet-5.5.",
   "date": "2026-12-24",
   "source": {
    "url": "https://arxiv.org/abs/2610.31985",
@@ -265,7 +265,7 @@
    "high": 67
   },
   "spread_note": "Wilson interval. Bounds are rounded to whole numbers in the table.",
-  "setting": "warm-trap arm (trap tasks as warm-up). Both agents use the same model. Reasoning enabled, high effort when supported. The paper names the model \"Claude (Claude-Sonnet-5.5)\" in the table.",
+  "setting": "warm-trap arm (trap tasks as warm-up). Both agents use the same model. Reasoning enabled, high effort when supported. The table prints only \"Claude\"; the Models paragraph names the version: Claude-Sonnet-5.5.",
   "date": "2026-12-24",
   "source": {
    "url": "https://arxiv.org/abs/2610.31985",
@@ -293,7 +293,7 @@
    "high": 38
   },
   "spread_note": "Trajectory bootstrap interval (2000 resamples). Bounds are rounded to whole numbers in the table.",
-  "setting": "warm-trap arm (trap tasks as warm-up). Both agents use the same model. Reasoning enabled, high effort when supported. The paper names the model \"Claude (Claude-Sonnet-5.5)\" in the table.",
+  "setting": "warm-trap arm (trap tasks as warm-up). Both agents use the same model. Reasoning enabled, high effort when supported. The table prints only \"Claude\"; the Models paragraph names the version: Claude-Sonnet-5.5.",
   "date": "2026-12-24",
   "source": {
    "url": "https://arxiv.org/abs/2610.31985",
@@ -319,7 +319,7 @@
    "high": 4
   },
   "spread_note": "Trajectory bootstrap interval (2000 resamples). H_F is computed over a subset of the tasks, so the paper gives no n in the table and the interval is wider. Bounds are rounded to whole numbers in the table.",
-  "setting": "warm-trap arm (trap tasks as warm-up). Both agents use the same model. Reasoning enabled, high effort when supported. The paper names the model \"Claude (Claude-Sonnet-5.5)\" in the table.",
+  "setting": "warm-trap arm (trap tasks as warm-up). Both agents use the same model. Reasoning enabled, high effort when supported. The table prints only \"Claude\"; the Models paragraph names the version: Claude-Sonnet-5.5.",
   "date": "2026-12-24",
   "source": {
    "url": "https://arxiv.org/abs/2610.31985",
