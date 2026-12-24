@@ -22,6 +22,7 @@
 - Platform fields (optional, on some environment entries): `built_on`, `execution`, `system_type`, `validated_on`, `max_system_size`, `cost`. Each carries a `source` link. A missing field means not recorded. The `AlphaXiv` link gives the paper on alphaxiv.org.
 - Entry pages: `entry-<catalog>-<id>.html`, one page for each entry, with its fields, source links and per-model results.
 - [Per-model results](data/results.json): result rows of the catalogue entries, keyed by `<catalog>/<id>`, with `n`, `spread`, `source` and `locator`. `verified` is a date, or null for an unverified row. The verification was done by two AI agents; no person checked the rows. `spread_note` says when `low` and `high` are the value minus and plus half an interval.
+- [Earlier models](earlier-models.html): model cards that left the frontier list (SPEC section 4d). An archived card keeps its data in `cards/<id>.json` with an `archived` field.
 - [About](about.html): which data is sourced, verified or unchecked.
 
 ## MCP
