@@ -59,6 +59,8 @@ def build(root=ROOT, out=None):
     groups = entries(root)
     suite_v = suite.load()
     model_cards = cards.load(Path(root) / "cards", suite_v)
+    removed = cards.load_removed(Path(root) / "cards-removed.json")
+    on_grid = cards.frontier(model_cards)
     found = results.load(root, groups)
     if out.exists():
         shutil.rmtree(out)
@@ -96,18 +98,18 @@ def build(root=ROOT, out=None):
                     for name, s in spec.items())
     (out / "catalogs.html").write_text(page("catalogs.html", HEADER=current(header, "catalogs.html"), FOOTER=footer, LIST=items))
     news.write(out, current(header, "news.html"), footer)
-    charts = size_charts.write(out, current(header, "grid.html", "true"), footer, suite_v, model_cards)
+    charts = size_charts.write(out, current(header, "grid.html", "true"), footer, suite_v, on_grid)
     platform_sizes.write(out, current(header, "catalogs.html", "true"), footer, groups,
                          [(charts[row["id"]], row["eval"]) for row in suite_v["rows"] if row["id"] in charts])
     card_pages.write(out, current(header, "grid.html", "true"), footer, suite_v, model_cards, found,
-                     {f"{catalog}/{e['id']}": e["name"] for catalog, group in groups.items() for e in group}, charts)
+                     {f"{catalog}/{e['id']}": e["name"] for catalog, group in groups.items() for e in group}, charts, removed)
     entry_pages.write(out, lambda name: current(header, f"{name}.html", "true"), footer, groups, found, model_cards)
     export.write(out, suite_v, model_cards)
     changes.write(out, current(header, "changes.html"), footer, root, suite_v, model_cards)
     (out / "about.html").write_text(page("about.html", HEADER=current(header, "about.html"), FOOTER=footer,
                                          **about.counts(groups, model_cards, suite_v, found)))
     # The home page: hero, search, the model cards text with a link to grid.html, then Catalogs.
-    (out / "index.html").write_text(page("index.html", HEADER=top.replace("<!--HERO-->", home.hero(spec, groups, model_cards)),
+    (out / "index.html").write_text(page("index.html", HEADER=top.replace("<!--HERO-->", home.hero(spec, groups, on_grid)),
                                          FOOTER=footer, SEARCH=home.SEARCH, LIST=home.catalog_list(spec, groups)))
     # Icons and the social card go in the head of every page, after all pages are written.
     for path in out.glob("*.html"):

@@ -55,7 +55,7 @@ def card_item(card, suite_v):
     words += [row[key] for row in found for key in ("area", "eval")]
     areas = len({row["area"] for row in found})
     return {"name": card["model"], "group": "Model card", "href": f"card-{card['id']}.html",
-            "text": f"{card['developer']}. {areas} of {len(card_pages.areas(suite_v))} areas with a sourced value.",
+            "text": f"{'Earlier model. ' if 'archived' in card else ''}{card['developer']}. {areas} of {len(card_pages.areas(suite_v))} areas with a sourced value.",
             "words": " ".join(map(str, words)).lower()}
 
 

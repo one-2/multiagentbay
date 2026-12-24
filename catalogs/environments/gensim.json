@@ -1,0 +1,94 @@
+{
+  "version": "1.0",
+  "catalog": "environments",
+  "type": "Swarm",
+  "added": "2026-12-24",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "checked": "2026-12-24",
+  "id": "gensim",
+  "name": "GenSim",
+  "kind": "platform",
+  "license": null,
+  "tags": [
+    "social simulation",
+    "large scale",
+    "error correction",
+    "Python"
+  ],
+  "behavior": "Runs social simulations with language-model agents. Three default scenarios are a job market, a recommender system and a group discussion.",
+  "setup": "Users compose agent profile, memory and action modules. Agents interact in script mode or agent mode. An actor-based engine spreads agents over several GPUs and machines. A judge model or a person can score and revise outputs for fine-tuning.",
+  "evidence": "The paper (2024-10-06, checked 2026-12-24) reports one round with 100,000 agents taking 15,492 s in the job market and 3,024 s in recommendation (Figure 2b). All runs use LLaMA3-8B on 8 A100-40G GPUs. The repository has 89 stars and GitHub lists no licence.",
+  "limitation": "The paper states that generalisation across cultural contexts has not been fully verified, that the cost of human annotation prevented systematic verification of the judge scores, and that self-correction reliability is not examined.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2410.04360",
+    "Code": "https://github.com/TangJiakai/GenSim",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2410.04360",
+    "Source": "https://aclanthology.org/2025.naacl-demo.15/"
+  },
+  "details": {
+    "interface": [
+      "python-api"
+    ],
+    "runtime": "local",
+    "scoring": "unknown",
+    "human_players": "unknown",
+    "scenarios": 3,
+    "languages": [
+      "Python"
+    ]
+  },
+  "swarm": {
+    "agents": null,
+    "composition": "unknown",
+    "objectives": "unknown"
+  },
+  "source": {
+    "authors": [
+      "Jiakai Tang",
+      "Heyang Gao",
+      "Xuchen Pan",
+      "Lei Wang",
+      "Haoran Tan",
+      "Dawei Gao",
+      "Yushuo Chen",
+      "Xu Chen",
+      "Yankai Lin",
+      "Yaliang Li",
+      "Bolin Ding",
+      "Jingren Zhou",
+      "Jun Wang",
+      "Ji-Rong Wen"
+    ],
+    "organisation": "Renmin University of China; University College London; Alibaba Group",
+    "published": "2024-10-06",
+    "publication": "peer-reviewed",
+    "evaluator": "developer"
+  },
+  "execution": {
+    "values": [
+      "distributed"
+    ],
+    "source": "https://arxiv.org/abs/2410.04360",
+    "note": "multi-machine parallel simulation"
+  },
+  "system_type": {
+    "values": [
+      "other"
+    ],
+    "source": "https://arxiv.org/abs/2410.04360",
+    "note": "three default scenarios: job market, recommender system, group discussion"
+  },
+  "validated_on": {
+    "values": [
+      "none-reported"
+    ],
+    "source": "https://arxiv.org/abs/2410.04360"
+  },
+  "max_system_size": {
+    "agents": 100000,
+    "source": "https://arxiv.org/abs/2410.04360",
+    "note": "timed at 100,000 agents for one round"
+  }
+}

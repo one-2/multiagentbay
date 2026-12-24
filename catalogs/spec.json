@@ -824,7 +824,7 @@
         "monitor": "Method or model that reads actions, outputs or reasoning to flag bad behaviour, and that the training uses as a signal.",
         "oversight-process": "Human review or escalation process for agent actions.",
         "adversarial-training": "Trains agents against adversarial behaviour to improve their safety.",
-        "other": "Use only when no other kind fits. Explain in `behavior`."
+        "other": "Fits no other kind of this catalogue."
       },
       "fields": {
         "threat": {

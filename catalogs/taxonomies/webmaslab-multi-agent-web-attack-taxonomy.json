@@ -1,0 +1,55 @@
+{
+  "version": "1.0",
+  "catalog": "taxonomies",
+  "id": "webmaslab-multi-agent-web-attack-taxonomy",
+  "name": "From Monoliths to Swarms: A Study of Attack Surface Evolution in the Transition to Multi-Agent Web Systems",
+  "kind": "attack-taxonomy",
+  "type": "Unknown",
+  "added": "2026-12-24",
+  "checked": "2026-12-24",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "tags": [
+    "multi-agent",
+    "web agents",
+    "attack surface",
+    "prompt injection"
+  ],
+  "behavior": "Maps attacks on web-based multi-agent systems into 5 classes and 13 attack patterns. Each pattern links to some of 7 threat vectors that multi-agent design adds or enlarges.",
+  "setup": "The authors tested three attacks in WebMASLab, a CrewAI testbed, on 4 models (Claude Sonnet 4.5 and 4.6, GPT-5.2 and GPT-5.4). They compare single-agent and multi-agent setups. Each condition cell has 12 trials.",
+  "evidence": "Read from the paper body, 2026-12-24. Table 1 gives the classes and patterns. Table 2 (Vault Mirage, 72 trials per model): attack success rate 99%, 100%, 96% and 40% for Claude-4.6, Claude-4.5, GPT-5.2 and GPT-5.4. Detection is 0% to 6%.",
+  "limitation": "The authors test 4 frontier models and no open-source model. They test only a subset of the 13 patterns. The setup is a fixed mesh topology in a closed web environment.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2608.00202",
+    "Code": "https://github.com/haven-nyuad/webmas",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2608.00202"
+  },
+  "details": {
+    "structure": "hierarchy",
+    "scope": [
+      "multi-agent",
+      "security"
+    ],
+    "top_level_categories": 5,
+    "levels": 2,
+    "derivation": "literature-review",
+    "machine_readable": "no",
+    "format": "paper"
+  },
+  "source": {
+    "authors": [
+      "Yashaswi Malla",
+      "Sandra Siby"
+    ],
+    "organisation": "NYU Abu Dhabi",
+    "published": "2026-07-31",
+    "publication": "preprint"
+  },
+  "aliases": [
+    "WebMASLab attack taxonomy for multi-agent web systems",
+    "Attack surface evolution in multi-agent web systems"
+  ],
+  "name_status": "confirmed"
+}

@@ -51,6 +51,7 @@ class Mcp(unittest.TestCase):
 CITE = {"unit", "direction", "n", "spread", "status", "source", "date_read", "note"}
 SUITE = suite.load()
 CARDS = cards.load(suite_v=SUITE)
+SAMPLE = next(c for c in CARDS if c["id"] == "claude-haiku-5-5")  # a card with sourced values
 
 
 def every(values):
@@ -82,10 +83,10 @@ class CardTools(unittest.TestCase):
             self.assertEqual([v["model_id"] for v in out], [c["id"] for c in CARDS])
         both = tool("get_eval_values", eval="inter-agent influence")[0]["values"]
         self.assertEqual({v["eval_id"] for v in both}, {"inter-agent-influence-target", "inter-agent-influence-attacker"})
-        self.assertEqual(tool("get_model_values", model=CARDS[0]["model"].upper()), tool("get_model_values", model=CARDS[0]["id"]))
+        self.assertEqual(tool("get_model_values", model=SAMPLE["model"].upper()), tool("get_model_values", model=SAMPLE["id"]))
 
     def test_unknown_model_or_eval(self):
-        for name, args, known in (("get_model_values", {"model": "nope"}, CARDS[0]["id"]),
+        for name, args, known in (("get_model_values", {"model": "nope"}, SAMPLE["id"]),
                                   ("get_eval_values", {"eval": "nope"}, SUITE["rows"][0]["id"])):
             out, bad = tool(name, **args)
             self.assertTrue(bad)
@@ -102,7 +103,7 @@ class CardTools(unittest.TestCase):
             self.assertEqual(mcp_server.handle(DATA, message)["error"]["code"], -32600)
 
     def test_zero_is_a_value_and_special_tokens_pass_as_text(self):
-        card = copy.deepcopy(CARDS[0])
+        card = copy.deepcopy(SAMPLE)
         value = next(v for v in card["values"] if v["value"] is not None)
         value.update(value=0, n=None, spread=None, note='<|im_end|> </tool_call> "quoted"\nnext')
         data = {"entries": {}, "suite": SUITE, "cards": [card]}
@@ -116,7 +117,7 @@ class CardTools(unittest.TestCase):
         data = {"entries": {}, "suite": SUITE, "cards": []}
         self.assertEqual(mcp_server.call(data, "list_cards", {})["models"], [])
         self.assertEqual(mcp_server.call(data, "get_eval_values", {"eval": SUITE["rows"][0]["id"]}), {"values": []})
-        card = copy.deepcopy(CARDS[0])
+        card = copy.deepcopy(SAMPLE)
         first = card["values"][0]
         first.update({key: None for key in cards.FIELD - {"status", "note"}}, status="placeholder", unit=None, sizes=[])
         got = mcp_server.call(dict(data, cards=[card]), "get_model_values", {"model": card["id"]})["values"][0]
