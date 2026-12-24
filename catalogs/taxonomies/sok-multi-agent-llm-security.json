@@ -1,0 +1,57 @@
+{
+  "version": "1.0",
+  "catalog": "taxonomies",
+  "type": "Unknown",
+  "added": "2026-12-24",
+  "checked": "2026-12-24",
+  "params": null,
+  "base_model": null,
+  "base_model_url": null,
+  "license": null,
+  "id": "sok-multi-agent-llm-security",
+  "name": "SoK: When Safe Agents Fail Together: The Security of Multi Agent LLM Systems",
+  "kind": "attack-taxonomy",
+  "tags": [
+    "multi-agent",
+    "security",
+    "survey",
+    "attack paths"
+  ],
+  "behavior": "Organises attacks on LLM multi-agent systems by adversary position, interaction interface and system-level risk (the A-I-R framework). It has 4 adversary positions, 6 interfaces, 7 risks, 8 attack paths and 8 configuration dimensions.",
+  "setup": "The authors built it from a corpus of 197 works. Set 1 has 115 works that were peer reviewed or had ten or more citations. Set 2 has 82 emerging works. They also audit 44 evaluation and benchmark works.",
+  "evidence": "Of the 44 audited works, 13 compute attack success rate in their own evaluation and 42 use fixed membership. Read from the paper body, 2026-12-24.",
+  "limitation": "The corpus is not yet public. The paper says it will release the corpus with the final version.",
+  "links": {
+    "Paper": "https://arxiv.org/abs/2609.00595",
+    "AlphaXiv": "https://www.alphaxiv.org/abs/2609.00595"
+  },
+  "details": {
+    "structure": "matrix",
+    "scope": [
+      "multi-agent",
+      "security"
+    ],
+    "top_level_categories": 7,
+    "derivation": "literature-review",
+    "machine_readable": "unknown",
+    "format": "paper"
+  },
+  "source": {
+    "authors": [
+      "Rui Yang",
+      "Junjie Xu",
+      "Zhengyu Liu",
+      "Neil Fendley",
+      "Yang Hong",
+      "Ziyang Li",
+      "Yinzhi Cao"
+    ],
+    "organisation": "Johns Hopkins University; Nanyang Technological University",
+    "published": "2026-09-01",
+    "publication": "preprint"
+  },
+  "aliases": [
+    "A-I-R framework"
+  ],
+  "name_status": "confirmed"
+}

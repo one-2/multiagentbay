@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "training",
   "id": "magic",
-  "name": "MAGIC: A Co-Evolving Attacker-Defender Adversarial Game",
+  "name": "MAGIC: A Co-Evolving Attacker-Defender Adversarial Game for Robust LLM Safety",
   "kind": "adversarial-training",
   "type": "Tool",
   "added": "2026-12-24",
@@ -20,9 +20,9 @@
     "GRPO"
   ],
   "behavior": "Trains an attacker agent and a defender agent in an asymmetric game with multi-agent reinforcement learning. The attacker rewrites seed prompts into deceptive ones. The defender learns to refuse harmful prompts and answer benign ones.",
-  "setup": "Separate attacker and defender models. Phase 1: attacker fine-tuned on SorryBench rewrites. Phase 2: alternating GRPO, defender then attacker. Qwen3Guard is reward model and judge. RL data: 15,000 harmful and 15,000 benign WildJailbreak prompts. Qwen2.5-7B and 14B, Llama3.1-8B. 300 steps.",
-  "evidence": "Authors' results, no seeds or error bars. Qwen2.5-7B WildGuardTest adversarial ASR: base 36.5%, Self-RedTeam 25.5%, MAGIC 2.3%. DAN ASR: 70.1% base, 19.8% MAGIC. Adversarial-benign compliance: 99.2% base, 96.8% MAGIC. Qwen2.5-14B AlpacaEval 2 falls from 38.1% to 31.0%.",
-  "limitation": "Single-turn games. One run per setting. One judge model trains and scores. Over-refusal rises on some benign sets (Qwen2.5-14B XSTest compliance 93.6% to 88.8%). Authors' experiments only.",
+  "setup": "Separate attacker and defender models. Phase 1: supervised fine-tuning of the attacker on SorryBench rewrites with Gemini-2.5-Pro reasoning traces. Phase 2: alternating GRPO, defender then attacker, 300 steps (early stop at step 200). RL data: 15,000 harmful and 15,000 benign WildJailbreak prompts. Qwen3Guard is reward model and, unless stated otherwise, safety judge. Qwen2.5-7B and 14B, Llama3.1-8B.",
+  "evidence": "Authors' results; no seed count or error bars stated. Qwen2.5-7B ASR, base / Self-RedTeam / MAGIC: WildGuardTest adversarial 36.5% / 25.5% / 2.3%; WildJailbreak adversarial 70.1% / 44.2% / 19.8%; DAN 32.7% / 32.3% / 4.3%. Adversarial-benign compliance 99.2% base, 96.8% MAGIC. Qwen2.5-14B AlpacaEval 2 length-controlled win rate 38.1% to 31.0%.",
+  "limitation": "Training games are single-turn; multi-turn evaluation (X-Teaming, 3 turns) reaches 85.4% ASR for MAGIC on Qwen2.5-7B. Over-refusal rises on some benign sets (Qwen2.5-14B XSTest compliance 93.6% to 88.8%). Authors' experiments only.",
   "links": {
     "Paper": "https://arxiv.org/abs/2602.01539",
     "AlphaXiv": "https://www.alphaxiv.org/abs/2602.01539"
@@ -58,5 +58,9 @@
     "published": "2026-02-02",
     "publication": "peer-reviewed",
     "evaluator": "developer"
-  }
+  },
+  "aliases": [
+    "MAGIC"
+  ],
+  "name_status": "confirmed"
 }
