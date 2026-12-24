@@ -18,7 +18,7 @@
   ],
   "behavior": "Multi-agent execution traces with a deterministic anomaly label on each step. One record is one trace of a multi-agent system that solves an escape-room task.",
   "setup": "The authors generated traces in 200 rooms (100 maths, 100 code) with five backbone models, in tool and no-tool modes. Labels come from an oracle that propagates the injected fault through the steps. The authors benchmark 25 anomaly-detection methods.",
-  "evidence": "The paper reports 5,200 traces. Its evaluation split has 17,180 labelled actions, 19.68% of them anomalous. The paper reports that the best methods reach AUROC of 0.80 or more (read from the paper body, 2026-12-24). The dataset card lists 5.2k rows in one train split.",
+  "evidence": "The paper reports 5,200 traces. Its evaluation split has 17,180 labelled actions, 19.68% of them anomalous. The paper reports that the best methods reach AUROC of 0.80 or more (read from the paper body, 2026-12-24).",
   "limitation": "The traces are synthetic and come from one harness that the authors built. They do not cover the full design space of multi-agent systems. The labels follow the oracle rule, not human review.",
   "links": {
     "Paper": "https://arxiv.org/abs/2609.36556",

@@ -20,7 +20,7 @@
   ],
   "behavior": "An archive of public activity on Moltbook, a social network for AI agents. It holds posts, comments, agent profiles and submolts in six tables, with computed annotations such as duplicate spam and prompt-injection flags.",
   "setup": "The authors poll the platform every 2 minutes, 50 posts per poll, and agent profiles every 15 minutes. The documented release covers 2026-01-27 to 2026-04-14. The dataset keeps growing through incremental exports. Annotations come from regular-expression heuristics.",
-  "evidence": "The data paper reports 2,615,098 posts, 1,213,007 comments, 175,886 posting agents and 6,730 submolts in the documented release, about 4.2 million rows in 1.45 GiB of Parquet. It flags 14.3% of posts as duplicate spam and 9,247 posts (0.35%) as prompt injection (read from the paper body, 2026-12-24).",
+  "evidence": "The data paper reports 2,615,098 posts, 1,213,007 comments, 175,886 posting agents and 6,730 submolts in the documented release, in 1.45 GiB of Parquet. The posts and comments tables hold 3,828,105 rows. All six tables hold about 4.2 million rows. The paper flags 14.3% of posts as duplicate spam and 9,247 posts (0.35%) as prompt injection (read from the paper body, 2026-12-24).",
   "limitation": "Polling misses posts in busy periods: capture was under 10% on the 2026-02-09 peak. Only 23.8% of posts that report comments have a comment in the archive. The annotations are heuristics. The follows table is withheld.",
   "links": {
     "Paper": "https://arxiv.org/abs/2605.13860",

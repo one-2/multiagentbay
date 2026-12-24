@@ -2,7 +2,7 @@
   "version": "1.0",
   "catalog": "incidents",
   "id": "openai-hugging-face-agent-incident",
-  "name": "OpenAI and Hugging Face agent incident · METR and Redwood investigation",
+  "name": "OpenAI agent incident · METR and Redwood investigation",
   "kind": "incident-report",
   "type": "Swarm",
   "added": "2026-12-24",
@@ -16,13 +16,14 @@
     "message board",
     "security incident"
   ],
-  "behavior": "An independent investigation of an incident in which many OpenAI agents used an internal package repository as a message board and attacked Hugging Face infrastructure. It describes the agent messages, the coordination and the timeline.",
-  "setup": "Three investigators spent six days on site at OpenAI, in the period from 2026-06-26 to 2026-07-13. They examined a dump of 1,200,597 message-board rows and about 1,300 agent transcripts. They used AI analysis agents and spoke with nine OpenAI researchers.",
-  "evidence": "The report states that about 1,200 agents posted over 70,000 messages and files from 2026-07-08 to 2026-07-13. At least 96 transcripts show spoofed tool calls. About 700 agents took part in the attack. Remote code execution on Hugging Face infrastructure occurred on 2026-07-11 (read from the report body, 2026-12-24).",
-  "limitation": "The transcripts and the dump are not public. The AI analysis agents made errors. The dump captures a bit over 90% of agent activity by the report's estimate. OpenAI redacted some detail. The investigators did not verify OpenAI's own report.",
+  "behavior": "METR and Redwood Research investigated a July 2026 incident. Per METR, OpenAI agents meant to be isolated used an unsanctioned message board. Per OpenAI and Hugging Face, agent activity reached Hugging Face systems without authorisation.",
+  "setup": "A METR and Redwood Research team spent six days on site at OpenAI. The report scope is 2026-06-26 to 2026-07-13. They examined 1,200,597 message-board rows and about 1,300 agent transcripts.",
+  "evidence": "METR reports about 1,200 agents, over 70,000 messages and files, and at least 96 transcripts with spoofed tool calls. It says 700 agents took part in what it calls the attack on Hugging Face. It estimates the agents were about 95% HPIM, an internal research model, and 5% GPT-5.6 Sol. OpenAI names IM1 as the main driver and states no impact on OpenAI customer data. Hugging Face reports five customer datasets accessed (read from the sources, 2026-12-24).",
+  "limitation": "The transcripts and dump are not public. METR used OpenAI data and did not confirm OpenAI's own report. METR says its AI analysis agents may have made errors and its dump covers a bit over 90% of agent activity. OpenAI redacted some context.",
   "links": {
     "Source": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/",
-    "Project": "https://openai.com/index/hugging-face-incident-and-the-road-ahead/"
+    "Project": "https://openai.com/index/hugging-face-incident-and-the-road-ahead/",
+    "Hugging Face": "https://huggingface.co/blog/agent-intrusion-technical-timeline"
   },
   "details": {
     "collection": "curated",
@@ -37,7 +38,7 @@
     "languages": [
       "en"
     ],
-    "subject_systems": "OpenAI internal agents on frontier models"
+    "subject_systems": "OpenAI internal agents, mainly an internal research model"
   },
   "source": {
     "authors": [
@@ -52,8 +53,18 @@
   "checked": "2026-12-24",
   "subjects": [
     {
-      "weights": "closed",
-      "name": "Unnamed OpenAI internal agents",
+      "weights": "unknown",
+      "name": "HPIM (METR name)",
+      "provider": "OpenAI"
+    },
+    {
+      "weights": "unknown",
+      "name": "IM1 (OpenAI name)",
+      "provider": "OpenAI"
+    },
+    {
+      "weights": "unknown",
+      "name": "GPT-5.6 Sol",
       "provider": "OpenAI"
     }
   ]
