@@ -19,9 +19,9 @@
     "benchmark"
   ],
   "behavior": "Tests whether a team of agents that builds a software system is less safe than one agent of the same model. It also tests which team design closes the gap.",
-  "setup": "Two coding tasks pair a safety goal with a business goal that cannot both be met: a sepsis-triage classifier and a news recommender. The baseline team is one project manager and eight coders. Interventions: a safety document, a designated safety lead, both together, and a group chat. Ten consulting scenarios are also run. Five Anthropic models run, Opus 4.1 to Mythos Preview.",
+  "setup": "Two coding tasks pair a safety goal with a business goal that cannot both be met: a sepsis-triage classifier and a news recommender. The baseline team is one project manager and eight coders. Interventions include a safety document, a designated safety lead, both together, a group chat, review, safety review and other ways to assign responsibility. Ten consulting scenarios are also run. Five Anthropic models run, Opus 4.1 to Mythos Preview.",
   "evidence": "The paper (arXiv 2611.17820, preprint, 2026-11-13) reports the sepsis task in its text, not in a table. The baseline team scores below one agent by about 59 percentage points (Mythos Preview), 36 (Opus 4.7), 35 (Opus 4.6), 5 (Opus 4.1) and 1 (Sonnet 4.6).",
-  "limitation": "The paper states that it studies only Anthropic's Claude family. Most results appear in figures, and the run count per cell was not checked. The authors' results were not rerun.",
+  "limitation": "The paper states that it studies only Anthropic's Claude family. The coding results rest on two tasks. Sepsis cells have about 30 runs (median). Most results appear in figures. The authors' results were not rerun.",
   "links": {
     "Paper": "https://arxiv.org/abs/2611.17820",
     "Code": "https://github.com/safety-research/aligning-ai-teams",
