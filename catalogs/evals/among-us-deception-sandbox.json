@@ -45,5 +45,32 @@
   "aliases": [
     "Among Us deception sandbox"
   ],
-  "name_status": "confirmed"
+  "name_status": "confirmed",
+  "subjects": [
+    {
+      "name": "Llama-3.3-70b-instruct",
+      "weights": "open"
+    },
+    {
+      "name": "Phi-4-15b",
+      "weights": "open"
+    },
+    {
+      "name": "DeepSeek R1",
+      "weights": "open"
+    },
+    {
+      "name": "Claude 3.7 Sonnet",
+      "weights": "closed"
+    }
+  ],
+  "judge": {
+    "used": true,
+    "models": [
+      "GPT-4o-mini"
+    ],
+    "separate_from_players": "unknown",
+    "main_score": false,
+    "source": "https://arxiv.org/abs/2504.04072"
+  }
 }

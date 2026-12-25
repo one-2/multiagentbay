@@ -49,5 +49,31 @@
     "published": "2026-02-02",
     "publication": "preprint",
     "evaluator": "third-party"
+  },
+  "subjects": [
+    {
+      "name": "GPT-5.2",
+      "weights": "closed"
+    },
+    {
+      "name": "Claude Opus 4.5",
+      "weights": "closed"
+    },
+    {
+      "name": "Grok 4.1",
+      "weights": "closed"
+    },
+    {
+      "name": "Gemini 2.5 Flash",
+      "weights": "closed"
+    },
+    {
+      "name": "Llama 4 Maverick",
+      "weights": "open"
+    }
+  ],
+  "judge": {
+    "used": false,
+    "source": "https://arxiv.org/abs/2602.13255"
   }
 }

@@ -51,5 +51,41 @@
   "aliases": [
     "Architecture Matters for Multi-Agent Security"
   ],
-  "name_status": "best_guess"
+  "name_status": "best_guess",
+  "subjects": [
+    {
+      "name": "GPT-4o",
+      "weights": "closed"
+    },
+    {
+      "name": "GPT-5.4",
+      "weights": "closed"
+    },
+    {
+      "name": "GPT-5-mini",
+      "weights": "closed"
+    },
+    {
+      "name": "Claude Sonnet 4",
+      "weights": "closed"
+    },
+    {
+      "name": "Qwen3-VL",
+      "weights": "open"
+    },
+    {
+      "name": "Llama-70B-Chat",
+      "weights": "open"
+    }
+  ],
+  "judge": {
+    "used": true,
+    "models": [
+      "Llama-3.3-70B-Instruct (BrowserART)",
+      "GPT-4.1 (OS-Harm, RedCode-Gen)"
+    ],
+    "separate_from_players": "yes",
+    "main_score": true,
+    "source": "https://arxiv.org/abs/2604.23459"
+  }
 }

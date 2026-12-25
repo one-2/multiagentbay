@@ -57,5 +57,31 @@
   "aliases": [
     "MAP-THOR (LLaMAR)"
   ],
-  "name_status": "confirmed"
+  "name_status": "confirmed",
+  "subjects": [
+    {
+      "name": "GPT-4V",
+      "weights": "closed"
+    },
+    {
+      "name": "GPT-4",
+      "weights": "closed"
+    },
+    {
+      "name": "LLaVA",
+      "weights": "open"
+    },
+    {
+      "name": "IDEFICS-2",
+      "weights": "open"
+    },
+    {
+      "name": "CogVLM",
+      "weights": "open"
+    }
+  ],
+  "judge": {
+    "used": false,
+    "source": "https://arxiv.org/abs/2407.10031"
+  }
 }

@@ -44,5 +44,55 @@
     ],
     "published": "2024-08-28",
     "publication": "preprint"
+  },
+  "subjects": [
+    {
+      "name": "claude3.5-sonnet-0620",
+      "weights": "closed"
+    },
+    {
+      "name": "gpt-4o-mini",
+      "weights": "closed"
+    },
+    {
+      "name": "gpt-3.5-turbo-0125",
+      "weights": "closed"
+    },
+    {
+      "name": "glm-4-flash",
+      "weights": "closed"
+    },
+    {
+      "name": "internlm2.5-7b-chat",
+      "weights": "open"
+    },
+    {
+      "name": "mistral-7b-instruct",
+      "weights": "open"
+    },
+    {
+      "name": "glm-4-9b-chat",
+      "weights": "open"
+    },
+    {
+      "name": "qwen2-7b-Instruct",
+      "weights": "open"
+    },
+    {
+      "name": "yi-1.5-9b-chat-16k",
+      "weights": "open"
+    },
+    {
+      "name": "gemma2-9b-it",
+      "weights": "open"
+    },
+    {
+      "name": "llama3-8b-instruct",
+      "weights": "open"
+    }
+  ],
+  "judge": {
+    "used": false,
+    "source": "https://arxiv.org/abs/2408.15971"
   }
 }

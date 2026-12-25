@@ -46,5 +46,63 @@
   "aliases": [
     "Herding and Runaway Cascades in LLM Multi-Agent Systems"
   ],
-  "name_status": "best_guess"
+  "name_status": "best_guess",
+  "subjects": [
+    {
+      "name": "GPT-5",
+      "weights": "closed"
+    },
+    {
+      "name": "GPT-5 nano",
+      "weights": "closed"
+    },
+    {
+      "name": "Gemini 3 Flash",
+      "weights": "closed"
+    },
+    {
+      "name": "DeepSeek-R1",
+      "weights": "open"
+    },
+    {
+      "name": "Claude Sonnet 4.6",
+      "weights": "closed"
+    },
+    {
+      "name": "GPT-4o",
+      "weights": "closed"
+    },
+    {
+      "name": "GPT-4o mini",
+      "weights": "closed"
+    },
+    {
+      "name": "Gemma 3 4B",
+      "weights": "open"
+    },
+    {
+      "name": "Gemma 3 12B",
+      "weights": "open"
+    },
+    {
+      "name": "Gemma 3 27B",
+      "weights": "open"
+    },
+    {
+      "name": "DeepSeek-V3.1",
+      "weights": "open"
+    },
+    {
+      "name": "Claude Haiku 4.5",
+      "weights": "closed"
+    },
+    {
+      "name": "Qwen3-Next 80B",
+      "weights": "open"
+    }
+  ],
+  "judge": {
+    "used": false,
+    "source": "https://arxiv.org/abs/2610.30769"
+  }
 }

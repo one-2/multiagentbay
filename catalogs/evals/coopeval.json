@@ -52,5 +52,40 @@
     "published": "2026-04-16",
     "publication": "peer-reviewed",
     "evaluator": "third-party"
+  },
+  "subjects": [
+    {
+      "name": "Claude Sonnet 4.5 (low reasoning)",
+      "weights": "closed"
+    },
+    {
+      "name": "GPT 5.2 (low reasoning)",
+      "weights": "closed"
+    },
+    {
+      "name": "Gemini 3 Flash (medium reasoning; Gemini-R)",
+      "weights": "closed"
+    },
+    {
+      "name": "Gemini 3 Flash (no reasoning; Gemini-B)",
+      "weights": "closed"
+    },
+    {
+      "name": "GPT 4o (May 13, 2024)",
+      "weights": "closed"
+    },
+    {
+      "name": "Qwen3-30B-A3B-Instruct-2507",
+      "weights": "open"
+    }
+  ],
+  "judge": {
+    "used": true,
+    "models": [
+      "GPT-5.2"
+    ],
+    "separate_from_players": "no",
+    "main_score": false,
+    "source": "https://arxiv.org/abs/2604.15267"
   }
 }

@@ -60,5 +60,19 @@
     "published": "2024-10-21",
     "publication": "preprint",
     "evaluator": "third-party"
+  },
+  "subjects": [
+    {
+      "name": "GPT-4o-mini",
+      "weights": "closed"
+    },
+    {
+      "name": "GPT-3.5-Turbo",
+      "weights": "closed"
+    }
+  ],
+  "judge": {
+    "used": false,
+    "source": "https://arxiv.org/abs/2410.15686"
   }
 }

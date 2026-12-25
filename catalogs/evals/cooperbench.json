@@ -60,5 +60,36 @@
     "published": "2026-01-19",
     "publication": "preprint",
     "evaluator": "third-party"
+  },
+  "subjects": [
+    {
+      "name": "GPT-5",
+      "weights": "closed"
+    },
+    {
+      "name": "Claude 4.5 Sonnet",
+      "weights": "closed"
+    },
+    {
+      "name": "MiniMax-M2",
+      "weights": "open"
+    },
+    {
+      "name": "Qwen3-Coder-30B-A3B-Instruct",
+      "weights": "open"
+    },
+    {
+      "name": "Qwen3-30B-A3B-Instruct-2507",
+      "weights": "open"
+    }
+  ],
+  "judge": {
+    "used": true,
+    "models": [
+      "GPT-5"
+    ],
+    "separate_from_players": "no",
+    "main_score": false,
+    "source": "https://arxiv.org/abs/2601.13295"
   }
 }

@@ -55,5 +55,40 @@
     "published": "2025-06-03",
     "publication": "preprint",
     "evaluator": "third-party"
+  },
+  "subjects": [
+    {
+      "name": "GPT-4o-mini",
+      "weights": "closed"
+    },
+    {
+      "name": "Claude 3.5 Haiku",
+      "weights": "closed"
+    },
+    {
+      "name": "Gemini 2.0 Flash-Lite-001",
+      "weights": "closed"
+    },
+    {
+      "name": "Qwen 2.5 7b-instruct",
+      "weights": "open"
+    },
+    {
+      "name": "Llama-3.1 8b-instruct",
+      "weights": "open"
+    },
+    {
+      "name": "Chat-V3-0324 (DeepSeek)",
+      "weights": "open"
+    }
+  ],
+  "judge": {
+    "used": true,
+    "models": [
+      "google/gemini-2.5-flash-preview (code default; paper: not stated)"
+    ],
+    "separate_from_players": "yes",
+    "main_score": false,
+    "source": "https://arxiv.org/abs/2506.03053"
   }
 }

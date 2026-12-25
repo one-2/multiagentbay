@@ -47,5 +47,27 @@
   "aliases": [
     "Conformity Dynamics and Topology in LLM Multi-Agent Systems"
   ],
-  "name_status": "confirmed"
+  "name_status": "confirmed",
+  "subjects": [
+    {
+      "name": "GPT-3.5 (gpt-3.5-turbo-16k-0613)",
+      "weights": "closed"
+    },
+    {
+      "name": "GPT-4o (gpt-4o-1120)",
+      "weights": "closed"
+    },
+    {
+      "name": "Llama3.3-70B-Instruct",
+      "weights": "open"
+    },
+    {
+      "name": "Llama3.3-8B (named so in the heterogeneity table; appears in no other experiment)",
+      "weights": "open"
+    }
+  ],
+  "judge": {
+    "used": false,
+    "source": "https://arxiv.org/abs/2601.05606"
+  }
 }

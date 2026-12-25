@@ -50,5 +50,39 @@
   "aliases": [
     "Peer Influence across Heterogeneous AI Models"
   ],
-  "name_status": "confirmed"
+  "name_status": "confirmed",
+  "subjects": [
+    {
+      "name": "gemma-3-4b",
+      "weights": "open"
+    },
+    {
+      "name": "gemma-3-27b",
+      "weights": "open"
+    },
+    {
+      "name": "llama-3.1-8b",
+      "weights": "open"
+    },
+    {
+      "name": "llama-3.3-70b",
+      "weights": "open"
+    },
+    {
+      "name": "qwen-2.5-7b",
+      "weights": "open"
+    },
+    {
+      "name": "qwen-2.5-72b",
+      "weights": "open"
+    },
+    {
+      "name": "gpt-oss-20b",
+      "weights": "open"
+    }
+  ],
+  "judge": {
+    "used": false,
+    "source": "https://arxiv.org/abs/2610.03095"
+  }
 }

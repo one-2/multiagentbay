@@ -58,5 +58,31 @@
   "aliases": [
     "Understanding LLM Agent Behaviours via Game Theory (strategy recognition)"
   ],
-  "name_status": "best_guess"
+  "name_status": "best_guess",
+  "subjects": [
+    {
+      "name": "GPT-4o",
+      "weights": "closed"
+    },
+    {
+      "name": "Claude 3.5 Haiku",
+      "weights": "closed"
+    },
+    {
+      "name": "Mistral Large",
+      "weights": "unknown"
+    },
+    {
+      "name": "Claude 3.5 Sonnet",
+      "weights": "closed"
+    },
+    {
+      "name": "Llama 3.1 405B Instruct",
+      "weights": "open"
+    }
+  ],
+  "judge": {
+    "used": false,
+    "source": "https://arxiv.org/abs/2512.07462"
+  }
 }

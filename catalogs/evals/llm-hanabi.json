@@ -45,5 +45,72 @@
     ],
     "published": "2025-10-06",
     "publication": "peer-reviewed"
+  },
+  "subjects": [
+    {
+      "name": "Llama-3.1-8B",
+      "weights": "open"
+    },
+    {
+      "name": "Llama-3.1-70B",
+      "weights": "open"
+    },
+    {
+      "name": "Llama-3.1-405B",
+      "weights": "open"
+    },
+    {
+      "name": "Llama-3.3-70B",
+      "weights": "open"
+    },
+    {
+      "name": "Llama-4-Scout",
+      "weights": "open"
+    },
+    {
+      "name": "Llama-4-Maverick",
+      "weights": "open"
+    },
+    {
+      "name": "gpt-4.1-nano",
+      "weights": "closed"
+    },
+    {
+      "name": "gpt-4.1-mini",
+      "weights": "closed"
+    },
+    {
+      "name": "gpt-4.1",
+      "weights": "closed"
+    },
+    {
+      "name": "Qwen3-8b",
+      "weights": "open"
+    },
+    {
+      "name": "Qwen3-30b",
+      "weights": "open"
+    },
+    {
+      "name": "QwQ-32B",
+      "weights": "open"
+    },
+    {
+      "name": "Gemini-2.5-Flash",
+      "weights": "closed"
+    },
+    {
+      "name": "Deepseek-R1",
+      "weights": "open"
+    }
+  ],
+  "judge": {
+    "used": true,
+    "models": [
+      "not stated in paper; code default llama33-70b"
+    ],
+    "separate_from_players": "unknown",
+    "main_score": true,
+    "source": "https://arxiv.org/abs/2510.04980"
   }
 }

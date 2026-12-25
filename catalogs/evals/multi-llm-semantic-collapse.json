@@ -47,5 +47,57 @@
   "aliases": [
     "Multi-LLM Semantic Collapse"
   ],
-  "name_status": "confirmed"
+  "name_status": "confirmed",
+  "subjects": [
+    {
+      "name": "GPT-5.6-Terra",
+      "weights": "closed"
+    },
+    {
+      "name": "Claude Sonnet 5",
+      "weights": "closed"
+    },
+    {
+      "name": "GPT-4-mini",
+      "weights": "closed"
+    },
+    {
+      "name": "DeepSeek-V3",
+      "weights": "open"
+    },
+    {
+      "name": "Phi-4",
+      "weights": "open"
+    },
+    {
+      "name": "GPT-5.6-Luna",
+      "weights": "closed"
+    },
+    {
+      "name": "Llama-3-8B-Instruct",
+      "weights": "open"
+    },
+    {
+      "name": "Qwen-7B",
+      "weights": "open"
+    },
+    {
+      "name": "Cydonia-24B-v4.1",
+      "weights": "open"
+    },
+    {
+      "name": "Noromaid-20B",
+      "weights": "open"
+    }
+  ],
+  "judge": {
+    "used": true,
+    "models": [
+      "GPT-5.6 Sol",
+      "Claude Opus 5"
+    ],
+    "separate_from_players": "yes",
+    "main_score": false,
+    "source": "https://arxiv.org/abs/2605.17193"
+  }
 }

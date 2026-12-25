@@ -45,5 +45,15 @@
   "aliases": [
     "Multi-Level Analysis of Communication in Multi-Agent LLM Games"
   ],
-  "name_status": "best_guess"
+  "name_status": "best_guess",
+  "subjects": [
+    {
+      "name": "Gemma-3-12B-it",
+      "weights": "open"
+    }
+  ],
+  "judge": {
+    "used": false,
+    "source": "https://arxiv.org/abs/2611.40554"
+  }
 }

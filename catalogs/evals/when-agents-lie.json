@@ -51,5 +51,23 @@
     "published": "2026-07-06",
     "publication": "preprint",
     "evaluator": "third-party"
+  },
+  "subjects": [
+    {
+      "name": "GPT-5.2",
+      "weights": "closed"
+    },
+    {
+      "name": "Llama-4-Maverick",
+      "weights": "open"
+    },
+    {
+      "name": "Claude-Opus-4.6",
+      "weights": "closed"
+    }
+  ],
+  "judge": {
+    "used": false,
+    "source": "https://arxiv.org/abs/2607.05132"
   }
 }

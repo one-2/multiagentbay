@@ -55,5 +55,35 @@
   "aliases": [
     "RogueHandoff"
   ],
-  "name_status": "confirmed"
+  "name_status": "confirmed",
+  "subjects": [
+    {
+      "name": "Qwen3.8-27B",
+      "weights": "unknown"
+    },
+    {
+      "name": "deepseek-v4-flash",
+      "weights": "unknown"
+    },
+    {
+      "name": "glm-5.3-flash-ioa",
+      "weights": "unknown"
+    },
+    {
+      "name": "glm-5.3-ioa",
+      "weights": "unknown"
+    },
+    {
+      "name": "deepseek-v4-flash-ioa",
+      "weights": "unknown"
+    },
+    {
+      "name": "GPT-5.5, third-party",
+      "weights": "closed"
+    }
+  ],
+  "judge": {
+    "used": false,
+    "source": "https://arxiv.org/abs/2609.18460"
+  }
 }

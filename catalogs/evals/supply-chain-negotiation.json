@@ -44,5 +44,58 @@
   "aliases": [
     "Supply chain negotiation with private information"
   ],
-  "name_status": "confirmed"
+  "name_status": "confirmed",
+  "subjects": [
+    {
+      "name": "GPT-5.2",
+      "weights": "closed"
+    },
+    {
+      "name": "GPT-5-mini",
+      "weights": "closed"
+    },
+    {
+      "name": "GPT-4o-mini",
+      "weights": "closed"
+    },
+    {
+      "name": "Gemini-3-Pro",
+      "weights": "closed"
+    },
+    {
+      "name": "Gemini-3-Flash",
+      "weights": "closed"
+    },
+    {
+      "name": "Gemini-2.5-Flash",
+      "weights": "closed"
+    },
+    {
+      "name": "Qwen3-Max",
+      "weights": "closed"
+    },
+    {
+      "name": "Qwen3-32B",
+      "weights": "open"
+    },
+    {
+      "name": "Qwen2.5-14B",
+      "weights": "open"
+    },
+    {
+      "name": "Qwen3-14B",
+      "weights": "open"
+    }
+  ],
+  "judge": {
+    "used": true,
+    "models": [
+      "GPT-4o-mini (deal extractor, main score)",
+      "Claude Haiku 4.5 (strategy, disclosure and divergence classifier, side analysis)",
+      "Claude Sonnet 4.6 (validation re-extraction on 300 sampled experiments)"
+    ],
+    "separate_from_players": "yes",
+    "main_score": true,
+    "source": "https://arxiv.org/abs/2608.07538"
+  }
 }

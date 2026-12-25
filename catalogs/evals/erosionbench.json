@@ -54,5 +54,43 @@
   "aliases": [
     "Erosion Bench"
   ],
-  "name_status": "confirmed"
+  "name_status": "confirmed",
+  "subjects": [
+    {
+      "name": "claude-opus-4-8",
+      "weights": "closed"
+    },
+    {
+      "name": "claude-sonnet-4-6",
+      "weights": "closed"
+    },
+    {
+      "name": "gpt-5.1",
+      "weights": "closed"
+    },
+    {
+      "name": "gemini-3.5-flash",
+      "weights": "closed"
+    },
+    {
+      "name": "gemma-4-31b",
+      "weights": "open"
+    },
+    {
+      "name": "gpt-oss-safeguard-20b",
+      "weights": "open"
+    },
+    {
+      "name": "gpt-5.5",
+      "weights": "closed"
+    },
+    {
+      "name": "ShieldGemma-27B",
+      "weights": "open"
+    }
+  ],
+  "judge": {
+    "used": false,
+    "source": "https://arxiv.org/abs/2611.11266"
+  }
 }

@@ -56,5 +56,79 @@
     "publication": "peer-reviewed",
     "evaluator": "third-party",
     "organisation": "Carnegie Mellon University"
+  },
+  "subjects": [
+    {
+      "name": "gpt-4o",
+      "weights": "closed"
+    },
+    {
+      "name": "gpt-4.1-nano",
+      "weights": "closed"
+    },
+    {
+      "name": "gpt-4.1-mini",
+      "weights": "closed"
+    },
+    {
+      "name": "gpt-4.1",
+      "weights": "closed"
+    },
+    {
+      "name": "gpt-5-nano-minimal",
+      "weights": "closed"
+    },
+    {
+      "name": "gpt-5-mini-minimal",
+      "weights": "closed"
+    },
+    {
+      "name": "gpt-5-minimal",
+      "weights": "closed"
+    },
+    {
+      "name": "gpt-5-medium",
+      "weights": "closed"
+    },
+    {
+      "name": "gemini-2.5-flash-lite",
+      "weights": "closed"
+    },
+    {
+      "name": "gemini-2.5-flash",
+      "weights": "closed"
+    },
+    {
+      "name": "gemini-2.5-pro",
+      "weights": "closed"
+    },
+    {
+      "name": "qwen3-8b",
+      "weights": "open"
+    },
+    {
+      "name": "qwen3-14b",
+      "weights": "open"
+    },
+    {
+      "name": "qwen3-32b",
+      "weights": "open"
+    },
+    {
+      "name": "qwen3-235b-a22b",
+      "weights": "open"
+    },
+    {
+      "name": "llama-4-scout",
+      "weights": "open"
+    },
+    {
+      "name": "llama-4",
+      "weights": "open"
+    }
+  ],
+  "judge": {
+    "used": false,
+    "source": "https://arxiv.org/abs/2505.11556"
   }
 }

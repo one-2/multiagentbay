@@ -50,5 +50,71 @@
   "aliases": [
     "AmazonHistoryPrice bargaining benchmark"
   ],
-  "name_status": "confirmed"
+  "name_status": "confirmed",
+  "subjects": [
+    {
+      "name": "gpt-4-0125-preview",
+      "weights": "closed"
+    },
+    {
+      "name": "gpt-3.5-turbo-1106",
+      "weights": "closed"
+    },
+    {
+      "name": "Llama-2-7b-chat",
+      "weights": "open"
+    },
+    {
+      "name": "Llama-2-13b-chat",
+      "weights": "open"
+    },
+    {
+      "name": "Llama-2-70b-chat",
+      "weights": "open"
+    },
+    {
+      "name": "Mistral-7B-Instruct-v0.2",
+      "weights": "open"
+    },
+    {
+      "name": "Mixtral-8x7B-Instruct-v0.1",
+      "weights": "open"
+    },
+    {
+      "name": "Yi-6B-Chat",
+      "weights": "open"
+    },
+    {
+      "name": "Yi-34B-Chat",
+      "weights": "open"
+    },
+    {
+      "name": "Qwen-7B-Chat",
+      "weights": "open"
+    },
+    {
+      "name": "Qwen-14B-Chat",
+      "weights": "open"
+    },
+    {
+      "name": "Baichuan2-7B-Chat",
+      "weights": "open"
+    },
+    {
+      "name": "Baichuan2-13B-Chat",
+      "weights": "open"
+    },
+    {
+      "name": "chatglm3-6b",
+      "weights": "open"
+    },
+    {
+      "name": "Phi-2",
+      "weights": "open"
+    }
+  ],
+  "judge": {
+    "used": false,
+    "source": "https://arxiv.org/abs/2402.15813"
+  }
 }

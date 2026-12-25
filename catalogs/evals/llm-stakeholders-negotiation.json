@@ -64,5 +64,44 @@
     "llm_to_agent": "1:1",
     "source": "https://arxiv.org/abs/2309.17234",
     "note": "Each game has 6 parties."
+  },
+  "subjects": [
+    {
+      "name": "GPT-4",
+      "weights": "closed"
+    },
+    {
+      "name": "GPT-3.5",
+      "weights": "closed"
+    },
+    {
+      "name": "Llama2-13b",
+      "weights": "open"
+    },
+    {
+      "name": "Llama2-70b",
+      "weights": "open"
+    },
+    {
+      "name": "Llama3-70b",
+      "weights": "open"
+    },
+    {
+      "name": "Gemini Pro",
+      "weights": "closed"
+    },
+    {
+      "name": "Mixtral 8x7B",
+      "weights": "open"
+    }
+  ],
+  "judge": {
+    "used": true,
+    "models": [
+      "GPT-4"
+    ],
+    "separate_from_players": "yes",
+    "main_score": false,
+    "source": "https://arxiv.org/abs/2309.17234"
   }
 }

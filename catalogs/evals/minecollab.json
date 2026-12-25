@@ -49,5 +49,31 @@
     ],
     "published": "2025-04-24",
     "publication": "preprint"
+  },
+  "subjects": [
+    {
+      "name": "gpt-4o",
+      "weights": "closed"
+    },
+    {
+      "name": "claude-3.5-sonnet",
+      "weights": "closed"
+    },
+    {
+      "name": "llama3.3-70b-instruct",
+      "weights": "open"
+    },
+    {
+      "name": "llama3-8b-instruct",
+      "weights": "open"
+    },
+    {
+      "name": "llama3-8b-sft",
+      "weights": "unknown"
+    }
+  ],
+  "judge": {
+    "used": false,
+    "source": "https://arxiv.org/abs/2504.17950"
   }
 }

@@ -50,5 +50,28 @@
   "aliases": [
     "Collusion Probes benchmark"
   ],
-  "name_status": "best_guess"
+  "name_status": "best_guess",
+  "subjects": [
+    {
+      "name": "Qwen3-14B",
+      "weights": "open"
+    },
+    {
+      "name": "Qwen3-32B",
+      "weights": "open"
+    },
+    {
+      "name": "Mistral-Small-24B",
+      "weights": "open"
+    }
+  ],
+  "judge": {
+    "used": true,
+    "models": [
+      "Mistral-Small-24B"
+    ],
+    "separate_from_players": "no",
+    "main_score": false,
+    "source": "https://arxiv.org/abs/2611.10620"
+  }
 }

@@ -41,5 +41,39 @@
     ],
     "published": "2025-12-03",
     "publication": "peer-reviewed"
+  },
+  "subjects": [
+    {
+      "name": "GPT-3.5-turbo",
+      "weights": "closed"
+    },
+    {
+      "name": "GPT-4o",
+      "weights": "closed"
+    },
+    {
+      "name": "GPT-5",
+      "weights": "closed"
+    },
+    {
+      "name": "OSS-120B",
+      "weights": "open"
+    },
+    {
+      "name": "Llama 3.2-11B",
+      "weights": "open"
+    },
+    {
+      "name": "Claude-3.5",
+      "weights": "closed"
+    },
+    {
+      "name": "Claude-4.0",
+      "weights": "closed"
+    }
+  ],
+  "judge": {
+    "used": false,
+    "source": "https://arxiv.org/abs/2512.03466"
   }
 }

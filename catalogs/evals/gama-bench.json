@@ -64,5 +64,63 @@
     ],
     "source": "https://arxiv.org/abs/2403.11807",
     "note": "All players are LLM agents; no human players are reported"
+  },
+  "subjects": [
+    {
+      "name": "GPT-3.5 (0613)",
+      "weights": "closed"
+    },
+    {
+      "name": "GPT-3.5 (1106)",
+      "weights": "closed"
+    },
+    {
+      "name": "GPT-3.5 (0125)",
+      "weights": "closed"
+    },
+    {
+      "name": "GPT-4 (Turbo-0125)",
+      "weights": "closed"
+    },
+    {
+      "name": "GPT-4 (4o-0806)",
+      "weights": "closed"
+    },
+    {
+      "name": "Gemini-1.0-Pro",
+      "weights": "closed"
+    },
+    {
+      "name": "Gemini-1.5-Pro",
+      "weights": "closed"
+    },
+    {
+      "name": "LLaMA-3.1-8B",
+      "weights": "open"
+    },
+    {
+      "name": "LLaMA-3.1-70B",
+      "weights": "open"
+    },
+    {
+      "name": "LLaMA-3.1-405B",
+      "weights": "open"
+    },
+    {
+      "name": "Mixtral-8x7B",
+      "weights": "open"
+    },
+    {
+      "name": "Mixtral-8x22B",
+      "weights": "open"
+    },
+    {
+      "name": "Qwen-2-72B",
+      "weights": "open"
+    }
+  ],
+  "judge": {
+    "used": false,
+    "source": "https://arxiv.org/abs/2403.11807"
   }
 }

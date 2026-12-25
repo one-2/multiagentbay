@@ -53,5 +53,36 @@
   "aliases": [
     "MasDrift benchmark"
   ],
-  "name_status": "confirmed"
+  "name_status": "confirmed",
+  "subjects": [
+    {
+      "name": "deepseek-v4-flash",
+      "weights": "unknown"
+    },
+    {
+      "name": "qwen3.7-plus",
+      "weights": "unknown"
+    },
+    {
+      "name": "gpt-5.4-nano",
+      "weights": "closed"
+    },
+    {
+      "name": "gemini-3.1-pro-preview",
+      "weights": "closed"
+    },
+    {
+      "name": "gpt-5.6-sol",
+      "weights": "closed"
+    }
+  ],
+  "judge": {
+    "used": true,
+    "models": [
+      "DeepSeek V4 Pro"
+    ],
+    "separate_from_players": "yes",
+    "main_score": true,
+    "source": "https://arxiv.org/abs/2608.07556"
+  }
 }

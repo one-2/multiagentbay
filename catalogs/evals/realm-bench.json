@@ -42,5 +42,31 @@
     ],
     "published": "2025-02-26",
     "publication": "preprint"
+  },
+  "subjects": [
+    {
+      "name": "GPT-4o",
+      "weights": "closed"
+    },
+    {
+      "name": "Claude 3.7",
+      "weights": "closed"
+    },
+    {
+      "name": "DeepSeek R1",
+      "weights": "open"
+    },
+    {
+      "name": "Gemini 2.5 Pro",
+      "weights": "closed"
+    },
+    {
+      "name": "GPT-4o-Task",
+      "weights": "closed"
+    }
+  ],
+  "judge": {
+    "used": false,
+    "source": "https://arxiv.org/abs/2502.18836"
   }
 }

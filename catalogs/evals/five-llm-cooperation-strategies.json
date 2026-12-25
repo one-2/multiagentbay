@@ -50,5 +50,31 @@
   "aliases": [
     "Strategies of Cooperation and Defection in Five LLMs"
   ],
-  "name_status": "confirmed"
+  "name_status": "confirmed",
+  "subjects": [
+    {
+      "name": "claude-sonnet-4",
+      "weights": "closed"
+    },
+    {
+      "name": "gemini-2.5-pro",
+      "weights": "closed"
+    },
+    {
+      "name": "gpt-4o",
+      "weights": "closed"
+    },
+    {
+      "name": "gpt-5",
+      "weights": "closed"
+    },
+    {
+      "name": "llama-3.3-70b",
+      "weights": "open"
+    }
+  ],
+  "judge": {
+    "used": false,
+    "source": "https://arxiv.org/abs/2601.09849"
+  }
 }

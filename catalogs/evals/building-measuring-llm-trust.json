@@ -47,5 +47,23 @@
   "aliases": [
     "Building and Measuring Trust between LLMs"
   ],
-  "name_status": "confirmed"
+  "name_status": "confirmed",
+  "subjects": [
+    {
+      "name": "gpt-4o-2024-08-06",
+      "weights": "closed"
+    },
+    {
+      "name": "gemini-2.0-flash",
+      "weights": "closed"
+    },
+    {
+      "name": "DeepSeek-V3-0324",
+      "weights": "open"
+    }
+  ],
+  "judge": {
+    "used": false,
+    "source": "https://arxiv.org/abs/2508.15858"
+  }
 }

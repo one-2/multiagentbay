@@ -60,5 +60,36 @@
     ],
     "source": "https://arxiv.org/abs/2411.10422",
     "note": "All players are LLM agents; no human players are reported"
+  },
+  "subjects": [
+    {
+      "name": "meta-llama/Meta-Llama-3-8B-Instruct",
+      "weights": "open"
+    },
+    {
+      "name": "microsoft/Phi-3-small-8k-instruct",
+      "weights": "open"
+    },
+    {
+      "name": "google/gemma-1.1-7b-it",
+      "weights": "open"
+    },
+    {
+      "name": "mistralai/Mistral-7B-Instruct-v0.3",
+      "weights": "open"
+    },
+    {
+      "name": "gpt-3.5-turbo-0125",
+      "weights": "closed"
+    }
+  ],
+  "judge": {
+    "used": true,
+    "models": [
+      "meta-llama/Meta-Llama-3-8B-Instruct"
+    ],
+    "separate_from_players": "no",
+    "main_score": true,
+    "source": "https://arxiv.org/abs/2411.10422"
   }
 }

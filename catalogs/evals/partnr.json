@@ -75,5 +75,23 @@
     ],
     "source": "https://arxiv.org/abs/2411.00081",
     "note": "The paper tests LLM agent pairs and real humans with LLM-guided robot partners"
+  },
+  "subjects": [
+    {
+      "name": "Llama3.1-70B-Instruct",
+      "weights": "open"
+    },
+    {
+      "name": "Finetuned Llama3.1-8B",
+      "weights": "open"
+    },
+    {
+      "name": "Llama-3.1-8B-Instruct",
+      "weights": "open"
+    }
+  ],
+  "judge": {
+    "used": false,
+    "source": "https://arxiv.org/abs/2411.00081"
   }
 }

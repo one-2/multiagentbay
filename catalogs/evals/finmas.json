@@ -48,5 +48,30 @@
   "aliases": [
     "FinMAS benchmark"
   ],
-  "name_status": "best_guess"
+  "name_status": "best_guess",
+  "subjects": [
+    {
+      "name": "Claude Sonnet 4",
+      "weights": "closed"
+    },
+    {
+      "name": "Llama 4 Scout",
+      "weights": "open"
+    },
+    {
+      "name": "gpt-oss-120b",
+      "weights": "open"
+    }
+  ],
+  "judge": {
+    "used": true,
+    "models": [
+      "Claude Sonnet 4",
+      "gpt-oss-120b",
+      "Claude Sonnet 4.5"
+    ],
+    "separate_from_players": "no",
+    "main_score": false,
+    "source": "https://arxiv.org/abs/2612.35728"
+  }
 }

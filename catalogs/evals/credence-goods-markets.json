@@ -44,5 +44,15 @@
   "aliases": [
     "LLM agents in credence goods markets"
   ],
-  "name_status": "confirmed"
+  "name_status": "confirmed",
+  "subjects": [
+    {
+      "name": "GPT 5.1 (gpt-5.1-2025-11-13)",
+      "weights": "closed"
+    }
+  ],
+  "judge": {
+    "used": false,
+    "source": "https://arxiv.org/abs/2603.08853"
+  }
 }

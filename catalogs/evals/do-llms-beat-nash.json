@@ -46,5 +46,63 @@
   "aliases": [
     "Do LLMs Beat Nash? Decentralised coordination in self-play"
   ],
-  "name_status": "confirmed"
+  "name_status": "confirmed",
+  "subjects": [
+    {
+      "name": "Gemini 3.5 Flash",
+      "weights": "closed"
+    },
+    {
+      "name": "GPT-5.6 Luna",
+      "weights": "closed"
+    },
+    {
+      "name": "Mistral 7B",
+      "weights": "open"
+    },
+    {
+      "name": "Gemma 3 12B",
+      "weights": "open"
+    },
+    {
+      "name": "Gemma 2 9B",
+      "weights": "open"
+    },
+    {
+      "name": "Llama 3.2 3B",
+      "weights": "open"
+    },
+    {
+      "name": "DeepSeek-R1 14B",
+      "weights": "open"
+    },
+    {
+      "name": "Phi-4-Mini",
+      "weights": "open"
+    },
+    {
+      "name": "Llama 3.1 8B",
+      "weights": "open"
+    },
+    {
+      "name": "Gemma 4 e4B",
+      "weights": "open"
+    },
+    {
+      "name": "Gemma 3 4B",
+      "weights": "open"
+    },
+    {
+      "name": "Gemma 2 2B",
+      "weights": "open"
+    },
+    {
+      "name": "Gemma 3 1B",
+      "weights": "open"
+    }
+  ],
+  "judge": {
+    "used": false,
+    "source": "https://arxiv.org/abs/2608.12547"
+  }
 }

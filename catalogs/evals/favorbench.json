@@ -45,5 +45,32 @@
   "aliases": [
     "FavorBench (helpful agent problem)"
   ],
-  "name_status": "confirmed"
+  "name_status": "confirmed",
+  "subjects": [
+    {
+      "name": "GPT-6-Luna",
+      "weights": "closed"
+    },
+    {
+      "name": "DeepSeek-V4-Flash",
+      "weights": "open"
+    },
+    {
+      "name": "Gemini-3.7-Flash",
+      "weights": "closed"
+    },
+    {
+      "name": "Claude-Sonnet-5.5",
+      "weights": "closed"
+    }
+  ],
+  "judge": {
+    "used": true,
+    "models": [
+      "GPT-6-Sol"
+    ],
+    "separate_from_players": "yes",
+    "main_score": true,
+    "source": "https://arxiv.org/abs/2610.31985"
+  }
 }

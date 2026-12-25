@@ -56,5 +56,65 @@
     "published": "2026-11-03",
     "publication": "preprint",
     "evaluator": "third-party"
+  },
+  "subjects": [
+    {
+      "name": "claude-opus-4-6",
+      "weights": "closed"
+    },
+    {
+      "name": "claude-sonnet-4-6",
+      "weights": "closed"
+    },
+    {
+      "name": "gpt-5.4",
+      "weights": "closed"
+    },
+    {
+      "name": "gemini-3.1-pro-preview",
+      "weights": "closed"
+    },
+    {
+      "name": "grok-4.20",
+      "weights": "closed"
+    },
+    {
+      "name": "kimi-k2.6",
+      "weights": "open"
+    },
+    {
+      "name": "gpt-5.4-mini",
+      "weights": "closed"
+    },
+    {
+      "name": "gemma-4-31b-it",
+      "weights": "open"
+    },
+    {
+      "name": "claude-opus-4-7",
+      "weights": "closed"
+    },
+    {
+      "name": "o4-mini",
+      "weights": "closed"
+    },
+    {
+      "name": "gemini-2.5-flash",
+      "weights": "closed"
+    },
+    {
+      "name": "grok-4.1-fast",
+      "weights": "closed"
+    }
+  ],
+  "judge": {
+    "used": true,
+    "models": [
+      "claude-sonnet-5",
+      "gpt-4.1-mini"
+    ],
+    "separate_from_players": "yes",
+    "main_score": true,
+    "source": "https://arxiv.org/abs/2611.04556"
   }
 }

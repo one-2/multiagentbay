@@ -59,5 +59,23 @@
     ],
     "source": "https://arxiv.org/abs/2406.05720",
     "note": "Experiments use LLM agents; no human players are reported"
+  },
+  "subjects": [
+    {
+      "name": "GPT-4-1106-preview",
+      "weights": "closed"
+    },
+    {
+      "name": "Gemini-Pro",
+      "weights": "closed"
+    },
+    {
+      "name": "GLM-4",
+      "weights": "closed"
+    }
+  ],
+  "judge": {
+    "used": false,
+    "source": "https://arxiv.org/abs/2406.05720"
   }
 }
