@@ -104,6 +104,7 @@ def build(root=ROOT, out=None):
     card_pages.write(out, current(header, "grid.html", "true"), footer, suite_v, model_cards, found,
                      {f"{catalog}/{e['id']}": e["name"] for catalog, group in groups.items() for e in group}, charts, removed, changes.last_changed(root))
     entry_pages.write(out, lambda name: current(header, f"{name}.html", "true"), footer, groups, found, model_cards)
+    entry_pages.write_hidden(out, lambda name: current(header, f"{name}.html", "true"), footer, entries(root, hidden=True))
     export.write(out, suite_v, model_cards)
     changes.write(out, current(header, "changes.html"), footer, root, suite_v, model_cards)
     (out / "about.html").write_text(page("about.html", HEADER=current(header, "about.html"), FOOTER=footer,

@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SPEC = json.loads((ROOT / "catalogs/spec.json").read_text())
 FIELDS = {"version", "catalog", "id", "name", "kind", "type", "added", "params", "base_model", "base_model_url",
           "license", "tags", "behavior", "setup", "evidence", "limitation", "links", "details"}
-OPTIONAL = set(SPEC["shared"]["fields"])
+OPTIONAL = set(SPEC["shared"]["fields"]) | {"hidden"}  # "hidden": the one flag that takes an entry off the site
 ENUMS = SPEC["shared_enums"]
 STYLE = SPEC["style"]
 PROTECTED = re.compile(r"`[^`\n]*`|https?://\S+|<[^>\n]*>|\{[^}\n]*\}|\]\([^)\n]*\)")
@@ -250,6 +250,12 @@ def check_alphaxiv(links):
 
 def check_optional(entry, catalog):
     """Check the optional fields that a 1.0 entry may carry. A missing field is fine."""
+    if "hidden" in entry:
+        h = entry["hidden"]
+        if not (isinstance(h, dict) and set(h) == {"date", "commit", "ran", "failed", "notes"}
+                and all(isinstance(h[k], str) and h[k].strip() for k in ("date", "commit", "ran", "notes"))
+                and isinstance(h["failed"], list) and h["failed"] and all(isinstance(s, str) and s.strip() for s in h["failed"])):
+            raise ValueError("hidden needs date, commit, ran, failed (a list) and notes")
     if "subjects" in entry and entry["subjects"] is not None:
         check_subjects(entry["subjects"])
     if entry.get("swarm") is not None:
@@ -363,8 +369,10 @@ def entry_href(catalog, entry_id):
     return f"entry-{catalog}-{entry_id}.html"
 
 
-def entries(root=ROOT):
-    """Return {catalog: [entry, ...]} after validation. Entry files live in catalogs/<catalog>/<id>.json."""
+def entries(root=ROOT, hidden=False):
+    """Return {catalog: [entry, ...]} after validation. Entry files live in catalogs/<catalog>/<id>.json.
+
+    Entries with a "hidden" field are left out. hidden=True returns those entries only."""
     out = {}
     for catalog in SPEC["catalogs"]:
         out[catalog] = []
@@ -383,4 +391,4 @@ def entries(root=ROOT):
             for item in entry.get("built_on", ()):
                 if item.get("entry_id") and item["entry_id"] not in ids:
                     raise ValueError(f"catalogs/{catalog}/{entry['id']}.json: built_on.entry_id {item['entry_id']} is not an entry")
-    return out
+    return {catalog: [e for e in items if ("hidden" in e) == hidden] for catalog, items in out.items()}
