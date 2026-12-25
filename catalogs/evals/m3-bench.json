@@ -58,5 +58,60 @@
   "aliases": [
     "M3-Bench"
   ],
-  "name_status": "confirmed"
+  "name_status": "confirmed",
+  "subjects": [
+    {
+      "name": "GPT-5.1",
+      "weights": "closed"
+    },
+    {
+      "name": "Claude Opus 4.5",
+      "weights": "closed"
+    },
+    {
+      "name": "Gemini-3 Pro",
+      "weights": "closed"
+    },
+    {
+      "name": "Grok-4.1",
+      "weights": "closed"
+    },
+    {
+      "name": "gpt-oss-120b",
+      "weights": "open"
+    },
+    {
+      "name": "DeepSeek-V3.2",
+      "weights": "open"
+    },
+    {
+      "name": "Kimi-K2-Thinking",
+      "weights": "open"
+    },
+    {
+      "name": "Mistral Large 3",
+      "weights": "open"
+    },
+    {
+      "name": "GPT-5 pro",
+      "weights": "closed"
+    },
+    {
+      "name": "Gemini-3 Deep Think",
+      "weights": "closed"
+    },
+    {
+      "name": "DeepSeek-V3.2-Speciale",
+      "weights": "open"
+    }
+  ],
+  "judge": {
+    "used": true,
+    "models": [
+      "Claude-opus-4.5"
+    ],
+    "separate_from_players": "no",
+    "main_score": true,
+    "source": "https://arxiv.org/abs/2601.08462"
+  }
 }

@@ -49,5 +49,15 @@
   "aliases": [
     "Evolution of Cooperation under Punishment in LLM-Agent Societies"
   ],
-  "name_status": "confirmed"
+  "name_status": "confirmed",
+  "subjects": [
+    {
+      "name": "Meta-Llama-3.3-70b-Instruct",
+      "weights": "open"
+    }
+  ],
+  "judge": {
+    "used": false,
+    "source": "https://arxiv.org/abs/2504.19487"
+  }
 }

@@ -64,5 +64,24 @@
     "llm_to_agent": "1:1",
     "source": "https://arxiv.org/abs/2310.05036",
     "note": "The game prompts state 5 players."
+  },
+  "subjects": [
+    {
+      "name": "GPT-3.5-turbo",
+      "weights": "closed"
+    },
+    {
+      "name": "Llama2-chat-7B",
+      "weights": "open"
+    }
+  ],
+  "judge": {
+    "used": true,
+    "models": [
+      "GPT-3.5-turbo"
+    ],
+    "separate_from_players": "no",
+    "main_score": true,
+    "source": "https://arxiv.org/abs/2310.05036"
   }
 }

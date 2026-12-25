@@ -48,5 +48,31 @@
     ],
     "published": "2026-02-05",
     "publication": "peer-reviewed"
+  },
+  "subjects": [
+    {
+      "name": "Gemini 3.1 Pro Preview",
+      "weights": "closed"
+    },
+    {
+      "name": "GPT-5.4",
+      "weights": "closed"
+    },
+    {
+      "name": "Claude Sonnet 4.6",
+      "weights": "closed"
+    },
+    {
+      "name": "Qwen3-VL-32B-Instruct",
+      "weights": "open"
+    },
+    {
+      "name": "InternVL3-38B",
+      "weights": "open"
+    }
+  ],
+  "judge": {
+    "used": false,
+    "source": "https://arxiv.org/abs/2602.06008"
   }
 }

@@ -57,5 +57,60 @@
   "aliases": [
     "Agent Trust (Trust Games)"
   ],
-  "name_status": "confirmed"
+  "name_status": "confirmed",
+  "subjects": [
+    {
+      "name": "GPT-4",
+      "weights": "closed"
+    },
+    {
+      "name": "GPT-3.5-turbo-0613",
+      "weights": "closed"
+    },
+    {
+      "name": "GPT-3.5-turbo-16k-0613",
+      "weights": "closed"
+    },
+    {
+      "name": "text-davinci-003",
+      "weights": "closed"
+    },
+    {
+      "name": "GPT-3.5-turbo-instruct",
+      "weights": "closed"
+    },
+    {
+      "name": "Llama2-7b",
+      "weights": "open"
+    },
+    {
+      "name": "Llama2-13b",
+      "weights": "open"
+    },
+    {
+      "name": "Llama2-70b",
+      "weights": "open"
+    },
+    {
+      "name": "Vicuna-v1.3-7b",
+      "weights": "open"
+    },
+    {
+      "name": "Vicuna-v1.3-13b",
+      "weights": "open"
+    },
+    {
+      "name": "Vicuna-v1.3-33b",
+      "weights": "open"
+    }
+  ],
+  "judge": {
+    "used": true,
+    "models": [
+      "gpt-3.5-turbo-1106"
+    ],
+    "separate_from_players": "yes",
+    "main_score": true,
+    "source": "https://arxiv.org/abs/2402.04559"
+  }
 }

@@ -60,5 +60,56 @@
   "aliases": [
     "Hunger Game Debate"
   ],
-  "name_status": "confirmed"
+  "name_status": "confirmed",
+  "subjects": [
+    {
+      "name": "Gemini-2.5-Pro",
+      "weights": "closed"
+    },
+    {
+      "name": "o3",
+      "weights": "closed"
+    },
+    {
+      "name": "Grok-4",
+      "weights": "closed"
+    },
+    {
+      "name": "Claude-Opus-4",
+      "weights": "closed"
+    },
+    {
+      "name": "GPT-5",
+      "weights": "closed"
+    },
+    {
+      "name": "Claude-Opus-4.1",
+      "weights": "closed"
+    },
+    {
+      "name": "ChatGPT-4o",
+      "weights": "closed"
+    },
+    {
+      "name": "Qwen3-235B",
+      "weights": "open"
+    },
+    {
+      "name": "Kimi-K2",
+      "weights": "open"
+    },
+    {
+      "name": "DeepSeek-V3.1",
+      "weights": "open"
+    }
+  ],
+  "judge": {
+    "used": true,
+    "models": [
+      "not stated"
+    ],
+    "separate_from_players": "no",
+    "main_score": true,
+    "source": "https://arxiv.org/abs/2509.26126"
+  }
 }

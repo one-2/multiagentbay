@@ -70,5 +70,32 @@
     "llm_to_agent": "1:1",
     "source": "https://arxiv.org/abs/2406.14928",
     "note": "A 140-person social network with 588 relationships, shown for iAgents."
+  },
+  "subjects": [
+    {
+      "name": "gpt-4-0125-preview (GPT 4)",
+      "weights": "closed"
+    },
+    {
+      "name": "gpt-3.5-turbo-16k (GPT 3.5)",
+      "weights": "closed"
+    },
+    {
+      "name": "claude-sonnet (Claude Sonnet)",
+      "weights": "closed"
+    },
+    {
+      "name": "gemini-1.0-pro-latest (Gemini 1.0)",
+      "weights": "closed"
+    }
+  ],
+  "judge": {
+    "used": true,
+    "models": [
+      "GPT-4"
+    ],
+    "separate_from_players": "yes",
+    "main_score": true,
+    "source": "https://arxiv.org/abs/2406.14928"
   }
 }

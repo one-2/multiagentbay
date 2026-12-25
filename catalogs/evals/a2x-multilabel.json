@@ -54,5 +54,71 @@
   "aliases": [
     "A2XBench"
   ],
-  "name_status": "best_guess"
+  "name_status": "best_guess",
+  "subjects": [
+    {
+      "name": "E4B MH",
+      "weights": "unknown"
+    },
+    {
+      "name": "E4B B-SH",
+      "weights": "unknown"
+    },
+    {
+      "name": "E4B B-PC",
+      "weights": "unknown"
+    },
+    {
+      "name": "12B MH",
+      "weights": "unknown"
+    },
+    {
+      "name": "12B B-SH",
+      "weights": "unknown"
+    },
+    {
+      "name": "12B B-PC",
+      "weights": "unknown"
+    },
+    {
+      "name": "31B MH",
+      "weights": "unknown"
+    },
+    {
+      "name": "31B B-SH",
+      "weights": "unknown"
+    },
+    {
+      "name": "31B B-PC",
+      "weights": "unknown"
+    },
+    {
+      "name": "OpenAI Decisions",
+      "weights": "closed"
+    },
+    {
+      "name": "Jev",
+      "weights": "closed"
+    },
+    {
+      "name": "Granite Guardian 4.1",
+      "weights": "open"
+    },
+    {
+      "name": "Nemotron 3.5 Content Safety",
+      "weights": "open"
+    },
+    {
+      "name": "DynaGuard",
+      "weights": "open"
+    },
+    {
+      "name": "Llama Guard 4",
+      "weights": "open"
+    }
+  ],
+  "judge": {
+    "used": false,
+    "source": "https://arxiv.org/abs/2612.23324"
+  }
 }

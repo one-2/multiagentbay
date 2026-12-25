@@ -56,5 +56,25 @@
   "aliases": [
     "Project Sid: many-agent simulations toward AI civilisation"
   ],
-  "name_status": "confirmed"
+  "name_status": "confirmed",
+  "subjects": [
+    {
+      "name": "GPT-4o",
+      "weights": "closed"
+    },
+    {
+      "name": "Claude 3.5 Sonnet (old snapshot)",
+      "weights": "closed"
+    }
+  ],
+  "judge": {
+    "used": true,
+    "models": [
+      "GPT-4o",
+      "gpt-4o-mini"
+    ],
+    "separate_from_players": "no",
+    "main_score": false,
+    "source": "https://arxiv.org/abs/2411.00114"
+  }
 }

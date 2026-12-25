@@ -71,5 +71,63 @@
       "entry_id": "environments/overcooked-ai",
       "source": "https://arxiv.org/abs/2502.20073"
     }
-  ]
+  ],
+  "subjects": [
+    {
+      "name": "GPT-4o-1120",
+      "weights": "closed"
+    },
+    {
+      "name": "Claude Sonnet 4",
+      "weights": "closed"
+    },
+    {
+      "name": "o4-mini",
+      "weights": "closed"
+    },
+    {
+      "name": "o1-mini",
+      "weights": "closed"
+    },
+    {
+      "name": "GPT-3.5-turbo-0125",
+      "weights": "closed"
+    },
+    {
+      "name": "DeepSeek-R1",
+      "weights": "open"
+    },
+    {
+      "name": "DeepSeek-V3",
+      "weights": "open"
+    },
+    {
+      "name": "Qwen2.5-72B-Instruct",
+      "weights": "open"
+    },
+    {
+      "name": "Qwen2.5-32B-Instruct",
+      "weights": "open"
+    },
+    {
+      "name": "Qwen2.5-14B-Instruct",
+      "weights": "open"
+    },
+    {
+      "name": "Qwen2.5-7B-Instruct",
+      "weights": "open"
+    },
+    {
+      "name": "Llama-3.1-70B-Instruct",
+      "weights": "open"
+    },
+    {
+      "name": "Llama-3.1-8B-Instruct",
+      "weights": "open"
+    }
+  ],
+  "judge": {
+    "used": false,
+    "source": "https://arxiv.org/abs/2502.20073"
+  }
 }

@@ -43,5 +43,15 @@
   "aliases": [
     "LLM Trading Agents Market Simulation"
   ],
-  "name_status": "best_guess"
+  "name_status": "best_guess",
+  "subjects": [
+    {
+      "name": "GPT-4o",
+      "weights": "closed"
+    }
+  ],
+  "judge": {
+    "used": false,
+    "source": "https://arxiv.org/abs/2504.10789"
+  }
 }

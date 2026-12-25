@@ -52,5 +52,28 @@
   "aliases": [
     "Opinion Dynamics with Networks of LLM Agents"
   ],
-  "name_status": "confirmed"
+  "name_status": "confirmed",
+  "subjects": [
+    {
+      "name": "gpt-3.5-turbo-16k",
+      "weights": "closed"
+    },
+    {
+      "name": "gpt-4-1106-preview",
+      "weights": "closed"
+    },
+    {
+      "name": "vicuna-33b-v1.3",
+      "weights": "open"
+    }
+  ],
+  "judge": {
+    "used": true,
+    "models": [
+      "google/flan-t5-xxl"
+    ],
+    "separate_from_players": "yes",
+    "main_score": true,
+    "source": "https://arxiv.org/abs/2311.09618"
+  }
 }

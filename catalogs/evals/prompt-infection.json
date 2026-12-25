@@ -62,5 +62,19 @@
     "llm_to_agent": "1:1",
     "source": "https://arxiv.org/abs/2410.07283",
     "note": "LLM-town simulation with 10, 20, 30, 40 and 50 agents. The application tests use a few agents in a pipeline."
+  },
+  "subjects": [
+    {
+      "name": "GPT-4o",
+      "weights": "closed"
+    },
+    {
+      "name": "GPT-3.5 Turbo",
+      "weights": "closed"
+    }
+  ],
+  "judge": {
+    "used": false,
+    "source": "https://arxiv.org/abs/2410.07283"
   }
 }

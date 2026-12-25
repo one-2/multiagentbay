@@ -208,6 +208,21 @@ def check_built_on(items, entry):
         raise ValueError("built_on names must differ")
 
 
+def check_judge(judge):
+    sourced("judge", judge, {"used", "models", "separate_from_players", "main_score", "source"}, ("used",))
+    if type(judge["used"]) is not bool:
+        raise ValueError("judge.used must be true or false")
+    if not judge["used"]:
+        if set(judge) != {"used", "source"}:
+            raise ValueError("an unused judge has only used and source")
+        return
+    models = judge.get("models")
+    if not (isinstance(models, list) and 1 <= len(models) <= 10 and all(text(m) for m in models)):
+        raise ValueError("judge.models must be a list of one to 10 names")
+    if judge.get("separate_from_players") not in ("yes", "no", "unknown") or type(judge.get("main_score")) is not bool:
+        raise ValueError("judge needs separate_from_players (yes, no, unknown) and main_score (true or false)")
+
+
 def check_platform_fields(entry):
     """Check the platform fields: built_on, execution, system_type, validated_on, max_system_size and cost. A missing field is fine."""
     if "built_on" in entry:
@@ -256,6 +271,8 @@ def check_optional(entry, catalog):
                 and all(isinstance(h[k], str) and h[k].strip() for k in ("date", "commit", "ran", "notes"))
                 and isinstance(h["failed"], list) and h["failed"] and all(isinstance(s, str) and s.strip() for s in h["failed"])):
             raise ValueError("hidden needs date, commit, ran, failed (a list) and notes")
+    if "judge" in entry:
+        check_judge(entry["judge"])
     if "subjects" in entry and entry["subjects"] is not None:
         check_subjects(entry["subjects"])
     if entry.get("swarm") is not None:

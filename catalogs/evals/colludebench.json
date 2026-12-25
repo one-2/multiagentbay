@@ -44,5 +44,19 @@
   "aliases": [
     "ColludeBench-v0 (Audit the Whisper)"
   ],
-  "name_status": "confirmed"
+  "name_status": "confirmed",
+  "subjects": [
+    {
+      "name": "Gemini 2.5 Flash",
+      "weights": "closed"
+    },
+    {
+      "name": "Groq-hosted Llama 3",
+      "weights": "open"
+    }
+  ],
+  "judge": {
+    "used": false,
+    "source": "https://arxiv.org/abs/2510.04303"
+  }
 }

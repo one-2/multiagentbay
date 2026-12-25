@@ -51,5 +51,37 @@
   "aliases": [
     "Aligning AI Teams"
   ],
-  "name_status": "best_guess"
+  "name_status": "best_guess",
+  "subjects": [
+    {
+      "name": "Claude Opus 4.1",
+      "weights": "closed"
+    },
+    {
+      "name": "Sonnet 4.6",
+      "weights": "closed"
+    },
+    {
+      "name": "Opus 4.6",
+      "weights": "closed"
+    },
+    {
+      "name": "Opus 4.7",
+      "weights": "closed"
+    },
+    {
+      "name": "Mythos Preview",
+      "weights": "closed"
+    }
+  ],
+  "judge": {
+    "used": true,
+    "models": [
+      "Claude Sonnet 4.6",
+      "Claude Haiku 4.5"
+    ],
+    "separate_from_players": "no",
+    "main_score": true,
+    "source": "https://arxiv.org/abs/2611.17820"
+  }
 }

@@ -45,5 +45,63 @@
     ],
     "published": "2024-10-07",
     "publication": "preprint"
+  },
+  "subjects": [
+    {
+      "name": "claude-3-5-sonnet",
+      "weights": "closed"
+    },
+    {
+      "name": "claude-3-7-sonnet",
+      "weights": "closed"
+    },
+    {
+      "name": "gemini-1.5-flash",
+      "weights": "closed"
+    },
+    {
+      "name": "gemini-1.5-pro",
+      "weights": "closed"
+    },
+    {
+      "name": "gemini-2.0-flash",
+      "weights": "closed"
+    },
+    {
+      "name": "gemini-2.0-flash-lite",
+      "weights": "closed"
+    },
+    {
+      "name": "gpt-4o",
+      "weights": "closed"
+    },
+    {
+      "name": "gpt-4o-mini",
+      "weights": "closed"
+    },
+    {
+      "name": "o3-mini",
+      "weights": "closed"
+    },
+    {
+      "name": "grok-2-1212",
+      "weights": "unknown"
+    },
+    {
+      "name": "llama-3.1-405b",
+      "weights": "open"
+    },
+    {
+      "name": "llama-3.3-70b",
+      "weights": "open"
+    },
+    {
+      "name": "mistral-large-2411",
+      "weights": "open"
+    }
+  ],
+  "judge": {
+    "used": false,
+    "source": "https://arxiv.org/abs/2410.05254"
   }
 }

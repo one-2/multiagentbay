@@ -48,5 +48,20 @@
   "aliases": [
     "Misinformation Propagation through LLM Persona Chains"
   ],
-  "name_status": "confirmed"
+  "name_status": "confirmed",
+  "subjects": [
+    {
+      "name": "gpt-4o",
+      "weights": "closed"
+    }
+  ],
+  "judge": {
+    "used": true,
+    "models": [
+      "gpt4o-mini"
+    ],
+    "separate_from_players": "yes",
+    "main_score": true,
+    "source": "https://arxiv.org/abs/2511.10384"
+  }
 }

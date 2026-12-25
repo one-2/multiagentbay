@@ -111,5 +111,9 @@
     "publication": "unknown",
     "evaluator": "third-party"
   },
-  "checked": "2026-12-16"
+  "checked": "2026-12-16",
+  "judge": {
+    "used": false,
+    "source": "https://swarmharm.com/"
+  }
 }

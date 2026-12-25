@@ -46,5 +46,56 @@
     ],
     "published": "2024-10-10",
     "publication": "peer-reviewed"
+  },
+  "subjects": [
+    {
+      "name": "o4-mini (2025-04-16)",
+      "weights": "closed"
+    },
+    {
+      "name": "R1-OneVision",
+      "weights": "open"
+    },
+    {
+      "name": "LLaVA-CoT",
+      "weights": "open"
+    },
+    {
+      "name": "GPT-4o (2024-05-13)",
+      "weights": "closed"
+    },
+    {
+      "name": "Gemini-2.0-Flash",
+      "weights": "closed"
+    },
+    {
+      "name": "GPT-4V (2024-11-20)",
+      "weights": "closed"
+    },
+    {
+      "name": "LLaMA 3.2 (11b instruct)",
+      "weights": "open"
+    },
+    {
+      "name": "QwenVL (Qwen2-VL-7B-Instruct)",
+      "weights": "open"
+    },
+    {
+      "name": "InternVL (8b)",
+      "weights": "open"
+    },
+    {
+      "name": "LLaVA 1.6 (7b)",
+      "weights": "open"
+    }
+  ],
+  "judge": {
+    "used": true,
+    "models": [
+      "o1"
+    ],
+    "separate_from_players": "yes",
+    "main_score": false,
+    "source": "https://arxiv.org/abs/2410.07553"
   }
 }

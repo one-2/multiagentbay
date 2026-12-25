@@ -44,5 +44,36 @@
   "aliases": [
     "Emergent coordination in multi-agent language models"
   ],
-  "name_status": "confirmed"
+  "name_status": "confirmed",
+  "subjects": [
+    {
+      "name": "GPT-4.1 (gpt-4.1-2025-04-14)",
+      "weights": "closed"
+    },
+    {
+      "name": "Llama-3.1-8B",
+      "weights": "open"
+    },
+    {
+      "name": "Llama-3.1-70B-Instruct",
+      "weights": "open"
+    },
+    {
+      "name": "Gemini 2.0 flash",
+      "weights": "closed"
+    },
+    {
+      "name": "Qwen3 235B A22B Instruct 2507",
+      "weights": "open"
+    }
+  ],
+  "judge": {
+    "used": true,
+    "models": [
+      "gpt-oss-120b"
+    ],
+    "separate_from_players": "yes",
+    "main_score": false,
+    "source": "https://arxiv.org/abs/2510.05174"
+  }
 }

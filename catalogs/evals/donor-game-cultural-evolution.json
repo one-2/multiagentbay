@@ -44,5 +44,23 @@
   "aliases": [
     "Cultural Evolution of Cooperation among LLM Agents (Donor Game)"
   ],
-  "name_status": "confirmed"
+  "name_status": "confirmed",
+  "subjects": [
+    {
+      "name": "Claude 3.5 Sonnet",
+      "weights": "closed"
+    },
+    {
+      "name": "Gemini 1.5 Flash",
+      "weights": "closed"
+    },
+    {
+      "name": "GPT-4o",
+      "weights": "closed"
+    }
+  ],
+  "judge": {
+    "used": false,
+    "source": "https://arxiv.org/abs/2412.10270"
+  }
 }

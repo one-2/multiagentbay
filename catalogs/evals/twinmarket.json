@@ -47,5 +47,19 @@
     ],
     "published": "2025-02-03",
     "publication": "preprint"
+  },
+  "subjects": [
+    {
+      "name": "GPT-4o",
+      "weights": "closed"
+    },
+    {
+      "name": "Gemini-1.5-Flash",
+      "weights": "closed"
+    }
+  ],
+  "judge": {
+    "used": false,
+    "source": "https://arxiv.org/abs/2502.01506"
   }
 }

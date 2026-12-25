@@ -52,5 +52,32 @@
   "aliases": [
     "ParallACT benchmark"
   ],
-  "name_status": "confirmed"
+  "name_status": "confirmed",
+  "subjects": [
+    {
+      "name": "claude-opus-4-8[1m] (Claude Opus 4.8)",
+      "weights": "closed"
+    },
+    {
+      "name": "Qwen3.8 Flash Next (Qwen/Qwen3.8-Flash-Next-FP8)",
+      "weights": "open"
+    },
+    {
+      "name": "DeepSeek V4 Flash (deepseek-ai/DeepSeek-V4-Flash-0731)",
+      "weights": "open"
+    },
+    {
+      "name": "GLM 5.3 Flash (unsloth/GLM-5.3-Flash-FP8)",
+      "weights": "open"
+    }
+  ],
+  "judge": {
+    "used": true,
+    "models": [
+      "Claude Sonnet 5"
+    ],
+    "separate_from_players": "yes",
+    "main_score": false,
+    "source": "https://arxiv.org/abs/2611.00314"
+  }
 }

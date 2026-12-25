@@ -47,5 +47,35 @@
     ],
     "published": "2024-12-06",
     "publication": "preprint"
+  },
+  "subjects": [
+    {
+      "name": "TeamCraft-VLA-7B-Cen",
+      "weights": "open"
+    },
+    {
+      "name": "TeamCraft-VLA-13B-Cen",
+      "weights": "open"
+    },
+    {
+      "name": "TeamCraft-VLA-7B-Dec",
+      "weights": "open"
+    },
+    {
+      "name": "TeamCraft-VLA-13B-Dec",
+      "weights": "open"
+    },
+    {
+      "name": "gpt-4o-2024-08-06",
+      "weights": "closed"
+    },
+    {
+      "name": "TeamCraft-7B-GridWorld",
+      "weights": "unknown"
+    }
+  ],
+  "judge": {
+    "used": false,
+    "source": "https://arxiv.org/abs/2412.05255"
   }
 }

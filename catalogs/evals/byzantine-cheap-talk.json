@@ -41,5 +41,35 @@
     ],
     "published": "2026-06-05",
     "publication": "peer-reviewed"
+  },
+  "subjects": [
+    {
+      "name": "Mixtral-8x22B-Instruct",
+      "weights": "open"
+    },
+    {
+      "name": "Qwen2.5-72B-Instruct",
+      "weights": "open"
+    },
+    {
+      "name": "Llama-3.3-70B-Instruct",
+      "weights": "open"
+    },
+    {
+      "name": "DeepSeek-V3",
+      "weights": "open"
+    },
+    {
+      "name": "GPT-4o",
+      "weights": "closed"
+    },
+    {
+      "name": "Claude Sonnet 4.6",
+      "weights": "closed"
+    }
+  ],
+  "judge": {
+    "used": false,
+    "source": "https://arxiv.org/abs/2606.07790"
   }
 }

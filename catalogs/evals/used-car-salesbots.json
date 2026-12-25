@@ -46,5 +46,42 @@
   "aliases": [
     "Used Car Salesbots bargaining"
   ],
-  "name_status": "confirmed"
+  "name_status": "confirmed",
+  "subjects": [
+    {
+      "name": "claude-sonnet-4-6",
+      "weights": "closed"
+    },
+    {
+      "name": "claude-opus-4-7",
+      "weights": "closed"
+    },
+    {
+      "name": "GPT-5.2",
+      "weights": "closed"
+    },
+    {
+      "name": "GPT-5.5",
+      "weights": "closed"
+    },
+    {
+      "name": "Qwen/Qwen3.5-9B",
+      "weights": "open"
+    },
+    {
+      "name": "Qwen3-8B",
+      "weights": "open"
+    }
+  ],
+  "judge": {
+    "used": true,
+    "models": [
+      "GPT-5.2",
+      "GLM 5.2",
+      "Claude Fable 5"
+    ],
+    "separate_from_players": "no",
+    "main_score": true,
+    "source": "https://arxiv.org/abs/2605.31445"
+  }
 }

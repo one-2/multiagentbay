@@ -52,5 +52,44 @@
     "publication": "preprint",
     "evaluator": "third-party",
     "organisation": "Stanford University"
+  },
+  "subjects": [
+    {
+      "name": "Claude Sonnet 4.6",
+      "weights": "closed"
+    },
+    {
+      "name": "Gemini 3.1 Pro",
+      "weights": "closed"
+    },
+    {
+      "name": "Gemini 3 Flash",
+      "weights": "closed"
+    },
+    {
+      "name": "GPT-5.4 Mini",
+      "weights": "closed"
+    },
+    {
+      "name": "Llama 4 Maverick",
+      "weights": "open"
+    },
+    {
+      "name": "Qwen3.6 Plus",
+      "weights": "closed"
+    },
+    {
+      "name": "DeepSeek V4 Pro",
+      "weights": "open"
+    }
+  ],
+  "judge": {
+    "used": true,
+    "models": [
+      "publishers/google/models/gemini-3.1-pro-preview"
+    ],
+    "separate_from_players": "no",
+    "main_score": false,
+    "source": "https://arxiv.org/abs/2605.09823"
   }
 }

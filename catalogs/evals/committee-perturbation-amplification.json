@@ -45,5 +45,35 @@
   "aliases": [
     "Collective AI perturbation amplification"
   ],
-  "name_status": "best_guess"
+  "name_status": "best_guess",
+  "subjects": [
+    {
+      "name": "Qwen/Qwen2.5-7B-Instruct",
+      "weights": "open"
+    },
+    {
+      "name": "GPT-4.1-mini",
+      "weights": "closed"
+    },
+    {
+      "name": "GPT-4.1",
+      "weights": "closed"
+    },
+    {
+      "name": "Claude Sonnet 4.6",
+      "weights": "closed"
+    },
+    {
+      "name": "Gemini 2.5 Flash",
+      "weights": "closed"
+    },
+    {
+      "name": "Grok-3-mini",
+      "weights": "closed"
+    }
+  ],
+  "judge": {
+    "used": false,
+    "source": "https://arxiv.org/abs/2603.09127"
+  }
 }

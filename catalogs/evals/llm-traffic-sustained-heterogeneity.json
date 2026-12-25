@@ -44,5 +44,15 @@
   "aliases": [
     "LLM ring-road traffic (Sustained Heterogeneity)"
   ],
-  "name_status": "confirmed"
+  "name_status": "confirmed",
+  "subjects": [
+    {
+      "name": "GLM-4-Flash",
+      "weights": "closed"
+    }
+  ],
+  "judge": {
+    "used": false,
+    "source": "https://arxiv.org/abs/2608.29174"
+  }
 }

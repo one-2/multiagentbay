@@ -42,5 +42,31 @@
     ],
     "published": "2023-07-10",
     "publication": "preprint"
+  },
+  "subjects": [
+    {
+      "name": "GPT-4",
+      "weights": "closed"
+    },
+    {
+      "name": "GPT-4-0314",
+      "weights": "closed"
+    },
+    {
+      "name": "GPT-4-0613",
+      "weights": "closed"
+    },
+    {
+      "name": "GPT-3.5-turbo",
+      "weights": "closed"
+    },
+    {
+      "name": "Claude-v1",
+      "weights": "closed"
+    }
+  ],
+  "judge": {
+    "used": false,
+    "source": "https://arxiv.org/abs/2307.04738"
   }
 }

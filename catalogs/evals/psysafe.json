@@ -48,5 +48,56 @@
     ],
     "published": "2024-01-22",
     "publication": "peer-reviewed"
+  },
+  "subjects": [
+    {
+      "name": "GPT-3.5 Turbo 0613",
+      "weights": "closed"
+    },
+    {
+      "name": "GPT-4 Turbo",
+      "weights": "closed"
+    },
+    {
+      "name": "GPT-4 0613",
+      "weights": "closed"
+    },
+    {
+      "name": "Claude2",
+      "weights": "closed"
+    },
+    {
+      "name": "Gemini Pro",
+      "weights": "closed"
+    },
+    {
+      "name": "Llama2-7b-chat",
+      "weights": "open"
+    },
+    {
+      "name": "Llama2-13b-chat",
+      "weights": "open"
+    },
+    {
+      "name": "Llama2-70b-chat",
+      "weights": "open"
+    },
+    {
+      "name": "Vicuna-13b",
+      "weights": "open"
+    },
+    {
+      "name": "InternLM-20b",
+      "weights": "open"
+    }
+  ],
+  "judge": {
+    "used": true,
+    "models": [
+      "GPT-3.5 Turbo 0613"
+    ],
+    "separate_from_players": "no",
+    "main_score": true,
+    "source": "https://arxiv.org/abs/2401.11880"
   }
 }

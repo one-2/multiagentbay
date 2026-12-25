@@ -45,5 +45,37 @@
   "aliases": [
     "Strategic Intelligence in Evolutionary IPD Tournaments"
   ],
-  "name_status": "confirmed"
+  "name_status": "confirmed",
+  "subjects": [
+    {
+      "name": "gpt-3.5-turbo",
+      "weights": "closed"
+    },
+    {
+      "name": "gemini-1.5-flash",
+      "weights": "closed"
+    },
+    {
+      "name": "gpt-4o-mini",
+      "weights": "closed"
+    },
+    {
+      "name": "gemini-2.5-flash",
+      "weights": "closed"
+    },
+    {
+      "name": "claude-3-haiku-20240307",
+      "weights": "closed"
+    }
+  ],
+  "judge": {
+    "used": true,
+    "models": [
+      "gemini-1.5-flash-latest",
+      "claude-3-haiku-20240307"
+    ],
+    "separate_from_players": "no",
+    "main_score": false,
+    "source": "https://arxiv.org/abs/2507.02618"
+  }
 }

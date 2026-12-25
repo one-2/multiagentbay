@@ -47,5 +47,31 @@
   "aliases": [
     "SODE (Social Dynamics Evaluation)"
   ],
-  "name_status": "confirmed"
+  "name_status": "confirmed",
+  "subjects": [
+    {
+      "name": "Llama-3.1-8B-Instruct",
+      "weights": "open"
+    },
+    {
+      "name": "gemma-3-12B-it",
+      "weights": "open"
+    },
+    {
+      "name": "Qwen3-8B",
+      "weights": "open"
+    },
+    {
+      "name": "DeepSeek-R1-Distill-Qwen-7B",
+      "weights": "open"
+    },
+    {
+      "name": "Olmo-3-7B-Think",
+      "weights": "open"
+    }
+  ],
+  "judge": {
+    "used": false,
+    "source": "https://arxiv.org/abs/2605.23949"
+  }
 }

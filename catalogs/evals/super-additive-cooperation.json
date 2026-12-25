@@ -41,5 +41,23 @@
     ],
     "published": "2025-08-21",
     "publication": "peer-reviewed"
+  },
+  "subjects": [
+    {
+      "name": "Qwen3 14b",
+      "weights": "open"
+    },
+    {
+      "name": "Phi4 reasoning",
+      "weights": "open"
+    },
+    {
+      "name": "Cogito 14b",
+      "weights": "open"
+    }
+  ],
+  "judge": {
+    "used": false,
+    "source": "https://arxiv.org/abs/2508.15510"
   }
 }

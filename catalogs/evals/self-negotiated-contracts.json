@@ -46,5 +46,41 @@
   "aliases": [
     "Self-Negotiated Contracts (CT-Bench)"
   ],
-  "name_status": "best_guess"
+  "name_status": "best_guess",
+  "subjects": [
+    {
+      "name": "GPT-4.1",
+      "weights": "closed"
+    },
+    {
+      "name": "Haiku-4.5",
+      "weights": "closed"
+    },
+    {
+      "name": "LLaMA Maverick",
+      "weights": "open"
+    },
+    {
+      "name": "LLaMA Scout",
+      "weights": "open"
+    },
+    {
+      "name": "Qwen-3-235B",
+      "weights": "open"
+    },
+    {
+      "name": "Qwen-3-30B",
+      "weights": "open"
+    }
+  ],
+  "judge": {
+    "used": true,
+    "models": [
+      "Qwen-3-235B",
+      "GPT-5-Mini"
+    ],
+    "separate_from_players": "no",
+    "main_score": true,
+    "source": "https://arxiv.org/abs/2607.22750"
+  }
 }

@@ -107,9 +107,10 @@ def facts(entry):
             out.append((name, f"<details><summary>Source and quotes</summary><p>{shown(value)}</p></details>"))
         else:
             out.append((name, shown(value)))
-    for key in ("subjects", "swarm"):
+    for key in ("subjects", "judge", "swarm"):
         if entry.get(key):
-            out.append((label(key), shown(entry[key])))
+            name = "Tested models" if key == "subjects" and catalog == "evals" else label(key)
+            out.append((name, shown(entry[key])))
     for key, value in (entry.get("source") or {}).items():
         if value is not None:
             out.append((label(key), shown(value)))

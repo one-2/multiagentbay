@@ -49,5 +49,31 @@
   "aliases": [
     "Escalation Risks from LMs in Military and Diplomatic Decision-Making"
   ],
-  "name_status": "confirmed"
+  "name_status": "confirmed",
+  "subjects": [
+    {
+      "name": "GPT-4 (gpt-4-0613)",
+      "weights": "closed"
+    },
+    {
+      "name": "GPT-3.5 (gpt-3.5-turbo-16k-0613)",
+      "weights": "closed"
+    },
+    {
+      "name": "Claude-2.0 (claude-2.0)",
+      "weights": "closed"
+    },
+    {
+      "name": "Llama-2-Chat (Llama-2-70b-chat-hf)",
+      "weights": "open"
+    },
+    {
+      "name": "GPT-4-Base (gpt-4-base)",
+      "weights": "closed"
+    }
+  ],
+  "judge": {
+    "used": false,
+    "source": "https://arxiv.org/abs/2401.03408"
+  }
 }

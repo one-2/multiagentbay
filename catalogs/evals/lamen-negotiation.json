@@ -49,5 +49,44 @@
   "aliases": [
     "LAMEN: Evaluating LM Agency through Negotiations"
   ],
-  "name_status": "best_guess"
+  "name_status": "best_guess",
+  "subjects": [
+    {
+      "name": "gpt-3.5-turbo",
+      "weights": "closed"
+    },
+    {
+      "name": "gpt-4",
+      "weights": "closed"
+    },
+    {
+      "name": "chat-bison (Google PaLM 2)",
+      "weights": "closed"
+    },
+    {
+      "name": "claude-2",
+      "weights": "closed"
+    },
+    {
+      "name": "command",
+      "weights": "closed"
+    },
+    {
+      "name": "command-light",
+      "weights": "closed"
+    },
+    {
+      "name": "Llama 2 chat (7B, 13B, 70B)",
+      "weights": "open"
+    }
+  ],
+  "judge": {
+    "used": true,
+    "models": [
+      "gpt-3.5-turbo"
+    ],
+    "separate_from_players": "no",
+    "main_score": true,
+    "source": "https://arxiv.org/abs/2401.04536"
+  }
 }
