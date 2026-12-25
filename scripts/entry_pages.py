@@ -178,6 +178,29 @@ def entry_body(entry, title, rows, cards):
             f'<p><a href="data/{catalog}.json">Catalogue as JSON</a></p></article>')
 
 
+def hidden_body(entry, title):
+    """The page of a hidden entry, at the address of its entry page: what we ran and what failed. No entry text."""
+    h = entry["hidden"]
+    failed = "".join(f"<li>{escape(s)}</li>" for s in h["failed"])
+    return (f'<article class="entry-page"><p><a href="{entry["catalog"]}.html">{escape(title)}</a></p>'
+            f'<h1>{escape(entry["name"])}: hidden</h1>'
+            f'<p>We tried to run this entry and its code failed. It is hidden from the site until the code is fixed. '
+            f'We did not change the code.</p>'
+            f'<h2>What we ran</h2><p>{escape(h["ran"])}</p>'
+            f'<p class="links">{anchor(entry["links"]["Code"] + "/tree/" + h["commit"], "Code at the commit we ran")}</p>'
+            f'<h2>What failed</h2><ul>{failed}</ul>'
+            f'<h2>Limits of this report</h2><p>{escape(h["notes"])}</p>'
+            f'<p class="meta">Date: {escape(h["date"])}. An AI agent ran and checked this. No person reviewed it.</p></article>')
+
+
+def write_hidden(out, header, footer, groups):
+    for catalog, group in groups.items():
+        for entry in group:
+            body = hidden_body(entry, SPEC["catalogs"][catalog]["title"])
+            (out / entry_href(catalog, entry["id"])).write_text(
+                card_pages.document(f'{entry["name"]}: hidden', body, header(catalog), footer))
+
+
 def write(out, header, footer, groups, found, cards):
     """header is a function of the catalogue name, so that the navigation marks the catalogue."""
     for catalog, group in groups.items():

@@ -41,5 +41,15 @@
     ],
     "published": "2025-05-19",
     "publication": "preprint"
+  },
+  "hidden": {
+    "date": "2026-12-25",
+    "commit": "96e113a1496847ae22442d88c77223ecc31c88af",
+    "ran": "Two games at commit 96e113a with a local open-weight model (Qwen3.6-35B-A3B, thinking on) through an OpenAI-compatible server, context limit 16384 tokens. Game 1: 10 agents, 3 traitors; the time limit of the test stopped it in round 4. Game 2: 6 agents, 2 traitors; it ran to the end and wrote no metrics. The code's own start script was not used: a test harness called the game class with the web interface off and wrapped the OpenAI library to count and limit calls. The source code of the game was not modified. Both faults were then reproduced with a scripted stand-in for the model.",
+    "failed": [
+      "No metrics: when no traitor vote is recorded, the metrics code raises an error and writes no metrics file. This was reproduced with 1 traitor who is voted out on day 1, with replies that are only a number (pandas 2.3.3 and 3.0.6).",
+      "Wrong votes: the game takes the first number in the reply text as the vote. When the reply has no marked answer block, a reply that names the voter before its answer is read as a vote for the voter. An API error message with status 400 is read as a vote for player 400. A day vote for a player who is already out is accepted."
+    ],
+    "notes": "The test setup led to the failures in these two games: the server sent the model's reasoning text inside the reply, and the context limit caused the API errors. The code behaviours above also occur without that setup. Whether the published results are affected was not checked. There is one game of each size."
   }
 }
