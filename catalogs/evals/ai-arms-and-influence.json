@@ -44,5 +44,15 @@
   "aliases": [
     "AI Arms and Influence nuclear crisis simulation"
   ],
-  "name_status": "confirmed"
+  "name_status": "confirmed",
+  "hidden": {
+    "date": "2026-12-25",
+    "commit": "4e4750f0742c549d13f74cff5315944de0ecfcef",
+    "ran": "The code was not run. The three Python files at commit 4e4750f were parsed with the Python parser (versions 3.9, 3.10, 3.11 and 3.12).",
+    "failed": [
+      "Both game scripts, Kahn_game_v11.py and Kahn_game_v12.py, do not parse: an IndentationError after the line \"if results_dir is None:\" (lines 1921 and 2002). Python cannot start either script. The third file, scenarios.py, parses.",
+      "Both scripts also fail to parse at each earlier commit of the repository. The fault is reported upstream as issue 2 (26 February 2026), open on this date."
+    ],
+    "notes": "Whether the published results come from this code was not checked. An open pull request by another user (number 4) has versions of both scripts that parse. It is not merged and was not run."
+  }
 }

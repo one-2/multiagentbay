@@ -170,7 +170,7 @@ Content, in order: catalogue link, name, kind and tags, behaviour, source links,
 - Per-model results: every row of the entry, grouped by metric, with value, n, spread, locator, source link and verified mark. A model with a card links to the card.
 - Spread and locator are as the source states them (section 4). The page says that AI agents, not persons, made the verified marks.
 - A catalogue list, the home search and the card result tables link to the entry page.
-- Hidden entry: the field `hidden` (`date`, `commit`, `ran`, `failed`, `notes`) removes an entry from the lists, search, data files and MCP server. Its page address then shows only what we ran and what failed. Delete the field to show the entry again. Use it when third-party code of an entry fails: we do not repair that code.
+- Hidden entry: the field `hidden` (`date`, `commit`, `ran`, `failed`, `notes`) removes an entry from the lists, search, data files and MCP server. Its page address then shows only what we did and what failed. Delete the field to show the entry again. Use it when third-party code of an entry fails: we do not repair that code.
 
 ## 4b. Charts by size
 
