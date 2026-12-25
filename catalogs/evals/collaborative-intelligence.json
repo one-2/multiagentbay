@@ -147,10 +147,10 @@
   "judge": {
     "used": true,
     "models": [
-      "Claude Sonnet 4.6 (referee)",
-      "Claude Haiku 4.5 (second rater)",
-      "GPT-5 (third rater)",
-      "Claude Opus 5.5 (transcript reader; repo cards only, paper does not name it)"
+      "Claude Sonnet 4.6",
+      "Claude Haiku 4.5",
+      "GPT-5",
+      "Claude Opus 5.5"
     ],
     "separate_from_players": "no",
     "main_score": true,

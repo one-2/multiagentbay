@@ -62,7 +62,7 @@
       "weights": "open"
     },
     {
-      "name": "Llama3.3-8B (named so in the heterogeneity table; appears in no other experiment)",
+      "name": "Llama3.3-8B",
       "weights": "open"
     }
   ],

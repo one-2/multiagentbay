@@ -85,7 +85,7 @@
   "judge": {
     "used": true,
     "models": [
-      "google/gemini-2.5-flash-preview (code default; paper: not stated)"
+      "not stated"
     ],
     "separate_from_players": "yes",
     "main_score": false,

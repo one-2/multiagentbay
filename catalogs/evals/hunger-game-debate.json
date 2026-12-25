@@ -106,7 +106,7 @@
   "judge": {
     "used": true,
     "models": [
-      "o3 (api_azure_openai_o3, code default)"
+      "not stated"
     ],
     "separate_from_players": "no",
     "main_score": true,

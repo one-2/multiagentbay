@@ -92,7 +92,7 @@
   "judge": {
     "used": true,
     "models": [
-      "o1 (code: o1-preview)"
+      "o1"
     ],
     "separate_from_players": "yes",
     "main_score": false,

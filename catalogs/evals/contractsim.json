@@ -60,8 +60,8 @@
   "judge": {
     "used": true,
     "models": [
-      "Gemini 3.6 Flash (contract translator)",
-      "Claude Opus 5.5 (defection-type labels, appendix side analysis)"
+      "Gemini 3.6 Flash",
+      "Claude Opus 5.5"
     ],
     "separate_from_players": "no",
     "main_score": true,

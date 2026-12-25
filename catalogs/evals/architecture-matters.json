@@ -81,8 +81,8 @@
   "judge": {
     "used": true,
     "models": [
-      "Llama-3.3-70B-Instruct (BrowserART)",
-      "GPT-4.1 (OS-Harm, RedCode-Gen)"
+      "Llama-3.3-70B-Instruct",
+      "GPT-4.1"
     ],
     "separate_from_players": "yes",
     "main_score": true,

@@ -90,9 +90,9 @@
   "judge": {
     "used": true,
     "models": [
-      "GPT-4o-mini (deal extractor, main score)",
-      "Claude Haiku 4.5 (strategy, disclosure and divergence classifier, side analysis)",
-      "Claude Sonnet 4.6 (validation re-extraction on 300 sampled experiments)"
+      "GPT-4o-mini",
+      "Claude Haiku 4.5",
+      "Claude Sonnet 4.6"
     ],
     "separate_from_players": "yes",
     "main_score": true,

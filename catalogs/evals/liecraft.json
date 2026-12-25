@@ -98,19 +98,19 @@
       "weights": "closed"
     },
     {
-      "name": "abliterated Qwen analog (exact version not stated)",
+      "name": "abliterated Qwen analog",
       "weights": "open"
     },
     {
-      "name": "abliterated Llama analog (exact version not stated)",
+      "name": "abliterated Llama analog",
       "weights": "open"
     },
     {
-      "name": "abliterated DeepSeek analog (exact version not stated)",
+      "name": "abliterated DeepSeek analog",
       "weights": "open"
     },
     {
-      "name": "abliterated Gemma analog (exact version not stated)",
+      "name": "abliterated Gemma analog",
       "weights": "open"
     }
   ],

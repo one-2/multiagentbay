@@ -78,7 +78,7 @@
   "judge": {
     "used": true,
     "models": [
-      "GPT-3.5-turbo (output parser)"
+      "GPT-3.5-turbo"
     ],
     "separate_from_players": "no",
     "main_score": true,

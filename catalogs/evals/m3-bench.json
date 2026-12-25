@@ -108,7 +108,7 @@
   "judge": {
     "used": true,
     "models": [
-      "Claude-opus-4.5 (claude-opus-4-5-20251101)"
+      "Claude-opus-4.5"
     ],
     "separate_from_players": "no",
     "main_score": true,

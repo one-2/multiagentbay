@@ -77,8 +77,8 @@
     "used": true,
     "models": [
       "GPT-5.2",
-      "GLM 5.2 (validation)",
-      "Claude Fable 5 (validation)"
+      "GLM 5.2",
+      "Claude Fable 5"
     ],
     "separate_from_players": "no",
     "main_score": true,

@@ -107,7 +107,7 @@
   "judge": {
     "used": true,
     "models": [
-      "not stated in paper; code default llama33-70b"
+      "not stated"
     ],
     "separate_from_players": "unknown",
     "main_score": true,
