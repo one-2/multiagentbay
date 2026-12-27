@@ -2,8 +2,8 @@
 
 Every string in catalogs/, cards/, suite/ and news/ is read. Write a note in plain third person: "The tables were
 not read for this entry", not "I did not read the tables". Text in double quotes is a source quote and is not checked,
-and neither are the "name" and "title" fields or URLs. The body of an arXiv story is the authors' abstract: it is not
-checked.
+and neither are the "name" and "title" fields or URLs. In news/, a story marked "abstract": true holds the authors'
+abstract as its body: that body is not checked.
 """
 import json
 import re
@@ -34,18 +34,20 @@ def problems(text, notes=False):
     return found + (NOTE_CODE.findall(text) if notes else [])
 
 
-def strings(value, path=""):
-    """(path, text) for every string in a JSON value, except names, aliases, titles, author names and abstracts."""
+def strings(value, path="", news=False):
+    """(path, text) for every string in a JSON value, except names, aliases, titles and author names.
+
+    news: also except the body of a story that is marked as an abstract."""
     if isinstance(value, str):
         yield path, value
     elif isinstance(value, dict):
         for key, item in value.items():
-            abstract = key == "body" and str(value.get("url", "")).startswith("https://arxiv.org/")
+            abstract = news and key == "body" and value.get("abstract") is True
             if key not in ("name", "aliases", "title", "authors") and not abstract:
-                yield from strings(item, f"{path}.{key}")
+                yield from strings(item, f"{path}.{key}", news)
     elif isinstance(value, list):
         for i, item in enumerate(value):
-            yield from strings(item, f"{path}.{i}")
+            yield from strings(item, f"{path}.{i}", news)
 
 
 def check(root):
@@ -55,7 +57,7 @@ def check(root):
         for file in sorted((root / folder).rglob("*.json")):
             name = file.relative_to(root).as_posix()
             files += 1
-            for path, text in strings(json.loads(file.read_text())):
+            for path, text in strings(json.loads(file.read_text()), news=folder == "news"):
                 found += [f"{name} {path}: {term}" for term in problems(text, folder in ("cards", "suite"))]
     return files, found
 
@@ -85,10 +87,11 @@ class NoteTextTest(unittest.TestCase):
                      "https://example.org/we/my_file.js"):
             self.assertEqual(problems(text, notes=True), [], text)
         self.assertEqual(list(strings({"name": "We Have a Deal", "title": "Our title"})), [])
-        paper = {"url": "https://arxiv.org/abs/2612.31265", "body": "We study agents."}
-        self.assertEqual([path for path, _ in strings(paper)], [".url"])
-        post = {"url": "https://example.org/a", "body": "We study agents."}
-        self.assertEqual([path for path, _ in strings(post)], [".url", ".body"])
+        paper = {"body": "We study agents.", "abstract": True}
+        self.assertEqual(list(strings([paper], news=True)), [])
+        self.assertEqual([path for path, _ in strings(paper)], [".body"])  # outside news/ the mark does nothing
+        summary = {"url": "https://arxiv.org/abs/2612.31265", "body": "We study agents."}
+        self.assertEqual([path for path, _ in strings(summary, news=True)], [".url", ".body"])  # a link is no mark
 
     def test_empty_input(self):
         self.assertEqual(problems("", notes=True), [])
