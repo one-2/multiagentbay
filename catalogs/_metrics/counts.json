@@ -1,0 +1,1902 @@
+{
+ "note": "Stars belong to a repository and citations to a paper. Read by scripts/fetch_metrics.py. A key that is missing was never read. A value is kept when a refresh fails, with its old date.",
+ "papers": {
+  "1706.02275": {
+   "citations": 7174,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "1706.05125": {
+   "citations": 575,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "1805.00899": {
+   "citations": 565,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "1902.00506": {
+   "citations": 481,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "1902.04043": {
+   "citations": 1412,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "1904.12066": {
+   "citations": 91,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "1907.11180": {
+   "citations": 587,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "1909.07528": {
+   "citations": 819,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "1910.05789": {
+   "citations": 663,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2009.14471": {
+   "citations": 538,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2110.07594": {
+   "citations": 30,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2211.13746": {
+   "citations": 66,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2303.17760": {
+   "citations": 2409,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2304.03442": {
+   "citations": 7256,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2307.04738": {
+   "citations": 378,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2308.01404": {
+   "citations": 69,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2308.04026": {
+   "citations": 119,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2308.10848": {
+   "citations": 936,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2308.10974": {
+   "citations": 15,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2309.04658": {
+   "citations": 346,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2309.17234": {
+   "citations": 170,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2310.03903": {
+   "citations": 103,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2310.05036": {
+   "citations": 32,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2310.05746": {
+   "citations": 103,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2310.08901": {
+   "citations": 56,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2310.10701": {
+   "citations": 221,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2310.11667": {
+   "citations": 545,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2311.08562": {
+   "citations": 102,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2311.09618": {
+   "citations": 264,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2312.03664": {
+   "citations": 212,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2312.06942": {
+   "citations": 381,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2401.03408": {
+   "citations": 138,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2401.04536": {
+   "citations": 81,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2401.11880": {
+   "citations": 114,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2402.04559": {
+   "citations": 78,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2402.05863": {
+   "citations": 174,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2402.07510": {
+   "citations": 207,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2402.12348": {
+   "citations": 147,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2402.15813": {
+   "citations": 74,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2402.16499": {
+   "citations": 59,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2403.04960": {
+   "citations": 276,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2403.11807": {
+   "citations": 80,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2404.00806": {
+   "citations": 103,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2404.16698": {
+   "citations": 201,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2406.05720": {
+   "citations": 71,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2406.14928": {
+   "citations": 27,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2407.10031": {
+   "citations": 54,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2407.13692": {
+   "citations": 119,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2407.13943": {
+   "citations": 65,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2407.17789": {
+   "citations": 24,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2408.00989": {
+   "citations": 168,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2408.15971": {
+   "citations": 32,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2410.00031": {
+   "citations": 43,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2410.04360": {
+   "citations": 77,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2410.05254": {
+   "citations": 33,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2410.07283": {
+   "citations": 222,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2410.07553": {
+   "citations": 15,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2410.15686": {
+   "citations": 41,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2411.00081": {
+   "citations": 154,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2411.00114": {
+   "citations": 76,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2411.10422": {
+   "citations": 5,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2411.11581": {
+   "citations": 205,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2412.05255": {
+   "citations": 29,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2412.10270": {
+   "citations": 62,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2412.11373": {
+   "citations": 16,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2502.01106": {
+   "citations": 8,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2502.01506": {
+   "citations": 91,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2502.01822": {
+   "citations": 64,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2502.06060": {
+   "citations": 25,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2502.08691": {
+   "citations": 290,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2502.14143": {
+   "citations": 311,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2502.18836": {
+   "citations": 23,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2502.20073": {
+   "citations": 67,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2503.01935": {
+   "citations": 325,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2503.13657": {
+   "citations": 1119,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2504.04072": {
+   "citations": 38,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2504.10157": {
+   "citations": 92,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2504.10789": {
+   "citations": 41,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2504.11442": {
+   "citations": 12,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2504.17950": {
+   "citations": 33,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2504.19487": {
+   "citations": 8,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2505.11556": {
+   "citations": 53,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2505.24201": {
+   "citations": 30,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2506.00073": {
+   "citations": 2,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2506.03053": {
+   "citations": 15,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2506.12078": {
+   "citations": 20,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2506.12331": {
+   "citations": 1,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2506.20664": {
+   "citations": 5,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2507.01413": {
+   "citations": 30,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2507.02618": {
+   "citations": 10,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2507.09901": {
+   "citations": 2,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2508.03864": {
+   "citations": 6,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2508.05687": {
+   "citations": 24,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2508.08127": {
+   "citations": 60,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2508.12920": {
+   "citations": 14,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2508.15510": {
+   "citations": 2,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2508.15858": {
+   "citations": 9,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2509.26126": {
+   "citations": 1,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2510.01586": {
+   "citations": 7,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2510.04303": {
+   "citations": 16,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2510.04980": {
+   "citations": 14,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2510.05174": {
+   "citations": 46,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2510.05442": {
+   "citations": 21,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2510.06105": {
+   "citations": 16,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2510.08240": {
+   "citations": 14,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2510.14312": {
+   "citations": 13,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2510.15186": {
+   "citations": 44,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2510.16219": {
+   "citations": 10,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2510.18563": {
+   "citations": 22,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2510.19420": {
+   "citations": 6,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2510.25779": {
+   "citations": 39,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2511.05269": {
+   "citations": 48,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2511.10384": {
+   "citations": 7,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2511.19405": {
+   "citations": 2,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2512.01078": {
+   "citations": 18,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2512.03466": {
+   "citations": 1,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2512.07462": {
+   "citations": 17,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2512.20806": {
+   "citations": 16,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2601.05606": {
+   "citations": 19,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2601.08462": {
+   "citations": 13,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2601.09849": {
+   "citations": 5,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2601.11369": {
+   "citations": 31,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2601.11893": {
+   "citations": 84,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2601.13295": {
+   "citations": 44,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2602.01539": {
+   "citations": 31,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2602.06008": {
+   "citations": 20,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2602.13255": {
+   "citations": 4,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2602.15198": {
+   "citations": 31,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2602.20021": {
+   "citations": 55,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2602.20628": {
+   "citations": 18,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2603.00646": {
+   "citations": 6,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2603.05872": {
+   "citations": 2,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2603.06874": {
+   "citations": 9,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2603.08853": {
+   "citations": 6,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2603.09127": {
+   "citations": 1,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2603.13940": {
+   "citations": 5,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2603.15408": {
+   "citations": 6,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2603.15727": {
+   "citations": 22,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2604.01151": {
+   "citations": 25,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2604.03968": {
+   "citations": 3,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2604.04782": {
+   "citations": 5,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2604.15267": {
+   "citations": 27,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2604.17774": {
+   "citations": 5,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2604.20801": {
+   "citations": 19,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2604.23459": {
+   "citations": 8,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2605.09823": {
+   "citations": 9,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2605.13860": {
+   "citations": 5,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2605.16346": {
+   "citations": 3,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2605.17193": {
+   "citations": 5,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2605.23949": {
+   "citations": 0,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2605.27586": {
+   "citations": 3,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2605.27593": {
+   "citations": 4,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2605.29062": {
+   "citations": 4,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2605.29178": {
+   "citations": 8,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2605.31445": {
+   "citations": 1,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2606.07790": {
+   "citations": 5,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2606.08340": {
+   "citations": 9,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2606.08367": {
+   "citations": 8,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2606.10747": {
+   "citations": 1,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2606.12474": {
+   "citations": 2,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2606.16613": {
+   "citations": 19,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2607.05132": {
+   "citations": 4,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2607.06157": {
+   "citations": 3,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2607.06807": {
+   "citations": 6,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2607.07368": {
+   "citations": 14,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2607.09766": {
+   "citations": 3,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2607.14865": {
+   "citations": 0,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2607.22750": {
+   "citations": 5,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2608.00202": {
+   "citations": 1,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2608.00426": {
+   "citations": 4,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2608.02698": {
+   "citations": 0,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2608.07538": {
+   "citations": 9,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2608.07556": {
+   "citations": 16,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2608.09574": {
+   "citations": 2,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2608.10218": {
+   "citations": 14,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2608.10475": {
+   "citations": 2,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2608.12547": {
+   "citations": 4,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2608.14825": {
+   "citations": 4,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2608.23691": {
+   "citations": 8,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2608.26626": {
+   "citations": 4,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2608.29174": {
+   "citations": 0,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2609.00595": {
+   "citations": 8,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2609.10871": {
+   "citations": 10,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2609.13037": {
+   "citations": 1,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2609.18460": {
+   "citations": 2,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2609.22949": {
+   "citations": 4,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2609.24967": {
+   "citations": 9,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2609.26481": {
+   "citations": 3,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2609.28274": {
+   "citations": 2,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2609.28900": {
+   "citations": 4,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2609.33102": {
+   "citations": 2,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2609.35576": {
+   "citations": 4,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2609.36556": {
+   "citations": 0,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2609.39050": {
+   "citations": 4,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2610.03095": {
+   "citations": 3,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2610.11256": {
+   "citations": 0,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2610.12822": {
+   "citations": 7,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2610.13710": {
+   "citations": 0,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2610.14800": {
+   "citations": 0,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2610.15459": {
+   "citations": 0,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2610.15529": {
+   "citations": 1,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2610.19342": {
+   "citations": 3,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2610.28397": {
+   "citations": 2,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2610.30582": {
+   "citations": 1,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2610.30769": {
+   "citations": 3,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2610.31985": {
+   "citations": 3,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2610.32060": {
+   "citations": 1,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2610.33011": {
+   "citations": 0,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2610.36989": {
+   "citations": 0,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2610.37984": {
+   "citations": 4,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2610.39660": {
+   "citations": 1,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2610.42004": {
+   "citations": 0,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2611.00314": {
+   "citations": 5,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2611.01918": {
+   "citations": 0,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2611.02633": {
+   "citations": 4,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2611.04556": {
+   "citations": 3,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2611.06727": {
+   "citations": 0,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2611.10620": {
+   "citations": 2,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2611.11266": {
+   "citations": 2,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2611.15838": {
+   "citations": 0,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2611.17820": {
+   "citations": 0,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2611.18693": {
+   "citations": 1,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2611.30185": {
+   "citations": 3,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2611.34215": {
+   "citations": 0,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2611.35642": {
+   "citations": 0,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2611.39412": {
+   "citations": 0,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2611.40554": {
+   "citations": 0,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2612.06715": {
+   "citations": 0,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2612.12681": {
+   "citations": 1,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2612.15329": {
+   "citations": 0,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2612.16607": {
+   "citations": 0,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2612.16981": {
+   "citations": 0,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2612.17184": {
+   "citations": 1,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2612.20397": {
+   "citations": 0,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2612.23324": {
+   "citations": 0,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2612.23707": {
+   "citations": 0,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2612.29306": {
+   "citations": 0,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2612.32710": {
+   "citations": 0,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2612.33157": {
+   "citations": 0,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2612.34046": {
+   "citations": 0,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2612.35728": {
+   "citations": 0,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  },
+  "2612.37946": {
+   "citations": 0,
+   "read": "2026-12-27",
+   "source": "Semantic Scholar Graph API"
+  }
+ },
+ "repos": {
+  "a16z-infra/ai-town": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 10985
+  },
+  "abides-sim/abides": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 618
+  },
+  "agentic-city-research/agentic-mobility": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 10
+  },
+  "agentscope-ai/agentscope": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 38075
+  },
+  "agenttorch/agenttorch": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 668
+  },
+  "ai45lab/trinityguard": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 221
+  },
+  "ai4good24/psysafe": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 55
+  },
+  "ailabfr8tech/wehaveadeal": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 1
+  },
+  "aisilab/arbiter": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 6
+  },
+  "alem-world/alem-env": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 61
+  },
+  "amelieknecht/multi-agent-shutdown-sabotage": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 0
+  },
+  "amrgomaaelhady/firewall-agentic-networks": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 2
+  },
+  "aogara-ds/hoodwinked": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 32
+  },
+  "arcarae/yoao": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 2
+  },
+  "arlotfi79/a2abreak": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 1
+  },
+  "avmb/llm-bargaining-agents": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 1
+  },
+  "az1326/pluribus_bench": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 0
+  },
+  "benhagag10/architecture-matters-for-multi-agent-security": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 13
+  },
+  "berabuddies/agentflow": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 1427
+  },
+  "camel-ai/agent-trust": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 121
+  },
+  "camel-ai/camel": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 18167
+  },
+  "camel-ai/oasis": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 5567
+  },
+  "cathyxl/magic": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 44
+  },
+  "causalmp/causalmp": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 4
+  },
+  "cberger1997/megabike-2d": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 0
+  },
+  "chengcanwu/bpd": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 4
+  },
+  "cnsdqd-dyb/villageragent": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 179
+  },
+  "cooperative-ai-foundation/inter-agent-influence": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 7
+  },
+  "cooperativex/opensocialjax": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 6
+  },
+  "cooperbench/cooperbench": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 43
+  },
+  "coordx-ai/research-ai-interactions": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 7
+  },
+  "cuhk-arise/gamabench": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 97
+  },
+  "cuhk-arise/mas-resilience": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 58
+  },
+  "discovery-net/discovery_net": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 4
+  },
+  "dualverse-ai/station": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 229
+  },
+  "edgecitadelteam/edgecitadel": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 2
+  },
+  "eilamshapira/glee": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 10
+  },
+  "emergenceai/emergence-world": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 697
+  },
+  "epfl-dlab/lamen": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 17
+  },
+  "eric-ai-lab/llm_coordination": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 52
+  },
+  "facebookresearch/decrypto": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 28
+  },
+  "facebookresearch/end-to-end-negotiator": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 1398
+  },
+  "facebookresearch/partnr-planner": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 421
+  },
+  "farama-foundation/chatarena": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 1578
+  },
+  "farama-foundation/pettingzoo": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 3574
+  },
+  "fredericvan/pku_m3bench": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 0
+  },
+  "freedomintelligence/twinmarket": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 234
+  },
+  "fridanl/influencedynamicsmas": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 0
+  },
+  "fudandisc/socioverse": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 225
+  },
+  "genglongling/realm-bench": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 56
+  },
+  "giorgiopiatti/govsim": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 96
+  },
+  "google-deepmind/concordia": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 2026
+  },
+  "google-deepmind/hanabi-learning-environment": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 667
+  },
+  "google-deepmind/meltingpot": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 917
+  },
+  "google-research/football": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 3671
+  },
+  "google/werewolf_arena": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 48
+  },
+  "haven-nyuad/webmas": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 0
+  },
+  "hkust-knowcomp/llm-hanabi": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 4
+  },
+  "humancompatibleai/overcooked_ai": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 1052
+  },
+  "irajmoradi/offers-not-rumours": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 0
+  },
+  "jinhaoduan/gtbench": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 74
+  },
+  "jonathanmli/avalon-llm": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 169
+  },
+  "joonspk-research/generative_agents": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 22511
+  },
+  "jprivera44/escalaition": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 46
+  },
+  "jvthunder/sticky-collusion": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 0
+  },
+  "kelkalot/moltbook-observatory": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 55
+  },
+  "kennethpayne01/llm-ipd-arxiv": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 1
+  },
+  "kolbytn/mindcraft": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 6160
+  },
+  "kunmukh/moltgraph": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 5
+  },
+  "kxyzc1992/tradewar-benchmark": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 0
+  },
+  "leonguertler/textarena": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 447
+  },
+  "liecraftgame/liecraft": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 2
+  },
+  "linhkid/traceguard": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 3
+  },
+  "lucasbergholdt/energysociety": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 2
+  },
+  "mainul3195/collusion-probe-pitfalls": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 0
+  },
+  "microsoft/eair": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 3
+  },
+  "microsoft/multi-agent-marketplace": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 209
+  },
+  "microsoft/tamas": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 39
+  },
+  "mr9812/blindguard": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 18
+  },
+  "mukobi/welfare-diplomacy": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 39
+  },
+  "multi-agent-systems-failure-taxonomy/mast": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 447
+  },
+  "multiagentbench/marble": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 64
+  },
+  "najmulhasan-code/dpbench": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 4
+  },
+  "nelsong-c/lasr-labs-2025-control-project": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 1
+  },
+  "neuralmmo/environment": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 581
+  },
+  "nradev/scheme": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 7
+  },
+  "nsidn98/llamar": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 44
+  },
+  "ny1024/evolving-deception": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 3
+  },
+  "openai/multi-agent-emergence-environments": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 1819
+  },
+  "openai/multiagent-particle-envs": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 2781
+  },
+  "openbmb/agentverse": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 5184
+  },
+  "oxwhirl/smac": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 1380
+  },
+  "para2046/multiagent-collusion-control": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 0
+  },
+  "parsahejabi/simulation-framework-for-multi-agent-balderdash": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 1
+  },
+  "pippot/superadditive-cooperation-llms": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 2
+  },
+  "py499372727/agentsims": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 964
+  },
+  "rajgm/llm-data-poisoning": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 2
+  },
+  "rapturt9/wisdom_agents": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 1
+  },
+  "rasikamurali/sonolisi": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 1
+  },
+  "riedlc/ai-gbs": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 5
+  },
+  "rm206/parallact_data_and_code": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 7
+  },
+  "romanlee6/multi_llm_comm": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 20
+  },
+  "safety-research/aligning-ai-teams": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 2
+  },
+  "sail-research-lab/agenticpay": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 57
+  },
+  "sakanaai/coffeebench": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 52
+  },
+  "salesforceairesearch/a2xbench": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 0
+  },
+  "salesforceairesearch/erosionbench": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 2
+  },
+  "salt-nlp/agent-collusion": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 23
+  },
+  "shenzhezhu/a2a-nt": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 33
+  },
+  "simworld-ai/simworld": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 839
+  },
+  "smojha/collusive-llm-agents": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 8
+  },
+  "songoku21/mas_communication": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 1
+  },
+  "sotopia-lab/sotopia": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 354
+  },
+  "stepmat/codenames_gpt": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 19
+  },
+  "tangjiakai/gensim": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 89
+  },
+  "teamcraft-bench/teamcraft": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 62
+  },
+  "teerrykkkk/semantic-collapse-replication": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 13
+  },
+  "tencent/ai-infra-guard": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 8098
+  },
+  "tencent/digitalhuman": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 367
+  },
+  "thinkwee/iagents": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 97
+  },
+  "thudm/battleagentbench": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 9
+  },
+  "tianxiasjtu/amazonpricehistory": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 11
+  },
+  "tossowski/comma": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 4
+  },
+  "tsinghua-fib-lab/agentsociety": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 1468
+  },
+  "ukgovernmentbeis/inspect_evals": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 797
+  },
+  "umass-aisec/terrarium": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 22
+  },
+  "umd-huang-lab/latentshield": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 2
+  },
+  "vinid/negotiationarena": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 87
+  },
+  "wcx21/deliberative-collaboration-agents": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 1
+  },
+  "wlanderson0/orbit": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 62
+  },
+  "xiao215/coopeval": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 13
+  },
+  "xiong-wenjun/maple-guard": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 10
+  },
+  "xuyuzhuang11/werewolf": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 79
+  },
+  "ymm-cll/netsafe": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 14
+  },
+  "yunshiuan/llm-agent-opinion-dynamics": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 50
+  },
+  "yusaemeow/collab-overcooked": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 45
+  },
+  "zhuoningxu/masdrift": {
+   "read": "2026-12-27",
+   "source": "GitHub REST API",
+   "stars": 11
+  }
+ }
+}

@@ -8,6 +8,7 @@ from html import escape
 from urllib.parse import urlsplit
 
 import card_pages
+import metrics
 import results
 from entries import SPEC, entry_href
 
@@ -78,6 +79,40 @@ def platform_block(entry):
     rows = "".join(f"<div><dt>{name}</dt><dd>{platform_value(key, entry[key])}</dd></div>"
                    for key, name in PLATFORM if key in entry)
     return f'<h2>Platform facts</h2><dl class="fields">{rows}</dl>' if rows else ""
+
+
+def counts_block(entry):
+    """Repository stars and paper citations, each with its source link and date read. A link with no value says so. Nothing for an entry with neither link."""
+    got, rows = entry.get("metrics") or {}, []
+    repo, paper = metrics.repo_of(entry), metrics.paper_of(entry)
+    for key, label, name, url, text in (
+            ("stars", "Repository stars", repo, f"https://github.com/{repo}", "no value read"),
+            ("citations", "Paper citations", paper, f"https://www.semanticscholar.org/arxiv/{paper}", "no value read")):
+        if not name:
+            continue
+        value = got.get(key)
+        if value:
+            shared = (f'; this {"repository holds" if key == "stars" else "paper is the source of"} {value["shared_by"]} entries'
+                      if value["shared_by"] > 1 else "")
+            body = (f'{value["value"]:,} <span class="meta">({escape(metrics.SHORT[value["source"]])}, read {escape(value["read"])}{shared}; '
+                    f'{anchor(url, name)})</span>')
+        else:
+            body = f'<span class="meta">{text} ({anchor(url, name)})</span>'
+        rows.append(f"<div><dt>{label}</dt><dd>{body}</dd></div>")
+    if not rows:
+        return ""
+    return ('<h2>Stars and citations</h2><dl class="fields">' + "".join(rows) + "</dl>"
+            '<p class="meta">Stars belong to the code repository, not to this entry alone. Citations belong to the paper.</p>')
+
+
+def related_block(refs, names):
+    """Links to the entries that share the code repository, framework or harness. refs is [(ref, [reason])]. Reasons come from recorded fields."""
+    if not refs:
+        return ""
+    items = "".join(f'<li>{anchor(metrics.href(ref), names[ref])} <span class="meta">({escape("; ".join(reasons))})</span></li>'
+                    for ref, reasons in refs)
+    return (f'<h2>Related entries</h2><p class="meta">Entries that record the same code repository, framework or harness. '
+            f'The links come from the fields Code, built on and harness.</p><ul class="related">{items}</ul>')
 
 
 def facts(entry):
@@ -162,7 +197,7 @@ def result_section(rows, cards):
     return intro + f'<table class="card"><thead><tr>{head}</tr></thead>{groups}</table>'
 
 
-def entry_body(entry, title, rows, cards):
+def entry_body(entry, title, rows, cards, near=(), names=None):
     catalog = entry["catalog"]
     tags = " · ".join(escape(t) for t in [entry["kind"], *entry["tags"]])
     links = " ".join(anchor(url, name) for name, url in entry["links"].items())
@@ -174,7 +209,7 @@ def entry_body(entry, title, rows, cards):
     return (f'<article class="entry-page"><p><a href="{catalog}.html#{entry["id"]}">{escape(title)}</a></p>'
             f'<h1>{escape(entry["name"])}</h1><p class="meta">{tags}</p><p>{escape(entry["behavior"])}</p>'
             f'<p class="links">{links}</p>{text}{commands(entry["details"])}'
-            f'{platform_block(entry)}<h2>Fields</h2><dl class="fields">{fields}</dl>{check}'
+            f'{platform_block(entry)}{counts_block(entry)}{related_block(near, names)}<h2>Fields</h2><dl class="fields">{fields}</dl>{check}'
             f'{result_section(rows, cards)}'
             f'<p><a href="data/{catalog}.json">Catalogue as JSON</a></p></article>')
 
@@ -202,11 +237,14 @@ def write_hidden(out, header, footer, groups):
                 card_pages.document(f'{entry["name"]}: hidden', body, header(catalog), footer))
 
 
-def write(out, header, footer, groups, found, cards):
+def write(out, header, footer, groups, found, cards, near=None):
     """header is a function of the catalogue name, so that the navigation marks the catalogue."""
+    near = near or {}
+    names = {f"{catalog}/{e['id']}": e["name"] for catalog, group in groups.items() for e in group}
     for catalog, group in groups.items():
         title = SPEC["catalogs"][catalog]["title"]
         for entry in group:
-            body = entry_body(entry, title, found.get(f"{catalog}/{entry['id']}", []), cards)
+            ref = f"{catalog}/{entry['id']}"
+            body = entry_body(entry, title, found.get(ref, []), cards, near.get(ref, ()), names)
             (out / entry_href(catalog, entry["id"])).write_text(
                 card_pages.document(entry["name"], body, header(catalog), footer))

@@ -172,6 +172,15 @@ Content, in order: catalogue link, name, kind and tags, behaviour, source links,
 - A catalogue list, the home search and the card result tables link to the entry page.
 - Hidden entry: the field `hidden` (`date`, `commit`, `ran`, `failed`, `notes`) removes an entry from the lists, search, data files and MCP server. Its page address then shows only what we did and what failed. Delete the field to show the entry again. Use it when third-party code of an entry fails: we do not repair that code.
 
+## 4g. Stars, citations and related entries (issue 148)
+
+Each entry page and catalogue list item shows two counts: repository stars and paper citations. `catalogs.json` and `data/<catalog>.json` carry them in the entry field `metrics`.
+- Source file: `catalogs/_metrics/counts.json`, committed. Stars are keyed by repository (`owner/repo`, lower case, from `links.Code`). Citations are keyed by arXiv id without version (from `links.Paper`). Each record has the value, the source and the date read. Stars belong to the repository and citations belong to the paper, so one record serves every entry that names it. The text says when a repository holds several entries.
+- A failed or missing lookup is blank, never 0. A real 0 is a value. The page says "no value read" when a link exists but no value.
+- Refresh: `python3 scripts/fetch_metrics.py [--stars] [--citations] [--dry-run]`. It is the only script that uses the network: GitHub REST API through `gh api`, and the Semantic Scholar Graph API batch by arXiv id (generic User-Agent, no key, no email). A failed lookup keeps the last good value. The build and the tests need no network.
+- Lists: a "Sort by" control (needs JavaScript) sorts by stars or by citations. A blank value sorts last. The URL holds `sort=stars` or `sort=citations`.
+- Related entries: the entry page lists other entries that share the code repository (`links.Code`), a framework or harness name (`built_on` names and `details.harness`, exact match ignoring case, `unknown` ignored), or that are linked through `built_on.entry_id`. The build reads only fields the entry already records. It adds no entry data.
+
 ## 4b. Charts by size
 
 One page per eval row that has values at 2 or more sizes: `sizes-<row id>.html` (issue 57). The grid row links to it.
