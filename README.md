@@ -37,6 +37,7 @@ The tooling is a small copy of [GlassBay](https://github.com/one-2/glassbay).
 | `scripts/size_charts.py`, `sizes.css` | Build one page `sizes-<row id>.html` for each eval with values at 2 or more swarm or team sizes: static SVG charts and a table of the same numbers. |
 | `scripts/platform_sizes.py` | Build `platforms-by-size.html`: one static SVG bar for each environments entry with `max_system_size`, on a log axis from 1 agent, largest first, with labelled gaps for empty decades. |
 | `grid.js` | Grid page: searches evals by name, filters by area, swaps evals for categories, swaps models and evals, collapses the models to one picked model, opens team sizes and fills the screen. Says which columns are on screen, scrolls to the others and keeps a keyboard-focused control clear of the fixed row and column. `node tests/grid_check.js` runs it, called by the tests. |
+| `scripts/metrics.py`, `scripts/fetch_metrics.py`, `catalogs/_metrics/counts.json` | Stars, citations and related entries (SPEC 4g). `fetch_metrics.py` refreshes the committed counts file from GitHub and Semantic Scholar; the build reads only the file. `tests/test_metrics.py` checks it. |
 | `scripts/local_server.py` | Read-only JSON server on 127.0.0.1. |
 | `scripts/mcp_server.py` | Read-only MCP server over stdio: catalogue entries and model card values. |
 

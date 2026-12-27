@@ -14,11 +14,33 @@ function pickName(names, text) {
   return t && names.find(n => n.toLowerCase() === t) || '';
 }
 
+// Same text as metrics.lines() in scripts/metrics.py. A missing value gives no text, never 0.
+const SHORT = { 'GitHub REST API': 'GitHub', 'Semantic Scholar Graph API': 'Semantic Scholar' };
+const num = n => n.toLocaleString('en-US');
+function countText(m) {
+  const out = [];
+  if (m.stars && !m.stars.folder) out.push(`Repository stars: ${num(m.stars.value)} (${SHORT[m.stars.source]}, read ${m.stars.read}${m.stars.shared_by > 1 ? `; the repository holds ${m.stars.shared_by} entries` : ''})`);
+  if (m.citations) out.push(`Paper citations: ${num(m.citations.value)} (${SHORT[m.citations.source]}, read ${m.citations.read}${m.citations.shared_by > 1 ? `; the paper is the source of ${m.citations.shared_by} entries` : ''})`);
+  return out.join(' · ');
+}
+// Sort orders of the list. A blank value sorts last. Ties keep the order of the data.
+const SORTS = {
+  stars: e => e.metrics && e.metrics.stars && !e.metrics.stars.folder ? e.metrics.stars.value : null,
+  citations: e => e.metrics && e.metrics.citations ? e.metrics.citations.value : null
+};
+function sorted(list, key) {
+  if (!Object.hasOwn(SORTS, key)) return list;
+  const value = SORTS[key];
+  return list.map((e, i) => [e, i, value(e)]).sort((a, b) => (a[2] === null) - (b[2] === null) || (b[2] ?? 0) - (a[2] ?? 0) || a[1] - b[1]).map(x => x[0]);
+}
+
 function card(e) {
   const item = el('li', undefined, { id: e.id });
   const title = el('h2');
   title.append(el('a', e.name, { href: `entry-${e.catalog}-${e.id}.html` }));
   item.append(title, el('p', [e.kind, ...e.tags].join(' · '), { class: 'meta' }), el('p', e.behavior));
+  const counts = countText(e.metrics || {});
+  if (counts) item.append(el('p', counts, { class: 'meta counts' }));
   const more = el('details');
   more.append(el('summary', 'Setup, evidence, limitation and links'));
   for (const key of ['setup', 'evidence', 'limitation']) more.append(el('h3', key), el('p', e[key]));
@@ -39,7 +61,7 @@ async function main() {
   const { entries: all, spec, enums = {} } = await reply.json();
   const params = new URLSearchParams(location.search);
   const KEYS = ['type', 'kind', 'measures', 'modality', 'format', 'rows', 'inference', 'subject', 'base', 'evaluator', 'threat', 'stage', 'oversight', 'output', 'setting', 'updates', 'params', 'group', 'agents', 'relationship', 'system_type', 'validated_on', 'execution'];
-  const state = { q: params.get('q') || '', groupOnly: '' };
+  const state = { q: params.get('q') || '', groupOnly: '', sort: Object.hasOwn(SORTS, params.get('sort')) ? params.get('sort') : '' };
   for (const key of KEYS) state[key] = params.get(key) || '';
   const openGroups = new Set();
   // What one row is. An eval has prompts. A dataset has records.
@@ -268,6 +290,7 @@ async function main() {
   function sync() {
     const next = new URLSearchParams();
     if (state.q) next.set('q', state.q);
+    if (state.sort) next.set('sort', state.sort);
     for (const key of KEYS) if (state[key]) next.set(key, state[key]);
     history.replaceState(null, '', (next.size ? '?' + next : location.pathname) + location.hash);
     // GlassBay hides "Clear all filters" until the form has the class filtered.
@@ -412,7 +435,7 @@ async function main() {
     renderControls();
     q.value = state.q;
     const found = all.filter(e => matches(e));
-    list.replaceChildren(...found.map(card));
+    list.replaceChildren(...sorted(found, state.sort).map(card));
     count.textContent = all.length ? `${found.length} of ${all.length} entries` : 'No entries yet';
     state.params = useParams ? slider.get() : '';
     state.rows = useRows ? rowsSlider.get() : '';
@@ -420,6 +443,8 @@ async function main() {
   }
 
   q.addEventListener('input', () => { state.q = q.value; render(); });
+  $('sort').value = state.sort;
+  $('sort').addEventListener('change', () => { state.sort = $('sort').value; render(); });
   // While a slider is held, keep the filter list and the panels above the slider at their height so a shorter list cannot move the slider.
   for (const id of ['params-slider', 'rows-slider']) {
     $(id).addEventListener('pointerdown', () => {

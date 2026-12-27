@@ -34,7 +34,7 @@ const make = tag => {
 
 (async () => {
   const ids = {};
-  for (const id of ['params-slider', 'rows-slider', 'dynamic-filters', 'catalog-params', 'catalog-rows', 'catalog-filters', 'filters-toggle', 'count', 'results', 'q']) ids[id] = make('div');
+  for (const id of ['params-slider', 'rows-slider', 'dynamic-filters', 'catalog-params', 'catalog-rows', 'catalog-filters', 'filters-toggle', 'count', 'results', 'q', 'sort']) ids[id] = make('div');
   const title = make('div');
   title.className = 'facet-title';
   ids['catalog-rows'].append(title);
@@ -62,7 +62,7 @@ const make = tag => {
   ]));
   // The text in the icon place of each chip. A chip with a glyph has none.
   const icons = () => walk(ids['dynamic-filters']).filter(n => n.className.startsWith('chip ')).map(n => n.children[1].textContent);
-  const state = () => ({ icons: icons(), count: ids.count.textContent, panels: panels(), results: ids.results.children.length, url,
+  const state = () => ({ icons: icons(), count: ids.count.textContent, panels: panels(), results: ids.results.children.length, order: ids.results.children.map(c => c.attrs.id), url,
     buttonHidden: ids['filters-toggle'].hidden, sliders: { params: !ids['catalog-params'].hidden, rows: !ids['catalog-rows'].hidden },
     rows: ids['rows-slider'].textContent, markup: Object.values(ids).flatMap(walk).filter(n => n.html !== null).map(n => n.html) });
   const out = { first: state() };

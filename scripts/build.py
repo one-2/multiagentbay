@@ -18,6 +18,7 @@ import changes
 import entry_pages
 import export
 import home
+import metrics
 import suite
 import news
 import results
@@ -57,6 +58,8 @@ def build(root=ROOT, out=None):
     """Build from root/catalogs into out (default root/_site). Return {catalog: entry count}."""
     out = Path(out or Path(root) / "_site")
     groups = entries(root)
+    near = metrics.related(groups)
+    groups = metrics.attach(groups, metrics.load(root))
     suite_v = suite.load()
     model_cards = cards.load(Path(root) / "cards", suite_v)
     removed = cards.load_removed(Path(root) / "cards-removed.json")
@@ -103,7 +106,7 @@ def build(root=ROOT, out=None):
                          [(charts[row["id"]], row["eval"]) for row in suite_v["rows"] if row["id"] in charts])
     card_pages.write(out, current(header, "grid.html", "true"), footer, suite_v, model_cards, found,
                      {f"{catalog}/{e['id']}": e["name"] for catalog, group in groups.items() for e in group}, charts, removed, changes.last_changed(root))
-    entry_pages.write(out, lambda name: current(header, f"{name}.html", "true"), footer, groups, found, model_cards)
+    entry_pages.write(out, lambda name: current(header, f"{name}.html", "true"), footer, groups, found, model_cards, near)
     entry_pages.write_hidden(out, lambda name: current(header, f"{name}.html", "true"), footer, entries(root, hidden=True))
     export.write(out, suite_v, model_cards)
     changes.write(out, current(header, "changes.html"), footer, root, suite_v, model_cards)

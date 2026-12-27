@@ -5,6 +5,7 @@ The markup matches card() in catalog.js, which replaces the list when the script
 from html import escape
 
 from entries import entry_href
+from metrics import lines
 
 
 def item(entry):
@@ -13,8 +14,10 @@ def item(entry):
     parts = "".join(f"<h3>{key}</h3><p>{escape(entry.get(key) or '')}</p>" for key in ("setup", "evidence", "limitation"))
     links = " ".join(f'<a href="{escape(url)}" rel="noopener">{escape(label)}</a>'
                      for label, url in entry["links"].items() if url.startswith("https://"))
+    counts = lines(entry.get("metrics") or {})
+    shown = f'<p class="meta counts">{" · ".join(f"{label}: {escape(text)}" for label, text in counts)}</p>' if counts else ""
     return (f'<li id="{escape(entry["id"])}"><h2><a href="{escape(entry_href(entry["catalog"], entry["id"]))}">{escape(entry["name"])}</a></h2>'
-            f'<p class="meta">{escape(meta)}</p><p>{escape(entry["behavior"])}</p>'
+            f'<p class="meta">{escape(meta)}</p><p>{escape(entry["behavior"])}</p>{shown}'
             f'<details><summary>Setup, evidence, limitation and links</summary>{parts}<p class="links">{links} </p></details></li>')
 
 
