@@ -81,6 +81,9 @@ def platform_block(entry):
     return f'<h2>Platform facts</h2><dl class="fields">{rows}</dl>' if rows else ""
 
 
+COMPACT = 5  # a group of more than this many related entries with the same reason folds into one details element
+
+
 def counts_block(entry):
     """Repository stars and paper citations, each with its source link and date read. A link with no value says so. Nothing for an entry with neither link."""
     got, rows = entry.get("metrics") or {}, []
@@ -94,6 +97,8 @@ def counts_block(entry):
         if value:
             shared = (f'; this {"repository holds" if key == "stars" else "paper is the source of"} {value["shared_by"]} entries'
                       if value["shared_by"] > 1 else "")
+            if value.get("folder"):
+                shared = "; whole repository; this entry is a folder in it" + shared
             body = (f'{value["value"]:,} <span class="meta">({escape(metrics.SHORT[value["source"]])}, read {escape(value["read"])}{shared}; '
                     f'{anchor(url, name)})</span>')
         else:
@@ -109,10 +114,18 @@ def related_block(refs, names):
     """Links to the entries that share the code repository, framework or harness. refs is [(ref, [reason])]. Reasons come from recorded fields."""
     if not refs:
         return ""
-    items = "".join(f'<li>{anchor(metrics.href(ref), names[ref])} <span class="meta">({escape("; ".join(reasons))})</span></li>'
-                    for ref, reasons in refs)
+    groups = {}
+    for ref, reasons in refs:
+        groups.setdefault(tuple(reasons), []).append(ref)
+    single = "".join(f'<li>{anchor(metrics.href(ref), names[ref])} <span class="meta">({escape("; ".join(reasons))})</span></li>'
+                     for ref, reasons in refs if len(groups[tuple(reasons)]) <= COMPACT)
+    folded = "".join(
+        f'<details class="related-group"><summary>{len(members)} entries: {escape("; ".join(reasons))}</summary><ul class="related">'
+        + "".join(f'<li>{anchor(metrics.href(ref), names[ref])}</li>' for ref in members) + '</ul></details>'
+        for reasons, members in groups.items() if len(members) > COMPACT)
     return (f'<h2>Related entries</h2><p class="meta">Entries that record the same code repository, framework or harness. '
-            f'The links come from the fields Code, built on and harness.</p><ul class="related">{items}</ul>')
+            f'The links come from the GitHub links, built on and harness fields.</p>'
+            + (f'<ul class="related">{single}</ul>' if single else "") + folded)
 
 
 def facts(entry):

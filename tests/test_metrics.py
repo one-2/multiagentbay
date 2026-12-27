@@ -87,6 +87,48 @@ class Counts(unittest.TestCase):
         self.assertTrue(data["repos"] and data["papers"])
 
 
+class Folders(unittest.TestCase):
+    def test_folder_links_come_from_the_link_alone(self):
+        folder = lambda url: metrics.is_folder(entry(1, code=url))
+        self.assertTrue(folder("https://github.com/a/b/tree/main/sub"))
+        self.assertTrue(folder("https://github.com/a/b/blob/main/sub/file.md"))
+        self.assertFalse(folder("https://github.com/a/b"))
+        self.assertFalse(folder("https://github.com/a/b/tree/main"))
+        self.assertFalse(folder("https://github.com/a/b/tree/main/"))  # no path after the branch
+        self.assertFalse(folder("https://example.org/a/b/tree/main/sub"))
+        self.assertFalse(metrics.is_folder(entry(1)))
+
+    def test_folder_stars_are_flagged_and_give_no_list_line(self):
+        data = {"repos": {"a/b": star(900)}, "papers": {}}
+        got = metrics.attach(groups_of(entry(1, code="https://github.com/a/b"), entry(2, code="https://github.com/a/b/tree/main/x")), data)["evals"]
+        self.assertFalse(got[0]["metrics"]["stars"]["folder"])
+        self.assertTrue(got[1]["metrics"]["stars"]["folder"])
+        self.assertEqual(got[1]["metrics"]["stars"]["value"], 900)
+        self.assertEqual(len(metrics.lines(got[0]["metrics"])), 1)
+        self.assertEqual(metrics.lines(got[1]["metrics"]), [])
+        self.assertNotIn("Repository stars", catalog_list.item(got[1]))
+
+    def test_special_tokens_in_a_folder_page_are_escaped(self):
+        out = built(self, [entry(1, code="https://github.com/a/b/tree/main/x", name=SPECIAL)], {"repos": {"a/b": star(900)}, "papers": {}})
+        page = (out / entry_href("evals", "testdata-1")).read_text()
+        self.assertIn("900 <span", page)
+        self.assertIn("whole repository; this entry is a folder in it", page)
+        self.assertNotIn("<img src=x", page)
+
+    @unittest.skipUnless(shutil.which("node"), "node is not installed")
+    def test_script_sort_does_not_rank_a_folder(self):
+        a = entry(1, code="https://github.com/a/b")
+        b = entry(2, code="https://github.com/big/repo/tree/main/x")
+        c = entry(3, code="https://github.com/c/d")
+        data = {"repos": {"a/b": star(10), "big/repo": star(99999), "c/d": star(500)}, "papers": {}}
+        out = built(self, [a, b, c], data)
+        entries_json = json.loads((out / "data/evals.json").read_text())["entries"]
+        got = json.loads(subprocess.run(
+            ["node", str(ROOT / "tests/sidebar_check.js"), str(out)], capture_output=True, text=True, timeout=30,
+            env=dict(os.environ, SIDEBAR_CASE=json.dumps({"entries": entries_json, "search": "?sort=stars"}))).stdout)["first"]
+        self.assertEqual(got["order"], ["testdata-3", "testdata-1", "testdata-2"])
+
+
 class Related(unittest.TestCase):
     def test_zero_and_single_entries_have_no_related(self):
         self.assertEqual(metrics.related({}), {})
@@ -125,6 +167,24 @@ class Related(unittest.TestCase):
     def test_an_id_that_is_no_entry_is_ignored(self):
         a = entry(2, built_on=[{"name": "Gone", "entry_id": "evals/gone", "source": "https://example.org/s"}])
         self.assertEqual(metrics.related(groups_of(a)), {})
+
+    def test_every_github_link_relates_but_only_code_gives_stars(self):
+        a = entry(1, code="https://github.com/a/b")
+        b = entry(2)
+        b["links"] = {"Source": "https://github.com/A/B/tree/main/z", "Evaluation": "https://github.com/a/other"}
+        c = entry(3)
+        c["links"] = {"Paper": "https://github.com/a/b"}
+        d = entry(4)
+        d["links"] = {"Source": "https://example.org/a/b"}  # not GitHub
+        got = metrics.related(groups_of(a, b, c, d))
+        self.assertEqual({r for r, _ in got[ref(1)]}, {ref(2), ref(3)})
+        self.assertEqual({r for r, _ in got[ref(2)]}, {ref(1), ref(3)})
+        self.assertNotIn(ref(4), got)
+        self.assertEqual(metrics.repos_of(b), ["a/b", "a/other"])
+        self.assertEqual(metrics.repos_of(d), [])
+        stars = metrics.attach(groups_of(a, b), {"repos": {"a/b": star(5)}, "papers": {}})["evals"]
+        self.assertIsNone(stars[1]["metrics"]["stars"])  # a Source link gives no stars
+        self.assertEqual(metrics.fields(b), ["repository"])
 
     def test_fields_for_coverage(self):
         self.assertEqual(metrics.fields(entry(1)), [])
@@ -222,6 +282,21 @@ class Pages(unittest.TestCase):
             items = doc["entries"]["evals"] if name == "catalogs.json" else doc["entries"]
             self.assertEqual(items[0]["metrics"]["stars"]["value"], 1234)
             self.assertEqual(items[0]["metrics"]["stars"]["repo"], "a/b")
+
+    def test_a_large_group_folds_and_a_small_one_does_not(self):
+        big = [entry(n, code="https://github.com/a/b") for n in range(1, 9)]
+        big[0]["name"] = SPECIAL
+        small = [entry(20, code="https://github.com/c/d"), entry(21, code="https://github.com/c/d")]
+        out = built(self, big + small)
+        page = (out / entry_href("evals", "testdata-2")).read_text()
+        self.assertEqual(page.count('<details class="related-group">'), 1)
+        self.assertIn("7 entries: same code repository: a/b", page)
+        self.assertIn(escape(SPECIAL), page)
+        self.assertNotIn("<img src=x", page)
+        self.assertEqual(page.count("<li><a"), 7)
+        small_page = (out / entry_href("evals", "testdata-20")).read_text()
+        self.assertNotIn("related-group", small_page)
+        self.assertIn("Testdata 21</a> <span", small_page)
 
     def test_entry_files_stay_unchanged(self):
         items = entries(ROOT)

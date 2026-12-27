@@ -3,7 +3,7 @@
 The numbers live in catalogs/_metrics/counts.json, written by scripts/fetch_metrics.py (the only script that uses the network).
 The build only reads that file. A value that was never read is missing: the page shows no number, never 0.
 Stars belong to a repository and citations belong to a paper, so the file is keyed by repository and by arXiv ID, not by entry.
-Related entries come only from fields the entry already records: the GitHub repository of `links.Code`, `built_on` and `details.harness`.
+Related entries come only from fields the entry already records: the GitHub repository of any link (Code, Source, ...), `built_on` and `details.harness`.
 """
 import datetime
 import json
@@ -14,6 +14,7 @@ from entries import ROOT, entry_href
 
 FILE = "catalogs/_metrics/counts.json"
 GITHUB = re.compile(r"https://github\.com/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+?)(?:\.git)?(?:[/#?].*)?$")
+FOLDER = re.compile(r"https://github\.com/[^/]+/[^/]+/(?:tree|blob)/[^/]+/[^/]")
 ARXIV = re.compile(r"https://arxiv\.org/abs/(\d{4}\.\d{4,5})(?:v\d+)?$")
 REPO_KEY = re.compile(r"[a-z0-9_.-]+/[a-z0-9_.-]+")
 SOURCES = {"stars": "GitHub REST API", "citations": "Semantic Scholar Graph API"}
@@ -24,6 +25,21 @@ def repo_of(entry):
     """The lower-case owner/repo of the GitHub link under Code, or None."""
     match = GITHUB.match(entry["links"].get("Code", ""))
     return f"{match[1]}/{match[2]}".lower() if match else None
+
+
+def repos_of(entry):
+    """The lower-case owner/repo of every GitHub link of the entry (Code, Source and any other label). Used to relate entries."""
+    out = []
+    for url in entry["links"].values():
+        match = GITHUB.match(url) if isinstance(url, str) else None
+        if match and f"{match[1]}/{match[2]}".lower() not in out:
+            out.append(f"{match[1]}/{match[2]}".lower())
+    return out
+
+
+def is_folder(entry):
+    """True when the Code link points at a folder or file inside a repository (tree/ or blob/ with a path), so the stars are those of the whole repository."""
+    return bool(repo_of(entry)) and bool(FOLDER.match(entry["links"]["Code"]))
 
 
 def paper_of(entry):
@@ -64,7 +80,7 @@ def load(root=ROOT):
 def attach(groups, data):
     """Copies of the entries with a `metrics` object: {"stars": value or None, "citations": value or None}.
 
-    A value is {value, <repo or paper>, source, read, shared_by} where shared_by counts the entries of the catalogue that name the same repository or paper.
+    A value is {value, <repo or paper>, source, read, shared_by} (stars also have `folder`: the Code link is a folder inside the repository, so the number is the whole repository's) where shared_by counts the entries of the catalogue that name the same repository or paper.
     The entry files stay as they are; the object only goes into the built data."""
     entries = [e for group in groups.values() for e in group]
     repos, papers = {}, {}
@@ -79,7 +95,7 @@ def attach(groups, data):
             repo, paper = repo_of(e), paper_of(e)
             stars, cites = data["repos"].get(repo), data["papers"].get(paper)
             metrics = {
-                "stars": stars and {"value": stars["stars"], "repo": repo, "source": stars["source"], "read": stars["read"], "shared_by": repos[repo]},
+                "stars": stars and {"value": stars["stars"], "repo": repo, "source": stars["source"], "read": stars["read"], "shared_by": repos[repo], "folder": is_folder(e)},
                 "citations": cites and {"value": cites["citations"], "paper": paper, "source": cites["source"], "read": cites["read"], "shared_by": papers[paper]},
             }
             out[catalog].append({**e, "metrics": {k: v or None for k, v in metrics.items()}})
@@ -89,14 +105,14 @@ def attach(groups, data):
 def related(groups):
     """{"<catalogue>/<id>": [(other "<catalogue>/<id>", [reason, ...]), ...]} for every entry that has at least one related entry.
 
-    Entries are related when they record the same GitHub repository under Code, the same framework or harness name
+    Entries are related when they record the same GitHub repository in any link, the same framework or harness name
     (`built_on` name or `details.harness`, compared ignoring case), the same `built_on.entry_id`, or when one is
     named by the `built_on.entry_id` of the other. A harness of "unknown" counts for nothing. Nothing is guessed from text."""
     by_ref = {f"{e['catalog']}/{e['id']}": e for group in groups.values() for e in group}
     repo, frame, uses, used_by = {}, {}, {}, {}
     for ref, e in by_ref.items():
-        if repo_of(e):
-            repo.setdefault(repo_of(e), []).append(ref)
+        for key in repos_of(e):
+            repo.setdefault(key, []).append(ref)
         names = {}
         for item in e.get("built_on", ()):
             names.setdefault(item["name"].lower(), item["name"])
@@ -134,9 +150,9 @@ def related(groups):
 
 
 def fields(entry):
-    """Which fields of the entry can relate it to another: repository (Code), built_on, harness. For the coverage count."""
+    """Which fields of the entry can relate it to another: repository (any GitHub link), built_on, harness. For the coverage count."""
     found = []
-    if repo_of(entry):
+    if repos_of(entry):
         found.append("repository")
     if entry.get("built_on"):
         found.append("built_on")
@@ -153,10 +169,10 @@ SHORT = {"GitHub REST API": "GitHub", "Semantic Scholar Graph API": "Semantic Sc
 
 
 def lines(metrics):
-    """The visible text of the values of one entry, as [(label, text)]. A missing value gives no line. catalog.js builds the same text."""
+    """The visible text of the values of one entry, as [(label, text)]. A missing value gives no line. Stars of a repository that holds the entry only as a folder give no line: they do not describe the entry. catalog.js builds the same text."""
     out = []
     stars, cites = metrics.get("stars"), metrics.get("citations")
-    if stars:
+    if stars and not stars.get("folder"):
         more = f"; the repository holds {stars['shared_by']} entries" if stars["shared_by"] > 1 else ""
         out.append(("Repository stars", f"{stars['value']:,} ({SHORT[stars['source']]}, read {stars['read']}{more})"))
     if cites:

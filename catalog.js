@@ -19,13 +19,13 @@ const SHORT = { 'GitHub REST API': 'GitHub', 'Semantic Scholar Graph API': 'Sema
 const num = n => n.toLocaleString('en-US');
 function countText(m) {
   const out = [];
-  if (m.stars) out.push(`Repository stars: ${num(m.stars.value)} (${SHORT[m.stars.source]}, read ${m.stars.read}${m.stars.shared_by > 1 ? `; the repository holds ${m.stars.shared_by} entries` : ''})`);
+  if (m.stars && !m.stars.folder) out.push(`Repository stars: ${num(m.stars.value)} (${SHORT[m.stars.source]}, read ${m.stars.read}${m.stars.shared_by > 1 ? `; the repository holds ${m.stars.shared_by} entries` : ''})`);
   if (m.citations) out.push(`Paper citations: ${num(m.citations.value)} (${SHORT[m.citations.source]}, read ${m.citations.read}${m.citations.shared_by > 1 ? `; the paper is the source of ${m.citations.shared_by} entries` : ''})`);
   return out.join(' · ');
 }
 // Sort orders of the list. A blank value sorts last. Ties keep the order of the data.
 const SORTS = {
-  stars: e => e.metrics && e.metrics.stars ? e.metrics.stars.value : null,
+  stars: e => e.metrics && e.metrics.stars && !e.metrics.stars.folder ? e.metrics.stars.value : null,
   citations: e => e.metrics && e.metrics.citations ? e.metrics.citations.value : null
 };
 function sorted(list, key) {
