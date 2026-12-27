@@ -2,7 +2,8 @@
 
 Every string in catalogs/, cards/, suite/ and news/ is read. Write a note in plain third person: "The tables were
 not read for this entry", not "I did not read the tables". Text in double quotes is a source quote and is not checked,
-and neither are the "name" and "title" fields or URLs.
+and neither are the "name" and "title" fields or URLs. The body of an arXiv story is the authors' abstract: it is not
+checked.
 """
 import json
 import re
@@ -34,12 +35,13 @@ def problems(text, notes=False):
 
 
 def strings(value, path=""):
-    """(path, text) for every string in a JSON value, except names, aliases, titles and author names."""
+    """(path, text) for every string in a JSON value, except names, aliases, titles, author names and abstracts."""
     if isinstance(value, str):
         yield path, value
     elif isinstance(value, dict):
         for key, item in value.items():
-            if key not in ("name", "aliases", "title", "authors"):
+            abstract = key == "body" and str(value.get("url", "")).startswith("https://arxiv.org/")
+            if key not in ("name", "aliases", "title", "authors") and not abstract:
                 yield from strings(item, f"{path}.{key}")
     elif isinstance(value, list):
         for i, item in enumerate(value):
@@ -83,6 +85,10 @@ class NoteTextTest(unittest.TestCase):
                      "https://example.org/we/my_file.js"):
             self.assertEqual(problems(text, notes=True), [], text)
         self.assertEqual(list(strings({"name": "We Have a Deal", "title": "Our title"})), [])
+        paper = {"url": "https://arxiv.org/abs/2612.31265", "body": "We study agents."}
+        self.assertEqual([path for path, _ in strings(paper)], [".url"])
+        post = {"url": "https://example.org/a", "body": "We study agents."}
+        self.assertEqual([path for path, _ in strings(post)], [".url", ".body"])
 
     def test_empty_input(self):
         self.assertEqual(problems("", notes=True), [])
