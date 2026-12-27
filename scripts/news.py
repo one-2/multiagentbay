@@ -11,6 +11,7 @@ The daily deploy runs the sync before the build and commits nothing. A person ca
 The latest edition is news.html. Each earlier edition is news-<date>.html. The page lists the earlier editions of the 7 days before the
 latest edition under "Previous news" and the rest under "Past news". The build never reads the clock.
 The pages leave out the intro block (intro, note), the meta item 'Generated from public sources' and the lede phrase after the colon. The snapshot keeps them.
+A story body with data-abstract in the source is a paper abstract, quoted from its authors: the snapshot keeps "abstract": true.
 Text from the source is data. It is escaped on output. News is not part of catalogs.json, llms.txt or MCP.
 """
 import datetime
@@ -74,6 +75,8 @@ class Page(HTMLParser):
             self.found["stories"].append({})
         elif css in ("eyebrow", "lede", "label", "body", "num"):
             key = {"eyebrow": "edition"}.get(css, css)
+            if css == "body" and "data-abstract" in attrs and self.found["stories"]:
+                self.found["stories"][-1]["abstract"] = True
         elif tag == "h1":
             key = "headline"
         elif tag == "span" and ("div", "meta") in inside:
@@ -179,6 +182,8 @@ def check_edition(edition):
                 raise ValueError(f"digest: story field {field} has a control character")
             if len(story[field]) > MAX_FIELD:
                 raise ValueError(f"digest: story field {field} is longer than {MAX_FIELD} characters")
+        if story.get("abstract", True) is not True:
+            raise ValueError("digest: story field abstract must be true or absent")
         url = story["url"]
         if not url.startswith("https://") or len(url) > MAX_URL or BAD_URL.search(url) or "@" in url.split("/")[2]:
             raise ValueError("digest: story links must be https, without spaces or credentials")

@@ -122,6 +122,15 @@ class News(unittest.TestCase):
         self.assertEqual((e["intro"], e["note"], e["disclaimer"]), ("THE EDITION", "Claims are attributed.", "Summaries may be wrong."))
         self.assertEqual(e["stories"], [{"num": "01", "label": "Preprint \u00b7 arXiv", "url": "https://example.org/a", "title": "Title", "body": "Body"}])
 
+    def test_abstract_mark_is_stored_only_when_present(self):
+        html = source(2).replace('<p class="body">', '<p class="body" data-abstract>', 1)
+        e = news.parse(html, "2026-12-20", "S")
+        self.assertEqual([s.get("abstract") for s in e["stories"]], [True, None])
+        self.assertNotIn("abstract", edition("2026-12-20", url="https://arxiv.org/abs/2612.31265")["stories"][0])
+        e["stories"][0]["abstract"] = "yes"
+        with self.assertRaises(ValueError):
+            news.check_edition(e)
+
     def test_index_lists_editions_newest_first(self):
         html = ('<ul><li><a href="./editions/2026-12-19.html">2026-12-19 \u2014 Digest: A</a></li>'
                 '<li><a href="./editions/2026-12-20.html">2026-12-20 \u2014 Digest: B \u2014 C</a></li><li><a href="x">other</a></li></ul>')
