@@ -14,6 +14,8 @@ python3 -m http.server --bind 127.0.0.1 --directory _site 8000
 
 The build writes the site to `_site/`. The last command serves it on http://127.0.0.1:8000/.
 
+Search engines: every page has `noindex` unless the build runs with `SITE_INDEX=1`. Only the deploy job sets it. A redirect page, a card page without a sourced or run value and every page that shows a placeholder value keep `noindex` and stay out of the sitemap.
+
 A push to `main` builds, tests and deploys the site to GitHub Pages. A pull request builds and tests only.
 
 The tooling is a small copy of [GlassBay](https://github.com/one-2/glassbay).
