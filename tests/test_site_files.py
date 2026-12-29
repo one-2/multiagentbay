@@ -1,4 +1,5 @@
 """robots.txt and sitemap.xml (issue 95)."""
+import json
 import re
 import shutil
 import tempfile
@@ -7,7 +8,7 @@ import xml.etree.ElementTree as ET
 from html import escape
 from pathlib import Path
 
-from common import SPEC, fixtures, make_root
+from common import SPEC, card_fixture, fixtures, make_root
 from build import build
 import brand
 import site_files
@@ -69,10 +70,24 @@ class SiteFiles(unittest.TestCase):
         locs = self.locs(root / "_site")
         for path in (root / "_site").glob("*.html"):
             top = path.read_text().split("</head>")[0]
-            # Every value of the test card is a placeholder.
-            self.assertEqual("noindex" in top, path.name == "card-testdata-model.html", path.name)
+            # Every value of the test card is a placeholder, so its card page and the grid show placeholders.
+            self.assertEqual("noindex" in top, path.name in ("card-testdata-model.html", "grid.html"), path.name)
             for mark in ("<title>", 'name="description"', 'rel="canonical"', 'property="og:title"', 'property="og:description"'):
                 self.assertEqual(top.count(mark), 1, f"{path.name} {mark}")
+        self.assertIn(brand.SITE + "about.html", locs)
+
+    def test_one_placeholder_beside_a_sourced_value_keeps_noindex(self):
+        root = make_root(self)
+        card = card_fixture()
+        card["values"][0].update(status="sourced", value=1, n=10, unit="%", source="https://example.org/a", location="Table 1",
+                                 date_read="2026-01-01", checked="primary")
+        (root / "cards/testdata-model.json").write_text(json.dumps(card))
+        build(root, index=True)
+        out = root / "_site"
+        locs = self.locs(out)
+        for name in ("card-testdata-model.html", "grid.html"):
+            self.assertIn('content="noindex"', (out / name).read_text(), name)
+            self.assertNotIn(brand.SITE + name, locs)
         self.assertIn(brand.SITE + "about.html", locs)
 
     def test_empty_page_gets_only_the_fixed_tags(self):

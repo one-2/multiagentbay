@@ -2,7 +2,8 @@
 
 robots.txt allows all and names the sitemap. head() adds the canonical URL and the Open Graph tags to every page (issue 31).
 The templates hold a noindex meta tag. head() removes it only for the production build (index=True), so every other copy
-of the site stays out of search. A redirect page and a card page without a real value keep it in production too.
+of the site stays out of search. A redirect page, a card page without a real value and every page that shows a placeholder
+value keep it in production too.
 The sitemap lists every indexable page, llms.txt, the data files and the MCP server file, with absolute URLs.
 """
 import json
@@ -15,6 +16,7 @@ import brand
 import news
 
 NOINDEX = re.compile(r'[ \t]*<meta name="robots" content="noindex">\n?')
+PLACEHOLDER = re.compile(r'class="(?:placeholder|demo)"')  # a placeholder cell or fact, or the demo line
 
 MCP_FILE = "multiagentbay_mcp.py"
 DATA = ("llms.txt", MCP_FILE, "catalogs.json", "cards.json", "card-values.json", "card-values.csv", "search.json", "changes.atom", "news.rss")
@@ -28,9 +30,13 @@ def unlisted(model_cards, removed):
 
 
 def head(out, skip, index=False):
-    """Add the canonical URL and the Open Graph tags to every page. With index, remove noindex from the pages not in skip."""
+    """Add the canonical URL and the Open Graph tags to every page. With index, remove noindex from the pages that are not in skip
+    and show no placeholder value. Return skip plus the pages that show one."""
+    skip = set(skip)
     for path in Path(out).glob("*.html"):
         top, end, rest = path.read_text().partition("</head>")
+        if PLACEHOLDER.search(rest):
+            skip.add(path.name)
         if index and path.name not in skip:
             top = NOINDEX.sub("", top)
         found = re.search(r'<link rel="canonical" href="([^"]*)">', top)
@@ -44,6 +50,7 @@ def head(out, skip, index=False):
             if value:
                 tags += f'  <meta property="og:{name}" content="{value}">\n'
         path.write_text(top + tags + end + rest)
+    return skip
 
 
 def urls(out, skip):
@@ -60,8 +67,7 @@ def urls(out, skip):
 def write(out, suite_v, model_cards, removed=(), index=False):
     """Call after every page and data file is written."""
     out = Path(out)
-    skip = unlisted(model_cards, removed)
-    head(out, skip, index)
+    skip = head(out, unlisted(model_cards, removed), index)
     (out / "cards.json").write_text(json.dumps({"suite": f"suite/{suite_v['version']}.json", "cards": [c["id"] for c in model_cards]}) + "\n")
     shutil.copy(Path(__file__).resolve().parent / MCP_FILE, out / MCP_FILE)
     lines = "".join(f"  <url><loc>{escape(brand.SITE + path)}</loc></url>\n" for path in urls(out, skip))
