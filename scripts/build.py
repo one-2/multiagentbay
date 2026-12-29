@@ -4,6 +4,7 @@ The build makes no network calls. It reads catalogs/, suite/ and cards/ and publ
 Usage: python3 scripts/build.py, then python3 -m http.server --directory _site 8000
 """
 import json
+import os
 import shutil
 from html import escape
 from pathlib import Path
@@ -54,8 +55,8 @@ def current(header, href, value="page"):
     return header.replace(f'<a href="{href}">', f'<a href="{href}" aria-current="{value}">')
 
 
-def build(root=ROOT, out=None):
-    """Build from root/catalogs into out (default root/_site). Return {catalog: entry count}."""
+def build(root=ROOT, out=None, index=False):
+    """Build from root/catalogs into out (default root/_site). index allows search engines. Return {catalog: entry count}."""
     out = Path(out or Path(root) / "_site")
     groups = entries(root)
     near = metrics.related(groups)
@@ -118,10 +119,10 @@ def build(root=ROOT, out=None):
     # Icons and the social card go in the head of every page, after all pages are written.
     for path in out.glob("*.html"):
         path.write_text(path.read_text().replace("</head>", brand.HEAD + "</head>", 1))
-    site_files.write(out, suite_v, model_cards)
+    site_files.write(out, suite_v, model_cards, removed, index)
     return {name: len(group) for name, group in groups.items()}
 
 
 if __name__ == "__main__":
-    counts = build()
+    counts = build(index=os.environ.get("SITE_INDEX") == "1")  # set only by the production deploy
     print("Built _site/: " + ", ".join(f"{name} {n}" for name, n in counts.items()))

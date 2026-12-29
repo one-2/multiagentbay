@@ -287,6 +287,7 @@ def render(digest, edition, header, footer):
     )
     text = (ROOT / "news.html").read_text().replace("<!--HEADER-->", header).replace("<!--FOOTER-->", footer)
     text = text.replace("<!--TITLE-->", e(f"{long_date(edition['date'])} \u00b7 News"))
+    text = text.replace("{{DATE}}", e(long_date(edition["date"])))
     return text.replace("<!--NEWS-->", body)  # Last, so source text is never read as a mark.
 
 

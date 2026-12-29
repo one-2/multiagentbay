@@ -47,6 +47,8 @@ jobs:
           if [ "$EVENT" = "schedule" ]; then exit 1; fi
           echo "::warning::News sync failed; the build uses the committed snapshot."
       - run: python3 scripts/build.py
+        env:
+          SITE_INDEX: "1"  # only the production build allows search engines
       - run: python3 -m unittest discover -s tests
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         with:
