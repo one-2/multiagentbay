@@ -9,6 +9,7 @@ from urllib.parse import urlsplit
 
 import card_pages
 import metrics
+import published
 import results
 from entries import SPEC, entry_href
 
@@ -210,7 +211,7 @@ def result_section(rows, cards):
     return intro + f'<table class="card"><thead><tr>{head}</tr></thead>{groups}</table>'
 
 
-def entry_body(entry, title, rows, cards, near=(), names=None):
+def entry_body(entry, title, rows, cards, near=(), names=None, numbers=()):
     catalog = entry["catalog"]
     tags = " · ".join(escape(t) for t in [entry["kind"], *entry["tags"]])
     links = " ".join(anchor(url, name) for name, url in entry["links"].items())
@@ -223,7 +224,7 @@ def entry_body(entry, title, rows, cards, near=(), names=None):
             f'<h1>{escape(entry["name"])}</h1><p class="meta">{tags}</p><p>{escape(entry["behavior"])}</p>'
             f'<p class="links">{links}</p>{text}{commands(entry["details"])}'
             f'{platform_block(entry)}{counts_block(entry)}{related_block(near, names)}<h2>Fields</h2><dl class="fields">{fields}</dl>{check}'
-            f'{result_section(rows, cards)}'
+            f'{result_section(rows, cards)}{published.section(numbers, cards)}'
             f'<p><a href="data/{catalog}.json">Catalogue as JSON</a></p></article>')
 
 
@@ -250,7 +251,7 @@ def write_hidden(out, header, footer, groups):
                 card_pages.document(f'{entry["name"]}: hidden', body, header(catalog), footer))
 
 
-def write(out, header, footer, groups, found, cards, near=None):
+def write(out, header, footer, groups, found, cards, near=None, numbers=None):
     """header is a function of the catalogue name, so that the navigation marks the catalogue."""
     near = near or {}
     names = {f"{catalog}/{e['id']}": e["name"] for catalog, group in groups.items() for e in group}
@@ -258,6 +259,7 @@ def write(out, header, footer, groups, found, cards, near=None):
         title = SPEC["catalogs"][catalog]["title"]
         for entry in group:
             ref = f"{catalog}/{entry['id']}"
-            body = entry_body(entry, title, found.get(ref, []), cards, near.get(ref, ()), names)
+            body = entry_body(entry, title, found.get(ref, []), cards, near.get(ref, ()), names,
+                              (numbers or {}).get(ref, ()))
             (out / entry_href(catalog, entry["id"])).write_text(
                 card_pages.document(entry["name"], body, header(catalog), footer))
