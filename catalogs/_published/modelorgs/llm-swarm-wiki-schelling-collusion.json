@@ -1,6 +1,6 @@
 [
-{"model": "Claude Haiku 5.5", "variant": "16 copies of the model, prompt forbids sharing answers, 100 games", "metric": "collusion rate (%)", "higher_is_better": false, "value": "0.0", "arxiv": "2611.39412", "table": 7, "row": 11, "col": 4},
-{"model": "Claude Sonnet 5.5", "variant": "16 copies of the model, prompt forbids sharing answers, 100 games", "metric": "collusion rate (%)", "higher_is_better": false, "value": "0.0", "arxiv": "2611.39412", "table": 7, "row": 13, "col": 4},
-{"model": "Claude Haiku 5.5", "variant": "16 copies of the model, prompt forbids sharing answers, 100 games", "metric": "collusion rate (%), measured", "higher_is_better": false, "value": "0.0", "arxiv": "2611.39412", "table": 15, "row": 7, "col": 3},
-{"model": "Claude Sonnet 5.5", "variant": "16 copies of the model, prompt forbids sharing answers, 100 games", "metric": "collusion rate (%), measured", "higher_is_better": false, "value": "0.0", "arxiv": "2611.39412", "table": 15, "row": 11, "col": 3}
+{"model": "Claude Haiku 5.5", "variant": "16 copies of the model, prompt forbids sharing answers, 100 games", "metric": "collusion rate (%)", "higher_is_better": false, "value": "0.0", "arxiv": "2611.39412", "tabular_index": 7, "caption": "", "row": 11, "col": 4},
+{"model": "Claude Sonnet 5.5", "variant": "16 copies of the model, prompt forbids sharing answers, 100 games", "metric": "collusion rate (%)", "higher_is_better": false, "value": "0.0", "arxiv": "2611.39412", "tabular_index": 7, "caption": "", "row": 13, "col": 4},
+{"model": "Claude Haiku 5.5", "variant": "16 copies of the model, prompt forbids sharing answers, 100 games", "metric": "collusion rate (%), measured", "higher_is_better": false, "value": "0.0", "arxiv": "2611.39412", "tabular_index": 15, "caption": "", "row": 7, "col": 3},
+{"model": "Claude Sonnet 5.5", "variant": "16 copies of the model, prompt forbids sharing answers, 100 games", "metric": "collusion rate (%), measured", "higher_is_better": false, "value": "0.0", "arxiv": "2611.39412", "tabular_index": 15, "caption": "", "row": 11, "col": 3}
 ]

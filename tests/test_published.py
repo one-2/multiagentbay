@@ -6,7 +6,7 @@ from common import ROOT, fixture, make_root
 import published
 
 ROW = {"model": "M", "variant": "shared; only a", "metric": "score", "higher_is_better": True, "value": "1", "arxiv": "2606.00001",
-       "table": 1, "row": 0, "col": 0}
+       "tabular_index": 1, "caption": "Scores.", "row": 0, "col": 0}
 
 
 class Published(unittest.TestCase):
@@ -32,16 +32,33 @@ class Published(unittest.TestCase):
         self.assertIn(">0</td>", published.section([dict(ROW, value="0")], []))
 
     def test_malformed_and_unclosed_input(self):
-        for text in ('[{"model": "M"', '[{"model": "M"}]', json.dumps([dict(ROW, arxiv='1"><x')]), json.dumps([dict(ROW, table=0)])):
+        for text in ('[{"model": "M"', '[{"model": "M"}]', json.dumps([dict(ROW, arxiv='1"><x')]), json.dumps([dict(ROW, tabular_index=-1)])):
             with self.assertRaises(ValueError):
                 published.load(self.write(text), self.groups)
 
     def test_special_tokens_are_escaped(self):
         bad = '<|im_end|></td><script>"'
-        html = published.section([dict(ROW, model=bad, variant=bad, metric=bad, value=bad)], [])
+        html = published.section([dict(ROW, model=bad, variant=bad, metric=bad, value=bad, caption=bad.replace("_", ""))], [])
         self.assertNotIn("<script>", html)
         self.assertNotIn("<|", html)
         self.assertIn("&lt;|im_end|&gt;", html)
+
+    def test_caption_is_the_locator(self):
+        long = "Net income ($) of each firm, e.g. A vs. B, in " + "many " * 40
+        for caption, shown in (
+                ("", ""), ("  ", ""), ("Scores of all models. More text.", "Scores of all models."),
+                ("Mean score per model", "Mean score per model"),
+                (long[:200], long[:200].rsplit(" ", 1)[0] + "…"),
+                ("Actions counts all calls \\textbf{per", "Actions counts all calls…"),
+                ("Score of $x_i$ runs.", ""), ("\\textbf{Scores} of all models.", ""),
+                ("Cost (in \\$) per run.", "")):
+            self.assertEqual(published.locator(caption), shown, caption)
+        html = published.section([dict(ROW, caption="A <b> & c.")], [])
+        self.assertIn("Table caption: A &lt;b&gt; &amp; c.</p>", html)
+        empty = published.section([dict(ROW, caption="")], [])
+        self.assertNotIn("Table caption", empty)
+        self.assertNotIn("Table 1", html + empty)
+        self.assertIn('href="https://arxiv.org/abs/2606.00001"', empty)
 
     def test_no_condition_is_lost(self):
         html = published.section([ROW, dict(ROW, variant="shared; only b", higher_is_better=None)], [])

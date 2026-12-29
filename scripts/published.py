@@ -8,9 +8,37 @@ import re
 from html import escape
 from pathlib import Path
 
-KEYS = {"model", "variant", "metric", "higher_is_better", "value", "arxiv", "table", "row", "col"}
+KEYS = {"model", "variant", "metric", "higher_is_better", "value", "arxiv", "tabular_index", "caption", "row", "col"}
 NOTE = "The authors of the paper published these numbers. We did not run them."
 DIRECTION = {True: "higher is better", False: "lower is better", None: ""}
+CUT = 200  # the parser cuts a caption at this length
+# Raw LaTeX. A dollar sign is money only in "($)" and "($K, ...)".
+LATEX = re.compile(r"[\\{}~^_`]|\$(?!K?[),])")
+SENTENCE = re.compile(r"(?<!e\.g)(?<!i\.e)(?<!\bvs)(?<!\bcf)(?<!\bFig)(?<!\bEq)(?<!\bSec)(?<!\bal)[.!?](?=\s+[A-Z(]|\s*$)")
+
+
+def locator(caption):
+    """The first sentence of a table caption, or a start of it that ends in an ellipsis, or "" if neither is clean.
+
+    Only removes text from the end of the caption. It never rewrites or adds words.
+    """
+    text = caption.strip()
+    end = SENTENCE.search(text)
+    # A period at the very end of a cut caption can be a decimal point.
+    if end and not (len(caption) >= CUT and end.end() == len(text)):
+        text, whole = text[:end.end()], True
+    else:
+        whole = len(caption) < CUT
+    dirty = LATEX.search(text)
+    if dirty:
+        text, whole = text[:dirty.start()], False
+    if whole:
+        return text
+    text = text[:text.rfind(" ") + 1]  # the last word can be a part of a word
+    if text.count("(") > text.count(")"):
+        text = text[:text.rfind("(")]
+    text = text.rstrip(" ,;:(-")
+    return f"{text}…" if len(text.split()) >= 3 else ""
 
 
 def check_row(row):
@@ -21,8 +49,10 @@ def check_row(row):
         raise ValueError("model, variant, metric, value and arxiv must be text")
     if not re.fullmatch(r"\d{4}\.\d{4,5}", row["arxiv"]):
         raise ValueError("arxiv must be an arXiv ID without version")
-    if type(row["table"]) is not int or row["table"] < 1 or not all(type(row[k]) is int and row[k] >= 0 for k in ("row", "col")):
-        raise ValueError("table must be a positive integer; row and col must not be negative")
+    if not all(type(row[k]) is int and row[k] >= 0 for k in ("tabular_index", "row", "col")):
+        raise ValueError("tabular_index, row and col must be integers that are not negative")
+    if not isinstance(row["caption"], str):
+        raise ValueError("caption must be text")
     if row["higher_is_better"] is not None and type(row["higher_is_better"]) is not bool:
         raise ValueError("higher_is_better must be true, false or null")
 
@@ -59,14 +89,17 @@ def section(rows, cards):
         return f'<a href="card-{escape(ids[name])}.html">{escape(name)}</a>' if name in ids else escape(name)
 
     out = [f'<h2>Numbers from the paper</h2><p class="meta">{NOTE} {len(rows)} number{"" if len(rows) == 1 else "s"}.</p>']
-    for arxiv, table in sorted({(r["arxiv"], r["table"]) for r in rows}):
-        part = [r for r in rows if (r["arxiv"], r["table"]) == (arxiv, table)]
+    for arxiv, index in sorted({(r["arxiv"], r["tabular_index"]) for r in rows}):
+        part = [r for r in rows if (r["arxiv"], r["tabular_index"]) == (arxiv, index)]
         clauses = [r["variant"].split("; ") for r in part]
         shared = [c for c in clauses[0] if all(c in other for other in clauses)]
         conditions = {}
         for r, own in zip(part, clauses):
             conditions.setdefault("; ".join(c for c in own if c not in shared), []).append(r)
-        out.append(f'<h3><a href="https://arxiv.org/abs/{escape(arxiv)}">arXiv:{escape(arxiv)}</a>, Table {table}</h3>')
+        out.append(f'<h3><a href="https://arxiv.org/abs/{escape(arxiv)}">arXiv:{escape(arxiv)}</a></h3>')
+        caption = locator(part[0]["caption"])
+        if caption:
+            out.append(f'<p class="meta">Table caption: {escape(caption)}</p>')
         if shared:
             out.append(f'<p class="meta">Condition of all rows: {escape("; ".join(shared))}</p>')
         out.append('<table class="published"><thead><tr><th scope="col">Model</th><th scope="col">Metric</th>'
