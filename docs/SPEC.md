@@ -181,6 +181,13 @@ Each entry page and catalogue list item shows two counts: repository stars and p
 - Lists: a "Sort by" control (needs JavaScript) sorts by stars or by citations. A blank value sorts last. The URL holds `sort=stars` or `sort=citations`.
 - Related entries: the entry page lists other entries that share a GitHub repository (any link: Code, Source and others), a framework or harness name (`built_on` names and `details.harness`, exact match ignoring case, `unknown` ignored), or that are linked through `built_on.entry_id`. A group of more than 5 entries with the same reason folds into one `details` element. The build reads only fields the entry already records. It adds no entry data.
 
+## 4h. Numbers that paper authors published
+
+Entry pages can show numbers from the tables of a paper (one-2/glassagents#294).
+- Source files: `catalogs/_published/<catalog>/<id>.json`. Each row has `model`, `variant` (the condition; clauses joined by "; "), `metric`, `higher_is_better` (true, false or null), `value` (text), `arxiv`, `tabular_index` (the 0-based position of the tabular in our parser; it is not a table number of the paper), `caption` (the caption as the parser read it: at most 200 characters, can be empty or hold raw LaTeX), and `row` and `col` (the cell position that the extraction recorded).
+- The entry page shows one table for each paper table, with a link to the paper and, as the locator, the table caption: its first sentence, or a shortened start with an ellipsis. A caption with no clean start is not shown. Clauses that all rows of a table share show once. The page says that the authors published the numbers and that we did not run them.
+- These rows are not result rows: they add no card value, have no verified mark and are not in `data/results.json`.
+
 ## 4b. Charts by size
 
 One page per eval row that has values at 2 or more sizes: `sizes-<row id>.html` (issue 57). The grid row links to it.

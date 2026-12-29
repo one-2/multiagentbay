@@ -162,3 +162,8 @@ h1 + p, h1 + .demo { margin-top: var(--s-2); }
 .where summary { font-size: var(--fs-s); }
 .where p { margin: 0; }
 .notes { margin: var(--s-1) 0 0; padding-left: var(--s-4); }
+
+/* Numbers from a paper on an entry page: three columns that fit a narrow screen. */
+table.published th, table.published td { text-align: left; vertical-align: top; padding: .25rem .5rem .25rem 0; border-bottom: 1px solid var(--line); }
+table.published th:last-child, table.published td:last-child { text-align: right; white-space: nowrap; padding-right: 0; }
+table.published .area th { text-align: left; white-space: normal; padding-top: .75rem; }

@@ -22,6 +22,7 @@ import home
 import metrics
 import suite
 import news
+import published
 import results
 import site_files
 import platform_sizes
@@ -107,7 +108,7 @@ def build(root=ROOT, out=None, index=False):
                          [(charts[row["id"]], row["eval"]) for row in suite_v["rows"] if row["id"] in charts])
     card_pages.write(out, current(header, "grid.html", "true"), footer, suite_v, model_cards, found,
                      {f"{catalog}/{e['id']}": e["name"] for catalog, group in groups.items() for e in group}, charts, removed, changes.last_changed(root))
-    entry_pages.write(out, lambda name: current(header, f"{name}.html", "true"), footer, groups, found, model_cards, near)
+    entry_pages.write(out, lambda name: current(header, f"{name}.html", "true"), footer, groups, found, model_cards, near, published.load(root, groups))
     entry_pages.write_hidden(out, lambda name: current(header, f"{name}.html", "true"), footer, entries(root, hidden=True))
     export.write(out, suite_v, model_cards)
     changes.write(out, current(header, "changes.html"), footer, root, suite_v, model_cards)
