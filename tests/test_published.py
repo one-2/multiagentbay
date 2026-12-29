@@ -69,7 +69,7 @@ class Published(unittest.TestCase):
 
     def test_repository_rows_show_on_their_pages(self):
         files = sorted((ROOT / "catalogs/_published").glob("*/*.json"))
-        self.assertEqual(sum(len(json.loads(f.read_text())) for f in files), 153)
+        self.assertEqual(sum(len(json.loads(f.read_text())) for f in files), 409)
         for f in files:
             page = (ROOT / f"_site/entry-{f.parent.name}-{f.stem}.html").read_text()
             self.assertEqual(page.count(published.NOTE), 1)
