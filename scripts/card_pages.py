@@ -6,6 +6,7 @@ Each swarm size or team size of a value is a sub-row below its eval row. A grid 
 its popover shows the rest.
 A second table shows the per-model results of the catalogue entries for the model, verified or unverified.
 """
+import brand
 import itertools
 import re
 import shutil
@@ -592,7 +593,7 @@ def grid_body(cards, suite_v, entries=(), charts=None, exported=None):
             f'<tfoot><tr><th scope="row">Areas: sourced / placeholder / no data</th>{cover}</tr></tfoot></table></div></div>')
 
 
-def document(title, body, header, footer, script=""):
+def document(title, body, header, footer, description, script=""):
     script = f'\n  <script defer src="{script}"></script>' if script else ""
     return f"""<!doctype html>
 <html lang="en-AU">
@@ -601,6 +602,7 @@ def document(title, body, header, footer, script=""):
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="robots" content="noindex">
   <title>{escape(title)} · MultiAgentBay</title>
+  <meta name="description" content="{escape(description)}">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="cards.css">{script}
 </head>
@@ -649,8 +651,9 @@ def redirect_page(item):
   <meta charset="utf-8">
   <meta name="robots" content="noindex">
   <meta http-equiv="refresh" content="0; url=earlier-models.html">
-  <link rel="canonical" href="earlier-models.html">
+  <link rel="canonical" href="{brand.SITE}earlier-models.html">
   <title>{escape(item["model"])} · MultiAgentBay</title>
+  <meta name="description" content="The card of {escape(item["model"])} is removed.">
 </head>
 <body>
 <p>The card of {escape(item["model"])} is removed. See <a href="earlier-models.html">Earlier models</a>.</p>
@@ -665,10 +668,12 @@ def write(out, header, footer, suite_v, cards, found=None, names=None, charts=No
         shutil.copy(ROOT / name, out / name)
     shown = [card for card in cards if "archived" not in card]
     (out / "grid.html").write_text(document("Model cards", grid_body(shown, suite_v, names or (), charts, len(cards)), header, footer,
-                                            "grid.js"))
+                                            "Frontier models against multi-agent evals, with sourced values.", "grid.js"))
     (out / "earlier-models.html").write_text(document(
-        "Earlier models", earlier_body([c for c in cards if "archived" in c], list(removed), suite_v), header, footer))
+        "Earlier models", earlier_body([c for c in cards if "archived" in c], list(removed), suite_v), header, footer,
+        "Model cards of earlier models that are not on the frontier list."))
     for card in cards:
-        (out / f"card-{card['id']}.html").write_text(document(card["model"], card_body(card, suite_v, found, names, (changed or {}).get(card["id"])), header, footer))
+        (out / f"card-{card['id']}.html").write_text(document(card["model"], card_body(card, suite_v, found, names, (changed or {}).get(card["id"])), header, footer,
+                                                          f'Model card of {card["model"]} by {card["developer"]}: multi-agent eval results.'))
     for item in removed:
         (out / f"card-{item['id']}.html").write_text(redirect_page(item))

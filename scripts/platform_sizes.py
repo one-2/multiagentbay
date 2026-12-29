@@ -142,6 +142,7 @@ def write(out, header, footer, groups, size_pages):
     """Write the page. size_pages is [(file name, title)] of the eval size charts."""
     found = bars(groups)
     title = "Platforms by system size"
-    page = card_pages.document(title, body(found, size_pages), header, footer)
+    page = card_pages.document(title, body(found, size_pages), header, footer,
+                               "The largest demonstrated system size of each multi-agent environment, with sources.")
     (out / HREF).write_text(page.replace("</head>", '  <link rel="stylesheet" href="sizes.css">\n</head>', 1))
     return HREF

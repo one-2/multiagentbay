@@ -228,6 +228,12 @@ def entry_body(entry, title, rows, cards, near=(), names=None, numbers=()):
             f'<p><a href="data/{catalog}.json">Catalogue as JSON</a></p></article>')
 
 
+def short(text, limit=160):
+    """text on one line, cut at a word to at most limit characters, for a meta description."""
+    text = " ".join(text.split())
+    return text if len(text) <= limit else text[:limit - 1].rsplit(" ", 1)[0] + "…"
+
+
 def hidden_body(entry, title):
     """The page of a hidden entry, at the address of its entry page: what we did and what failed. No entry text."""
     h = entry["hidden"]
@@ -248,7 +254,8 @@ def write_hidden(out, header, footer, groups):
         for entry in group:
             body = hidden_body(entry, SPEC["catalogs"][catalog]["title"])
             (out / entry_href(catalog, entry["id"])).write_text(
-                card_pages.document(f'{entry["name"]}: hidden', body, header(catalog), footer))
+                card_pages.document(f'{entry["name"]}: hidden', body, header(catalog), footer,
+                                    f'{entry["name"]} is hidden: its code failed our check.'))
 
 
 def write(out, header, footer, groups, found, cards, near=None, numbers=None):
@@ -262,4 +269,4 @@ def write(out, header, footer, groups, found, cards, near=None, numbers=None):
             body = entry_body(entry, title, found.get(ref, []), cards, near.get(ref, ()), names,
                               (numbers or {}).get(ref, ()))
             (out / entry_href(catalog, entry["id"])).write_text(
-                card_pages.document(entry["name"], body, header(catalog), footer))
+                card_pages.document(entry["name"], body, header(catalog), footer, short(f'{entry["name"]}: {entry["behavior"]}')))

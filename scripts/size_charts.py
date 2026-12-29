@@ -238,6 +238,7 @@ def write(out, header, footer, suite_v, cards):
     for row, found in pages:
         row_unit = card_pages.shared_unit([value for card in cards for value in card["values"] if value["row"] == row["id"]])
         title, html = body(row, found, row_unit, pages)
-        page = card_pages.document(title, html, header, footer)
+        page = card_pages.document(title, html, header, footer,
+                                   f"{title}: model values at each team or swarm size, with sources.")
         (out / href(row)).write_text(page.replace("</head>", '  <link rel="stylesheet" href="sizes.css">\n</head>', 1))
     return {row["id"]: href(row) for row, _ in pages}

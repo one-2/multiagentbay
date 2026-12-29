@@ -2,6 +2,7 @@
 
 Each test fails on one deliberate fault in the code and passes on correct code.
 """
+import tempfile
 import re
 import unittest
 from html import unescape
@@ -71,8 +72,10 @@ class Labels(unittest.TestCase):
 class Links(unittest.TestCase):
     def test_every_internal_link_and_anchor_of_the_built_site_exists(self):
         """Faults: a link to the wrong card JSON file, an anchor that no heading carries."""
-        build(ROOT)
-        site = ROOT / "_site"
+        out = tempfile.TemporaryDirectory()  # not ROOT/_site: the deploy job uploads that folder
+        self.addCleanup(out.cleanup)
+        site = Path(out.name).resolve() / "_site"
+        build(ROOT, site)
         ids = {}
         broken = []
         for page in site.rglob("*.html"):
